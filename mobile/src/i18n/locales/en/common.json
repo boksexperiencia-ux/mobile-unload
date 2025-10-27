@@ -1,0 +1,28 @@
+{
+  "buttons": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "back": "Back",
+    "next": "Next",
+    "close": "Close"
+  },
+  "labels": {
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "title": "Title",
+    "search": "Search",
+    "language": "Language",
+    "settings": "Settings"
+  },
+  "status": {
+    "loading": "Loading...",
+    "success": "Success",
+    "error": "Error",
+    "active": "Active",
+    "inactive": "Inactive"
+  }
+}

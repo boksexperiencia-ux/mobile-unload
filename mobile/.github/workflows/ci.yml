@@ -1,0 +1,151 @@
+name: Mobile CI/CD
+
+on:
+  push:
+    branches: [ main, develop ]
+    paths: [ 'mobile/**' ]
+  pull_request:
+    branches: [ main, develop ]
+    paths: [ 'mobile/**' ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+      
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+        cache: 'npm'
+        cache-dependency-path: mobile/package-lock.json
+        
+    - name: Install dependencies
+      run: |
+        cd mobile
+        npm ci
+        
+    - name: Run linting
+      run: |
+        cd mobile
+        npm run lint
+        
+    - name: Run type checking
+      run: |
+        cd mobile
+        npm run type-check
+        
+    - name: Run tests
+      run: |
+        cd mobile
+        npm run test:ci
+        
+    - name: Upload coverage reports
+      uses: codecov/codecov-action@v3
+      with:
+        file: mobile/coverage/lcov.info
+        flags: mobile
+        name: mobile-coverage
+
+  build-ios:
+    runs-on: macos-latest
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+      
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+        cache: 'npm'
+        cache-dependency-path: mobile/package-lock.json
+        
+    - name: Setup Expo CLI
+      run: npm install -g @expo/cli
+      
+    - name: Install dependencies
+      run: |
+        cd mobile
+        npm ci
+        
+    - name: Build iOS app
+      run: |
+        cd mobile
+        expo build:ios --non-interactive
+        
+  build-android:
+    runs-on: ubuntu-latest
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+      
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+        cache: 'npm'
+        cache-dependency-path: mobile/package-lock.json
+        
+    - name: Setup Java
+      uses: actions/setup-java@v3
+      with:
+        distribution: 'temurin'
+        java-version: '11'
+        
+    - name: Setup Expo CLI
+      run: npm install -g @expo/cli
+      
+    - name: Install dependencies
+      run: |
+        cd mobile
+        npm ci
+        
+    - name: Build Android app
+      run: |
+        cd mobile
+        expo build:android --non-interactive
+
+  e2e-test:
+    runs-on: macos-latest
+    needs: test
+    if: github.event_name == 'pull_request'
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+      
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+        cache: 'npm'
+        cache-dependency-path: mobile/package-lock.json
+        
+    - name: Install dependencies
+      run: |
+        cd mobile
+        npm ci
+        
+    - name: Setup iOS Simulator
+      run: |
+        xcrun simctl create "iPhone 14" "iPhone 14"
+        xcrun simctl boot "iPhone 14"
+        
+    - name: Build app for testing
+      run: |
+        cd mobile
+        npm run e2e:build:ios
+        
+    - name: Run E2E tests
+      run: |
+        cd mobile
+        npm run e2e:test:ios

@@ -1,0 +1,40 @@
+{
+  "title": "Missions",
+  "create": {
+    "title": "Create Mission",
+    "form": {
+      "title": "Mission Title",
+      "description": "Description",
+      "difficulty": "Difficulty Level",
+      "reward": "Reward",
+      "dueDate": "Due Date",
+      "assignedMembers": "Assigned Members",
+      "recurring": "Recurring"
+    },
+    "difficulty": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard",
+      "expert": "Expert"
+    }
+  },
+  "status": {
+    "draft": "Draft",
+    "active": "Active",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
+    "overdue": "Overdue"
+  },
+  "actions": {
+    "complete": "Complete",
+    "assign": "Assign",
+    "edit": "Edit",
+    "delete": "Delete",
+    "duplicate": "Duplicate"
+  },
+  "rewards": {
+    "xp": "XP",
+    "tickets": "Tickets",
+    "bonus": "Bonus"
+  }
+}

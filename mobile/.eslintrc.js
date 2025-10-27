@@ -1,0 +1,76 @@
+module.exports = {
+  root: true,
+  extends: [
+    '@react-native/eslint-config',
+  ],
+  parser: '@typescript-eslint/parser',
+  parserOptions: {
+    ecmaFeatures: {
+      jsx: true,
+    },
+    ecmaVersion: 2020,
+    sourceType: 'module',
+  },
+  plugins: [
+    'react',
+    'react-hooks',
+    'react-native',
+    '@typescript-eslint',
+  ],
+  rules: {
+    // React rules - relaxed
+    'react/react-in-jsx-scope': 'off',
+    'react/prop-types': 'off',
+    'react/display-name': 'off',
+    'react-hooks/rules-of-hooks': 'error',
+    'react-hooks/exhaustive-deps': 'off', // Too strict for mobile development
+    
+    // TypeScript rules - relaxed for mobile development
+    '@typescript-eslint/no-unused-vars': 'off',
+    '@typescript-eslint/no-explicit-any': 'off',
+    '@typescript-eslint/explicit-function-return-type': 'off',
+    '@typescript-eslint/explicit-module-boundary-types': 'off',
+    '@typescript-eslint/no-empty-function': 'off',
+    '@typescript-eslint/no-non-null-assertion': 'off',
+    
+    // React Native specific - relaxed
+    'react-native/no-unused-styles': 'off',
+    'react-native/split-platform-components': 'off',
+    'react-native/no-inline-styles': 'off',
+    'react-native/no-color-literals': 'off',
+    'react-native/no-raw-text': 'off',
+    
+    // General rules - relaxed
+    'no-console': 'off',
+    'prefer-const': 'off',
+    'no-var': 'warn',
+    'object-shorthand': 'off',
+    'prefer-template': 'off',
+    'no-bitwise': 'off',
+    'no-void': 'off',
+    
+    // Import rules - disabled for now
+    // 'import/order': 'off',
+  },
+  settings: {
+    react: {
+      version: 'detect',
+    },
+  },
+  env: {
+    'react-native/react-native': true,
+    es6: true,
+    node: true,
+    jest: true,
+  },
+  ignorePatterns: [
+    'node_modules/',
+    'android/',
+    'ios/',
+    '.expo/',
+    'dist/',
+    'build/',
+    '*.config.js',
+    '*.config.ts',
+  ],
+};

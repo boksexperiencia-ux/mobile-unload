@@ -1,0 +1,50 @@
+{
+  "title": "Settings",
+  "familyTitle": "Family Settings",
+  "subtitle": "Configure your application preferences",
+  "familySubtitle": "Customize your magical NestQuest experience",
+  "sections": {
+    "parentalControls": "Parental Controls",
+    "appearance": "Appearance",
+    "notifications": "Notifications",
+    "privacy": "Privacy"
+  },
+  "parentalControls": {
+    "title": "Parental Mode",
+    "description": "Require parent approval for rewards and settings",
+    "active": "Parental Mode Active",
+    "timeLimit": "Daily Time Limit (minutes)",
+    "screenTimeTracking": "Screen Time Tracking",
+    "screenTimeDescription": "Monitor daily app usage"
+  },
+  "appearance": {
+    "questDifficulty": "Quest Difficulty",
+    "questDifficultyDescription": "Auto-adjust based on performance",
+    "difficulties": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard",
+      "adaptive": "Adaptive"
+    }
+  },
+  "language": {
+    "title": "Language",
+    "description": "Choose your preferred language"
+  },
+  "notifications": {
+    "soundEffects": "Sound Effects",
+    "soundEffectsDescription": "Play sounds for actions and achievements",
+    "notifications": "Notifications",
+    "notificationsDescription": "Receive app notifications"
+  },
+  "privacy": {
+    "title": "Privacy & Data",
+    "profileVisibility": "Profile Visibility",
+    "profileVisibilityDescription": "Who can see your achievements",
+    "options": {
+      "private": "Private",
+      "family": "Family",
+      "public": "Public"
+    }
+  }
+}

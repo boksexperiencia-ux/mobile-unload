@@ -1,0 +1,23 @@
+{
+  "validation": {
+    "required": "Ce champ est obligatoire",
+    "email": "Veuillez saisir une adresse e-mail valide",
+    "minLength": "Doit contenir au moins {{min}} caractères",
+    "maxLength": "Ne doit pas dépasser {{max}} caractères",
+    "numeric": "Doit être un nombre",
+    "positive": "Doit être un nombre positif"
+  },
+  "network": {
+    "offline": "Vous êtes actuellement hors ligne",
+    "timeout": "Délai d'attente dépassé. Veuillez réessayer",
+    "serverError": "Erreur serveur. Veuillez réessayer plus tard",
+    "notFound": "Ressource introuvable",
+    "unauthorized": "Vous n'êtes pas autorisé à accéder à cette ressource",
+    "forbidden": "L'accès à cette ressource est interdit"
+  },
+  "generic": {
+    "somethingWentWrong": "Quelque chose s'est mal passé",
+    "tryAgain": "Veuillez réessayer",
+    "contactSupport": "Si le problème persiste, contactez le support"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "tabs": {
+    "dashboard": "Tableau de bord",
+    "tasks": "Tâches",
+    "quests": "Quêtes",
+    "achievements": "Succès",
+    "store": "Boutique",
+    "profile": "Profil",
+    "settings": "Paramètres"
+  },
+  "screens": {
+    "home": "Accueil",
+    "missions": "Missions",
+    "family": "Famille",
+    "calendar": "Calendrier",
+    "chat": "Chat",
+    "analytics": "Analyses",
+    "leaderboard": "Classement",
+    "budgetHub": "Centre Budget",
+    "mealPlanner": "Planificateur de Repas",
+    "healthRecords": "Dossiers de Santé",
+    "arcadeRoom": "Salle d'Arcade"
+  },
+  "drawer": {
+    "budgetManagement": "Gestion du Budget",
+    "mealPlanning": "Planification des Repas",
+    "healthManagement": "Gestion de la Santé",
+    "familyManagement": "Gestion Familiale",
+    "entertainment": "Divertissement"
+  }
+}

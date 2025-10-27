@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "NestQuest Mobile",
+    "slug": "nestquest-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#8B5CF6"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "platforms": ["ios", "android"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.nestquest.mobile"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#8B5CF6"
+      },
+      "package": "com.nestquest.mobile"
+    },
+
+    "scheme": "nestquest",
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "your-project-id"
+      },
+      "appName": "NestQuest Mobile",
+      "appVersion": "1.0.0",
+      "enableDevTools": "true",
+      "enableAnalytics": "false"
+    },
+    "plugins": [
+      "expo-build-properties",
+      [
+        "expo-notifications",
+        {
+          "color": "#8B5CF6"
+        }
+      ]
+    ],
+    "notification": {
+      "color": "#8B5CF6",
+      "iosDisplayInForeground": true,
+      "androidMode": "default",
+      "androidCollapsedTitle": "NestQuest"
+    }
+  }
+}

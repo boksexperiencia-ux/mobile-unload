@@ -1,0 +1,63 @@
+{
+  "title": "Configuración",
+  "familyTitle": "Configuración Familiar",
+  "subtitle": "Configura las preferencias de tu aplicación",
+  "familySubtitle": "Personaliza tu experiencia mágica de NestQuest",
+  "sections": {
+    "parentalControls": "Controles Parentales",
+    "appearance": "Apariencia",
+    "notifications": "Notificaciones",
+    "privacy": "Privacidad",
+    "account": "Cuenta",
+    "language": "Idioma",
+    "theme": "Tema"
+  },
+  "parentalControls": {
+    "title": "Modo Parental",
+    "description": "Requiere aprobación parental para recompensas y configuración",
+    "active": "Modo Parental Activo",
+    "timeLimit": "Límite de Tiempo Diario (minutos)",
+    "screenTimeTracking": "Seguimiento de Tiempo de Pantalla",
+    "screenTimeDescription": "Monitorear el uso diario de la aplicación"
+  },
+  "appearance": {
+    "questDifficulty": "Dificultad de Misiones",
+    "questDifficultyDescription": "Ajuste automático basado en rendimiento",
+    "difficulties": {
+      "easy": "Fácil",
+      "medium": "Medio",
+      "hard": "Difícil",
+      "adaptive": "Adaptativo"
+    }
+  },
+  "language": {
+    "title": "Idioma",
+    "description": "Elige tu idioma preferido",
+    "current": "Idioma Actual"
+  },
+  "notifications": {
+    "soundEffects": "Efectos de Sonido",
+    "soundEffectsDescription": "Reproducir sonidos para acciones y logros",
+    "notifications": "Notificaciones",
+    "notificationsDescription": "Recibir notificaciones de la aplicación"
+  },
+  "privacy": {
+    "title": "Privacidad y Datos",
+    "profileVisibility": "Visibilidad del Perfil",
+    "profileVisibilityDescription": "Quién puede ver tus logros",
+    "options": {
+      "private": "Privado",
+      "family": "Familia",
+      "public": "Público"
+    },
+    "dataSharing": "Compartir Datos",
+    "dataSharingDescription": "Compartir datos de uso anónimos para mejorar la aplicación"
+  },
+  "messages": {
+    "settingsSaved": "¡Configuración guardada exitosamente!",
+    "parentalCodeRequired": "Código parental requerido",
+    "enterParentalCode": "Ingresa el código parental para continuar",
+    "invalidCode": "Código parental inválido",
+    "codeSet": "Código parental establecido exitosamente"
+  }
+}
