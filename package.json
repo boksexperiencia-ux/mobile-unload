@@ -1,0 +1,13 @@
+{
+  "name": "mobile-go-fam",
+  "version": "1.0.0",
+  "description": "Mobile GoFam Application",
+  "scripts": {
+    "install": "cd mobile && npm install",
+    "start": "cd mobile && npm start",
+    "build": "cd mobile && npm run build:android",
+    "build:ios": "cd mobile && npm run build:ios",
+    "test": "cd mobile && npm test"
+  },
+  "private": true
+}
