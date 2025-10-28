@@ -1,15 +1,14 @@
-import { MissionRepository } from '../../../services/storage/repositories/MissionRepository';
-import { Mission, Achievement } from '../store/missionSlice';
+import { missionRepository, familyMemberRepository } from '../../../services/storage/repositories';
+import { Mission, Achievement } from '../types';
 import { DatabaseResult } from '../../../types/database';
-import { FamilyMemberRepository } from '../../../services/storage/repositories/FamilyRepository';
 
 export class LocalMissionService {
-  private missionRepository: MissionRepository;
-  private memberRepository: FamilyMemberRepository;
-
-  constructor() {
-    this.missionRepository = new MissionRepository();
-    this.memberRepository = new FamilyMemberRepository();
+  private get missionRepository() {
+    return missionRepository.instance;
+  }
+  
+  private get memberRepository() {
+    return familyMemberRepository.instance;
   }
 
   // Mission CRUD operations

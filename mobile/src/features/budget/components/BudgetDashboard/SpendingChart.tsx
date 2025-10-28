@@ -192,3 +192,4 @@ export function SpendingChart({ stats, isLoading }: SpendingChartProps) {
     </Card>
   );
 }
+export default SpendingChart;

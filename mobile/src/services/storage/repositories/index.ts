@@ -5,12 +5,66 @@ export { MissionRepository } from './MissionRepository';
 export { CalendarRepository } from './CalendarRepository';
 export { BudgetRepository } from './BudgetRepository';
 
-// Repository instances (singletons)
-export const familyRepository = new FamilyRepository();
-export const familyMemberRepository = new FamilyMemberRepository();
-export const missionRepository = new MissionRepository();
-export const calendarRepository = new CalendarRepository();
-export const budgetRepository = new BudgetRepository();
+// Import classes for lazy instantiation
+import { FamilyRepository, FamilyMemberRepository } from './FamilyRepository';
+import { MissionRepository } from './MissionRepository';
+import { CalendarRepository } from './CalendarRepository';
+import { BudgetRepository } from './BudgetRepository';
+
+// Repository instances (initialized on demand)
+let _repositoriesInitialized = false;
+let _familyRepository: any = null;
+let _familyMemberRepository: any = null;
+let _missionRepository: any = null;
+let _calendarRepository: any = null;
+let _budgetRepository: any = null;
+
+function initializeRepositories() {
+  if (_repositoriesInitialized) return;
+  
+  _familyRepository = new FamilyRepository();
+  _familyMemberRepository = new FamilyMemberRepository();
+  _missionRepository = new MissionRepository();
+  _calendarRepository = new CalendarRepository();
+  _budgetRepository = new BudgetRepository();
+  
+  _repositoriesInitialized = true;
+}
+
+export const familyRepository = {
+  get instance() {
+    initializeRepositories();
+    return _familyRepository;
+  }
+};
+
+export const familyMemberRepository = {
+  get instance() {
+    initializeRepositories();
+    return _familyMemberRepository;
+  }
+};
+
+export const missionRepository = {
+  get instance() {
+    initializeRepositories();
+    return _missionRepository;
+  }
+};
+
+export const calendarRepository = {
+  get instance() {
+    initializeRepositories();
+    return _calendarRepository;
+  }
+};
+
+export const budgetRepository = {
+  get instance() {
+    initializeRepositories();
+    return _budgetRepository;
+  }
+};
 
 // Repository factory for dependency injection
 export class RepositoryFactory {
@@ -33,18 +87,18 @@ export class RepositoryFactory {
 
 // Repository manager for coordinated operations
 export class RepositoryManager {
-  private familyRepo = familyRepository;
-  private memberRepo = familyMemberRepository;
-  private missionRepo = missionRepository;
-  private calendarRepo = calendarRepository;
-  private budgetRepo = budgetRepository;
+  private get familyRepo() { return familyRepository.instance; }
+  private get memberRepo() { return familyMemberRepository.instance; }
+  private get missionRepo() { return missionRepository.instance; }
+  private get calendarRepo() { return calendarRepository.instance; }
+  private get budgetRepo() { return budgetRepository.instance; }
 
   /**
    * Create a new family with initial setup
    */
   async createFamilyWithMember(
-    familyData: Parameters<typeof familyRepository.create>[0],
-    memberData: Parameters<typeof familyMemberRepository.create>[0]
+    familyData: any,
+    memberData: any
   ) {
     try {
       // Create family first

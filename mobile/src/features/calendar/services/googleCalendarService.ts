@@ -1,5 +1,6 @@
 import * as Google from 'expo-auth-session/providers/google';
 import * as WebBrowser from 'expo-web-browser';
+
 import { CalendarEvent } from '../types/calendar';
 import { CalendarApi } from './calendarApi';
 
@@ -42,7 +43,7 @@ export class GoogleCalendarService {
 
   static async authenticate(): Promise<{ success: boolean; accessToken?: string; error?: string }> {
     try {
-      const [request, response, promptAsync] = Google.useAuthRequest({
+      const [request, , promptAsync] = Google.useAuthRequest({
         clientId: this.config.clientId,
         scopes: ['https://www.googleapis.com/auth/calendar'],
         redirectUri: this.config.redirectUri,
@@ -58,7 +59,7 @@ export class GoogleCalendarService {
         this.accessToken = result.authentication?.accessToken || null;
         return {
           success: true,
-          accessToken: this.accessToken,
+          accessToken: this.accessToken || undefined,
         };
       } else {
         return {
@@ -213,7 +214,7 @@ export class GoogleCalendarService {
     createdBy: string
   ): Omit<CalendarEvent, 'id'> {
     const isAllDay = !googleEvent.start.dateTime;
-    
+
     return {
       title: googleEvent.summary || 'Untitled Event',
       description: googleEvent.description,
@@ -251,7 +252,7 @@ export class GoogleCalendarService {
     };
   }
 
-  static async syncWithApp(familyId: string, createdBy: string): Promise<{ imported: number; exported: number }> {
+  static async syncWithApp(_familyId: string, _createdBy: string): Promise<{ imported: number; exported: number }> {
     if (!this.accessToken) {
       throw new Error('Not authenticated with Google Calendar');
     }
@@ -259,7 +260,7 @@ export class GoogleCalendarService {
     try {
       // Use the API service to sync
       const result = await CalendarApi.syncGoogleCalendar(this.accessToken);
-      
+
       return {
         imported: result.eventsImported,
         exported: 0, // Would be implemented based on sync direction

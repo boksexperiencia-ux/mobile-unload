@@ -9,10 +9,10 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../../../contexts/ThemeContext';
-import { 
-  Transaction, 
-  CreateTransactionRequest, 
-  UpdateTransactionRequest 
+import {
+  Transaction,
+  CreateTransactionRequest,
+  UpdateTransactionRequest
 } from '../../types/budget';
 import { TransactionCategory, TransactionSuggestion } from '../../types/transaction';
 import { Input } from '../../../../components/ui/Input';
@@ -54,8 +54,8 @@ export function TransactionForm({
     amount: transaction?.amount?.toString() || '',
     description: transaction?.description || '',
     category: transaction?.category || '',
-    date: transaction?.date ? new Date(transaction.date).toISOString().split('T')[0] : 
-          new Date().toISOString().split('T')[0],
+    date: transaction?.date ? new Date(transaction.date).toISOString().split('T')[0] :
+      new Date().toISOString().split('T')[0],
     tags: transaction?.tags?.join(', ') || '',
     notes: transaction?.notes || '',
     location: transaction?.location || '',
@@ -182,7 +182,7 @@ export function TransactionForm({
             style={[
               styles.typeButton,
               { borderColor: colors.border },
-              formData.type === 'expense' && { 
+              formData.type === 'expense' && {
                 backgroundColor: colors.destructive,
                 borderColor: colors.destructive,
               }
@@ -200,13 +200,13 @@ export function TransactionForm({
               Expense
             </Text>
           </TouchableOpacity>
-          
+
           <TouchableOpacity
             onPress={handleTypeToggle}
             style={[
               styles.typeButton,
               { borderColor: colors.border },
-              formData.type === 'income' && { 
+              formData.type === 'income' && {
                 backgroundColor: colors.success,
                 borderColor: colors.success,
               }
@@ -236,7 +236,7 @@ export function TransactionForm({
           keyboardType="decimal-pad"
           placeholder="0.00"
           error={errors.amount}
-          inputStyle={[styles.amountInput, { color: colors.foreground }]}
+          inputStyle={StyleSheet.flatten([styles.amountInput, { color: colors.foreground }])}
         />
       </Card>
 
@@ -263,7 +263,7 @@ export function TransactionForm({
           categories={categories}
           selectedCategory={formData.category}
           transactionType={formData.type}
-          onCategorySelect={(categoryId) => 
+          onCategorySelect={(categoryId) =>
             setFormData(prev => ({ ...prev, category: categoryId }))
           }
           onCreateCategory={onCreateCategory}
@@ -291,7 +291,7 @@ export function TransactionForm({
         <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
           Additional Details (Optional)
         </Text>
-        
+
         <Input
           label="Tags"
           value={formData.tags}
@@ -300,7 +300,7 @@ export function TransactionForm({
           helperText="Separate tags with commas"
           containerStyle={styles.fieldContainer}
         />
-        
+
         <Input
           label="Notes"
           value={formData.notes}
@@ -310,7 +310,7 @@ export function TransactionForm({
           numberOfLines={3}
           containerStyle={styles.fieldContainer}
         />
-        
+
         <Input
           label="Location"
           value={formData.location}
@@ -441,3 +441,4 @@ const styles = StyleSheet.create({
     flex: 1,
   },
 });
+export default TransactionForm;

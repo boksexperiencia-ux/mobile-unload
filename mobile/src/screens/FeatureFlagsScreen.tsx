@@ -19,7 +19,7 @@ import { useNavigation } from '@react-navigation/native';
 import {
   getAllFeatureFlags,
   toggleFeatureFlag,
-} from '@/services/settingsService';
+} from '../features/settings/services/settingsService';
 
 interface FeatureFlag {
   id: string;

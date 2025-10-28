@@ -18,14 +18,14 @@ import {
 } from 'lucide-react-native';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { fetchRenewals } from '@/services/renewalService';
+import { fetchRenewals } from '../services/renewalService';
 import {
   getAggregatedBudgetImpact,
   analyzeBudgetHealth,
   projectBudgetForMonths,
   type AggregatedBudgetImpact,
-} from '@/services/renewalBudgetService';
-import type { Renewal } from '@/types/renewal';
+} from '../services/renewalBudgetService';
+import type { Renewal } from '../types/renewal';
 
 const colors = {
   background: '#0f172a',

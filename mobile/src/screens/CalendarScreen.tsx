@@ -289,4 +289,8 @@ const styles = StyleSheet.create({
   },
 });
 
+// Named export for backward compatibility
+export { CalendarScreen };
+
+// Default export for lazy loading
 export default CalendarScreen;

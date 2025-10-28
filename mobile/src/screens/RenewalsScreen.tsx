@@ -26,7 +26,7 @@ import {
   markAsPaid,
   getRenewalStats,
 } from '@/services/renewalService';
-import type { Renewal, RenewalStats } from '@/types/renewal';
+import type { Renewal, RenewalStats } from '../types/renewal';
 
 const colors = {
   background: '#0f172a',
@@ -157,7 +157,7 @@ export default function RenewalsScreen(): React.ReactElement {
     return (
       <TouchableOpacity
         onPress={() =>
-          navigation.navigate('RenewalDetail', { renewalId: renewal.id })
+          (navigation as any).navigate('RenewalDetail', { renewalId: renewal.id })
         }
         style={styles.renewalCard}
       >

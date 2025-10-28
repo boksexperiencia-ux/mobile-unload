@@ -19,7 +19,7 @@ import {
   createEvent,
   updateEvent,
   deleteEvent,
-} from '@/services/calendarService';
+} from '../features/calendar/services/calendarService';
 
 const styles = StyleSheet.create({
   container: {

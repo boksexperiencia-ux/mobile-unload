@@ -11,6 +11,10 @@ export type BudgetStackParamList = {
   BudgetReports: undefined;
   SharedWallet: undefined;
   AIRecommendations: undefined;
+  Renewals: undefined;
+  RenewalDetail: { renewalId: string };
+
+  RenewalAlerts: undefined;
 };
 
 const Stack = createStackNavigator<BudgetStackParamList>();
@@ -73,6 +77,22 @@ export default function BudgetStackNavigator() {
         name="AIRecommendations"
         component={LazyScreens.AIRecommendationsScreen}
         options={{ title: 'AI Recommendations' }}
+      />
+      <Stack.Screen
+        name="Renewals"
+        component={LazyScreens.RenewalsScreen}
+        options={{ title: 'Renewals' }}
+      />
+      <Stack.Screen
+        name="RenewalDetail"
+        component={LazyScreens.RenewalDetailScreen}
+        options={{ title: 'Renewal Details' }}
+      />
+
+      <Stack.Screen
+        name="RenewalAlerts"
+        component={LazyScreens.RenewalAlertsScreen}
+        options={{ title: 'Renewal Alerts' }}
       />
     </Stack.Navigator>
   );

@@ -101,13 +101,13 @@ export class AIRecommendationEngine {
         const date = new Date(t.date);
         return date.getMonth() === currentMonth && date.getFullYear() === currentYear;
       });
-      const currentMonth = currentMonthTransactions.reduce((sum, t) => sum + t.amount, 0);
+      const currentMonthAmount = currentMonthTransactions.reduce((sum: number, t: Transaction) => sum + t.amount, 0);
 
       // Calculate average monthly spending (last 6 months)
       const sixMonthsAgo = new Date();
       sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 6);
-      
-      const recentTransactions = categoryTransactions.filter(t => 
+
+      const recentTransactions = categoryTransactions.filter(t =>
         new Date(t.date) >= sixMonthsAgo
       );
 
@@ -118,8 +118,8 @@ export class AIRecommendationEngine {
         const monthTotal = recentTransactions
           .filter(t => {
             const tDate = new Date(t.date);
-            return tDate.getMonth() === monthDate.getMonth() && 
-                   tDate.getFullYear() === monthDate.getFullYear();
+            return tDate.getMonth() === monthDate.getMonth() &&
+              tDate.getFullYear() === monthDate.getFullYear();
           })
           .reduce((sum, t) => sum + t.amount, 0);
         monthlyTotals.push(monthTotal);
@@ -130,10 +130,10 @@ export class AIRecommendationEngine {
       // Calculate trend
       const recentAvg = monthlyTotals.slice(0, 3).reduce((sum, total) => sum + total, 0) / 3;
       const olderAvg = monthlyTotals.slice(3, 6).reduce((sum, total) => sum + total, 0) / 3;
-      
+
       let trend: 'increasing' | 'decreasing' | 'stable';
       const changePercent = olderAvg > 0 ? ((recentAvg - olderAvg) / olderAvg) * 100 : 0;
-      
+
       if (changePercent > 15) {
         trend = 'increasing';
       } else if (changePercent < -15) {
@@ -143,14 +143,14 @@ export class AIRecommendationEngine {
       }
 
       // Calculate volatility (standard deviation)
-      const variance = monthlyTotals.reduce((sum, total) => 
+      const variance = monthlyTotals.reduce((sum, total) =>
         sum + Math.pow(total - averageMonthly, 2), 0) / monthlyTotals.length;
       const volatility = Math.sqrt(variance);
 
       return {
         category,
         averageMonthly,
-        currentMonth,
+        currentMonth: currentMonthAmount,
         trend,
         volatility,
       };
@@ -169,7 +169,7 @@ export class AIRecommendationEngine {
 
     patterns.forEach(pattern => {
       const { category, averageMonthly, currentMonth, trend, volatility } = pattern;
-      
+
       // High spending alert
       if (currentMonth > averageMonthly * 1.5 && currentMonth > 100) {
         const overspend = currentMonth - averageMonthly;
@@ -264,8 +264,8 @@ export class AIRecommendationEngine {
 
       // Goal behind schedule
       if (progress < 50 && daysRemaining < 90) {
-        const monthlyRequired = monthsRemaining > 0 
-          ? (goal.targetAmount - goal.currentAmount) / monthsRemaining 
+        const monthlyRequired = monthsRemaining > 0
+          ? (goal.targetAmount - goal.currentAmount) / monthsRemaining
           : goal.targetAmount - goal.currentAmount;
 
         recommendations.push({
@@ -401,7 +401,7 @@ export class AIRecommendationEngine {
 
     if (previousMonthExpenses > 0) {
       const changePercent = ((currentMonthExpenses - previousMonthExpenses) / previousMonthExpenses) * 100;
-      
+
       if (changePercent > 30) {
         recommendations.push({
           id: `spending-spike-${Date.now()}`,
@@ -437,8 +437,8 @@ export class AIRecommendationEngine {
     const opportunities: SavingsOpportunity[] = [];
 
     // Subscription optimization
-    const subscriptionTransactions = transactions.filter(t => 
-      t.category.toLowerCase().includes('subscription') || 
+    const subscriptionTransactions = transactions.filter(t =>
+      t.category.toLowerCase().includes('subscription') ||
       t.description.toLowerCase().includes('subscription') ||
       t.description.toLowerCase().includes('monthly')
     );
@@ -464,8 +464,8 @@ export class AIRecommendationEngine {
     }
 
     // Dining out optimization
-    const diningTransactions = transactions.filter(t => 
-      t.category.toLowerCase().includes('dining') || 
+    const diningTransactions = transactions.filter(t =>
+      t.category.toLowerCase().includes('dining') ||
       t.category.toLowerCase().includes('restaurant') ||
       t.category.toLowerCase().includes('food')
     );
@@ -512,6 +512,18 @@ export class AIRecommendationEngine {
     const now = new Date();
 
     opportunities.forEach(opportunity => {
+      // Map SavingsOpportunity actionType to RecommendationAction type
+      const getActionType = (actionType: string): 'create_goal' | 'adjust_budget' | 'reduce_spending' | 'increase_income' => {
+        switch (actionType) {
+          case 'optimize_category':
+          case 'consolidate':
+            return 'adjust_budget';
+          case 'reduce_spending':
+          default:
+            return 'reduce_spending';
+        }
+      };
+
       recommendations.push({
         id: `savings-${opportunity.category}-${Date.now()}`,
         type: 'saving',
@@ -525,7 +537,7 @@ export class AIRecommendationEngine {
             id: `optimize-${opportunity.category}`,
             title: 'Optimize Spending',
             description: opportunity.description,
-            type: opportunity.actionType,
+            type: getActionType(opportunity.actionType),
           },
         ],
         createdAt: now.toISOString(),
@@ -548,7 +560,7 @@ export class AIRecommendationEngine {
     // Predict budget overrun
     const currentMonthExpenses = this.getCurrentMonthExpenses(transactions);
     const averageMonthlyExpenses = stats.monthlyExpenses;
-    
+
     if (currentMonthExpenses > averageMonthlyExpenses * 0.8) {
       const overrunProbability = Math.min(95, (currentMonthExpenses / averageMonthlyExpenses) * 100);
       insights.push({
@@ -564,13 +576,13 @@ export class AIRecommendationEngine {
     goals.forEach(goal => {
       if (goal.status === 'active') {
         const monthlyContribution = this.calculateMonthlyContribution(goal, transactions);
-        const monthsToGoal = monthlyContribution > 0 
-          ? (goal.targetAmount - goal.currentAmount) / monthlyContribution 
+        const monthsToGoal = monthlyContribution > 0
+          ? (goal.targetAmount - goal.currentAmount) / monthlyContribution
           : Infinity;
-        
+
         const deadline = new Date(goal.deadline);
         const monthsRemaining = (deadline.getTime() - Date.now()) / (1000 * 60 * 60 * 24 * 30);
-        
+
         if (monthsToGoal < monthsRemaining) {
           insights.push({
             type: 'goal_achievement',
@@ -668,9 +680,9 @@ export class AIRecommendationEngine {
     return transactions
       .filter(t => {
         const date = new Date(t.date);
-        return t.type === 'expense' && 
-               date.getMonth() === now.getMonth() && 
-               date.getFullYear() === now.getFullYear();
+        return t.type === 'expense' &&
+          date.getMonth() === now.getMonth() &&
+          date.getFullYear() === now.getFullYear();
       })
       .reduce((sum, t) => sum + t.amount, 0);
   }
@@ -706,10 +718,10 @@ export function generateSpendingAlerts(
     const monthlySpending = transactions
       .filter(t => {
         const date = new Date(t.date);
-        return t.type === 'expense' && 
-               t.category === category &&
-               date.getMonth() === now.getMonth() && 
-               date.getFullYear() === now.getFullYear();
+        return t.type === 'expense' &&
+          t.category === category &&
+          date.getMonth() === now.getMonth() &&
+          date.getFullYear() === now.getFullYear();
       })
       .reduce((sum, t) => sum + t.amount, 0);
 
@@ -741,9 +753,9 @@ export function calculateFinancialHealthScore(
   const factors: string[] = [];
 
   // Income vs Expenses (40 points max)
-  const savingsRate = stats.totalIncome > 0 ? 
+  const savingsRate = stats.totalIncome > 0 ?
     ((stats.totalIncome - stats.totalExpenses) / stats.totalIncome) * 100 : 0;
-  
+
   if (savingsRate >= 20) {
     score += 40;
     factors.push('Excellent savings rate (20%+)');
@@ -761,14 +773,14 @@ export function calculateFinancialHealthScore(
   // Goal Progress (30 points max)
   const activeGoals = goals.filter(g => g.status === 'active');
   const completedGoals = goals.filter(g => g.status === 'completed');
-  
+
   if (completedGoals.length > 0) {
     score += 15;
     factors.push(`${completedGoals.length} goals completed`);
   }
-  
+
   if (activeGoals.length > 0) {
-    const avgProgress = activeGoals.reduce((sum, g) => 
+    const avgProgress = activeGoals.reduce((sum, g) =>
       sum + (g.currentAmount / g.targetAmount), 0) / activeGoals.length;
     score += Math.round(avgProgress * 15);
     factors.push(`${Math.round(avgProgress * 100)}% average goal progress`);
@@ -777,7 +789,7 @@ export function calculateFinancialHealthScore(
   // Emergency Fund (20 points max)
   const monthlyExpenses = stats.monthlyExpenses;
   const emergencyFundMonths = monthlyExpenses > 0 ? stats.balance / monthlyExpenses : 0;
-  
+
   if (emergencyFundMonths >= 6) {
     score += 20;
     factors.push('Strong emergency fund (6+ months)');
@@ -794,8 +806,8 @@ export function calculateFinancialHealthScore(
   // Spending Consistency (10 points max)
   if (stats.trends && stats.trends.length > 0) {
     const recentTrends = stats.trends.slice(-3);
-    const volatility = this.calculateVolatility(recentTrends.map(t => t.expenses));
-    
+    const volatility = calculateVolatility(recentTrends.map(t => t.expenses));
+
     if (volatility < 0.1) {
       score += 10;
       factors.push('Consistent spending patterns');
@@ -823,8 +835,8 @@ export function calculateFinancialHealthScore(
 
 function calculateVolatility(values: number[]): number {
   if (values.length < 2) return 0;
-  
-  const mean = values.reduce((sum, val) => sum + val, 0) / values.length;
-  const variance = values.reduce((sum, val) => sum + Math.pow(val - mean, 2), 0) / values.length;
+
+  const mean = values.reduce((sum: number, val: number) => sum + val, 0) / values.length;
+  const variance = values.reduce((sum: number, val: number) => sum + Math.pow(val - mean, 2), 0) / values.length;
   return Math.sqrt(variance) / mean;
 }

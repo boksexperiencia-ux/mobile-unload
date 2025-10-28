@@ -53,6 +53,10 @@ export type BudgetStackParamList = {
   CreateGoal: undefined;
   Reports: undefined;
   BudgetSettings: undefined;
+  Renewals: undefined;
+  RenewalDetail: { renewalId: string };
+
+  RenewalAlerts: undefined;
 };
 
 export type CalendarStackParamList = {

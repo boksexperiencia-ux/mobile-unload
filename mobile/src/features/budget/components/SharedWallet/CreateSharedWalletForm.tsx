@@ -134,8 +134,8 @@ export const CreateSharedWalletForm: React.FC<CreateSharedWalletFormProps> = ({
   };
 
   const handleUpdateParticipantRole = (userId: string, newRole: 'admin' | 'contributor' | 'viewer') => {
-    setParticipants(participants.map(p => 
-      p.userId === userId 
+    setParticipants(participants.map(p =>
+      p.userId === userId
         ? { ...p, role: newRole, permissions: getPermissionsForRole(newRole) }
         : p
     ));
@@ -232,9 +232,13 @@ export const CreateSharedWalletForm: React.FC<CreateSharedWalletFormProps> = ({
         rules: walletRules,
       };
 
-      await dispatch(createSharedWallet({ familyId, wallet: walletData })).unwrap();
-      Alert.alert('Success', 'Shared wallet created successfully!');
-      onSuccess();
+      try {
+        await dispatch(createSharedWallet({ familyId, wallet: walletData }) as any).unwrap();
+        Alert.alert('Success', 'Shared wallet created successfully!');
+        onSuccess();
+      } catch (unwrapError) {
+        throw unwrapError;
+      }
     } catch (error) {
       console.error('Failed to create shared wallet:', error);
       Alert.alert('Error', 'Failed to create shared wallet. Please try again.');
@@ -258,7 +262,7 @@ export const CreateSharedWalletForm: React.FC<CreateSharedWalletFormProps> = ({
       {/* Basic Information */}
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Basic Information</Text>
-        
+
         <View style={styles.inputGroup}>
           <Text style={styles.label}>Wallet Name *</Text>
           <TextInput
@@ -310,7 +314,7 @@ export const CreateSharedWalletForm: React.FC<CreateSharedWalletFormProps> = ({
       {/* Participants */}
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Participants</Text>
-        
+
         {availableMembers.length > 0 && (
           <View style={styles.addParticipantForm}>
             <View style={styles.row}>
@@ -332,8 +336,8 @@ export const CreateSharedWalletForm: React.FC<CreateSharedWalletFormProps> = ({
                     }}
                   >
                     <Text style={styles.pickerText}>
-                      {selectedMember 
-                        ? availableMembers.find(m => m.id === selectedMember)?.name 
+                      {selectedMember
+                        ? availableMembers.find(m => m.id === selectedMember)?.name
                         : 'Select member'
                       }
                     </Text>
@@ -439,7 +443,7 @@ export const CreateSharedWalletForm: React.FC<CreateSharedWalletFormProps> = ({
       {/* Rules */}
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Wallet Rules</Text>
-        
+
         <View style={styles.ruleItem}>
           <View style={styles.ruleHeader}>
             <Text style={styles.ruleTitle}>Approval Required</Text>

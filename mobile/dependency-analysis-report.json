@@ -1,0 +1,3299 @@
+{
+  "summary": {
+    "totalModules": 468,
+    "circularDependencies": 2,
+    "importErrors": 0,
+    "timestamp": "2025-10-28T11:54:41.508Z"
+  },
+  "circularDependencies": [
+    [
+      "features/missions/store/missionSlice.ts",
+      "features/missions/services/localMissionService.ts",
+      "features/missions/store/missionSlice.ts"
+    ],
+    [
+      "store/index.ts",
+      "store/middleware.ts",
+      "store/index.ts"
+    ]
+  ],
+  "importErrors": [],
+  "modules": [
+    {
+      "path": "App.tsx",
+      "importsCount": 10,
+      "exportsCount": 1,
+      "dependenciesCount": 9,
+      "isCircular": false
+    },
+    {
+      "path": "components/LanguageSelector.tsx",
+      "importsCount": 5,
+      "exportsCount": 2,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "components/StatsCard.tsx",
+      "importsCount": 2,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "components/charts/ProgressChart.tsx",
+      "importsCount": 3,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "components/common/EmptyState.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "components/common/ErrorState.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "components/common/LoadingSpinner.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "components/common/OfflineIndicator.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "components/common/SyncStatusModal.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "components/common/index.ts",
+      "importsCount": 0,
+      "exportsCount": 3,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "components/dashboard/ArcadeWidget.tsx",
+      "importsCount": 5,
+      "exportsCount": 2,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "components/dashboard/BudgetWidget.tsx",
+      "importsCount": 3,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "components/dashboard/CalendarWidget.tsx",
+      "importsCount": 6,
+      "exportsCount": 2,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "components/dashboard/CompletionStatusWidget.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "components/dashboard/FamilyWidget.tsx",
+      "importsCount": 6,
+      "exportsCount": 2,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "components/dashboard/RewardsWidget.tsx",
+      "importsCount": 6,
+      "exportsCount": 1,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "components/dashboard/TasksWidget.tsx",
+      "importsCount": 6,
+      "exportsCount": 2,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "components/dashboard/WellnessWidget.tsx",
+      "importsCount": 6,
+      "exportsCount": 2,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "components/dashboard/index.ts",
+      "importsCount": 0,
+      "exportsCount": 7,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "components/debug/CompletionProgressIndicator.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "components/debug/PerformanceDashboard.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "components/forms/FormField.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "components/forms/Select.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "components/forms/index.ts",
+      "importsCount": 0,
+      "exportsCount": 2,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "components/index.ts",
+      "importsCount": 0,
+      "exportsCount": 4,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "components/layout/Container.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "components/layout/Header.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "components/layout/ScreenContainer.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "components/layout/index.ts",
+      "importsCount": 0,
+      "exportsCount": 3,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "components/media/DocumentViewer.tsx",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "components/media/ImageGallery.tsx",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "components/media/VideoPlayer.tsx",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "components/performance/LazyLoadingWrapper.tsx",
+      "importsCount": 4,
+      "exportsCount": 7,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "components/performance/MemoryOptimizedComponent.tsx",
+      "importsCount": 4,
+      "exportsCount": 6,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "components/performance/NavigationOptimizer.tsx",
+      "importsCount": 6,
+      "exportsCount": 6,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "components/performance/PerformanceOptimizedComponent.tsx",
+      "importsCount": 5,
+      "exportsCount": 7,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "components/templates/BasicScreenTemplate.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "components/ui/AnimatedComponents.tsx",
+      "importsCount": 3,
+      "exportsCount": 6,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "components/ui/Button.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "components/ui/Card.tsx",
+      "importsCount": 3,
+      "exportsCount": 4,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "components/ui/ColorPicker.tsx",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "components/ui/DateTimePicker.tsx",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "components/ui/ErrorBoundary.tsx",
+      "importsCount": 2,
+      "exportsCount": 3,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "components/ui/Input.tsx",
+      "importsCount": 2,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "components/ui/LoadingStates.tsx",
+      "importsCount": 5,
+      "exportsCount": 9,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "components/ui/MapView.tsx",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "components/ui/MicroInteractions.tsx",
+      "importsCount": 2,
+      "exportsCount": 8,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "components/ui/Modal.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "components/ui/OptimizedFlatList.tsx",
+      "importsCount": 4,
+      "exportsCount": 3,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "components/ui/OptimizedImage.tsx",
+      "importsCount": 4,
+      "exportsCount": 6,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "components/ui/RichTextEditor.tsx",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "components/ui/SkeletonLoader.tsx",
+      "importsCount": 2,
+      "exportsCount": 6,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "components/ui/Spacing.tsx",
+      "importsCount": 2,
+      "exportsCount": 13,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "components/ui/Typography.tsx",
+      "importsCount": 3,
+      "exportsCount": 16,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "components/ui/index.ts",
+      "importsCount": 0,
+      "exportsCount": 12,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "config/env.ts",
+      "importsCount": 2,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "config/routes.ts",
+      "importsCount": 0,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "config/theme.ts",
+      "importsCount": 0,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "contexts/AuthContext.tsx",
+      "importsCount": 3,
+      "exportsCount": 2,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "contexts/ThemeContext.tsx",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "data/mockData.ts",
+      "importsCount": 4,
+      "exportsCount": 8,
+      "dependenciesCount": 4,
+      "isCircular": false
+    },
+    {
+      "path": "features/analytics/screens/AnalyticsScreen.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/arcade/components/Games/ClawQuest/ClawQuestGame.tsx",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/arcade/components/Games/FamilyFortune/FamilyFortuneGame.tsx",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/arcade/components/Games/QuestDice/QuestDiceGame.tsx",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/arcade/components/Games/SpinAndBuild/SpinAndBuildGame.tsx",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/arcade/screens/ArcadeRoomScreen.tsx",
+      "importsCount": 4,
+      "exportsCount": 2,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/arcade/screens/ClawQuestGameScreen.tsx",
+      "importsCount": 4,
+      "exportsCount": 2,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/arcade/screens/FamilyFortuneGameScreen.tsx",
+      "importsCount": 3,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/arcade/screens/QuestDiceGameScreen.tsx",
+      "importsCount": 3,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/arcade/screens/SpinAndBuildGameScreen.tsx",
+      "importsCount": 3,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/arcade/services/arcadeApi.ts",
+      "importsCount": 1,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/arcade/types/games.ts",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/auth/components/BiometricAuth.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/auth/components/LoginForm.tsx",
+      "importsCount": 7,
+      "exportsCount": 1,
+      "dependenciesCount": 5,
+      "isCircular": false
+    },
+    {
+      "path": "features/auth/components/SignUpForm.tsx",
+      "importsCount": 6,
+      "exportsCount": 1,
+      "dependenciesCount": 4,
+      "isCircular": false
+    },
+    {
+      "path": "features/auth/components/index.ts",
+      "importsCount": 0,
+      "exportsCount": 3,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/auth/index.ts",
+      "importsCount": 0,
+      "exportsCount": 5,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/auth/screens/OnboardingScreen.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/auth/screens/SignInScreen.tsx",
+      "importsCount": 6,
+      "exportsCount": 1,
+      "dependenciesCount": 4,
+      "isCircular": false
+    },
+    {
+      "path": "features/auth/screens/SignUpScreen.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/auth/services/authService.ts",
+      "importsCount": 1,
+      "exportsCount": 2,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/auth/services/index.ts",
+      "importsCount": 0,
+      "exportsCount": 2,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/auth/store/authSlice.ts",
+      "importsCount": 1,
+      "exportsCount": 5,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/auth/types/index.ts",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/auth/utils/index.ts",
+      "importsCount": 0,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/auth/utils/validation.ts",
+      "importsCount": 0,
+      "exportsCount": 5,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/components/AIRecommendations/AIRecommendationCard.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/components/AIRecommendations/AIRecommendationsList.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/components/AIRecommendations/PredictiveAnalytics.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/components/AIRecommendations/SpendingInsights.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/components/AIRecommendations/index.ts",
+      "importsCount": 0,
+      "exportsCount": 4,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/components/BudgetDashboard/AIRecommendationsWidget.tsx",
+      "importsCount": 6,
+      "exportsCount": 1,
+      "dependenciesCount": 4,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/components/BudgetDashboard/BudgetDashboard.tsx",
+      "importsCount": 9,
+      "exportsCount": 1,
+      "dependenciesCount": 6,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/components/BudgetDashboard/BudgetHealthIndicator.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/components/BudgetDashboard/QuickActions.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/components/BudgetDashboard/SpendingChart.tsx",
+      "importsCount": 5,
+      "exportsCount": 2,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/components/BudgetDashboard/StatsCard.tsx",
+      "importsCount": 6,
+      "exportsCount": 1,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/components/BudgetDashboard/index.ts",
+      "importsCount": 0,
+      "exportsCount": 4,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/components/Goals/GoalCard.tsx",
+      "importsCount": 6,
+      "exportsCount": 1,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/components/Goals/GoalsList.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/components/SharedWallet/ApprovalWorkflow.tsx",
+      "importsCount": 7,
+      "exportsCount": 1,
+      "dependenciesCount": 4,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/components/SharedWallet/CreateSharedWalletForm.tsx",
+      "importsCount": 6,
+      "exportsCount": 1,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/components/SharedWallet/ExpenseSplitForm.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/components/SharedWallet/ParentalControlsManager.tsx",
+      "importsCount": 7,
+      "exportsCount": 1,
+      "dependenciesCount": 4,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/components/SharedWallet/SharedWalletAnalytics.tsx",
+      "importsCount": 7,
+      "exportsCount": 1,
+      "dependenciesCount": 4,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/components/SharedWallet/SharedWalletDashboard.tsx",
+      "importsCount": 7,
+      "exportsCount": 1,
+      "dependenciesCount": 4,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/components/SharedWallet/index.ts",
+      "importsCount": 0,
+      "exportsCount": 6,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/components/Transactions/BulkImport.tsx",
+      "importsCount": 8,
+      "exportsCount": 1,
+      "dependenciesCount": 5,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/components/Transactions/CategoryPicker.tsx",
+      "importsCount": 7,
+      "exportsCount": 1,
+      "dependenciesCount": 5,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/components/Transactions/ReceiptUpload.tsx",
+      "importsCount": 7,
+      "exportsCount": 1,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/components/Transactions/TransactionFilters.tsx",
+      "importsCount": 8,
+      "exportsCount": 1,
+      "dependenciesCount": 6,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/components/Transactions/TransactionForm.tsx",
+      "importsCount": 11,
+      "exportsCount": 2,
+      "dependenciesCount": 9,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/components/Transactions/TransactionItem.tsx",
+      "importsCount": 8,
+      "exportsCount": 1,
+      "dependenciesCount": 5,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/components/Transactions/TransactionList.tsx",
+      "importsCount": 6,
+      "exportsCount": 1,
+      "dependenciesCount": 5,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/components/Transactions/TransactionSearch.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/components/Transactions/index.ts",
+      "importsCount": 0,
+      "exportsCount": 8,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/index.ts",
+      "importsCount": 0,
+      "exportsCount": 5,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/screens/AIRecommendationsScreen.tsx",
+      "importsCount": 8,
+      "exportsCount": 2,
+      "dependenciesCount": 5,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/screens/AddTransactionScreen.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/screens/BudgetGoalsScreen.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/screens/BudgetHubScreen.tsx",
+      "importsCount": 3,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/screens/BudgetReportsScreen.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/screens/CreateGoalScreen.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/screens/SharedWalletScreen.tsx",
+      "importsCount": 7,
+      "exportsCount": 2,
+      "dependenciesCount": 5,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/screens/TransactionsScreen.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/services/aiRecommendations.ts",
+      "importsCount": 1,
+      "exportsCount": 3,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/services/budgetService.ts",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/services/index.ts",
+      "importsCount": 0,
+      "exportsCount": 5,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/services/localBudgetService.ts",
+      "importsCount": 3,
+      "exportsCount": 2,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/services/sharedWalletApi.ts",
+      "importsCount": 1,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/services/sharedWalletService.ts",
+      "importsCount": 2,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/services/transactionService.ts",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/store/budgetSlice.ts",
+      "importsCount": 3,
+      "exportsCount": 14,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/store/sharedWalletSlice.ts",
+      "importsCount": 3,
+      "exportsCount": 36,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/store/transactionSlice.ts",
+      "importsCount": 4,
+      "exportsCount": 14,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/types/budget.ts",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/types/index.ts",
+      "importsCount": 0,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/types/sharedWallet.ts",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/types/transaction.ts",
+      "importsCount": 0,
+      "exportsCount": 3,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/utils/budgetCalculations.ts",
+      "importsCount": 1,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/utils/categoryHelpers.ts",
+      "importsCount": 0,
+      "exportsCount": 4,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/utils/formatters.ts",
+      "importsCount": 0,
+      "exportsCount": 14,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/budget/utils/index.ts",
+      "importsCount": 0,
+      "exportsCount": 3,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/components/CalendarView/CalendarGrid.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/components/CalendarView/DayView.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/components/CalendarView/MonthView.tsx",
+      "importsCount": 6,
+      "exportsCount": 1,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/components/CalendarView/WeekView.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/components/CalendarView/index.ts",
+      "importsCount": 0,
+      "exportsCount": 4,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/components/EventFilters.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/components/Events/EventDetail.tsx",
+      "importsCount": 6,
+      "exportsCount": 1,
+      "dependenciesCount": 5,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/components/Events/EventForm.tsx",
+      "importsCount": 7,
+      "exportsCount": 2,
+      "dependenciesCount": 5,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/components/Events/EventSharingModal.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 4,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/components/Events/ReminderManager.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/components/Events/index.ts",
+      "importsCount": 0,
+      "exportsCount": 2,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/screens/CalendarIntegrationsScreen.tsx",
+      "importsCount": 7,
+      "exportsCount": 2,
+      "dependenciesCount": 5,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/screens/CreateEventScreen.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/screens/EventDetailScreen.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/screens/EventInvitationsScreen.tsx",
+      "importsCount": 7,
+      "exportsCount": 2,
+      "dependenciesCount": 5,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/screens/index.ts",
+      "importsCount": 0,
+      "exportsCount": 2,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/services/calendarApi.ts",
+      "importsCount": 1,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/services/calendarBackupService.ts",
+      "importsCount": 6,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/services/calendarIntegrationService.ts",
+      "importsCount": 6,
+      "exportsCount": 1,
+      "dependenciesCount": 5,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/services/calendarService.ts",
+      "importsCount": 1,
+      "exportsCount": 5,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/services/calendarSharingService.ts",
+      "importsCount": 1,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/services/eventManagementService.ts",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 4,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/services/eventSharingService.ts",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/services/googleCalendarService.ts",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/services/icsService.ts",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/services/index.ts",
+      "importsCount": 0,
+      "exportsCount": 4,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/services/localCalendarService.ts",
+      "importsCount": 3,
+      "exportsCount": 2,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/services/mobileCalendarExportService.ts",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/services/mobileCalendarService.ts",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/services/notificationService.ts",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/store/calendarSlice.ts",
+      "importsCount": 2,
+      "exportsCount": 9,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/calendar/types/calendar.ts",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/components/Channels/ChannelItem.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/components/Channels/ChannelList.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/components/Channels/CreateChannelForm.tsx",
+      "importsCount": 4,
+      "exportsCount": 2,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/components/Channels/index.ts",
+      "importsCount": 0,
+      "exportsCount": 3,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/components/ChatRoom/MessageInput.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/components/ChatRoom/MessageItem.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/components/ChatRoom/MessageList.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 4,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/components/ChatRoom/TypingIndicator.tsx",
+      "importsCount": 2,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/components/ChatRoom/index.ts",
+      "importsCount": 0,
+      "exportsCount": 4,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/components/Media/FilePicker.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/components/Media/ImagePicker.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/components/Media/MediaViewer.tsx",
+      "importsCount": 6,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/components/Media/index.ts",
+      "importsCount": 0,
+      "exportsCount": 3,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/components/Search/ChatSearchBar.tsx",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/hooks/index.ts",
+      "importsCount": 0,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/hooks/useChat.ts",
+      "importsCount": 8,
+      "exportsCount": 1,
+      "dependenciesCount": 7,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/index.ts",
+      "importsCount": 0,
+      "exportsCount": 9,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/screens/ChannelListScreen.tsx",
+      "importsCount": 6,
+      "exportsCount": 2,
+      "dependenciesCount": 5,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/screens/ChatDashboardScreen.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 4,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/screens/ChatScreen.tsx",
+      "importsCount": 9,
+      "exportsCount": 2,
+      "dependenciesCount": 8,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/screens/ChatSettingsScreen.tsx",
+      "importsCount": 4,
+      "exportsCount": 2,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/screens/MessageHistoryScreen.tsx",
+      "importsCount": 4,
+      "exportsCount": 2,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/screens/ParentalControlsScreen.tsx",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/screens/index.ts",
+      "importsCount": 0,
+      "exportsCount": 3,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/services/chatSearchService.ts",
+      "importsCount": 2,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/services/chatService.ts",
+      "importsCount": 2,
+      "exportsCount": 4,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/services/index.ts",
+      "importsCount": 0,
+      "exportsCount": 2,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/services/missionIntegrationService.ts",
+      "importsCount": 2,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/services/notificationService.ts",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/store/chatSlice.ts",
+      "importsCount": 1,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/types/chat.ts",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/family/screens/FamilyDocumentsScreen.tsx",
+      "importsCount": 6,
+      "exportsCount": 2,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/family/screens/FamilyMemoriesScreen.tsx",
+      "importsCount": 4,
+      "exportsCount": 2,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/family/screens/FamilyTimelineScreen.tsx",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/family/screens/LocationTrackerScreen.tsx",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/family/services/documentsService.ts",
+      "importsCount": 2,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/family/services/localFamilyService.ts",
+      "importsCount": 4,
+      "exportsCount": 2,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/family/store/familySlice.ts",
+      "importsCount": 2,
+      "exportsCount": 9,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/family/types/documents.ts",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/family/types/family.ts",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/gamification/components/AchievementsList.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/gamification/components/LeaderboardChart.tsx",
+      "importsCount": 3,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/gamification/components/LeaderboardList.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/gamification/components/RewardStore.tsx",
+      "importsCount": 6,
+      "exportsCount": 1,
+      "dependenciesCount": 4,
+      "isCircular": false
+    },
+    {
+      "path": "features/gamification/components/StreakTracker.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/gamification/components/XPTracker.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/gamification/components/index.ts",
+      "importsCount": 0,
+      "exportsCount": 5,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/gamification/index.ts",
+      "importsCount": 0,
+      "exportsCount": 4,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/gamification/screens/AchievementsScreen.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/gamification/screens/LeaderboardScreen.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/gamification/screens/StoreScreen.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/gamification/screens/index.ts",
+      "importsCount": 0,
+      "exportsCount": 3,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/gamification/services/gamificationService.ts",
+      "importsCount": 1,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/gamification/services/goalService.ts",
+      "importsCount": 2,
+      "exportsCount": 7,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/gamification/services/index.ts",
+      "importsCount": 0,
+      "exportsCount": 2,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/gamification/store/gamificationSlice.ts",
+      "importsCount": 1,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/health/components/Dashboard/EmergencyContactsWidget.tsx",
+      "importsCount": 6,
+      "exportsCount": 1,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/health/components/Dashboard/HealthDashboard.tsx",
+      "importsCount": 10,
+      "exportsCount": 1,
+      "dependenciesCount": 8,
+      "isCircular": false
+    },
+    {
+      "path": "features/health/components/Dashboard/HealthGoalsWidget.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/health/components/Dashboard/HealthStatsCard.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/health/components/Dashboard/MedicationRemindersWidget.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/health/components/Dashboard/QuickActionsWidget.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/health/components/Dashboard/WellnessScoreWidget.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/health/screens/EmergencyContactsScreen.tsx",
+      "importsCount": 6,
+      "exportsCount": 2,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/health/screens/HealthDashboardScreen.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/health/screens/HealthRecordsScreen.tsx",
+      "importsCount": 6,
+      "exportsCount": 2,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/health/screens/MedicationTrackerScreen.tsx",
+      "importsCount": 6,
+      "exportsCount": 2,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/health/services/healthService.ts",
+      "importsCount": 2,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/health/store/healthSlice.ts",
+      "importsCount": 3,
+      "exportsCount": 22,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/health/types/health.ts",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/help/components/FAQList.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/help/components/GuidedTourOverlay.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/help/components/HelpArticleView.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/help/components/HelpSearch.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/help/data/guidedTours.ts",
+      "importsCount": 1,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/help/data/helpContent.ts",
+      "importsCount": 1,
+      "exportsCount": 3,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/help/screens/HelpCenterScreen.tsx",
+      "importsCount": 8,
+      "exportsCount": 1,
+      "dependenciesCount": 6,
+      "isCircular": false
+    },
+    {
+      "path": "features/help/screens/HelpScreen.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/help/services/helpService.ts",
+      "importsCount": 2,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/help/services/tourService.ts",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/help/types/help.ts",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/meals/components/Recipes/RecipeForm.tsx",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/meals/screens/GroceryListScreen.tsx",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/meals/screens/MealPlannerScreen.tsx",
+      "importsCount": 6,
+      "exportsCount": 2,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/meals/screens/PantryManagementScreen.tsx",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/meals/screens/RecipeFinderScreen.tsx",
+      "importsCount": 6,
+      "exportsCount": 2,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/meals/services/mealsService.ts",
+      "importsCount": 2,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/meals/store/mealsSlice.ts",
+      "importsCount": 3,
+      "exportsCount": 33,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/meals/types/meals.ts",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/missions/components/Creation/CategoryPicker.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/missions/components/Creation/CreateMissionForm.tsx",
+      "importsCount": 8,
+      "exportsCount": 2,
+      "dependenciesCount": 7,
+      "isCircular": false
+    },
+    {
+      "path": "features/missions/components/Creation/DifficultySelector.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/missions/components/Creation/RewardCalculator.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/missions/components/Creation/index.ts",
+      "importsCount": 0,
+      "exportsCount": 4,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/missions/components/MissionBoard/CategoryTabs.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/missions/components/MissionBoard/MissionCard.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/missions/components/MissionBoard/MissionFilters.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/missions/components/MissionBoard/MissionGrid.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/missions/components/MissionBoard/index.ts",
+      "importsCount": 0,
+      "exportsCount": 4,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/missions/components/MissionDetail/ActionButtons.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/missions/components/MissionDetail/MissionHeader.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/missions/components/MissionDetail/ProgressTracker.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/missions/components/MissionDetail/RewardDisplay.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/missions/components/MissionDetail/index.ts",
+      "importsCount": 0,
+      "exportsCount": 4,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/missions/components/index.ts",
+      "importsCount": 0,
+      "exportsCount": 3,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/missions/index.ts",
+      "importsCount": 0,
+      "exportsCount": 4,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/missions/screens/CreateMissionScreen.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/missions/screens/MissionBoardScreen.tsx",
+      "importsCount": 7,
+      "exportsCount": 2,
+      "dependenciesCount": 4,
+      "isCircular": false
+    },
+    {
+      "path": "features/missions/screens/MissionDetailScreen.tsx",
+      "importsCount": 8,
+      "exportsCount": 2,
+      "dependenciesCount": 4,
+      "isCircular": false
+    },
+    {
+      "path": "features/missions/screens/index.ts",
+      "importsCount": 0,
+      "exportsCount": 3,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/missions/services/index.ts",
+      "importsCount": 0,
+      "exportsCount": 2,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/missions/services/localMissionService.ts",
+      "importsCount": 3,
+      "exportsCount": 2,
+      "dependenciesCount": 3,
+      "isCircular": true
+    },
+    {
+      "path": "features/missions/services/missionService.ts",
+      "importsCount": 1,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/missions/store/missionSlice.ts",
+      "importsCount": 2,
+      "exportsCount": 8,
+      "dependenciesCount": 1,
+      "isCircular": true
+    },
+    {
+      "path": "features/notifications/screens/NotificationsScreen.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/onboarding/components/FamilySetupWizard.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/onboarding/components/FeatureDiscoveryTour.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/onboarding/components/OnboardingWelcome.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/onboarding/data/onboardingFlows.ts",
+      "importsCount": 1,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/onboarding/services/onboardingService.ts",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/onboarding/types/onboarding.ts",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/settings/components/AccessibilitySettings.tsx",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/settings/components/NotificationPreferences.tsx",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/settings/components/SecuritySettings.tsx",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/settings/components/ThemeCustomizer.tsx",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/settings/screens/AccessibilitySettingsScreen.tsx",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/settings/screens/AdvancedSettingsScreen.tsx",
+      "importsCount": 3,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/settings/screens/NotificationSettingsScreen.tsx",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/settings/screens/ParentalControlSettingsScreen.tsx",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/settings/screens/SecuritySettingsScreen.tsx",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/settings/services/index.ts",
+      "importsCount": 0,
+      "exportsCount": 3,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "features/settings/services/parentalControlService.ts",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/settings/services/securityService.ts",
+      "importsCount": 2,
+      "exportsCount": 6,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/settings/services/settingsService.ts",
+      "importsCount": 2,
+      "exportsCount": 8,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/settings/types/settings.ts",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "hooks/useABTesting.ts",
+      "importsCount": 2,
+      "exportsCount": 8,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "hooks/useAnalytics.ts",
+      "importsCount": 7,
+      "exportsCount": 3,
+      "dependenciesCount": 6,
+      "isCircular": false
+    },
+    {
+      "path": "hooks/useCompletionTracking.ts",
+      "importsCount": 2,
+      "exportsCount": 4,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "hooks/useFeatureTracking.ts",
+      "importsCount": 2,
+      "exportsCount": 3,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "hooks/useNotifications.ts",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "hooks/useOfflineSync.ts",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 4,
+      "isCircular": false
+    },
+    {
+      "path": "hooks/usePerformanceMonitor.ts",
+      "importsCount": 4,
+      "exportsCount": 3,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "hooks/useSync.ts",
+      "importsCount": 4,
+      "exportsCount": 3,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "i18n/config.ts",
+      "importsCount": 14,
+      "exportsCount": 1,
+      "dependenciesCount": 10,
+      "isCircular": false
+    },
+    {
+      "path": "i18n/hooks.ts",
+      "importsCount": 3,
+      "exportsCount": 5,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "i18n/index.ts",
+      "importsCount": 0,
+      "exportsCount": 2,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "i18n/types.ts",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "i18n/utils.ts",
+      "importsCount": 1,
+      "exportsCount": 16,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "navigation/AuthNavigator.tsx",
+      "importsCount": 6,
+      "exportsCount": 1,
+      "dependenciesCount": 4,
+      "isCircular": false
+    },
+    {
+      "path": "navigation/DrawerNavigator.tsx",
+      "importsCount": 16,
+      "exportsCount": 1,
+      "dependenciesCount": 13,
+      "isCircular": false
+    },
+    {
+      "path": "navigation/MainNavigator.tsx",
+      "importsCount": 8,
+      "exportsCount": 1,
+      "dependenciesCount": 5,
+      "isCircular": false
+    },
+    {
+      "path": "navigation/ModalNavigator.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "navigation/RootNavigator.tsx",
+      "importsCount": 16,
+      "exportsCount": 1,
+      "dependenciesCount": 10,
+      "isCircular": false
+    },
+    {
+      "path": "navigation/TabNavigator.tsx",
+      "importsCount": 6,
+      "exportsCount": 1,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "navigation/index.ts",
+      "importsCount": 0,
+      "exportsCount": 6,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "navigation/stacks/AnalyticsStackNavigator.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "navigation/stacks/ArcadeStackNavigator.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "navigation/stacks/BudgetStackNavigator.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "navigation/stacks/CalendarStackNavigator.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "navigation/stacks/ChatStackNavigator.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "navigation/stacks/FamilyStackNavigator.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "navigation/stacks/HealthStackNavigator.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "navigation/stacks/HelpStackNavigator.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "navigation/stacks/MealPlanningStackNavigator.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "navigation/stacks/NotificationStackNavigator.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "navigation/stacks/index.ts",
+      "importsCount": 0,
+      "exportsCount": 10,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "navigation/types.ts",
+      "importsCount": 4,
+      "exportsCount": 0,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "providers/AppProviders.tsx",
+      "importsCount": 6,
+      "exportsCount": 1,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "screens/AccessibilitySettingsScreen.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "screens/AchievementsScreen.tsx",
+      "importsCount": 2,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "screens/AnalyticsScreen.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "screens/ArcadeRoomScreen.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "screens/BudgetGoalsScreen.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "screens/BudgetHubScreen.tsx",
+      "importsCount": 8,
+      "exportsCount": 1,
+      "dependenciesCount": 4,
+      "isCircular": false
+    },
+    {
+      "path": "screens/BudgetOverviewScreen.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "screens/BudgetRecommendationsScreen.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "screens/BudgetTransactionsScreen.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "screens/CalendarScreen.tsx",
+      "importsCount": 11,
+      "exportsCount": 2,
+      "dependenciesCount": 7,
+      "isCircular": false
+    },
+    {
+      "path": "screens/ChannelScreen.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "screens/ChatScreen.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "screens/ChoresScreen.tsx",
+      "importsCount": 6,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "screens/CreateChannelScreen.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "screens/CreateEventScreen.tsx",
+      "importsCount": 5,
+      "exportsCount": 2,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "screens/CreateGoalScreen.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "screens/CreateQuestScreen.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "screens/ExportCalendarScreen.tsx",
+      "importsCount": 3,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "screens/FeatureFlagsScreen.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "screens/GoalDetailScreen.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "screens/GoalsScreen.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "screens/HomeDashboardScreen.tsx",
+      "importsCount": 7,
+      "exportsCount": 2,
+      "dependenciesCount": 4,
+      "isCircular": false
+    },
+    {
+      "path": "screens/HomeScreen.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "screens/HouseholdSettingsScreen.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "screens/MealPlannerScreen.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "screens/MissionDetailScreen.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "screens/NotificationAnalyticsScreen.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "screens/NotificationSettingsScreen.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "screens/NotificationTestScreen.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "screens/NotificationsScreen.tsx",
+      "importsCount": 5,
+      "exportsCount": 2,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "screens/ParentalControlsScreen.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "screens/ProfileScreen.tsx",
+      "importsCount": 8,
+      "exportsCount": 1,
+      "dependenciesCount": 4,
+      "isCircular": false
+    },
+    {
+      "path": "screens/QuestBoardScreen.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "screens/RemindersScreen.tsx",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "screens/RenewalAlertsScreen.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "screens/RenewalBudgetScreen.tsx",
+      "importsCount": 6,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "screens/RenewalDetailScreen.tsx",
+      "importsCount": 6,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "screens/RenewalOnboardingScreen.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "screens/RenewalSettingsScreen.tsx",
+      "importsCount": 8,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "screens/RenewalsScreen.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "screens/RewardDetailScreen.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "screens/RoutesScreen.tsx",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "screens/SecuritySettingsScreen.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "screens/SettingsScreen.tsx",
+      "importsCount": 6,
+      "exportsCount": 1,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "screens/SetupWizardScreen.tsx",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "screens/SimpleDashboardScreen.tsx",
+      "importsCount": 7,
+      "exportsCount": 2,
+      "dependenciesCount": 4,
+      "isCircular": false
+    },
+    {
+      "path": "screens/StoreScreen.tsx",
+      "importsCount": 6,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "screens/TasksScreen.tsx",
+      "importsCount": 6,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "screens/UserProfileScreen.tsx",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "services/analytics/abTestingService.ts",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "services/analytics/analyticsService.ts",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "services/analytics/crashReporting.ts",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "services/analytics/featureUsageAnalytics.ts",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "services/analytics/index.ts",
+      "importsCount": 6,
+      "exportsCount": 7,
+      "dependenciesCount": 6,
+      "isCircular": false
+    },
+    {
+      "path": "services/analytics/performanceMonitoring.ts",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "services/analytics/userFeedbackService.ts",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "services/completion/completionTracker.ts",
+      "importsCount": 0,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "services/dataInitialization.ts",
+      "importsCount": 6,
+      "exportsCount": 1,
+      "dependenciesCount": 6,
+      "isCircular": false
+    },
+    {
+      "path": "services/gamificationApiService.ts",
+      "importsCount": 1,
+      "exportsCount": 3,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "services/index.ts",
+      "importsCount": 0,
+      "exportsCount": 4,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "services/notifications/deepLinking.ts",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "services/notifications/index.ts",
+      "importsCount": 2,
+      "exportsCount": 6,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "services/notifications/notificationActionHandler.ts",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "services/notifications/notificationService.ts",
+      "importsCount": 4,
+      "exportsCount": 2,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "services/notifications/notificationTemplates.ts",
+      "importsCount": 2,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "services/notifications/pushNotificationService.ts",
+      "importsCount": 7,
+      "exportsCount": 1,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "services/performance/animationOptimization.ts",
+      "importsCount": 3,
+      "exportsCount": 3,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "services/performance/animations.ts",
+      "importsCount": 2,
+      "exportsCount": 5,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "services/performance/bundleSplitting.ts",
+      "importsCount": 1,
+      "exportsCount": 2,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "services/performance/imageOptimization.ts",
+      "importsCount": 3,
+      "exportsCount": 3,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "services/performance/index.ts",
+      "importsCount": 4,
+      "exportsCount": 10,
+      "dependenciesCount": 4,
+      "isCircular": false
+    },
+    {
+      "path": "services/performance/lazyLoading.ts",
+      "importsCount": 117,
+      "exportsCount": 10,
+      "dependenciesCount": 85,
+      "isCircular": false
+    },
+    {
+      "path": "services/performance/memoryManager.ts",
+      "importsCount": 3,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "services/performance/navigationOptimization.ts",
+      "importsCount": 3,
+      "exportsCount": 4,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "services/performance/pagination.ts",
+      "importsCount": 1,
+      "exportsCount": 4,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "services/performance/performanceMonitoring.ts",
+      "importsCount": 4,
+      "exportsCount": 2,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "services/performance/performanceOptimizer.ts",
+      "importsCount": 7,
+      "exportsCount": 2,
+      "dependenciesCount": 5,
+      "isCircular": false
+    },
+    {
+      "path": "services/renewalBudgetService.ts",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "services/renewalCalendarService.ts",
+      "importsCount": 1,
+      "exportsCount": 3,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "services/renewalService.ts",
+      "importsCount": 2,
+      "exportsCount": 9,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "services/renewalStandaloneModeService.ts",
+      "importsCount": 1,
+      "exportsCount": 6,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "services/storage/database.ts",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "services/storage/encryption.ts",
+      "importsCount": 3,
+      "exportsCount": 3,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "services/storage/index.ts",
+      "importsCount": 0,
+      "exportsCount": 15,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "services/storage/offlineCalendarService.ts",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "services/storage/offlineDataManager.ts",
+      "importsCount": 6,
+      "exportsCount": 1,
+      "dependenciesCount": 5,
+      "isCircular": false
+    },
+    {
+      "path": "services/storage/offlineExample.ts",
+      "importsCount": 4,
+      "exportsCount": 8,
+      "dependenciesCount": 4,
+      "isCircular": false
+    },
+    {
+      "path": "services/storage/offlineQueue.ts",
+      "importsCount": 6,
+      "exportsCount": 1,
+      "dependenciesCount": 5,
+      "isCircular": false
+    },
+    {
+      "path": "services/storage/offlineStorage.ts",
+      "importsCount": 2,
+      "exportsCount": 5,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "services/storage/offlineTaskService.ts",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "services/storage/repositories/BaseRepository.ts",
+      "importsCount": 2,
+      "exportsCount": 0,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "services/storage/repositories/BudgetRepository.ts",
+      "importsCount": 2,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "services/storage/repositories/CalendarRepository.ts",
+      "importsCount": 2,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "services/storage/repositories/FamilyRepository.ts",
+      "importsCount": 2,
+      "exportsCount": 2,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "services/storage/repositories/MissionRepository.ts",
+      "importsCount": 2,
+      "exportsCount": 1,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "services/storage/repositories/index.ts",
+      "importsCount": 4,
+      "exportsCount": 13,
+      "dependenciesCount": 4,
+      "isCircular": false
+    },
+    {
+      "path": "services/storage/secureStorageManager.ts",
+      "importsCount": 3,
+      "exportsCount": 4,
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "services/storage/storageInitializer.ts",
+      "importsCount": 4,
+      "exportsCount": 3,
+      "dependenciesCount": 4,
+      "isCircular": false
+    },
+    {
+      "path": "services/storage/syncService.ts",
+      "importsCount": 9,
+      "exportsCount": 1,
+      "dependenciesCount": 8,
+      "isCircular": false
+    },
+    {
+      "path": "services/sync/index.ts",
+      "importsCount": 0,
+      "exportsCount": 2,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "services/sync/syncService.ts",
+      "importsCount": 4,
+      "exportsCount": 2,
+      "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "store/hooks.ts",
+      "importsCount": 1,
+      "exportsCount": 2,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "store/index.ts",
+      "importsCount": 13,
+      "exportsCount": 2,
+      "dependenciesCount": 10,
+      "isCircular": true
+    },
+    {
+      "path": "store/middleware.ts",
+      "importsCount": 5,
+      "exportsCount": 4,
+      "dependenciesCount": 3,
+      "isCircular": true
+    },
+    {
+      "path": "store/syncSlice.ts",
+      "importsCount": 3,
+      "exportsCount": 7,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "types/achievement.ts",
+      "importsCount": 1,
+      "exportsCount": 0,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "types/api/auth.ts",
+      "importsCount": 0,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "types/api/common.ts",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "types/api/family.ts",
+      "importsCount": 0,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "types/api/gamification.ts",
+      "importsCount": 0,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "types/api/missions.ts",
+      "importsCount": 0,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "types/chat.ts",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "types/common.ts",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "types/database.ts",
+      "importsCount": 1,
+      "exportsCount": 0,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "types/family.ts",
+      "importsCount": 1,
+      "exportsCount": 0,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "types/goal.ts",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "types/index.ts",
+      "importsCount": 0,
+      "exportsCount": 18,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "types/mission.ts",
+      "importsCount": 1,
+      "exportsCount": 0,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "types/renewal.ts",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "types/reward.ts",
+      "importsCount": 1,
+      "exportsCount": 0,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "types/settings.ts",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "utils/pagination.ts",
+      "importsCount": 0,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "utils/result.ts",
+      "importsCount": 0,
+      "exportsCount": 6,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "utils/validation.ts",
+      "importsCount": 0,
+      "exportsCount": 4,
+      "dependenciesCount": 0,
+      "isCircular": false
+    }
+  ]
+}

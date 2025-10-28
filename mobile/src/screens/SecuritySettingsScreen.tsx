@@ -17,16 +17,17 @@ import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import {
   getSecuritySettings,
+  getActiveSessions,
   closeSession,
   closeAllOtherSessions,
   getTrustedDevices,
   removeTrustedDevice,
-} from '@/services/securityService';
+} from '../features/settings/services/securityService';
 import type {
   SecuritySettings as SecuritySettingsType,
   ActiveSession,
   TrustedDevice,
-} from '@/types/settings';
+} from '../types/settings';
 
 export default function SecuritySettingsScreen() {
   const navigation = useNavigation();

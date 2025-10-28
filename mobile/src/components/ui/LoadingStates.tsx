@@ -5,6 +5,7 @@ import {
   ActivityIndicator,
   StyleSheet,
   ViewStyle,
+  TouchableOpacity,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../contexts/ThemeContext';

@@ -14,7 +14,7 @@ import type { CalendarEvent } from '@/types/calendar';
 import {
   exportCalendarMobile,
   type ExportFormat,
-} from '@/services/mobileCalendarExportService';
+} from '../features/calendar/services/mobileCalendarExportService';
 
 const styles = StyleSheet.create({
   container: {

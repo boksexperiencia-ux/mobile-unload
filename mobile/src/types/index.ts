@@ -7,10 +7,14 @@ export * from './api/missions';
 
 // Domain Types
 export * from './achievement';
+export * from './chat';
 export * from './common';
 export * from './family';
+export * from './goal';
 export * from './mission';
+export * from './renewal';
 export * from './reward';
+export * from './settings';
 
 // Utility Types
 export * from '../utils/pagination';

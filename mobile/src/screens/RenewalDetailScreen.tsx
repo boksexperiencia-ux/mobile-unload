@@ -32,9 +32,9 @@ import {
   updateRenewal,
   deleteRenewal,
   markAsPaid,
-} from '@/services/renewalService';
-import { updateCalendarEvent } from '@/services/renewalCalendarService';
-import type { Renewal, UpdateRenewalInput } from '@/types/renewal';
+} from '../services/renewalService';
+import { updateCalendarEvent } from '../services/renewalCalendarService';
+import type { Renewal, UpdateRenewalInput } from '../types/renewal';
 
 const colors = {
   background: '#0f172a',
@@ -97,7 +97,7 @@ export default function RenewalDetailScreen(): React.ReactElement {
       const result = await updateRenewal(renewal.id, editedRenewal);
       if (result.success && result.data) {
         setRenewal(result.data);
-        await updateCalendarEvent(result.data);
+        await updateCalendarEvent(result.data.id, result.data);
         setIsEditing(false);
         Alert.alert('Success', 'Renewal updated');
       }
@@ -144,7 +144,7 @@ export default function RenewalDetailScreen(): React.ReactElement {
 
   const daysUntilDue = Math.ceil(
     (new Date(renewal.dueDate).getTime() - new Date().getTime()) /
-      (1000 * 60 * 60 * 24)
+    (1000 * 60 * 60 * 24)
   );
 
   return (
@@ -208,7 +208,7 @@ export default function RenewalDetailScreen(): React.ReactElement {
                 style={styles.input}
                 value={editedRenewal?.title}
                 onChangeText={text =>
-                  setEditedRenewal({ ...editedRenewal, title: text })
+                  setEditedRenewal(prev => ({ ...prev, title: text }))
                 }
                 placeholderTextColor={colors.textSecondary}
               />
@@ -220,7 +220,7 @@ export default function RenewalDetailScreen(): React.ReactElement {
                 style={styles.input}
                 value={editedRenewal?.provider}
                 onChangeText={text =>
-                  setEditedRenewal({ ...editedRenewal, provider: text })
+                  setEditedRenewal(prev => ({ ...prev, provider: text }))
                 }
                 placeholderTextColor={colors.textSecondary}
               />
@@ -232,10 +232,10 @@ export default function RenewalDetailScreen(): React.ReactElement {
                 style={styles.input}
                 value={editedRenewal?.amount?.toString()}
                 onChangeText={text =>
-                  setEditedRenewal({
-                    ...editedRenewal,
+                  setEditedRenewal(prev => ({
+                    ...prev,
                     amount: parseFloat(text),
-                  })
+                  }))
                 }
                 keyboardType="decimal-pad"
                 placeholderTextColor={colors.textSecondary}
@@ -248,7 +248,7 @@ export default function RenewalDetailScreen(): React.ReactElement {
                 style={[styles.input, { minHeight: 80 }]}
                 value={editedRenewal?.description}
                 onChangeText={text =>
-                  setEditedRenewal({ ...editedRenewal, description: text })
+                  setEditedRenewal(prev => ({ ...prev, description: text }))
                 }
                 multiline
                 placeholderTextColor={colors.textSecondary}
@@ -344,7 +344,7 @@ export default function RenewalDetailScreen(): React.ReactElement {
             <Switch
               value={renewal.autoRenew}
               onValueChange={value =>
-                setEditedRenewal({ ...editedRenewal, autoRenew: value })
+                setEditedRenewal(prev => ({ ...prev, autoRenew: value }))
               }
               trackColor={{ false: colors.card, true: colors.primary }}
             />

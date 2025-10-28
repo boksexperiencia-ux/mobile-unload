@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native';
 import { ScreenContainer } from '../../../components/layout';
 import { LoginForm } from '../components/LoginForm';
 import { BiometricAuth } from '../components/BiometricAuth';
-import { authService } from '../services/authService';
+import { authService } from '../services/index';   
 
 export default function SignInScreen() {
   const navigation = useNavigation();

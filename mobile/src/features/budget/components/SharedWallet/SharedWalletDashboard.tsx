@@ -42,7 +42,7 @@ export const SharedWalletDashboard: React.FC<SharedWalletDashboardProps> = ({
 
   const loadWallets = async () => {
     try {
-      await dispatch(fetchSharedWallets(familyId)).unwrap();
+      await dispatch(fetchSharedWallets(familyId) as any).unwrap();
     } catch (error) {
       console.error('Failed to load shared wallets:', error);
     }
@@ -58,7 +58,7 @@ export const SharedWalletDashboard: React.FC<SharedWalletDashboardProps> = ({
     try {
       dispatch(setCurrentWallet(wallet));
       // Load analytics for the selected wallet
-      await dispatch(fetchWalletAnalytics({ familyId, walletId: wallet.id }));
+      await dispatch(fetchWalletAnalytics({ familyId, walletId: wallet.id }) as any);
       onWalletSelect(wallet);
     } catch (error) {
       console.error('Failed to select wallet:', error);

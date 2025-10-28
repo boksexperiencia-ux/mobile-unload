@@ -3,6 +3,7 @@ import { View, StyleSheet, Alert } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState, AppDispatch } from '../../../store';
 import { useAuth } from '../../../contexts/AuthContext';
+import { FamilyMember } from '../../family/store/familySlice';
 import {
   SharedWalletDashboard,
   CreateSharedWalletForm,
@@ -13,7 +14,7 @@ import {
 } from '../components/SharedWallet';
 import { SharedWallet, ExpenseSplit } from '../types/sharedWallet';
 
-type ScreenMode = 
+type ScreenMode =
   | 'dashboard'
   | 'create-wallet'
   | 'wallet-detail'
@@ -43,7 +44,7 @@ export const SharedWalletScreen: React.FC<SharedWalletScreenProps> = ({
   } | null>(null);
 
   // Mock family members data - in a real app, this would come from the family store
-  const familyMembers = currentFamily?.members.map(member => ({
+  const familyMembers = currentFamily?.members.map((member: FamilyMember) => ({
     id: member.id,
     name: member.name,
     email: member.email || '',
@@ -201,3 +202,4 @@ const styles = StyleSheet.create({
     backgroundColor: '#f9fafb',
   },
 });
+export default SharedWalletScreen;

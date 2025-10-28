@@ -25,9 +25,10 @@ export interface GameAchievement {
 
 export interface GameLeaderboard {
   gameId: string;
-  period: 'daily' | 'weekly' | 'monthly' | 'all-time';
+  familyId: string;
+  period?: 'daily' | 'weekly' | 'monthly' | 'all-time';
   entries: LeaderboardEntry[];
-  lastUpdated: Date;
+  lastUpdated: string;
 }
 
 export interface LeaderboardEntry {
@@ -35,9 +36,9 @@ export interface LeaderboardEntry {
   playerId: string;
   playerName: string;
   score: number;
-  level: number;
+  level?: number;
   achievements: number;
-  lastPlayed: Date;
+  lastPlayed: string;
 }
 
 export interface GameStats {
@@ -47,11 +48,12 @@ export interface GameStats {
   totalPlayTime: number;
   highScore: number;
   averageScore: number;
-  bestLevel: number;
+  bestLevel?: number;
   totalAchievements: number;
-  winRate: number;
-  lastPlayed: Date;
+  winRate?: number;
+  lastPlayed: string;
   favoriteGame: boolean;
+  completionRate?: number;
 }
 
 export interface MultiplayerSession {
@@ -259,14 +261,19 @@ export interface GameConfig {
   description: string;
   icon: string;
   category: 'puzzle' | 'action' | 'strategy' | 'trivia';
-  minPlayers: number;
+  minPlayers?: number;
   maxPlayers: number;
   estimatedDuration: number; // in minutes
   difficulty: 'easy' | 'medium' | 'hard';
-  ageRating: string;
+  ageRating?: string;
+  minAge?: number;
   isMultiplayer: boolean;
-  isRealTime: boolean;
-  settings: GameSettings;
+  isRealTime?: boolean;
+  settings?: GameSettings;
+  rewards?: {
+    xp: number;
+    tickets: number;
+  };
 }
 
 export interface GameSettings {

@@ -101,7 +101,7 @@ export function TransactionList({
 
   const renderFooter = useCallback(() => {
     if (!hasMore || !isLoading) return null;
-    
+
     return (
       <View style={styles.footer}>
         <ActivityIndicator size="small" color={colors.primary} />
@@ -119,7 +119,7 @@ export function TransactionList({
   }, [hasMore, isLoading, onLoadMore]);
 
   if (isLoading && transactions.length === 0) {
-    return <LoadingSpinner message="Loading transactions..." />;
+    return <LoadingSpinner text="Loading transactions..." />;
   }
 
   if (transactions.length === 0 && !isLoading) {
@@ -127,7 +127,7 @@ export function TransactionList({
       <EmptyState
         icon="receipt"
         title="No Transactions"
-        message={emptyMessage}
+        description={emptyMessage}
       />
     );
   }
@@ -136,7 +136,7 @@ export function TransactionList({
     <FlatList
       data={groupedData}
       renderItem={renderItem}
-      keyExtractor={(item, index) => 
+      keyExtractor={(item, index) =>
         item.type === 'header' ? `header-${item.data}` : `transaction-${item.data.id}`
       }
       refreshControl={
@@ -164,7 +164,7 @@ interface DateHeaderProps {
 
 function DateHeader({ date }: DateHeaderProps) {
   const { colors } = useTheme();
-  
+
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     const today = new Date();

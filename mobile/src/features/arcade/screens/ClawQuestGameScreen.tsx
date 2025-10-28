@@ -5,8 +5,6 @@ import {
   StyleSheet,
   TouchableOpacity,
   Animated,
-  PanGestureHandler,
-  State,
   Dimensions,
   Alert,
 } from 'react-native';
@@ -39,7 +37,7 @@ export const ClawQuestGameScreen: React.FC<ClawQuestGameScreenProps> = ({
   const [gameState, setGameState] = useState<ClawQuestGame | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isPaused, setIsPaused] = useState(false);
-  
+
   const clawPosition = useRef(new Animated.ValueXY({ x: GAME_AREA_WIDTH / 2, y: 50 })).current;
   const clawRotation = useRef(new Animated.Value(0)).current;
   const gameTimer = useRef<NodeJS.Timeout | null>(null);
@@ -63,11 +61,12 @@ export const ClawQuestGameScreen: React.FC<ClawQuestGameScreenProps> = ({
           difficulty: 'medium',
           soundEnabled: true,
           vibrationEnabled: true,
+          musicEnabled: false
         },
       });
 
       setGameSession(session);
-      
+
       // Initialize game state
       const initialGameState: ClawQuestGame = {
         level: 1,
@@ -193,14 +192,14 @@ export const ClawQuestGameScreen: React.FC<ClawQuestGameScreenProps> = ({
     // Check for prize collision
     const clawX = gameState.clawPosition.x;
     const clawY = gameState.clawPosition.y;
-    
+
     const grabbedPrize = gameState.prizes.find(prize => {
       if (prize.isGrabbed) return false;
-      
+
       const distance = Math.sqrt(
         Math.pow(prize.position.x - clawX, 2) + Math.pow(prize.position.y - clawY, 2)
       );
-      
+
       return distance < PRIZE_SIZE;
     });
 
@@ -348,7 +347,7 @@ export const ClawQuestGameScreen: React.FC<ClawQuestGameScreenProps> = ({
             <Text style={styles.statValue}>{gameState.level}</Text>
           </View>
         </View>
-        
+
         <TouchableOpacity
           style={styles.pauseButton}
           onPress={isPaused ? resumeGame : pauseGame}
@@ -405,7 +404,7 @@ export const ClawQuestGameScreen: React.FC<ClawQuestGameScreenProps> = ({
               />
               {prize.isSpecial && (
                 <View style={styles.specialIndicator}>
-                  <Ionicons name="sparkles" size={12} color="#FFD700" />
+                  <Ionicons name="key" size={12} color="#FFD700" />
                 </View>
               )}
             </View>
@@ -431,7 +430,7 @@ export const ClawQuestGameScreen: React.FC<ClawQuestGameScreenProps> = ({
           >
             <Ionicons name="chevron-up" size={24} color="#fff" />
           </TouchableOpacity>
-          
+
           <View style={styles.dpadMiddle}>
             <TouchableOpacity
               style={[styles.dpadButton, styles.dpadLeft]}
@@ -439,7 +438,7 @@ export const ClawQuestGameScreen: React.FC<ClawQuestGameScreenProps> = ({
             >
               <Ionicons name="chevron-back" size={24} color="#fff" />
             </TouchableOpacity>
-            
+
             <TouchableOpacity
               style={[styles.dpadButton, styles.dpadRight]}
               onPress={() => moveClaw('right')}
@@ -447,7 +446,7 @@ export const ClawQuestGameScreen: React.FC<ClawQuestGameScreenProps> = ({
               <Ionicons name="chevron-forward" size={24} color="#fff" />
             </TouchableOpacity>
           </View>
-          
+
           <TouchableOpacity
             style={[styles.dpadButton, styles.dpadDown]}
             onPress={() => moveClaw('down')}
@@ -673,3 +672,4 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
 });
+export default ClawQuestGameScreen;

@@ -123,8 +123,8 @@ export function QuickActions({
                 name={action.icon as any}
                 size={24}
                 color={
-                  action.isPrimary 
-                    ? colors.primaryForeground 
+                  action.isPrimary
+                    ? colors.primaryForeground
                     : colors.foreground
                 }
                 style={styles.actionIcon}
@@ -132,8 +132,8 @@ export function QuickActions({
               <Text
                 style={[
                   styles.actionText,
-                  action.isPrimary 
-                    ? styles.primaryActionText 
+                  action.isPrimary
+                    ? styles.primaryActionText
                     : styles.secondaryActionText,
                 ]}
               >

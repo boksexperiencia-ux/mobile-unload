@@ -16,10 +16,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import {
-  getUserSettings,
+  getAccessibilitySettings,
   updateAccessibilitySettings,
-} from '@/services/settingsService';
-import type { AccessibilitySettings as AccessibilitySettingsType } from '@/types/settings';
+} from '../features/settings/services/settingsService';
+import type { AccessibilitySettings as AccessibilitySettingsType } from '../types/settings';
 
 const FONT_SIZES = [
   { value: 'small', label: 'Small', size: 12 },
@@ -52,9 +52,9 @@ export default function AccessibilitySettingsScreen() {
 
   const loadSettings = async () => {
     try {
-      const result = await getUserSettings();
+      const result = await getAccessibilitySettings();
       if (result.success && result.data) {
-        setSettings(result.data.accessibility);
+        setSettings(result.data);
       }
     } catch (error) {
       toast.show({ description: 'Failed to load settings' });

@@ -1,6 +1,22 @@
-import { databaseService } from '../database';
+// Lazy import to avoid circular dependencies
+let _databaseService: any = null;
+function getDatabaseService() {
+  if (!_databaseService) {
+    const { databaseService } = require('../database');
+    _databaseService = databaseService;
+  }
+  return _databaseService;
+}
 import { DatabaseResult, QueryOptions } from '../../../types/database';
-import { v4 as uuidv4 } from 'uuid';
+
+// Generate UUID manually to avoid import issues
+const generateUUID = (): string => {
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+    const r = Math.random() * 16 | 0;
+    const v = c === 'x' ? r : (r & 0x3 | 0x8);
+    return v.toString(16);
+  });
+};
 
 export abstract class BaseRepository<T extends { id: string; created_at: string; updated_at: string }> {
   protected tableName: string;
@@ -14,9 +30,9 @@ export abstract class BaseRepository<T extends { id: string; created_at: string;
    */
   async create(data: Omit<T, 'id' | 'created_at' | 'updated_at'>): Promise<DatabaseResult<T>> {
     try {
-      const id = uuidv4();
+      const id = generateUUID();
       const now = new Date().toISOString();
-      
+
       const record = {
         ...data,
         id,
@@ -25,7 +41,7 @@ export abstract class BaseRepository<T extends { id: string; created_at: string;
       } as T;
 
       const columns = Object.keys(record);
-      const values = Object.values(record).map(value => 
+      const values = Object.values(record).map(value =>
         typeof value === 'object' ? JSON.stringify(value) : value
       );
       const placeholders = columns.map(() => '?').join(', ');
@@ -35,7 +51,7 @@ export abstract class BaseRepository<T extends { id: string; created_at: string;
         VALUES (${placeholders})
       `;
 
-      const result = await databaseService.executeQuery(query, values);
+      const result = await getDatabaseService().executeQuery(query, values);
 
       if (result.rowsAffected && result.rowsAffected > 0) {
         return {
@@ -64,7 +80,7 @@ export abstract class BaseRepository<T extends { id: string; created_at: string;
   async findById(id: string): Promise<DatabaseResult<T>> {
     try {
       const query = `SELECT * FROM ${this.tableName} WHERE id = ? LIMIT 1`;
-      const result = await databaseService.executeQuery(query, [id]);
+      const result = await getDatabaseService().executeQuery(query, [id]);
 
       if (result.rows.length > 0) {
         const record = this.parseRecord(result.rows.item(0));
@@ -120,7 +136,7 @@ export abstract class BaseRepository<T extends { id: string; created_at: string;
         params.push(options.offset);
       }
 
-      const result = await databaseService.executeQuery(query, params);
+      const result = await getDatabaseService().executeQuery(query, params);
       const records: T[] = [];
 
       for (let i = 0; i < result.rows.length; i++) {
@@ -151,7 +167,7 @@ export abstract class BaseRepository<T extends { id: string; created_at: string;
       };
 
       const columns = Object.keys(updateData);
-      const values = Object.values(updateData).map(value => 
+      const values = Object.values(updateData).map(value =>
         typeof value === 'object' ? JSON.stringify(value) : value
       );
       const setClause = columns.map(col => `${col} = ?`).join(', ');
@@ -162,7 +178,7 @@ export abstract class BaseRepository<T extends { id: string; created_at: string;
         WHERE id = ?
       `;
 
-      const result = await databaseService.executeQuery(query, [...values, id]);
+      const result = await getDatabaseService().executeQuery(query, [...values, id]);
 
       if (result.rowsAffected && result.rowsAffected > 0) {
         // Fetch the updated record
@@ -189,7 +205,7 @@ export abstract class BaseRepository<T extends { id: string; created_at: string;
   async delete(id: string): Promise<DatabaseResult<void>> {
     try {
       const query = `DELETE FROM ${this.tableName} WHERE id = ?`;
-      const result = await databaseService.executeQuery(query, [id]);
+      const result = await getDatabaseService().executeQuery(query, [id]);
 
       if (result.rowsAffected && result.rowsAffected > 0) {
         return {
@@ -227,7 +243,7 @@ export abstract class BaseRepository<T extends { id: string; created_at: string;
         query += ` WHERE ${whereConditions.join(' AND ')}`;
       }
 
-      const result = await databaseService.executeQuery(query, params);
+      const result = await getDatabaseService().executeQuery(query, params);
       const count = result.rows.item(0).count;
 
       return {
@@ -267,7 +283,7 @@ export abstract class BaseRepository<T extends { id: string; created_at: string;
       // Prepare all records with IDs and timestamps
       const recordsWithIds = records.map(record => ({
         ...record,
-        id: uuidv4(),
+        id: generateUUID(),
         created_at: now,
         updated_at: now,
       })) as T[];
@@ -295,7 +311,7 @@ export abstract class BaseRepository<T extends { id: string; created_at: string;
         });
       });
 
-      const result = await databaseService.executeQuery(query, allValues);
+      const result = await getDatabaseService().executeQuery(query, allValues);
 
       if (result.rowsAffected && result.rowsAffected > 0) {
         return {
@@ -323,7 +339,7 @@ export abstract class BaseRepository<T extends { id: string; created_at: string;
    */
   protected async executeCustomQuery(query: string, params: any[] = []): Promise<DatabaseResult<any[]>> {
     try {
-      const result = await databaseService.executeQuery(query, params);
+      const result = await getDatabaseService().executeQuery(query, params);
       const records: any[] = [];
 
       for (let i = 0; i < result.rows.length; i++) {
@@ -348,7 +364,7 @@ export abstract class BaseRepository<T extends { id: string; created_at: string;
    */
   protected parseRecord(row: any): T {
     const record = { ...row };
-    
+
     // Parse JSON fields that are stored as strings
     Object.keys(record).forEach(key => {
       const value = record[key];

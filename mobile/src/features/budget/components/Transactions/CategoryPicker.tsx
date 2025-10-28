@@ -13,7 +13,7 @@ import { useTheme } from '../../../../contexts/ThemeContext';
 import { TransactionCategory } from '../../types/transaction';
 import { Card } from '../../../../components/ui/Card';
 import { Button } from '../../../../components/ui/Button';
-import { getCategoryIcon } from '../../utils/categoryHelpers';
+import { CategoryHelpers } from '../../utils/categoryHelpers';
 
 export interface CategoryPickerProps {
   categories: TransactionCategory[];
@@ -44,7 +44,7 @@ export function CategoryPicker({
   const filteredCategories = useMemo(() => {
     return categories
       .filter(category => category.type === transactionType)
-      .filter(category => 
+      .filter(category =>
         category.name.toLowerCase().includes(searchQuery.toLowerCase())
       )
       .sort((a, b) => {
@@ -86,14 +86,14 @@ export function CategoryPicker({
       style={[
         styles.categoryItem,
         { borderColor: colors.border },
-        selectedCategory === item.id && { 
+        selectedCategory === item.id && {
           borderColor: colors.primary,
           backgroundColor: colors.primary + '10'
         }
       ]}
     >
       <View style={[styles.categoryIcon, { backgroundColor: item.color + '20' }]}>
-        <Ionicons name={getCategoryIcon(item.name)} size={20} color={item.color} />
+        <Ionicons name={CategoryHelpers.getIcon(item.name) as any} size={20} color={item.color} />
       </View>
       <Text style={[styles.categoryName, { color: colors.foreground }]}>
         {item.name}
@@ -110,7 +110,7 @@ export function CategoryPicker({
         onPress={() => !disabled && setIsModalVisible(true)}
         style={[
           styles.picker,
-          { 
+          {
             borderColor: colors.border,
             backgroundColor: colors.background,
           },
@@ -122,11 +122,11 @@ export function CategoryPicker({
           {selectedCategoryData ? (
             <>
               <View style={[
-                styles.selectedIcon, 
+                styles.selectedIcon,
                 { backgroundColor: selectedCategoryData.color + '20' }
               ]}>
                 <Ionicons
-                  name={getCategoryIcon(selectedCategoryData.name)}
+                  name={CategoryHelpers.getIcon(selectedCategoryData.name) as any}
                   size={20}
                   color={selectedCategoryData.color}
                 />
@@ -199,7 +199,7 @@ export function CategoryPicker({
                 placeholderTextColor={colors.mutedForeground}
                 style={[
                   styles.createInput,
-                  { 
+                  {
                     borderColor: colors.border,
                     color: colors.foreground,
                     backgroundColor: colors.background,

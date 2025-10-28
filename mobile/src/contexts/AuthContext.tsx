@@ -23,7 +23,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const isAuthenticated = useAppSelector(selectIsAuthenticated);
   const user = useAppSelector(selectCurrentUser);
   const isLoading = useAppSelector(selectAuthLoading);
-  
+
   const [isInitialized, setIsInitialized] = useState(false);
 
   // Initialize auth state on app start
@@ -33,11 +33,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const initializeAuth = async () => {
     dispatch(setLoading(true));
-    
+
     try {
       const token = await AsyncStorage.getItem(TOKEN_STORAGE_KEY);
       const refreshToken = await AsyncStorage.getItem(REFRESH_TOKEN_STORAGE_KEY);
-      
+
       if (token && refreshToken) {
         // Validate token and get user info
         await validateToken(token, refreshToken);
@@ -59,10 +59,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         user: {
           id: 'local-user',
           email: 'user@local.com',
-          name: 'Local User'
+          name: 'Local User',
+          role: 'parent' as const,
+          familyId: 'local-family',
+          level: 1,
+          xp: 0,
+          tickets: 0,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
         }
       };
-      
+
       dispatch(setCredentials({
         user: userData.user,
         token,
@@ -83,12 +90,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         user: {
           id: 'local-user',
           email: 'user@local.com',
-          name: 'Local User'
+          name: 'Local User',
+          role: 'parent' as const,
+          familyId: 'local-family',
+          level: 1,
+          xp: 0,
+          tickets: 0,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
         },
         token: refreshToken, // Use refresh token as new token
         refreshToken: refreshToken
       };
-      
+
       await storeTokens(data.token, data.refreshToken);
       dispatch(setCredentials({
         user: data.user,
@@ -104,7 +118,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signIn = async (email: string, password: string) => {
     dispatch(setLoading(true));
-    
+
     try {
       // TODO: Implement local authentication
       // For now, accept any credentials and create a local session
@@ -112,12 +126,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         user: {
           id: 'local-user',
           email: email,
-          name: 'Local User'
+          name: 'Local User',
+          role: 'parent' as const,
+          familyId: 'local-family',
+          level: 1,
+          xp: 0,
+          tickets: 0,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
         },
         token: `local-token-${Date.now()}`,
         refreshToken: `local-refresh-${Date.now()}`
       };
-      
+
       await storeTokens(data.token, data.refreshToken);
       dispatch(setCredentials({
         user: data.user,
@@ -134,7 +155,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signUp = async (email: string, password: string, name: string) => {
     dispatch(setLoading(true));
-    
+
     try {
       // TODO: Implement local user registration
       // For now, create a local user account
@@ -142,12 +163,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         user: {
           id: 'local-user',
           email: email,
-          name: name
+          name: name,
+          role: 'parent' as const,
+          familyId: 'local-family',
+          level: 1,
+          xp: 0,
+          tickets: 0,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
         },
         token: `local-token-${Date.now()}`,
         refreshToken: `local-refresh-${Date.now()}`
       };
-      
+
       await storeTokens(data.token, data.refreshToken);
       dispatch(setCredentials({
         user: data.user,

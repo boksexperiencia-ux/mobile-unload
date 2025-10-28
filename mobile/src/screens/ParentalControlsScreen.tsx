@@ -19,8 +19,8 @@ import { useNavigation } from '@react-navigation/native';
 import {
   getParentalControls,
   applyAgeTemplate,
-} from '@/services/parentalControlService';
-import type { ParentalControls as ParentalControlsType } from '@/types/settings';
+} from '../features/settings/services/parentalControlService';
+import type { ParentalControls as ParentalControlsType } from '../types/settings';
 
 const FAMILY_MEMBERS = [
   { id: 'member_2', name: 'Sofia', age: 8, icon: '👧' },

@@ -20,8 +20,8 @@ import {
   Play,
 } from 'lucide-react-native';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
-import { fetchGoals, getGoalStats, updateGoal } from '@/services/goalService';
-import type { Goal, GoalStats } from '@/types/goal';
+import { fetchGoals, getGoalStats, updateGoal } from '../features/gamification/services/goalService';
+import type { Goal, GoalStats } from '../types/goal';
 
 const colors = {
   background: '#1a1a2e',

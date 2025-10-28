@@ -23,7 +23,7 @@ import {
   getAvailableRewards,
   purchaseReward,
   type Reward,
-} from '../client/services/gamificationApiService';
+} from '../services/gamificationApiService';
 
 // Mock family and member IDs - in a real app, these would come from auth/context
 const _MOCK_FAMILY_ID = 'family_1';
@@ -82,7 +82,6 @@ export default function StoreScreen() {
       toast.show({
         title: 'Error',
         description: 'Failed to load rewards. Please try again.',
-        status: 'error',
       });
     } finally {
       setLoading(false);
@@ -133,7 +132,6 @@ export default function StoreScreen() {
         toast.show({
           title: 'Purchase Successful! 🎉',
           description: `You purchased ${selectedReward.name}!`,
-          status: 'success',
         });
       } else {
         throw new Error(response.error || 'Failed to purchase reward');
@@ -143,7 +141,6 @@ export default function StoreScreen() {
       toast.show({
         title: 'Purchase Failed',
         description: 'Failed to purchase reward. Please try again.',
-        status: 'error',
       });
     } finally {
       setPurchasing(null);
@@ -190,7 +187,7 @@ export default function StoreScreen() {
               borderColor="rgba(255, 255, 255, 0.3)"
             >
               <HStack alignItems="center" space={2}>
-                <Ionicons name="diamond" size={24} color="white" />
+                <Ionicons name="star" size={24} color="white" />
                 <Text fontSize="2xl" fontWeight="bold" color="white">
                   {userTickets}
                 </Text>
@@ -261,12 +258,9 @@ export default function StoreScreen() {
                   <Pressable
                     key={reward.id}
                     onPress={() =>
-                      navigation.navigate(
-                        'RewardDetail' as never,
-                        { rewardId: reward.id } as never
-                      )
+                      (navigation as any).navigate('RewardDetail', { rewardId: reward.id })
                     }
-                    _pressed={{ opacity: 0.8, transform: [{ scale: 0.98 }] }}
+                    _pressed={{ opacity: 0.8 }}
                   >
                     <Box
                       bg="white"
@@ -379,7 +373,7 @@ export default function StoreScreen() {
                           >
                             <HStack alignItems="center" space={2}>
                               <Ionicons
-                                name="diamond"
+                                name="star"
                                 size={24}
                                 color="#F59E0B"
                               />
@@ -405,7 +399,7 @@ export default function StoreScreen() {
                                 />
                               ) : (
                                 <Ionicons
-                                  name="bag"
+                                  name="cart"
                                   size={16}
                                   color={canAfford ? 'white' : '#8B5CF6'}
                                 />
@@ -472,7 +466,7 @@ export default function StoreScreen() {
               <Button
                 variant="magical"
                 borderRadius="2xl"
-                leftIcon={<Ionicons name="sparkles" size={16} color="white" />}
+                leftIcon={<Ionicons name="star" size={16} color="white" />}
                 onPress={() => navigation.navigate('Tasks' as never)}
                 w="full"
                 py={4}
@@ -519,7 +513,7 @@ export default function StoreScreen() {
                 borderColor="magical.yellow:alpha.30"
               >
                 <HStack alignItems="center" space={2}>
-                  <Ionicons name="diamond" size={28} color="#F59E0B" />
+                  <Ionicons name="star" size={28} color="#F59E0B" />
                   <Text fontSize="2xl" fontWeight="bold" color="magical.yellow">
                     {selectedReward?.cost} Tickets
                   </Text>
@@ -550,7 +544,7 @@ export default function StoreScreen() {
                 onPress={confirmPurchase}
                 borderRadius="2xl"
                 py={4}
-                leftIcon={<Ionicons name="sparkles" size={16} color="white" />}
+                leftIcon={<Ionicons name="star" size={16} color="white" />}
                 shadow={6}
               >
                 Purchase!

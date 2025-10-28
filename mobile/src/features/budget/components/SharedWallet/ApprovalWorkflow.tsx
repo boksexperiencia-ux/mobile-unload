@@ -49,7 +49,7 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
 
   const loadApprovalRequests = async () => {
     try {
-      await dispatch(fetchApprovalRequests({ familyId, walletId })).unwrap();
+      await dispatch(fetchApprovalRequests({ familyId, walletId }) as any).unwrap();
     } catch (error) {
       console.error('Failed to load approval requests:', error);
     }
@@ -70,9 +70,9 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
           requestId,
           response: 'approved',
           comment,
-        })
+        }) as any
       ).unwrap();
-      
+
       Alert.alert('Success', 'Request approved successfully');
       setSelectedRequest(null);
       setResponseComment('');
@@ -91,9 +91,9 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
           requestId,
           response: 'rejected',
           comment,
-        })
+        }) as any
       ).unwrap();
-      
+
       Alert.alert('Success', 'Request rejected');
       setSelectedRequest(null);
       setResponseComment('');
@@ -170,7 +170,7 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
         </View>
 
         <Text style={styles.requestDescription}>{request.description}</Text>
-        
+
         <View style={styles.requestDetails}>
           <Text style={styles.requestedBy}>
             Requested by {request.requestedByName}
@@ -191,7 +191,7 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
           <Text style={styles.approvalLabel}>
             Approvals: {request.responses.filter(r => r.status === 'approved').length} / {request.approvers.length}
           </Text>
-          
+
           {userResponse && (
             <View style={styles.userResponseBadge}>
               <Ionicons
@@ -204,7 +204,7 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
               </Text>
             </View>
           )}
-          
+
           {canRespond && (
             <View style={styles.pendingBadge}>
               <Text style={styles.pendingText}>Awaiting your response</Text>
@@ -309,7 +309,7 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
             {selectedRequest.approvers
               .filter(approverId => !selectedRequest.responses.some(r => r.userId === approverId))
               .map(approverId => {
-                const participant = currentWallet?.participants.find(p => p.userId === approverId);
+                const participant = currentWallet?.participants.find((p: any) => p.userId === approverId);
                 return (
                   <View key={approverId} style={styles.responseItem}>
                     <View style={styles.responseInfo}>
@@ -368,8 +368,8 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
     );
   };
 
-  const pendingRequests = approvalRequests.filter(r => r.status === 'pending');
-  const historyRequests = approvalRequests.filter(r => r.status !== 'pending');
+  const pendingRequests = approvalRequests.filter((r: any) => r.status === 'pending');
+  const historyRequests = approvalRequests.filter((r: any) => r.status !== 'pending');
 
   if (selectedRequest) {
     return renderRequestDetail();

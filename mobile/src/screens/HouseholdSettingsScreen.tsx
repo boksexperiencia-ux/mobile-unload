@@ -19,8 +19,8 @@ import {
   getHouseholdSettings,
   getAvailableLanguages,
   getAvailableTimezones,
-} from '@/services/settingsService';
-import type { HouseholdSettings } from '@/types/settings';
+} from '../features/settings/services/settingsService';
+import type { HouseholdSettings } from '../types/settings';
 
 export default function HouseholdSettingsScreen() {
   const navigation = useNavigation();

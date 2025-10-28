@@ -32,19 +32,18 @@ export class LazyLoader {
     }
 
     const LazyComponent = React.lazy(() => this.loadWithTimeout(importFunc, cacheKey, timeout));
-    
+
     // Return wrapped component with Suspense and error boundary
-    return React.forwardRef<any, React.ComponentProps<T>>((props, ref) => 
+    return React.forwardRef<any, React.ComponentProps<T>>((props, ref) =>
       React.createElement(LazyErrorBoundary, {
         fallback: errorBoundary,
-        onError: (error: Error) => this.handleLoadError(cacheKey, error)
-      },
-        React.createElement(React.Suspense, {
+        onError: (error: Error) => this.handleLoadError(cacheKey, error),
+        children: React.createElement(React.Suspense, {
           fallback: fallback ? React.createElement(fallback) : React.createElement(DefaultLoadingFallback)
         },
           React.createElement(LazyComponent, { ...props, ref })
         )
-      )
+      })
     ) as LazyExoticComponent<T>;
   }
 
@@ -70,14 +69,28 @@ export class LazyLoader {
 
     const loadingPromise = Promise.race([
       importFunc(),
-      new Promise<never>((_, reject) => 
+      new Promise<never>((_, reject) =>
         setTimeout(() => reject(new Error(`Component loading timeout: ${cacheKey}`)), timeout)
       )
     ]).then(
       (module) => {
+        // Validate import result
+        if (!module || typeof module !== 'object') {
+          throw new Error(`Invalid module import for ${cacheKey}: module is not an object`);
+        }
+        
+        if (!module.default) {
+          console.error(`Missing default export for ${cacheKey}:`, Object.keys(module));
+          throw new Error(`Component missing default export: ${cacheKey}`);
+        }
+        
+        if (typeof module.default !== 'function' && typeof module.default !== 'object') {
+          throw new Error(`Invalid default export for ${cacheKey}: expected function or component, got ${typeof module.default}`);
+        }
+
         const endTime = Date.now();
         this.loadingStats.set(cacheKey, { startTime, endTime });
-        this.componentCache.set(cacheKey, module.default);
+        this.componentCache.set(cacheKey, module.default as ComponentType<any>);
         this.loadingCache.delete(cacheKey);
         console.log(`Component loaded: ${cacheKey} (${endTime - startTime}ms)`);
         return module;
@@ -128,7 +141,7 @@ export class LazyLoader {
 
     // Load high priority immediately
     await Promise.allSettled(
-      highPriority.map(({ importFunc, cacheKey }) => 
+      highPriority.map(({ importFunc, cacheKey }) =>
         this.preloadComponent(importFunc, cacheKey)
       )
     );
@@ -136,20 +149,20 @@ export class LazyLoader {
     // Load medium priority with delay
     setTimeout(async () => {
       await Promise.allSettled(
-        mediumPriority.map(({ importFunc, cacheKey }) => 
+        mediumPriority.map(({ importFunc, cacheKey }) =>
           this.preloadComponent(importFunc, cacheKey)
         )
       );
     }, 1000);
 
     // Load low priority when idle (fallback to setTimeout if requestIdleCallback is not available)
-    const scheduleIdleCallback = typeof requestIdleCallback !== 'undefined' 
-      ? requestIdleCallback 
+    const scheduleIdleCallback = typeof requestIdleCallback !== 'undefined'
+      ? requestIdleCallback
       : (callback: () => void) => setTimeout(callback, 100);
-      
+
     scheduleIdleCallback(async () => {
       await Promise.allSettled(
-        lowPriority.map(({ importFunc, cacheKey }) => 
+        lowPriority.map(({ importFunc, cacheKey }) =>
           this.preloadComponent(importFunc, cacheKey)
         )
       );
@@ -159,7 +172,7 @@ export class LazyLoader {
   // Get loading statistics
   static getLoadingStats(): Record<string, { duration?: number; error?: Error }> {
     const stats: Record<string, { duration?: number; error?: Error }> = {};
-    
+
     this.loadingStats.forEach((stat, key) => {
       stats[key] = {
         duration: stat.endTime ? stat.endTime - stat.startTime : undefined,
@@ -204,7 +217,7 @@ export const createLazyComponent = <T extends ComponentType<any>>(
 };
 
 // Enhanced loading fallback components with animations and better UX
-const DefaultLoadingFallback: React.FC = () => 
+const DefaultLoadingFallback: React.FC = () =>
   React.createElement(View, {
     style: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20 }
   },
@@ -215,54 +228,54 @@ const DefaultLoadingFallback: React.FC = () =>
   );
 
 // Custom loading fallback for different screen types with skeleton loading
-export const ScreenLoadingFallback: React.FC<{ title?: string; showSkeleton?: boolean }> = ({ 
-  title = 'Loading', 
-  showSkeleton = false 
-}) => 
+export const ScreenLoadingFallback: React.FC<{ title?: string; showSkeleton?: boolean }> = ({
+  title = 'Loading',
+  showSkeleton = false
+}) =>
   React.createElement(View, {
-    style: { 
-      flex: 1, 
-      justifyContent: 'center', 
-      alignItems: 'center', 
+    style: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
       backgroundColor: '#f5f5f5',
-      padding: 20 
+      padding: 20
     }
   },
-    showSkeleton ? 
+    showSkeleton ?
       React.createElement(SkeletonLoader) :
       [
-        React.createElement(ActivityIndicator, { 
+        React.createElement(ActivityIndicator, {
           key: 'indicator',
-          size: 'large', 
-          color: '#8B5CF6' 
+          size: 'large',
+          color: '#8B5CF6'
         }),
         React.createElement(Text, {
           key: 'title',
-          style: { 
-            marginTop: 16, 
-            color: '#333', 
-            fontSize: 16, 
-            fontWeight: '600' 
+          style: {
+            marginTop: 16,
+            color: '#333',
+            fontSize: 16,
+            fontWeight: '600'
           }
         }, title),
         React.createElement(Text, {
           key: 'subtitle',
-          style: { 
-            marginTop: 8, 
-            color: '#666', 
-            fontSize: 12, 
-            textAlign: 'center' 
+          style: {
+            marginTop: 8,
+            color: '#666',
+            fontSize: 12,
+            textAlign: 'center'
           }
         }, 'Please wait while we prepare your content')
       ]
   );
 
 // Skeleton loader for better perceived performance
-const SkeletonLoader: React.FC = () => 
+const SkeletonLoader: React.FC = () =>
   React.createElement(View, {
     style: { width: '100%', padding: 20 }
   },
-    [1, 2, 3, 4].map((item) => 
+    [1, 2, 3, 4].map((item) =>
       React.createElement(View, {
         key: item,
         style: { marginBottom: 16 }
@@ -289,13 +302,13 @@ const SkeletonLoader: React.FC = () =>
   );
 
 // Modal loading fallback with backdrop
-export const ModalLoadingFallback: React.FC = () => 
+export const ModalLoadingFallback: React.FC = () =>
   React.createElement(View, {
-    style: { 
-      flex: 1, 
-      justifyContent: 'center', 
-      alignItems: 'center', 
-      backgroundColor: 'rgba(0,0,0,0.5)' 
+    style: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      backgroundColor: 'rgba(0,0,0,0.5)'
     }
   },
     React.createElement(View, {
@@ -382,7 +395,7 @@ export const LazyScreens = {
       timeout: 10000 // AI processing may take longer
     }
   ),
-  
+
   // Calendar screens with optimized loading
   CalendarScreen: LazyLoader.createLazyComponent(
     () => import('../../screens/CalendarScreen'),
@@ -425,7 +438,7 @@ export const LazyScreens = {
       timeout: 6000
     }
   ),
-  
+
   // Chat screens with real-time optimization
   ChatScreen: LazyLoader.createLazyComponent(
     () => import('../../features/chat/screens/ChatScreen'),
@@ -468,7 +481,7 @@ export const LazyScreens = {
       timeout: 5000
     }
   ),
-  
+
   // Mission screens with gamification optimization
   MissionBoardScreen: LazyLoader.createLazyComponent(
     () => import('../../features/missions/screens/MissionBoardScreen'),
@@ -495,7 +508,7 @@ export const LazyScreens = {
       timeout: 5000
     }
   ),
-  
+
   // Health screens with sensitive data handling
   HealthDashboardScreen: LazyLoader.createLazyComponent(
     () => import('../../features/health/screens/HealthDashboardScreen'),
@@ -529,7 +542,7 @@ export const LazyScreens = {
       timeout: 4000 // Critical feature, should load quickly
     }
   ),
-  
+
   // Meal screens
   MealPlannerScreen: LazyLoader.createLazyComponent(
     () => import('../../features/meals/screens/MealPlannerScreen'),
@@ -563,7 +576,7 @@ export const LazyScreens = {
       timeout: 5000
     }
   ),
-  
+
   // Family screens
   FamilyDocumentsScreen: LazyLoader.createLazyComponent(
     () => import('../../features/family/screens/FamilyDocumentsScreen'),
@@ -597,7 +610,7 @@ export const LazyScreens = {
       timeout: 5000
     }
   ),
-  
+
   // Arcade screens
   ArcadeRoomScreen: LazyLoader.createLazyComponent(
     () => import('../../features/arcade/screens/ArcadeRoomScreen'),
@@ -639,7 +652,7 @@ export const LazyScreens = {
       timeout: 8000
     }
   ),
-  
+
   // Gamification screens
   LeaderboardScreen: LazyLoader.createLazyComponent(
     () => import('../../features/gamification/screens/LeaderboardScreen'),
@@ -665,7 +678,7 @@ export const LazyScreens = {
       timeout: 5000
     }
   ),
-  
+
   // Core dashboard screens
   SimpleDashboardScreen: LazyLoader.createLazyComponent(
     () => import('../../screens/SimpleDashboardScreen'),
@@ -744,7 +757,7 @@ export const LazyScreens = {
       timeout: 5000
     }
   ),
-  
+
   // Analytics screens
   AnalyticsScreen: LazyLoader.createLazyComponent(
     () => import('../../features/analytics/screens/AnalyticsScreen'),
@@ -754,7 +767,7 @@ export const LazyScreens = {
       timeout: 7000
     }
   ),
-  
+
   // Help screens
   HelpScreen: LazyLoader.createLazyComponent(
     () => import('../../features/help/screens/HelpScreen'),
@@ -764,7 +777,7 @@ export const LazyScreens = {
       timeout: 4000
     }
   ),
-  
+
   // Notification screens
   NotificationsScreen: LazyLoader.createLazyComponent(
     () => import('../../features/notifications/screens/NotificationsScreen'),
@@ -774,13 +787,40 @@ export const LazyScreens = {
       timeout: 5000
     }
   ),
+
+  // Renewal screens
+  RenewalsScreen: LazyLoader.createLazyComponent(
+    () => import('../../screens/RenewalsScreen'),
+    {
+      fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Renewals" }),
+      cacheKey: 'RenewalsScreen',
+      timeout: 6000
+    }
+  ),
+  RenewalDetailScreen: LazyLoader.createLazyComponent(
+    () => import('../../screens/RenewalDetailScreen'),
+    {
+      fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Renewal Details" }),
+      cacheKey: 'RenewalDetailScreen',
+      timeout: 5000
+    }
+  ),
+
+  RenewalAlertsScreen: LazyLoader.createLazyComponent(
+    () => import('../../screens/RenewalAlertsScreen'),
+    {
+      fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Renewal Alerts" }),
+      cacheKey: 'RenewalAlertsScreen',
+      timeout: 5000
+    }
+  ),
 };
 
 // Preload critical screens with priority levels
 export const preloadCriticalScreens = async (): Promise<void> => {
   try {
     console.log('Starting critical screen preloading...');
-    
+
     // Priority 1: Essential screens (load immediately)
     const essentialScreens = [
       () => import('../../screens/HomeDashboardScreen'),
@@ -838,7 +878,7 @@ export const preloadBasedOnUsage = async (userPreferences: {
 }): Promise<void> => {
   try {
     const { mostUsedFeatures, recentlyUsedScreens } = userPreferences;
-    
+
     // Create mapping of features to screen imports
     const featureScreenMap: Record<string, () => Promise<any>> = {
       budget: () => import('../../features/budget/screens/BudgetHubScreen'),
@@ -952,7 +992,7 @@ export const LazyComponents = {
       timeout: 4000
     }
   ),
-  
+
   // Complex forms with validation and heavy logic
   CreateMissionForm: LazyLoader.createLazyComponent(
     () => import('../../features/missions/components/Creation/CreateMissionForm'),
@@ -994,7 +1034,7 @@ export const LazyComponents = {
       fallback: () => React.createElement(DefaultLoadingFallback)
     }
   ),
-  
+
   // Data visualization components with heavy rendering
   SpendingChart: LazyLoader.createLazyComponent(
     () => import('../../features/budget/components/BudgetDashboard/SpendingChart'),
@@ -1035,7 +1075,7 @@ export const LazyComponents = {
       )
     }
   ),
-  
+
   // Media components
   ImageGallery: createLazyComponent(
     () => import('../../components/media/ImageGallery')
@@ -1046,7 +1086,7 @@ export const LazyComponents = {
   DocumentViewer: createLazyComponent(
     () => import('../../components/media/DocumentViewer')
   ),
-  
+
   // Game components with heavy graphics and animations
   ClawQuestGame: LazyLoader.createLazyComponent(
     () => import('../../features/arcade/components/Games/ClawQuest/ClawQuestGame'),
@@ -1100,7 +1140,7 @@ export const LazyComponents = {
       )
     }
   ),
-  
+
   // Advanced UI components
   RichTextEditor: createLazyComponent(
     () => import('../../components/ui/RichTextEditor')
@@ -1114,7 +1154,7 @@ export const LazyComponents = {
   MapView: createLazyComponent(
     () => import('../../components/ui/MapView')
   ),
-  
+
   // Settings components
   ThemeCustomizer: createLazyComponent(
     () => import('../../features/settings/components/ThemeCustomizer')

@@ -7,8 +7,10 @@ interface OfflineIndicatorProps {
 }
 
 export const OfflineIndicator: React.FC<OfflineIndicatorProps> = ({ style }) => {
-  const { isOnline, isSyncing, pendingActions } = useOfflineSync();
+  const { isOnline, isSyncing, status } = useOfflineSync();
   const [fadeAnim] = React.useState(new Animated.Value(0));
+
+  const pendingActions = status.pendingActions;
 
   React.useEffect(() => {
     if (!isOnline || isSyncing || pendingActions > 0) {

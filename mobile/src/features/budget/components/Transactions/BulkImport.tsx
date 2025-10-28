@@ -262,7 +262,7 @@ export function BulkImport({
         
         <View style={styles.resultStats}>
           <View style={styles.resultStat}>
-            <Text style={[styles.resultNumber, { color: colors.success }]}>
+            <Text style={[styles.resultNumber, { color: '#10b981' }]}>
               {importResult.imported}
             </Text>
             <Text style={[styles.resultLabel, { color: colors.mutedForeground }]}>
@@ -272,7 +272,7 @@ export function BulkImport({
           
           {importResult.duplicates > 0 && (
             <View style={styles.resultStat}>
-              <Text style={[styles.resultNumber, { color: colors.warning }]}>
+              <Text style={[styles.resultNumber, { color: '#f59e0b' }]}>
                 {importResult.duplicates}
               </Text>
               <Text style={[styles.resultLabel, { color: colors.mutedForeground }]}>

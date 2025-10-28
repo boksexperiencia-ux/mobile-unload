@@ -1,0 +1,43 @@
+{
+  "summary": {
+    "configExists": true,
+    "totalIssues": 0,
+    "totalRecommendations": 2,
+    "cacheSize": 0,
+    "timestamp": "2025-10-28T11:54:47.861Z"
+  },
+  "configuration": {
+    "exists": true,
+    "content": "const { getDefaultConfig } = require('expo/metro-config');\n\nconst config = getDefaultConfig(__dirname);\n\nmodule.exports = config;",
+    "evaluated": true
+  },
+  "issues": [],
+  "recommendations": [
+    {
+      "type": "resolver_alias",
+      "priority": "medium",
+      "message": "Consider adding path aliases for cleaner imports",
+      "suggestion": "Add alias configuration to match tsconfig.json paths"
+    },
+    {
+      "type": "optimize_config",
+      "priority": "medium",
+      "message": "Optimize existing Metro configuration",
+      "suggestion": "Add inlineRequires: true for better performance\n• Add path aliases to match TypeScript configuration\n• Specify source extensions for better resolution",
+      "action": "update_metro_config"
+    }
+  ],
+  "cache": {
+    "metroCacheExists": false,
+    "metroCacheSize": 0,
+    "tempCacheExists": false,
+    "recommendations": []
+  },
+  "performance": {
+    "hasMetroConfig": true,
+    "hasBabelConfig": true,
+    "hasTypeScript": true,
+    "nodeModulesSize": 0,
+    "recommendations": []
+  }
+}

@@ -9,7 +9,7 @@ import { useAppSelector } from '../store/hooks';
 const SettingsScreen: React.FC = () => {
   const navigation = useNavigation();
   const { colors, theme, setTheme } = useTheme();
-  
+
   const currentUser = useAppSelector(state => state.family.members[0]); // Assuming first member is current user
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
   const [soundEnabled, setSoundEnabled] = useState(true);
@@ -60,20 +60,22 @@ const SettingsScreen: React.FC = () => {
       'Are you sure you want to logout?',
       [
         { text: 'Cancel', style: 'cancel' },
-        { text: 'Logout', style: 'destructive', onPress: () => {
-          // TODO: Implement logout logic
-          Alert.alert('Logout', 'Logout functionality will be implemented.');
-        }},
+        {
+          text: 'Logout', style: 'destructive', onPress: () => {
+            // TODO: Implement logout logic
+            Alert.alert('Logout', 'Logout functionality will be implemented.');
+          }
+        },
       ]
     );
   };
 
-  const SettingItem = ({ 
-    icon, 
-    title, 
-    subtitle, 
-    onPress, 
-    rightElement 
+  const SettingItem = ({
+    icon,
+    title,
+    subtitle,
+    onPress,
+    rightElement
   }: {
     icon: string;
     title: string;
@@ -81,7 +83,7 @@ const SettingsScreen: React.FC = () => {
     onPress?: () => void;
     rightElement?: React.ReactNode;
   }) => (
-    <TouchableOpacity 
+    <TouchableOpacity
       style={styles.settingItem}
       onPress={onPress}
       disabled={!onPress}
@@ -146,14 +148,14 @@ const SettingsScreen: React.FC = () => {
             <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
               Appearance
             </Text>
-            
+
             <SettingItem
               icon="🎨"
               title="Theme"
               subtitle={`Currently using ${getThemeDisplayName(theme)} theme`}
               onPress={handleThemeChange}
             />
-            
+
             <SettingItem
               icon="🌐"
               title="Language"
@@ -169,7 +171,7 @@ const SettingsScreen: React.FC = () => {
             <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
               Notifications
             </Text>
-            
+
             <SettingItem
               icon="🔔"
               title="Push Notifications"
@@ -182,7 +184,7 @@ const SettingsScreen: React.FC = () => {
                 />
               }
             />
-            
+
             <SettingItem
               icon="🔊"
               title="Sound"
@@ -195,7 +197,7 @@ const SettingsScreen: React.FC = () => {
                 />
               }
             />
-            
+
             <SettingItem
               icon="📳"
               title="Vibration"
@@ -217,21 +219,21 @@ const SettingsScreen: React.FC = () => {
             <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
               Privacy & Security
             </Text>
-            
+
             <SettingItem
               icon="🔒"
               title="Privacy Settings"
               subtitle="Control your data and privacy"
               onPress={handlePrivacySettings}
             />
-            
+
             <SettingItem
               icon="🛡️"
               title="Security"
               subtitle="Password and authentication settings"
               onPress={handleSecuritySettings}
             />
-            
+
             {currentUser?.role === 'parent' && (
               <SettingItem
                 icon="👨‍👩‍👧‍👦"
@@ -249,7 +251,7 @@ const SettingsScreen: React.FC = () => {
             <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
               Accessibility
             </Text>
-            
+
             <SettingItem
               icon="♿"
               title="Accessibility Settings"
@@ -265,14 +267,14 @@ const SettingsScreen: React.FC = () => {
             <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
               About
             </Text>
-            
+
             <SettingItem
               icon="ℹ️"
               title="About NestQuest"
               subtitle="Version and app information"
               onPress={handleAbout}
             />
-            
+
             <SettingItem
               icon="📞"
               title="Support"

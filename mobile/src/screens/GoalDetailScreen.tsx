@@ -22,14 +22,22 @@ import {
   Plus,
   MessageCircle,
 } from 'lucide-react-native';
+
+// Type assertion to fix lucide-react-native props issue
+declare module 'lucide-react-native' {
+  interface LucideProps {
+    size?: string | number;
+    color?: string;
+  }
+}
 import { useNavigation, RouteProp } from '@react-navigation/native';
 import {
   fetchGoalById,
   updateGoal,
   addSubGoal,
   completeSubGoal,
-} from '@/services/goalService';
-import type { Goal, SubGoal } from '@/types/goal';
+} from '../features/gamification/services/goalService';
+import type { Goal, SubGoal } from '../types/goal';
 
 const colors = {
   background: '#1a1a2e',

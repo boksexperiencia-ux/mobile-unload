@@ -47,7 +47,7 @@ export const SharedWalletAnalytics: React.FC<SharedWalletAnalyticsProps> = ({
           familyId,
           walletId: wallet.id,
           period: selectedPeriod,
-        })
+        }) as any
       ).unwrap();
     } catch (error) {
       console.error('Failed to load wallet analytics:', error);
@@ -104,14 +104,14 @@ export const SharedWalletAnalytics: React.FC<SharedWalletAnalyticsProps> = ({
             {SharedWalletService.formatCurrency(analytics.totalIncome, wallet.currency)}
           </Text>
         </View>
-        
+
         <View style={styles.overviewCard}>
           <Text style={styles.cardTitle}>Total Expenses</Text>
           <Text style={[styles.cardValue, { color: '#ef4444' }]}>
             {SharedWalletService.formatCurrency(analytics.totalExpenses, wallet.currency)}
           </Text>
         </View>
-        
+
         <View style={styles.overviewCard}>
           <Text style={styles.cardTitle}>Current Balance</Text>
           <Text
@@ -123,7 +123,7 @@ export const SharedWalletAnalytics: React.FC<SharedWalletAnalyticsProps> = ({
             {SharedWalletService.formatCurrency(analytics.balance, wallet.currency)}
           </Text>
         </View>
-        
+
         <View style={styles.overviewCard}>
           <Text style={styles.cardTitle}>Savings Rate</Text>
           <Text style={[styles.cardValue, { color: healthColor }]}>
@@ -171,13 +171,13 @@ export const SharedWalletAnalytics: React.FC<SharedWalletAnalyticsProps> = ({
   const renderContributionsByUser = () => {
     if (!analytics || analytics.contributionsByUser.length === 0) return null;
 
-    const maxContribution = Math.max(...analytics.contributionsByUser.map(c => c.totalContributed));
+    const maxContribution = Math.max(...analytics.contributionsByUser.map((c: any) => c.totalContributed));
 
     return (
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Contributions by User</Text>
         <View style={styles.contributionsChart}>
-          {analytics.contributionsByUser.map(contribution => (
+          {analytics.contributionsByUser.map((contribution: any) => (
             <View key={contribution.userId} style={styles.contributionItem}>
               <View style={styles.contributionInfo}>
                 <Text style={styles.contributionName}>{contribution.userName}</Text>
@@ -212,7 +212,7 @@ export const SharedWalletAnalytics: React.FC<SharedWalletAnalyticsProps> = ({
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Expenses by Category</Text>
         <View style={styles.categoriesChart}>
-          {analytics.expensesByCategory.slice(0, 5).map((category, index) => (
+          {analytics.expensesByCategory.slice(0, 5).map((category: any, index: number) => (
             <View key={category.category} style={styles.categoryItem}>
               <View style={styles.categoryInfo}>
                 <View style={[styles.categoryColor, { backgroundColor: `hsl(${index * 60}, 70%, 50%)` }]} />
@@ -236,13 +236,13 @@ export const SharedWalletAnalytics: React.FC<SharedWalletAnalyticsProps> = ({
   const renderExpensesByUser = () => {
     if (!analytics || analytics.expensesByUser.length === 0) return null;
 
-    const maxExpense = Math.max(...analytics.expensesByUser.map(e => e.totalSpent));
+    const maxExpense = Math.max(...analytics.expensesByUser.map((e: any) => e.totalSpent));
 
     return (
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Expenses by User</Text>
         <View style={styles.expensesChart}>
-          {analytics.expensesByUser.map(expense => (
+          {analytics.expensesByUser.map((expense: any) => (
             <View key={expense.userId} style={styles.expenseItem}>
               <View style={styles.expenseInfo}>
                 <Text style={styles.expenseName}>{expense.userName}</Text>
@@ -280,7 +280,7 @@ export const SharedWalletAnalytics: React.FC<SharedWalletAnalyticsProps> = ({
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Trends</Text>
         <View style={styles.trendsChart}>
-          {analytics.trends.map((trend, index) => (
+          {analytics.trends.map((trend: any, index: number) => (
             <View key={index} style={styles.trendItem}>
               <Text style={styles.trendPeriod}>{trend.period}</Text>
               <View style={styles.trendStats}>

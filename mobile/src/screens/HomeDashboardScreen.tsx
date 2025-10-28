@@ -13,7 +13,7 @@ import {
 } from '../components/dashboard';
 import { CompletionStatusWidget } from '../components/dashboard/CompletionStatusWidget';
 
-export function HomeDashboardScreen() {
+function HomeDashboardScreen() {
   const { colors } = useTheme();
   const { family, members } = useAppSelector(state => state.family);
   
@@ -115,3 +115,9 @@ const styles = StyleSheet.create({
     flex: 1,
   },
 });
+
+// Named export for backward compatibility
+export { HomeDashboardScreen };
+
+// Default export for lazy loading
+export default HomeDashboardScreen;

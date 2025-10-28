@@ -151,7 +151,8 @@ class DataSyncService {
     try {
       // Import store to dispatch RTK Query
       const store = await import('../../store');
-      const { missionApi } = await import('../../features/missions/services/missionApi');
+      // TODO: Re-enable when implementing API services for mobile-only architecture
+      // const { missionApi } = await import('../../features/missions/services/missionApi');
       
       // Get server data using RTK Query
       const serverMissionsResult = await store.store.dispatch(
@@ -232,7 +233,8 @@ class DataSyncService {
   // Sync budget transactions
   private async syncBudgetTransactions(result: SyncResult): Promise<void> {
     try {
-      const { budgetApi } = await import('../../features/budget/services/budgetApi');
+      // TODO: Re-enable when implementing API services for mobile-only architecture
+      // const { budgetApi } = await import('../../features/budget/services/budgetApi');
       
       const serverTransactions = await budgetApi.getTransactions('current');
       const localTransactions = await sqliteHelpers.getAll('cached_transactions');
@@ -265,7 +267,8 @@ class DataSyncService {
   // Sync chat messages
   private async syncChatMessages(result: SyncResult): Promise<void> {
     try {
-      const { ChatApi } = await import('../../features/chat/services/chatApi');
+      // TODO: Re-enable when implementing API services for mobile-only architecture
+      // const { ChatApi } = await import('../../features/chat/services/chatApi');
       
       // Get channels first
       const channels = await ChatApi.getChannels('current');
@@ -300,7 +303,8 @@ class DataSyncService {
   // Sync family data
   private async syncFamilyData(result: SyncResult): Promise<void> {
     try {
-      const { FamilyApi } = await import('../../features/family/services/familyApi');
+      // TODO: Re-enable when implementing API services for mobile-only architecture
+      // const { FamilyApi } = await import('../../features/family/services/familyApi');
       
       const familyData = await FamilyApi.getFamilyData('current');
       

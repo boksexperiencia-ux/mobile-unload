@@ -1,0 +1,1877 @@
+{
+  "totalComponents": 113,
+  "validComponents": 113,
+  "invalidComponents": 0,
+  "missingFiles": 0,
+  "components": [
+    {
+      "importPath": "../../features/budget/screens/BudgetHubScreen",
+      "filePath": "features/budget/screens/BudgetHubScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/budget/screens/BudgetHubScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "BudgetHubScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport default function BudgetHubScreen() {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.foreground }]}>Budget Hub</Text>\n        <Text style={[styles.subtitle, { color: color",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/budget/screens/TransactionsScreen",
+      "filePath": "features/budget/screens/TransactionsScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/budget/screens/TransactionsScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "TransactionsScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport default function TransactionsScreen() {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.text }]}>Transactions</Text>\n        <Text style={[styles.subtitle, { color: colors",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/budget/screens/BudgetGoalsScreen",
+      "filePath": "features/budget/screens/BudgetGoalsScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/budget/screens/BudgetGoalsScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "BudgetGoalsScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport default function BudgetGoalsScreen() {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.text }]}>Budget Goals</Text>\n        <Text style={[styles.subtitle, { color: colors.",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/budget/screens/AddTransactionScreen",
+      "filePath": "features/budget/screens/AddTransactionScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/budget/screens/AddTransactionScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "AddTransactionScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport default function AddTransactionScreen() {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.text }]}>Add Transaction</Text>\n        <Text style={[styles.subtitle, { color: c",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/budget/screens/CreateGoalScreen",
+      "filePath": "features/budget/screens/CreateGoalScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/budget/screens/CreateGoalScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "CreateGoalScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport default function CreateGoalScreen() {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.text }]}>Create Goal</Text>\n        <Text style={[styles.subtitle, { color: colors.te",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/budget/screens/BudgetReportsScreen",
+      "filePath": "features/budget/screens/BudgetReportsScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/budget/screens/BudgetReportsScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "BudgetReportsScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport default function BudgetReportsScreen() {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.text }]}>Budget Reports</Text>\n        <Text style={[styles.subtitle, { color: col",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/budget/screens/SharedWalletScreen",
+      "filePath": "features/budget/screens/SharedWalletScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/budget/screens/SharedWalletScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "SharedWalletScreen"
+      ],
+      "expectedComponentName": "SharedWalletScreen",
+      "content": "import React, { useState, useEffect } from 'react';\nimport { View, StyleSheet, Alert } from 'react-native';\nimport { useDispatch, useSelector } from 'react-redux';\nimport { RootState, AppDispatch } from '../../../store';\nimport { useAuth } from '../../../contexts/AuthContext';\nimport { FamilyMember } from '../../family/store/familySlice';\nimport {\n  SharedWalletDashboard,\n  CreateSharedWalletForm,\n  ExpenseSplitForm,\n  ApprovalWorkflow,\n  ParentalControlsManager,\n  SharedWalletAnalytics,\n} from ",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/budget/screens/AIRecommendationsScreen",
+      "filePath": "features/budget/screens/AIRecommendationsScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/budget/screens/AIRecommendationsScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "AIRecommendationsScreen"
+      ],
+      "expectedComponentName": "AIRecommendationsScreen",
+      "content": "import React, { useState, useEffect, useCallback } from 'react';\nimport {\n  View,\n  Text,\n  StyleSheet,\n  Alert,\n  RefreshControl,\n} from 'react-native';\nimport { useDispatch, useSelector } from 'react-redux';\nimport { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';\nimport { RootState, AppDispatch } from '../../../store';\nimport {\n  fetchAIRecommendations,\n  dismissRecommendation,\n  fetchTransactions,\n  fetchBudgetGoals,\n  fetchBudgetStats,\n} from '../store/budgetSlic",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../screens/CalendarScreen",
+      "filePath": "screens/CalendarScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/screens/CalendarScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "CalendarScreen",
+      "content": "import React, { useState } from 'react';\nimport { View, Text, StyleSheet, TouchableOpacity, Modal } from 'react-native';\nimport { SafeAreaView } from 'react-native-safe-area-context';\nimport { useNavigation } from '@react-navigation/native';\nimport { useTheme } from '../contexts/ThemeContext';\nimport { useAppSelector, useAppDispatch } from '../store/hooks';\nimport { setViewMode, setSelectedDate } from '../features/calendar/store/calendarSlice';\nimport { MonthView, WeekView, DayView } from '../fe",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/calendar/screens/CreateEventScreen",
+      "filePath": "features/calendar/screens/CreateEventScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/calendar/screens/CreateEventScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "CreateEventScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport default function CreateEventScreen() {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.text }]}>Create Event</Text>\n        <Text style={[styles.subtitle, { color: colors.",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/calendar/screens/EventDetailScreen",
+      "filePath": "features/calendar/screens/EventDetailScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/calendar/screens/EventDetailScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "EventDetailScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport default function EventDetailScreen() {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.text }]}>Event Details</Text>\n        <Text style={[styles.subtitle, { color: colors",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/calendar/screens/CalendarIntegrationsScreen",
+      "filePath": "features/calendar/screens/CalendarIntegrationsScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/calendar/screens/CalendarIntegrationsScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "CalendarIntegrationsScreen"
+      ],
+      "expectedComponentName": "CalendarIntegrationsScreen",
+      "content": "import React, { useState, useEffect } from 'react';\nimport { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert, Switch, ActivityIndicator } from 'react-native';\nimport { SafeAreaView } from 'react-native-safe-area-context';\nimport { useTheme } from '../../../contexts/ThemeContext';\nimport { useAppSelector } from '../../../store/hooks';\nimport { GoogleCalendarService, MobileCalendarService } from '../services';\nimport { CalendarIntegrationService, CalendarSource, BackupInfo } from '../s",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/calendar/screens/EventInvitationsScreen",
+      "filePath": "features/calendar/screens/EventInvitationsScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/calendar/screens/EventInvitationsScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "EventInvitationsScreen"
+      ],
+      "expectedComponentName": "EventInvitationsScreen",
+      "content": "import React, { useState, useEffect } from 'react';\nimport { \n  View, \n  Text, \n  StyleSheet, \n  ScrollView, \n  TouchableOpacity, \n  RefreshControl,\n  Alert,\n  ActivityIndicator\n} from 'react-native';\nimport { SafeAreaView } from 'react-native-safe-area-context';\nimport { useTheme } from '../../../contexts/ThemeContext';\nimport { useAppSelector } from '../../../store/hooks';\nimport { EventSharingService, EventInvitation } from '../services/eventSharingService';\nimport { CalendarApi } from '../se",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/chat/screens/ChatScreen",
+      "filePath": "features/chat/screens/ChatScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/chat/screens/ChatScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "ChatScreen"
+      ],
+      "expectedComponentName": "ChatScreen",
+      "content": "import React, { useState, useEffect } from 'react';\nimport { View, StyleSheet, Alert, Modal } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\nimport { useChat } from '../hooks/useChat';\nimport { MessageList } from '../components/ChatRoom/MessageList';\nimport { MessageInput } from '../components/ChatRoom/MessageInput';\nimport { ImagePickerComponent } from '../components/Media/ImagePicker';\nimport { FilePickerComponent } from '../components/Media/FilePicker';\nimport",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/chat/screens/ChannelListScreen",
+      "filePath": "features/chat/screens/ChannelListScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/chat/screens/ChannelListScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "ChannelListScreen"
+      ],
+      "expectedComponentName": "ChannelListScreen",
+      "content": "import React, { useState, useEffect } from 'react';\nimport { View, Text, StyleSheet, TouchableOpacity, TextInput, Modal, Alert } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\nimport { useChat } from '../hooks/useChat';\nimport { ChannelList } from '../components/Channels/ChannelList';\nimport { CreateChannelForm } from '../components/Channels/CreateChannelForm';\nimport { ChatChannel, CreateChannelRequest } from '../types/chat';\n\ninterface ChannelListScreenProps {\n",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/chat/screens/MessageHistoryScreen",
+      "filePath": "features/chat/screens/MessageHistoryScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/chat/screens/MessageHistoryScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "MessageHistoryScreen"
+      ],
+      "expectedComponentName": "MessageHistoryScreen",
+      "content": "import React, { useState, useEffect } from 'react';\nimport {\n  View,\n  Text,\n  StyleSheet,\n  ScrollView,\n  TouchableOpacity,\n  TextInput,\n  Alert,\n  ActivityIndicator,\n} from 'react-native';\nimport { SafeAreaView } from 'react-native-safe-area-context';\nimport { ChatSearchService } from '../services/chatSearchService';\nimport { MessageSearchResult } from '../types/chat';\n\ninterface MessageHistoryScreenProps {\n  navigation: any;\n}\n\nexport const MessageHistoryScreen: React.FC<MessageHistoryScreenP",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/chat/screens/ChatSettingsScreen",
+      "filePath": "features/chat/screens/ChatSettingsScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/chat/screens/ChatSettingsScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "ChatSettingsScreen"
+      ],
+      "expectedComponentName": "ChatSettingsScreen",
+      "content": "import React, { useState, useEffect } from 'react';\nimport {\n  View,\n  Text,\n  StyleSheet,\n  ScrollView,\n  Switch,\n  TouchableOpacity,\n  Alert,\n} from 'react-native';\nimport { SafeAreaView } from 'react-native-safe-area-context';\nimport { ChatNotificationService, NotificationSettings } from '../services/notificationService';\nimport { ChatSettings } from '../types/chat';\n\ninterface ChatSettingsScreenProps {\n  navigation: any;\n}\n\nexport const ChatSettingsScreen: React.FC<ChatSettingsScreenProps> =",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/chat/screens/ParentalControlsScreen",
+      "filePath": "features/chat/screens/ParentalControlsScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/chat/screens/ParentalControlsScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "ParentalControlsScreen"
+      ],
+      "expectedComponentName": "ParentalControlsScreen",
+      "content": "import React, { useState, useEffect } from 'react';\nimport {\n  View,\n  Text,\n  StyleSheet,\n  ScrollView,\n  Switch,\n  TouchableOpacity,\n  Alert,\n  TextInput,\n} from 'react-native';\nimport { SafeAreaView } from 'react-native-safe-area-context';\n\ninterface ParentalControlSettings {\n  enabled: boolean;\n  contentFiltering: boolean;\n  timeRestrictions: {\n    enabled: boolean;\n    allowedHours: {\n      start: string;\n      end: string;\n    };\n    allowedDays: string[];\n  };\n  approvalRequired: {\n    ne",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/missions/screens/MissionBoardScreen",
+      "filePath": "features/missions/screens/MissionBoardScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/missions/screens/MissionBoardScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "MissionBoardScreen"
+      ],
+      "expectedComponentName": "MissionBoardScreen",
+      "content": "import React, { useState, useEffect } from 'react';\nimport { View, StyleSheet, RefreshControl } from 'react-native';\nimport { SafeAreaView } from 'react-native-safe-area-context';\nimport { useNavigation } from '@react-navigation/native';\nimport { useTheme } from '../../../contexts/ThemeContext';\nimport { useAppSelector, useAppDispatch } from '../../../store/hooks';\nimport { Mission, setFilters } from '../store/missionSlice';\nimport { MissionGrid, CategoryTabs, MissionFilters } from '../component",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/missions/screens/MissionDetailScreen",
+      "filePath": "features/missions/screens/MissionDetailScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/missions/screens/MissionDetailScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "MissionDetailScreen"
+      ],
+      "expectedComponentName": "MissionDetailScreen",
+      "content": "import React from 'react';\nimport { ScrollView, StyleSheet, Alert } from 'react-native';\nimport { SafeAreaView } from 'react-native-safe-area-context';\nimport { useRoute, useNavigation } from '@react-navigation/native';\nimport { useTheme } from '../../../contexts/ThemeContext';\nimport { useAppSelector, useAppDispatch } from '../../../store/hooks';\nimport { updateMission, removeMission, updateMissionProgress } from '../store/missionSlice';\nimport { MissionHeader, ProgressTracker, RewardDisplay, A",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/missions/screens/CreateMissionScreen",
+      "filePath": "features/missions/screens/CreateMissionScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/missions/screens/CreateMissionScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "CreateMissionScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport default function CreateMissionScreen() {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.text }]}>Create Mission</Text>\n        <Text style={[styles.subtitle, { color: col",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/health/screens/HealthDashboardScreen",
+      "filePath": "features/health/screens/HealthDashboardScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/health/screens/HealthDashboardScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "HealthDashboardScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport default function HealthDashboardScreen() {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.text }]}>Health Dashboard</Text>\n        <Text style={[styles.subtitle, { color:",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/health/screens/MedicationTrackerScreen",
+      "filePath": "features/health/screens/MedicationTrackerScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/health/screens/MedicationTrackerScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "MedicationTrackerScreen"
+      ],
+      "expectedComponentName": "MedicationTrackerScreen",
+      "content": "import React, { useEffect, useState } from 'react';\nimport {\n  View,\n  Text,\n  StyleSheet,\n  FlatList,\n  TouchableOpacity,\n  RefreshControl,\n  Alert,\n} from 'react-native';\nimport { Ionicons } from '@expo/vector-icons';\nimport { useDispatch, useSelector } from 'react-redux';\nimport { RootState, AppDispatch } from '../../../store';\nimport {\n  fetchMedications,\n  markMedicationTaken,\n  deleteMedication,\n} from '../store/healthSlice';\nimport { Medication, MedicationReminder } from '../types/health'",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/health/screens/HealthRecordsScreen",
+      "filePath": "features/health/screens/HealthRecordsScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/health/screens/HealthRecordsScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "HealthRecordsScreen"
+      ],
+      "expectedComponentName": "HealthRecordsScreen",
+      "content": "import React, { useEffect, useState } from 'react';\nimport {\n  View,\n  Text,\n  StyleSheet,\n  FlatList,\n  TouchableOpacity,\n  RefreshControl,\n  Alert,\n} from 'react-native';\nimport { Ionicons } from '@expo/vector-icons';\nimport { useDispatch, useSelector } from 'react-redux';\nimport { RootState, AppDispatch } from '../../../store';\nimport {\n  fetchHealthRecords,\n  deleteHealthRecord,\n} from '../store/healthSlice';\nimport { HealthRecord } from '../types/health';\n\ninterface HealthRecordsScreenProps",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/health/screens/EmergencyContactsScreen",
+      "filePath": "features/health/screens/EmergencyContactsScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/health/screens/EmergencyContactsScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "EmergencyContactsScreen"
+      ],
+      "expectedComponentName": "EmergencyContactsScreen",
+      "content": "import React, { useEffect, useState } from 'react';\nimport {\n  View,\n  Text,\n  StyleSheet,\n  FlatList,\n  TouchableOpacity,\n  RefreshControl,\n  Alert,\n  Linking,\n} from 'react-native';\nimport { Ionicons } from '@expo/vector-icons';\nimport { useDispatch, useSelector } from 'react-redux';\nimport { RootState, AppDispatch } from '../../../store';\nimport {\n  fetchEmergencyContacts,\n  deleteEmergencyContact,\n} from '../store/healthSlice';\nimport { EmergencyContact } from '../types/health';\n\ninterface E",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/meals/screens/MealPlannerScreen",
+      "filePath": "features/meals/screens/MealPlannerScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/meals/screens/MealPlannerScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "MealPlannerScreen"
+      ],
+      "expectedComponentName": "MealPlannerScreen",
+      "content": "import React, { useEffect, useState } from 'react';\nimport {\n  View,\n  Text,\n  StyleSheet,\n  ScrollView,\n  TouchableOpacity,\n  RefreshControl,\n  Alert,\n} from 'react-native';\nimport { Ionicons } from '@expo/vector-icons';\nimport { useDispatch, useSelector } from 'react-redux';\nimport { RootState, AppDispatch } from '../../../store';\nimport {\n  fetchMealPlans,\n  setCurrentMealPlan,\n  deleteMealPlan,\n} from '../store/mealsSlice';\nimport { MealPlan } from '../types/meals';\n\ninterface MealPlannerScr",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/meals/screens/RecipeFinderScreen",
+      "filePath": "features/meals/screens/RecipeFinderScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/meals/screens/RecipeFinderScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "RecipeFinderScreen"
+      ],
+      "expectedComponentName": "RecipeFinderScreen",
+      "content": "import React, { useEffect, useState } from 'react';\nimport {\n  View,\n  Text,\n  StyleSheet,\n  FlatList,\n  TouchableOpacity,\n  RefreshControl,\n  TextInput,\n  Image,\n} from 'react-native';\nimport { Ionicons } from '@expo/vector-icons';\nimport { useDispatch, useSelector } from 'react-redux';\nimport { RootState, AppDispatch } from '../../../store';\nimport {\n  fetchRecipes,\n  searchRecipes,\n  toggleRecipeFavorite,\n  setSearchQuery,\n  setRecipeFilters,\n  clearRecipeFilters,\n} from '../store/mealsSlice'",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/meals/screens/GroceryListScreen",
+      "filePath": "features/meals/screens/GroceryListScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/meals/screens/GroceryListScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "GroceryListScreen"
+      ],
+      "expectedComponentName": "GroceryListScreen",
+      "content": "import React, { useEffect, useState } from 'react';\nimport {\n  View,\n  Text,\n  StyleSheet,\n  ScrollView,\n  TouchableOpacity,\n  RefreshControl,\n  Alert,\n  TextInput,\n} from 'react-native';\nimport { Ionicons } from '@expo/vector-icons';\n\ninterface GroceryListScreenProps {\n  familyId?: string;\n  onNavigate?: (screen: string, params?: any) => void;\n}\n\ninterface GroceryItem {\n  id: string;\n  name: string;\n  category: string;\n  quantity: number;\n  unit: string;\n  isCompleted: boolean;\n  addedBy: strin",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/meals/screens/PantryManagementScreen",
+      "filePath": "features/meals/screens/PantryManagementScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/meals/screens/PantryManagementScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "PantryManagementScreen"
+      ],
+      "expectedComponentName": "PantryManagementScreen",
+      "content": "import React, { useEffect, useState } from 'react';\nimport {\n  View,\n  Text,\n  StyleSheet,\n  ScrollView,\n  TouchableOpacity,\n  RefreshControl,\n  Alert,\n  TextInput,\n} from 'react-native';\nimport { Ionicons } from '@expo/vector-icons';\n\ninterface PantryManagementScreenProps {\n  familyId?: string;\n  onNavigate?: (screen: string, params?: any) => void;\n}\n\ninterface PantryItem {\n  id: string;\n  name: string;\n  category: string;\n  quantity: number;\n  unit: string;\n  expirationDate: string;\n  location",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/family/screens/FamilyDocumentsScreen",
+      "filePath": "features/family/screens/FamilyDocumentsScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/family/screens/FamilyDocumentsScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "FamilyDocumentsScreen"
+      ],
+      "expectedComponentName": "FamilyDocumentsScreen",
+      "content": "import React, { useEffect, useState } from 'react';\nimport {\n  View,\n  Text,\n  StyleSheet,\n  FlatList,\n  TouchableOpacity,\n  RefreshControl,\n  Alert,\n  TextInput,\n} from 'react-native';\nimport { Ionicons } from '@expo/vector-icons';\nimport { useDispatch, useSelector } from 'react-redux';\nimport { RootState, AppDispatch } from '../../../store';\nimport { DocumentsService } from '../services/documentsService';\nimport { FamilyDocument, DocumentFilters } from '../types/documents';\n\ninterface FamilyDo",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/family/screens/FamilyMemoriesScreen",
+      "filePath": "features/family/screens/FamilyMemoriesScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/family/screens/FamilyMemoriesScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "FamilyMemoriesScreen"
+      ],
+      "expectedComponentName": "FamilyMemoriesScreen",
+      "content": "import React, { useEffect, useState } from 'react';\nimport {\n  View,\n  Text,\n  StyleSheet,\n  FlatList,\n  TouchableOpacity,\n  RefreshControl,\n  Alert,\n  Image,\n  Dimensions,\n} from 'react-native';\nimport { Ionicons } from '@expo/vector-icons';\nimport { DocumentsService } from '../services/documentsService';\nimport { FamilyMemory, MemoryFilters } from '../types/documents';\n\ninterface FamilyMemoriesScreenProps {\n  familyId: string;\n  onNavigate: (screen: string, params?: any) => void;\n}\n\ninterface ",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/family/screens/FamilyTimelineScreen",
+      "filePath": "features/family/screens/FamilyTimelineScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/family/screens/FamilyTimelineScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "FamilyTimelineScreen"
+      ],
+      "expectedComponentName": "FamilyTimelineScreen",
+      "content": "import React, { useEffect, useState } from 'react';\nimport {\n  View,\n  Text,\n  StyleSheet,\n  ScrollView,\n  TouchableOpacity,\n  RefreshControl,\n  Image,\n} from 'react-native';\nimport { Ionicons } from '@expo/vector-icons';\n\ninterface FamilyTimelineScreenProps {\n  familyId?: string;\n  onNavigate?: (screen: string, params?: any) => void;\n}\n\ninterface TimelineEvent {\n  id: string;\n  type: 'milestone' | 'memory' | 'achievement' | 'event';\n  title: string;\n  description: string;\n  date: string;\n  auth",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/family/screens/LocationTrackerScreen",
+      "filePath": "features/family/screens/LocationTrackerScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/family/screens/LocationTrackerScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "LocationTrackerScreen"
+      ],
+      "expectedComponentName": "LocationTrackerScreen",
+      "content": "import React, { useEffect, useState } from 'react';\nimport {\n  View,\n  Text,\n  StyleSheet,\n  ScrollView,\n  TouchableOpacity,\n  RefreshControl,\n  Alert,\n  Switch,\n} from 'react-native';\nimport { Ionicons } from '@expo/vector-icons';\n\ninterface LocationTrackerScreenProps {\n  familyId?: string;\n  onNavigate?: (screen: string, params?: any) => void;\n}\n\ninterface FamilyMember {\n  id: string;\n  name: string;\n  avatar: string;\n  isOnline: boolean;\n  lastSeen: string;\n  location: {\n    latitude: number;",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/arcade/screens/ArcadeRoomScreen",
+      "filePath": "features/arcade/screens/ArcadeRoomScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/arcade/screens/ArcadeRoomScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "ArcadeRoomScreen"
+      ],
+      "expectedComponentName": "ArcadeRoomScreen",
+      "content": "import React, { useEffect, useState } from 'react';\nimport {\n  View,\n  Text,\n  StyleSheet,\n  ScrollView,\n  TouchableOpacity,\n  RefreshControl,\n  Dimensions,\n  Image,\n} from 'react-native';\nimport { Ionicons } from '@expo/vector-icons';\nimport { ArcadeApi } from '../services/arcadeApi';\nimport { GameConfig, GameStats, GameLeaderboard } from '../types/games';\n\ninterface ArcadeRoomScreenProps {\n  familyId: string;\n  playerId: string;\n  onNavigate: (screen: string, params?: any) => void;\n}\n\ninterfac",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/arcade/screens/ClawQuestGameScreen",
+      "filePath": "features/arcade/screens/ClawQuestGameScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/arcade/screens/ClawQuestGameScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "ClawQuestGameScreen"
+      ],
+      "expectedComponentName": "ClawQuestGameScreen",
+      "content": "import React, { useState, useEffect, useRef } from 'react';\nimport {\n  View,\n  Text,\n  StyleSheet,\n  TouchableOpacity,\n  Animated,\n  Dimensions,\n  Alert,\n} from 'react-native';\nimport { Ionicons } from '@expo/vector-icons';\nimport { ArcadeApi } from '../services/arcadeApi';\nimport { ClawQuestGame, GameSession, ClawPrize } from '../types/games';\n\ninterface ClawQuestGameScreenProps {\n  gameId: string;\n  familyId: string;\n  playerId: string;\n  onNavigate: (screen: string, params?: any) => void;\n  o",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/arcade/screens/FamilyFortuneGameScreen",
+      "filePath": "features/arcade/screens/FamilyFortuneGameScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/arcade/screens/FamilyFortuneGameScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "FamilyFortuneGameScreen"
+      ],
+      "expectedComponentName": "FamilyFortuneGameScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport const FamilyFortuneGameScreen: React.FC = () => {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.text }]}>Family Fortune Game</Text>\n        <Text style={[styles.subtitle",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/arcade/screens/SpinAndBuildGameScreen",
+      "filePath": "features/arcade/screens/SpinAndBuildGameScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/arcade/screens/SpinAndBuildGameScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "SpinAndBuildGameScreen"
+      ],
+      "expectedComponentName": "SpinAndBuildGameScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport const SpinAndBuildGameScreen: React.FC = () => {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.text }]}>Spin & Build Game</Text>\n        <Text style={[styles.subtitle, {",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/arcade/screens/QuestDiceGameScreen",
+      "filePath": "features/arcade/screens/QuestDiceGameScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/arcade/screens/QuestDiceGameScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "QuestDiceGameScreen"
+      ],
+      "expectedComponentName": "QuestDiceGameScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport const QuestDiceGameScreen: React.FC = () => {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.text }]}>Quest Dice Game</Text>\n        <Text style={[styles.subtitle, { colo",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/gamification/screens/LeaderboardScreen",
+      "filePath": "features/gamification/screens/LeaderboardScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/gamification/screens/LeaderboardScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "LeaderboardScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport default function LeaderboardScreen() {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.text }]}>Leaderboard</Text>\n        <Text style={[styles.subtitle, { color: colors.t",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/gamification/screens/StoreScreen",
+      "filePath": "features/gamification/screens/StoreScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/gamification/screens/StoreScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "StoreScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport default function StoreScreen() {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.text }]}>Reward Store</Text>\n        <Text style={[styles.subtitle, { color: colors.textSe",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/gamification/screens/AchievementsScreen",
+      "filePath": "features/gamification/screens/AchievementsScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/gamification/screens/AchievementsScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "AchievementsScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport default function AchievementsScreen() {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.text }]}>Achievements</Text>\n        <Text style={[styles.subtitle, { color: colors",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../screens/SimpleDashboardScreen",
+      "filePath": "screens/SimpleDashboardScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/screens/SimpleDashboardScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "SimpleDashboardScreen"
+      ],
+      "expectedComponentName": "SimpleDashboardScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';\nimport { SafeAreaView } from 'react-native-safe-area-context';\nimport { useTheme } from '../contexts/ThemeContext';\nimport { useAppSelector } from '../store/hooks';\nimport { AnimatedContainer, AnimatedCard, StaggeredList } from '../components/ui/AnimatedComponents';\nimport { useComponentPerformance } from '../hooks/usePerformanceMonitor';\n\nexport function SimpleDashboardScreen() {\n  co",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../screens/HomeDashboardScreen",
+      "filePath": "screens/HomeDashboardScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/screens/HomeDashboardScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "HomeDashboardScreen"
+      ],
+      "expectedComponentName": "HomeDashboardScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { SafeAreaView } from 'react-native-safe-area-context';\nimport { useTheme } from '../contexts/ThemeContext';\nimport { useAppSelector } from '../store/hooks';\nimport {\n  TasksWidget,\n  CalendarWidget,\n  RewardsWidget,\n  FamilyWidget,\n  ArcadeWidget,\n  WellnessWidget,\n} from '../components/dashboard';\nimport { CompletionStatusWidget } from '../components/dashboard/CompletionStatusWidget';\n\nexport f",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../screens/ProfileScreen",
+      "filePath": "screens/ProfileScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/screens/ProfileScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "ProfileScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';\nimport { SafeAreaView } from 'react-native-safe-area-context';\nimport { useNavigation } from '@react-navigation/native';\nimport { Card, CardContent } from '../components/ui/Card';\nimport { useTheme } from '../contexts/ThemeContext';\nimport { useAppSelector } from '../store/hooks';\nimport { XPTracker, StreakTracker } from '../features/gamification/components';\n\nconst ProfileScreen: Reac",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../screens/SettingsScreen",
+      "filePath": "screens/SettingsScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/screens/SettingsScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "SettingsScreen",
+      "content": "import React, { useState } from 'react';\nimport { View, Text, StyleSheet, ScrollView, TouchableOpacity, Switch, Alert } from 'react-native';\nimport { SafeAreaView } from 'react-native-safe-area-context';\nimport { useNavigation } from '@react-navigation/native';\nimport { Card, CardContent } from '../components/ui/Card';\nimport { useTheme } from '../contexts/ThemeContext';\nimport { useAppSelector } from '../store/hooks';\n\nconst SettingsScreen: React.FC = () => {\n  const navigation = useNavigation(",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/settings/screens/AdvancedSettingsScreen",
+      "filePath": "features/settings/screens/AdvancedSettingsScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/settings/screens/AdvancedSettingsScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "AdvancedSettingsScreen"
+      ],
+      "expectedComponentName": "AdvancedSettingsScreen",
+      "content": "import React, { useEffect, useState } from 'react';\nimport {\n  View,\n  Text,\n  StyleSheet,\n  ScrollView,\n  TouchableOpacity,\n  Switch,\n  Alert,\n} from 'react-native';\nimport { Ionicons } from '@expo/vector-icons';\nimport { AppSettings } from '../types/settings';\n\ninterface AdvancedSettingsScreenProps {\n  userId: string;\n  onNavigate: (screen: string, params?: any) => void;\n}\n\ninterface SettingsSectionProps {\n  title: string;\n  icon: string;\n  description: string;\n  onPress: () => void;\n  badge?:",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/settings/screens/NotificationSettingsScreen",
+      "filePath": "features/settings/screens/NotificationSettingsScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/settings/screens/NotificationSettingsScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "NotificationSettingsScreen"
+      ],
+      "expectedComponentName": "NotificationSettingsScreen",
+      "content": "import React, { useState } from 'react';\nimport { View, Text, StyleSheet, ScrollView, Switch, TouchableOpacity } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport const NotificationSettingsScreen: React.FC = () => {\n  const { colors } = useTheme();\n  const [pushNotifications, setPushNotifications] = useState(true);\n  const [emailNotifications, setEmailNotifications] = useState(false);\n  const [taskReminders, setTaskReminders] = useState(true);\n  const [event",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/settings/screens/SecuritySettingsScreen",
+      "filePath": "features/settings/screens/SecuritySettingsScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/settings/screens/SecuritySettingsScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "SecuritySettingsScreen"
+      ],
+      "expectedComponentName": "SecuritySettingsScreen",
+      "content": "import React, { useState } from 'react';\nimport { View, Text, StyleSheet, ScrollView, Switch, TouchableOpacity, Alert } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport const SecuritySettingsScreen: React.FC = () => {\n  const { colors } = useTheme();\n  const [biometricAuth, setBiometricAuth] = useState(false);\n  const [twoFactorAuth, setTwoFactorAuth] = useState(false);\n  const [autoLock, setAutoLock] = useState(true);\n\n  const handleChangePassword = () => ",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/settings/screens/AccessibilitySettingsScreen",
+      "filePath": "features/settings/screens/AccessibilitySettingsScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/settings/screens/AccessibilitySettingsScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "AccessibilitySettingsScreen"
+      ],
+      "expectedComponentName": "AccessibilitySettingsScreen",
+      "content": "import React, { useState } from 'react';\nimport { View, Text, StyleSheet, ScrollView, Switch, Slider } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport const AccessibilitySettingsScreen: React.FC = () => {\n  const { colors } = useTheme();\n  const [highContrast, setHighContrast] = useState(false);\n  const [largeText, setLargeText] = useState(false);\n  const [voiceOver, setVoiceOver] = useState(false);\n  const [fontSize, setFontSize] = useState(16);\n\n  return",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/settings/screens/ParentalControlSettingsScreen",
+      "filePath": "features/settings/screens/ParentalControlSettingsScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/settings/screens/ParentalControlSettingsScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "ParentalControlSettingsScreen"
+      ],
+      "expectedComponentName": "ParentalControlSettingsScreen",
+      "content": "import React, { useState } from 'react';\nimport { View, Text, StyleSheet, ScrollView, Switch, TouchableOpacity, Alert } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport const ParentalControlSettingsScreen: React.FC = () => {\n  const { colors } = useTheme();\n  const [parentalControlsEnabled, setParentalControlsEnabled] = useState(false);\n  const [contentFiltering, setContentFiltering] = useState(false);\n  const [timeRestrictions, setTimeRestrictions] = useSt",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/analytics/screens/AnalyticsScreen",
+      "filePath": "features/analytics/screens/AnalyticsScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/analytics/screens/AnalyticsScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "AnalyticsScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport default function AnalyticsScreen() {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.foreground }]}>Analytics</Text>\n        <Text style={[styles.subtitle, { color: colors",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/help/screens/HelpScreen",
+      "filePath": "features/help/screens/HelpScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/help/screens/HelpScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "HelpScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport default function HelpScreen() {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.text }]}>Help & Support</Text>\n        <Text style={[styles.subtitle, { color: colors.textS",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/notifications/screens/NotificationsScreen",
+      "filePath": "features/notifications/screens/NotificationsScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/notifications/screens/NotificationsScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "NotificationsScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport default function NotificationsScreen() {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.text }]}>Notifications</Text>\n        <Text style={[styles.subtitle, { color: colo",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../screens/HomeDashboardScreen",
+      "filePath": "screens/HomeDashboardScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/screens/HomeDashboardScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "HomeDashboardScreen"
+      ],
+      "expectedComponentName": "HomeDashboardScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { SafeAreaView } from 'react-native-safe-area-context';\nimport { useTheme } from '../contexts/ThemeContext';\nimport { useAppSelector } from '../store/hooks';\nimport {\n  TasksWidget,\n  CalendarWidget,\n  RewardsWidget,\n  FamilyWidget,\n  ArcadeWidget,\n  WellnessWidget,\n} from '../components/dashboard';\nimport { CompletionStatusWidget } from '../components/dashboard/CompletionStatusWidget';\n\nexport f",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../screens/ProfileScreen",
+      "filePath": "screens/ProfileScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/screens/ProfileScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "ProfileScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';\nimport { SafeAreaView } from 'react-native-safe-area-context';\nimport { useNavigation } from '@react-navigation/native';\nimport { Card, CardContent } from '../components/ui/Card';\nimport { useTheme } from '../contexts/ThemeContext';\nimport { useAppSelector } from '../store/hooks';\nimport { XPTracker, StreakTracker } from '../features/gamification/components';\n\nconst ProfileScreen: Reac",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/missions/screens/MissionBoardScreen",
+      "filePath": "features/missions/screens/MissionBoardScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/missions/screens/MissionBoardScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "MissionBoardScreen"
+      ],
+      "expectedComponentName": "MissionBoardScreen",
+      "content": "import React, { useState, useEffect } from 'react';\nimport { View, StyleSheet, RefreshControl } from 'react-native';\nimport { SafeAreaView } from 'react-native-safe-area-context';\nimport { useNavigation } from '@react-navigation/native';\nimport { useTheme } from '../../../contexts/ThemeContext';\nimport { useAppSelector, useAppDispatch } from '../../../store/hooks';\nimport { Mission, setFilters } from '../store/missionSlice';\nimport { MissionGrid, CategoryTabs, MissionFilters } from '../component",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../screens/CalendarScreen",
+      "filePath": "screens/CalendarScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/screens/CalendarScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "CalendarScreen",
+      "content": "import React, { useState } from 'react';\nimport { View, Text, StyleSheet, TouchableOpacity, Modal } from 'react-native';\nimport { SafeAreaView } from 'react-native-safe-area-context';\nimport { useNavigation } from '@react-navigation/native';\nimport { useTheme } from '../contexts/ThemeContext';\nimport { useAppSelector, useAppDispatch } from '../store/hooks';\nimport { setViewMode, setSelectedDate } from '../features/calendar/store/calendarSlice';\nimport { MonthView, WeekView, DayView } from '../fe",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/budget/screens/BudgetHubScreen",
+      "filePath": "features/budget/screens/BudgetHubScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/budget/screens/BudgetHubScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "BudgetHubScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport default function BudgetHubScreen() {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.foreground }]}>Budget Hub</Text>\n        <Text style={[styles.subtitle, { color: color",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/chat/screens/ChatScreen",
+      "filePath": "features/chat/screens/ChatScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/chat/screens/ChatScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "ChatScreen"
+      ],
+      "expectedComponentName": "ChatScreen",
+      "content": "import React, { useState, useEffect } from 'react';\nimport { View, StyleSheet, Alert, Modal } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\nimport { useChat } from '../hooks/useChat';\nimport { MessageList } from '../components/ChatRoom/MessageList';\nimport { MessageInput } from '../components/ChatRoom/MessageInput';\nimport { ImagePickerComponent } from '../components/Media/ImagePicker';\nimport { FilePickerComponent } from '../components/Media/FilePicker';\nimport",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/chat/screens/ChannelListScreen",
+      "filePath": "features/chat/screens/ChannelListScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/chat/screens/ChannelListScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "ChannelListScreen"
+      ],
+      "expectedComponentName": "ChannelListScreen",
+      "content": "import React, { useState, useEffect } from 'react';\nimport { View, Text, StyleSheet, TouchableOpacity, TextInput, Modal, Alert } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\nimport { useChat } from '../hooks/useChat';\nimport { ChannelList } from '../components/Channels/ChannelList';\nimport { CreateChannelForm } from '../components/Channels/CreateChannelForm';\nimport { ChatChannel, CreateChannelRequest } from '../types/chat';\n\ninterface ChannelListScreenProps {\n",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../screens/SettingsScreen",
+      "filePath": "screens/SettingsScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/screens/SettingsScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "SettingsScreen",
+      "content": "import React, { useState } from 'react';\nimport { View, Text, StyleSheet, ScrollView, TouchableOpacity, Switch, Alert } from 'react-native';\nimport { SafeAreaView } from 'react-native-safe-area-context';\nimport { useNavigation } from '@react-navigation/native';\nimport { Card, CardContent } from '../components/ui/Card';\nimport { useTheme } from '../contexts/ThemeContext';\nimport { useAppSelector } from '../store/hooks';\n\nconst SettingsScreen: React.FC = () => {\n  const navigation = useNavigation(",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/gamification/screens/LeaderboardScreen",
+      "filePath": "features/gamification/screens/LeaderboardScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/gamification/screens/LeaderboardScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "LeaderboardScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport default function LeaderboardScreen() {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.text }]}>Leaderboard</Text>\n        <Text style={[styles.subtitle, { color: colors.t",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/gamification/screens/StoreScreen",
+      "filePath": "features/gamification/screens/StoreScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/gamification/screens/StoreScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "StoreScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport default function StoreScreen() {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.text }]}>Reward Store</Text>\n        <Text style={[styles.subtitle, { color: colors.textSe",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/arcade/screens/ArcadeRoomScreen",
+      "filePath": "features/arcade/screens/ArcadeRoomScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/arcade/screens/ArcadeRoomScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "ArcadeRoomScreen"
+      ],
+      "expectedComponentName": "ArcadeRoomScreen",
+      "content": "import React, { useEffect, useState } from 'react';\nimport {\n  View,\n  Text,\n  StyleSheet,\n  ScrollView,\n  TouchableOpacity,\n  RefreshControl,\n  Dimensions,\n  Image,\n} from 'react-native';\nimport { Ionicons } from '@expo/vector-icons';\nimport { ArcadeApi } from '../services/arcadeApi';\nimport { GameConfig, GameStats, GameLeaderboard } from '../types/games';\n\ninterface ArcadeRoomScreenProps {\n  familyId: string;\n  playerId: string;\n  onNavigate: (screen: string, params?: any) => void;\n}\n\ninterfac",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/health/screens/HealthDashboardScreen",
+      "filePath": "features/health/screens/HealthDashboardScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/health/screens/HealthDashboardScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "HealthDashboardScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport default function HealthDashboardScreen() {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.text }]}>Health Dashboard</Text>\n        <Text style={[styles.subtitle, { color:",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/budget/screens/BudgetHubScreen",
+      "filePath": "features/budget/screens/BudgetHubScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/budget/screens/BudgetHubScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "BudgetHubScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport default function BudgetHubScreen() {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.foreground }]}>Budget Hub</Text>\n        <Text style={[styles.subtitle, { color: color",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../screens/CalendarScreen",
+      "filePath": "screens/CalendarScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/screens/CalendarScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "CalendarScreen",
+      "content": "import React, { useState } from 'react';\nimport { View, Text, StyleSheet, TouchableOpacity, Modal } from 'react-native';\nimport { SafeAreaView } from 'react-native-safe-area-context';\nimport { useNavigation } from '@react-navigation/native';\nimport { useTheme } from '../contexts/ThemeContext';\nimport { useAppSelector, useAppDispatch } from '../store/hooks';\nimport { setViewMode, setSelectedDate } from '../features/calendar/store/calendarSlice';\nimport { MonthView, WeekView, DayView } from '../fe",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/chat/screens/ChatScreen",
+      "filePath": "features/chat/screens/ChatScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/chat/screens/ChatScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "ChatScreen"
+      ],
+      "expectedComponentName": "ChatScreen",
+      "content": "import React, { useState, useEffect } from 'react';\nimport { View, StyleSheet, Alert, Modal } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\nimport { useChat } from '../hooks/useChat';\nimport { MessageList } from '../components/ChatRoom/MessageList';\nimport { MessageInput } from '../components/ChatRoom/MessageInput';\nimport { ImagePickerComponent } from '../components/Media/ImagePicker';\nimport { FilePickerComponent } from '../components/Media/FilePicker';\nimport",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/missions/screens/MissionBoardScreen",
+      "filePath": "features/missions/screens/MissionBoardScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/missions/screens/MissionBoardScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "MissionBoardScreen"
+      ],
+      "expectedComponentName": "MissionBoardScreen",
+      "content": "import React, { useState, useEffect } from 'react';\nimport { View, StyleSheet, RefreshControl } from 'react-native';\nimport { SafeAreaView } from 'react-native-safe-area-context';\nimport { useNavigation } from '@react-navigation/native';\nimport { useTheme } from '../../../contexts/ThemeContext';\nimport { useAppSelector, useAppDispatch } from '../../../store/hooks';\nimport { Mission, setFilters } from '../store/missionSlice';\nimport { MissionGrid, CategoryTabs, MissionFilters } from '../component",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/health/screens/HealthDashboardScreen",
+      "filePath": "features/health/screens/HealthDashboardScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/health/screens/HealthDashboardScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "HealthDashboardScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport default function HealthDashboardScreen() {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.text }]}>Health Dashboard</Text>\n        <Text style={[styles.subtitle, { color:",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/meals/screens/MealPlannerScreen",
+      "filePath": "features/meals/screens/MealPlannerScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/meals/screens/MealPlannerScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "MealPlannerScreen"
+      ],
+      "expectedComponentName": "MealPlannerScreen",
+      "content": "import React, { useEffect, useState } from 'react';\nimport {\n  View,\n  Text,\n  StyleSheet,\n  ScrollView,\n  TouchableOpacity,\n  RefreshControl,\n  Alert,\n} from 'react-native';\nimport { Ionicons } from '@expo/vector-icons';\nimport { useDispatch, useSelector } from 'react-redux';\nimport { RootState, AppDispatch } from '../../../store';\nimport {\n  fetchMealPlans,\n  setCurrentMealPlan,\n  deleteMealPlan,\n} from '../store/mealsSlice';\nimport { MealPlan } from '../types/meals';\n\ninterface MealPlannerScr",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/arcade/screens/ArcadeRoomScreen",
+      "filePath": "features/arcade/screens/ArcadeRoomScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/arcade/screens/ArcadeRoomScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "ArcadeRoomScreen"
+      ],
+      "expectedComponentName": "ArcadeRoomScreen",
+      "content": "import React, { useEffect, useState } from 'react';\nimport {\n  View,\n  Text,\n  StyleSheet,\n  ScrollView,\n  TouchableOpacity,\n  RefreshControl,\n  Dimensions,\n  Image,\n} from 'react-native';\nimport { Ionicons } from '@expo/vector-icons';\nimport { ArcadeApi } from '../services/arcadeApi';\nimport { GameConfig, GameStats, GameLeaderboard } from '../types/games';\n\ninterface ArcadeRoomScreenProps {\n  familyId: string;\n  playerId: string;\n  onNavigate: (screen: string, params?: any) => void;\n}\n\ninterfac",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/family/screens/FamilyDocumentsScreen",
+      "filePath": "features/family/screens/FamilyDocumentsScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/family/screens/FamilyDocumentsScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "FamilyDocumentsScreen"
+      ],
+      "expectedComponentName": "FamilyDocumentsScreen",
+      "content": "import React, { useEffect, useState } from 'react';\nimport {\n  View,\n  Text,\n  StyleSheet,\n  FlatList,\n  TouchableOpacity,\n  RefreshControl,\n  Alert,\n  TextInput,\n} from 'react-native';\nimport { Ionicons } from '@expo/vector-icons';\nimport { useDispatch, useSelector } from 'react-redux';\nimport { RootState, AppDispatch } from '../../../store';\nimport { DocumentsService } from '../services/documentsService';\nimport { FamilyDocument, DocumentFilters } from '../types/documents';\n\ninterface FamilyDo",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/budget/screens/TransactionsScreen",
+      "filePath": "features/budget/screens/TransactionsScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/budget/screens/TransactionsScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "TransactionsScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport default function TransactionsScreen() {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.text }]}>Transactions</Text>\n        <Text style={[styles.subtitle, { color: colors",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/budget/screens/BudgetGoalsScreen",
+      "filePath": "features/budget/screens/BudgetGoalsScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/budget/screens/BudgetGoalsScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "BudgetGoalsScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport default function BudgetGoalsScreen() {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.text }]}>Budget Goals</Text>\n        <Text style={[styles.subtitle, { color: colors.",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/budget/screens/AddTransactionScreen",
+      "filePath": "features/budget/screens/AddTransactionScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/budget/screens/AddTransactionScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "AddTransactionScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport default function AddTransactionScreen() {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.text }]}>Add Transaction</Text>\n        <Text style={[styles.subtitle, { color: c",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/calendar/screens/CreateEventScreen",
+      "filePath": "features/calendar/screens/CreateEventScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/calendar/screens/CreateEventScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "CreateEventScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport default function CreateEventScreen() {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.text }]}>Create Event</Text>\n        <Text style={[styles.subtitle, { color: colors.",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/calendar/screens/EventDetailScreen",
+      "filePath": "features/calendar/screens/EventDetailScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/calendar/screens/EventDetailScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "EventDetailScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport default function EventDetailScreen() {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.text }]}>Event Details</Text>\n        <Text style={[styles.subtitle, { color: colors",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/chat/screens/ChannelListScreen",
+      "filePath": "features/chat/screens/ChannelListScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/chat/screens/ChannelListScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "ChannelListScreen"
+      ],
+      "expectedComponentName": "ChannelListScreen",
+      "content": "import React, { useState, useEffect } from 'react';\nimport { View, Text, StyleSheet, TouchableOpacity, TextInput, Modal, Alert } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\nimport { useChat } from '../hooks/useChat';\nimport { ChannelList } from '../components/Channels/ChannelList';\nimport { CreateChannelForm } from '../components/Channels/CreateChannelForm';\nimport { ChatChannel, CreateChannelRequest } from '../types/chat';\n\ninterface ChannelListScreenProps {\n",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/chat/screens/MessageHistoryScreen",
+      "filePath": "features/chat/screens/MessageHistoryScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/chat/screens/MessageHistoryScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "MessageHistoryScreen"
+      ],
+      "expectedComponentName": "MessageHistoryScreen",
+      "content": "import React, { useState, useEffect } from 'react';\nimport {\n  View,\n  Text,\n  StyleSheet,\n  ScrollView,\n  TouchableOpacity,\n  TextInput,\n  Alert,\n  ActivityIndicator,\n} from 'react-native';\nimport { SafeAreaView } from 'react-native-safe-area-context';\nimport { ChatSearchService } from '../services/chatSearchService';\nimport { MessageSearchResult } from '../types/chat';\n\ninterface MessageHistoryScreenProps {\n  navigation: any;\n}\n\nexport const MessageHistoryScreen: React.FC<MessageHistoryScreenP",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/missions/screens/MissionDetailScreen",
+      "filePath": "features/missions/screens/MissionDetailScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/missions/screens/MissionDetailScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "MissionDetailScreen"
+      ],
+      "expectedComponentName": "MissionDetailScreen",
+      "content": "import React from 'react';\nimport { ScrollView, StyleSheet, Alert } from 'react-native';\nimport { SafeAreaView } from 'react-native-safe-area-context';\nimport { useRoute, useNavigation } from '@react-navigation/native';\nimport { useTheme } from '../../../contexts/ThemeContext';\nimport { useAppSelector, useAppDispatch } from '../../../store/hooks';\nimport { updateMission, removeMission, updateMissionProgress } from '../store/missionSlice';\nimport { MissionHeader, ProgressTracker, RewardDisplay, A",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/missions/screens/CreateMissionScreen",
+      "filePath": "features/missions/screens/CreateMissionScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/missions/screens/CreateMissionScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "hasExpectedNamedExport": false,
+      "exportedNames": [],
+      "expectedComponentName": "CreateMissionScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport default function CreateMissionScreen() {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.text }]}>Create Mission</Text>\n        <Text style={[styles.subtitle, { color: col",
+      "status": "default_only",
+      "needsAction": false,
+      "recommendation": "Component has default export only - acceptable for lazy loading"
+    },
+    {
+      "importPath": "../../features/arcade/screens/ClawQuestGameScreen",
+      "filePath": "features/arcade/screens/ClawQuestGameScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/arcade/screens/ClawQuestGameScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "ClawQuestGameScreen"
+      ],
+      "expectedComponentName": "ClawQuestGameScreen",
+      "content": "import React, { useState, useEffect, useRef } from 'react';\nimport {\n  View,\n  Text,\n  StyleSheet,\n  TouchableOpacity,\n  Animated,\n  Dimensions,\n  Alert,\n} from 'react-native';\nimport { Ionicons } from '@expo/vector-icons';\nimport { ArcadeApi } from '../services/arcadeApi';\nimport { ClawQuestGame, GameSession, ClawPrize } from '../types/games';\n\ninterface ClawQuestGameScreenProps {\n  gameId: string;\n  familyId: string;\n  playerId: string;\n  onNavigate: (screen: string, params?: any) => void;\n  o",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/arcade/screens/FamilyFortuneGameScreen",
+      "filePath": "features/arcade/screens/FamilyFortuneGameScreen.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/arcade/screens/FamilyFortuneGameScreen.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "FamilyFortuneGameScreen"
+      ],
+      "expectedComponentName": "FamilyFortuneGameScreen",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\nexport const FamilyFortuneGameScreen: React.FC = () => {\n  const { colors } = useTheme();\n\n  return (\n    <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>\n      <View style={styles.header}>\n        <Text style={[styles.title, { color: colors.text }]}>Family Fortune Game</Text>\n        <Text style={[styles.subtitle",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../components/dashboard/TasksWidget",
+      "filePath": "components/dashboard/TasksWidget.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/components/dashboard/TasksWidget.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "TasksWidget"
+      ],
+      "expectedComponentName": "TasksWidget",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, TouchableOpacity } from 'react-native';\nimport { useNavigation } from '@react-navigation/native';\nimport { Card, CardHeader, CardContent } from '../ui/Card';\nimport { useTheme } from '../../contexts/ThemeContext';\nimport { useAppSelector } from '../../store/hooks';\n\nexport function TasksWidget() {\n  const navigation = useNavigation();\n  const { colors } = useTheme();\n  const { missions } = useAppSelector(state => state.missions);\n  \n  /",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../components/dashboard/CalendarWidget",
+      "filePath": "components/dashboard/CalendarWidget.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/components/dashboard/CalendarWidget.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "CalendarWidget"
+      ],
+      "expectedComponentName": "CalendarWidget",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, TouchableOpacity } from 'react-native';\nimport { useNavigation } from '@react-navigation/native';\nimport { Card, CardHeader, CardContent } from '../ui/Card';\nimport { useTheme } from '../../contexts/ThemeContext';\nimport { useAppSelector } from '../../store/hooks';\n\nexport function CalendarWidget() {\n  const navigation = useNavigation();\n  const { colors } = useTheme();\n  const { events } = useAppSelector(state => state.calendar);\n  \n  ",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../components/dashboard/WellnessWidget",
+      "filePath": "components/dashboard/WellnessWidget.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/components/dashboard/WellnessWidget.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "WellnessWidget"
+      ],
+      "expectedComponentName": "WellnessWidget",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, TouchableOpacity } from 'react-native';\nimport { useNavigation } from '@react-navigation/native';\nimport { Card, CardHeader, CardContent } from '../ui/Card';\nimport { useTheme } from '../../contexts/ThemeContext';\nimport { useAppSelector } from '../../store/hooks';\n\nexport function WellnessWidget() {\n  const navigation = useNavigation();\n  const { colors } = useTheme();\n  const { members } = useAppSelector(state => state.family);\n  \n  /",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../components/dashboard/FamilyWidget",
+      "filePath": "components/dashboard/FamilyWidget.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/components/dashboard/FamilyWidget.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "FamilyWidget"
+      ],
+      "expectedComponentName": "FamilyWidget",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, TouchableOpacity } from 'react-native';\nimport { useNavigation } from '@react-navigation/native';\nimport { Card, CardHeader, CardContent } from '../ui/Card';\nimport { useTheme } from '../../contexts/ThemeContext';\nimport { useAppSelector } from '../../store/hooks';\n\nexport function FamilyWidget() {\n  const navigation = useNavigation();\n  const { colors } = useTheme();\n  const { family, members } = useAppSelector(state => state.family);\n",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../components/dashboard/BudgetWidget",
+      "filePath": "components/dashboard/BudgetWidget.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/components/dashboard/BudgetWidget.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "BudgetWidget"
+      ],
+      "expectedComponentName": "BudgetWidget",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, TouchableOpacity } from 'react-native';\nimport { useTheme } from '../../contexts/ThemeContext';\n\ninterface BudgetWidgetProps {\n  onPress?: () => void;\n}\n\nexport const BudgetWidget: React.FC<BudgetWidgetProps> = ({ onPress }) => {\n  const { colors } = useTheme();\n\n  return (\n    <TouchableOpacity \n      style={[styles.container, { backgroundColor: colors.card }]} \n      onPress={onPress}\n      activeOpacity={0.7}\n    >\n      <View style=",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../components/dashboard/ArcadeWidget",
+      "filePath": "components/dashboard/ArcadeWidget.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/components/dashboard/ArcadeWidget.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "ArcadeWidget"
+      ],
+      "expectedComponentName": "ArcadeWidget",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, TouchableOpacity } from 'react-native';\nimport { useNavigation } from '@react-navigation/native';\nimport { Card, CardHeader, CardContent } from '../ui/Card';\nimport { useTheme } from '../../contexts/ThemeContext';\n\nexport function ArcadeWidget() {\n  const navigation = useNavigation();\n  const { colors } = useTheme();\n  \n  // Mock data for arcade games\n  const games = [\n    { name: 'Claw Quest', highScore: 1250, icon: '🎯' },\n    { name:",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/missions/components/Creation/CreateMissionForm",
+      "filePath": "features/missions/components/Creation/CreateMissionForm.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/missions/components/Creation/CreateMissionForm.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "CreateMissionForm"
+      ],
+      "expectedComponentName": "CreateMissionForm",
+      "content": "import React, { useState } from 'react';\nimport { View, Text, StyleSheet, ScrollView, Alert } from 'react-native';\nimport { Input } from '../../../../components/ui/Input';\nimport { Button } from '../../../../components/ui/Button';\nimport { Card, CardContent } from '../../../../components/ui/Card';\nimport { useTheme } from '../../../../contexts/ThemeContext';\nimport { DifficultySelector } from './DifficultySelector';\nimport { RewardCalculator } from './RewardCalculator';\nimport { CategoryPicker }",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/budget/components/Transactions/TransactionForm",
+      "filePath": "features/budget/components/Transactions/TransactionForm.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/budget/components/Transactions/TransactionForm.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "TransactionForm"
+      ],
+      "expectedComponentName": "TransactionForm",
+      "content": "import React, { useState, useEffect } from 'react';\nimport {\n  View,\n  Text,\n  StyleSheet,\n  ScrollView,\n  TouchableOpacity,\n  Alert,\n} from 'react-native';\nimport { Ionicons } from '@expo/vector-icons';\nimport { useTheme } from '../../../../contexts/ThemeContext';\nimport {\n  Transaction,\n  CreateTransactionRequest,\n  UpdateTransactionRequest\n} from '../../types/budget';\nimport { TransactionCategory, TransactionSuggestion } from '../../types/transaction';\nimport { Input } from '../../../../compo",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/calendar/components/Events/EventForm",
+      "filePath": "features/calendar/components/Events/EventForm.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/calendar/components/Events/EventForm.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "EventForm"
+      ],
+      "expectedComponentName": "EventForm",
+      "content": "import React, { useState, useEffect } from 'react';\nimport { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, Switch, Alert } from 'react-native';\nimport DateTimePicker from '@react-native-community/datetimepicker';\nimport { useTheme } from '../../../../contexts/ThemeContext';\nimport { useAppSelector, useAppDispatch } from '../../../../store/hooks';\nimport { CalendarEvent, RecurrenceRule, Reminder } from '../../types/calendar';\nimport { addEvent, updateEvent } from '../../store/c",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/chat/components/Channels/CreateChannelForm",
+      "filePath": "features/chat/components/Channels/CreateChannelForm.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/chat/components/Channels/CreateChannelForm.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "CreateChannelForm"
+      ],
+      "expectedComponentName": "CreateChannelForm",
+      "content": "import React, { useState } from 'react';\nimport { View, Text, StyleSheet, TextInput, TouchableOpacity, ScrollView, Switch, Alert } from 'react-native';\nimport { useTheme } from '../../../../contexts/ThemeContext';\nimport { useAppSelector } from '../../../../store/hooks';\nimport { CreateChannelRequest } from '../../types/chat';\n\ninterface CreateChannelFormProps {\n  onCreateChannel: (channelData: CreateChannelRequest) => void;\n  onCancel: () => void;\n}\n\nexport const CreateChannelForm: React.FC<Cre",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/meals/components/Recipes/RecipeForm",
+      "filePath": "features/meals/components/Recipes/RecipeForm.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/meals/components/Recipes/RecipeForm.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "RecipeForm"
+      ],
+      "expectedComponentName": "RecipeForm",
+      "content": "import React, { useState } from 'react';\nimport { View, Text, StyleSheet, ScrollView, TextInput, TouchableOpacity, Alert } from 'react-native';\nimport { useTheme } from '../../../../contexts/ThemeContext';\n\ninterface RecipeFormProps {\n  onSubmit?: (recipe: any) => void;\n  onCancel?: () => void;\n}\n\nexport const RecipeForm: React.FC<RecipeFormProps> = ({ onSubmit, onCancel }) => {\n  const { colors } = useTheme();\n  const [recipeName, setRecipeName] = useState('');\n  const [description, setDescript",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/budget/components/BudgetDashboard/SpendingChart",
+      "filePath": "features/budget/components/BudgetDashboard/SpendingChart.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/budget/components/BudgetDashboard/SpendingChart.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "SpendingChart"
+      ],
+      "expectedComponentName": "SpendingChart",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, Dimensions } from 'react-native';\nimport { Card } from '../../../../components/ui';\nimport { useTheme } from '../../../../contexts/ThemeContext';\nimport { BudgetStats } from '../../types/budget';\n\nconst { width } = Dimensions.get('window');\n\nexport interface SpendingChartProps {\n  stats: BudgetStats | null;\n  isLoading: boolean;\n}\n\nexport function SpendingChart({ stats, isLoading }: SpendingChartProps) {\n  const { colors } = useTheme();",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../components/charts/ProgressChart",
+      "filePath": "components/charts/ProgressChart.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/components/charts/ProgressChart.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "ProgressChart"
+      ],
+      "expectedComponentName": "ProgressChart",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, Dimensions } from 'react-native';\nimport { useTheme } from '../../contexts/ThemeContext';\n\nconst { width } = Dimensions.get('window');\n\ninterface ProgressChartProps {\n  data?: Array<{ label: string; value: number; color?: string }>;\n  title?: string;\n}\n\nexport const ProgressChart: React.FC<ProgressChartProps> = ({ \n  data = [\n    { label: 'Completed', value: 75, color: '#10B981' },\n    { label: 'In Progress', value: 15, color: '#F59E0B'",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/gamification/components/LeaderboardChart",
+      "filePath": "features/gamification/components/LeaderboardChart.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/gamification/components/LeaderboardChart.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "LeaderboardChart"
+      ],
+      "expectedComponentName": "LeaderboardChart",
+      "content": "import React from 'react';\nimport { View, Text, StyleSheet, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\ninterface LeaderboardEntry {\n  id: string;\n  name: string;\n  score: number;\n  avatar?: string;\n  rank: number;\n}\n\ninterface LeaderboardChartProps {\n  data?: LeaderboardEntry[];\n  title?: string;\n}\n\nexport const LeaderboardChart: React.FC<LeaderboardChartProps> = ({ \n  data = [\n    { id: '1', name: 'Alice Johnson', score: 2450, rank: 1 },\n    { ",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../components/media/ImageGallery",
+      "filePath": "components/media/ImageGallery.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/components/media/ImageGallery.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "ImageGallery"
+      ],
+      "expectedComponentName": "ImageGallery",
+      "content": "import React, { useState } from 'react';\nimport { View, Text, StyleSheet, ScrollView, Image, TouchableOpacity, Modal, Dimensions } from 'react-native';\nimport { useTheme } from '../../contexts/ThemeContext';\n\nconst { width, height } = Dimensions.get('window');\n\ninterface ImageItem {\n  id: string;\n  uri: string;\n  title?: string;\n  description?: string;\n}\n\ninterface ImageGalleryProps {\n  images?: ImageItem[];\n  title?: string;\n  onImagePress?: (image: ImageItem) => void;\n}\n\nexport const ImageGall",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../components/media/VideoPlayer",
+      "filePath": "components/media/VideoPlayer.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/components/media/VideoPlayer.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "VideoPlayer"
+      ],
+      "expectedComponentName": "VideoPlayer",
+      "content": "import React, { useState } from 'react';\nimport { View, Text, StyleSheet, TouchableOpacity, Alert } from 'react-native';\nimport { useTheme } from '../../contexts/ThemeContext';\n\ninterface VideoPlayerProps {\n  videoUri?: string;\n  title?: string;\n  thumbnail?: string;\n  onPlay?: () => void;\n  onPause?: () => void;\n  onFullScreen?: () => void;\n}\n\nexport const VideoPlayer: React.FC<VideoPlayerProps> = ({ \n  videoUri = 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4',\n  title = 'S",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../components/media/DocumentViewer",
+      "filePath": "components/media/DocumentViewer.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/components/media/DocumentViewer.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "DocumentViewer"
+      ],
+      "expectedComponentName": "DocumentViewer",
+      "content": "import React, { useState } from 'react';\nimport { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from 'react-native';\nimport { useTheme } from '../../contexts/ThemeContext';\n\ninterface Document {\n  id: string;\n  name: string;\n  type: 'pdf' | 'doc' | 'txt' | 'image';\n  size: string;\n  url?: string;\n  content?: string;\n}\n\ninterface DocumentViewerProps {\n  document?: Document;\n  onDownload?: (document: Document) => void;\n  onShare?: (document: Document) => void;\n}\n\nexport const Docum",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/arcade/components/Games/ClawQuest/ClawQuestGame",
+      "filePath": "features/arcade/components/Games/ClawQuest/ClawQuestGame.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/arcade/components/Games/ClawQuest/ClawQuestGame.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "ClawQuestGame"
+      ],
+      "expectedComponentName": "ClawQuestGame",
+      "content": "import React, { useState, useEffect } from 'react';\nimport { View, Text, StyleSheet, TouchableOpacity, Animated, Alert } from 'react-native';\nimport { useTheme } from '../../../../../contexts/ThemeContext';\n\ninterface ClawQuestGameProps {\n  onGameEnd?: (score: number) => void;\n  onPrizeWon?: (prize: string) => void;\n}\n\nexport const ClawQuestGame: React.FC<ClawQuestGameProps> = ({ \n  onGameEnd,\n  onPrizeWon \n}) => {\n  const { colors } = useTheme();\n  const [score, setScore] = useState(0);\n  const",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/arcade/components/Games/FamilyFortune/FamilyFortuneGame",
+      "filePath": "features/arcade/components/Games/FamilyFortune/FamilyFortuneGame.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/arcade/components/Games/FamilyFortune/FamilyFortuneGame.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "FamilyFortuneGame"
+      ],
+      "expectedComponentName": "FamilyFortuneGame",
+      "content": "import React, { useState } from 'react';\nimport { View, Text, StyleSheet, TouchableOpacity, Alert } from 'react-native';\nimport { useTheme } from '../../../../../contexts/ThemeContext';\n\ninterface FamilyFortuneGameProps {\n  onGameEnd?: (score: number) => void;\n}\n\nexport const FamilyFortuneGame: React.FC<FamilyFortuneGameProps> = ({ onGameEnd }) => {\n  const { colors } = useTheme();\n  const [score, setScore] = useState(0);\n  const [currentQuestion, setCurrentQuestion] = useState(0);\n  const [game",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/arcade/components/Games/SpinAndBuild/SpinAndBuildGame",
+      "filePath": "features/arcade/components/Games/SpinAndBuild/SpinAndBuildGame.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/arcade/components/Games/SpinAndBuild/SpinAndBuildGame.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "SpinAndBuildGame"
+      ],
+      "expectedComponentName": "SpinAndBuildGame",
+      "content": "import React, { useState, useRef } from 'react';\nimport { View, Text, StyleSheet, TouchableOpacity, Animated, Alert } from 'react-native';\nimport { useTheme } from '../../../../../contexts/ThemeContext';\n\ninterface SpinAndBuildGameProps {\n  onGameEnd?: (score: number) => void;\n}\n\nexport const SpinAndBuildGame: React.FC<SpinAndBuildGameProps> = ({ onGameEnd }) => {\n  const { colors } = useTheme();\n  const [score, setScore] = useState(0);\n  const [spins, setSpins] = useState(5);\n  const [gameStart",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/arcade/components/Games/QuestDice/QuestDiceGame",
+      "filePath": "features/arcade/components/Games/QuestDice/QuestDiceGame.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/arcade/components/Games/QuestDice/QuestDiceGame.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "QuestDiceGame"
+      ],
+      "expectedComponentName": "QuestDiceGame",
+      "content": "import React, { useState, useRef } from 'react';\nimport { View, Text, StyleSheet, TouchableOpacity, Animated, Alert } from 'react-native';\nimport { useTheme } from '../../../../../contexts/ThemeContext';\n\ninterface QuestDiceGameProps {\n  onGameEnd?: (score: number) => void;\n}\n\nexport const QuestDiceGame: React.FC<QuestDiceGameProps> = ({ onGameEnd }) => {\n  const { colors } = useTheme();\n  const [score, setScore] = useState(0);\n  const [rolls, setRolls] = useState(10);\n  const [gameStarted, setG",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../components/ui/RichTextEditor",
+      "filePath": "components/ui/RichTextEditor.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/components/ui/RichTextEditor.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "RichTextEditor"
+      ],
+      "expectedComponentName": "RichTextEditor",
+      "content": "import React, { useState } from 'react';\nimport { View, Text, StyleSheet, TextInput, TouchableOpacity, ScrollView } from 'react-native';\nimport { useTheme } from '../../contexts/ThemeContext';\n\ninterface RichTextEditorProps {\n  value?: string;\n  onChangeText?: (text: string) => void;\n  placeholder?: string;\n  editable?: boolean;\n}\n\nexport const RichTextEditor: React.FC<RichTextEditorProps> = ({\n  value = '',\n  onChangeText,\n  placeholder = 'Start typing...',\n  editable = true\n}) => {\n  const { c",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../components/ui/DateTimePicker",
+      "filePath": "components/ui/DateTimePicker.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/components/ui/DateTimePicker.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "DateTimePicker"
+      ],
+      "expectedComponentName": "DateTimePicker",
+      "content": "import React, { useState } from 'react';\nimport { View, Text, StyleSheet, TouchableOpacity, Modal, Alert } from 'react-native';\nimport { useTheme } from '../../contexts/ThemeContext';\n\ninterface DateTimePickerProps {\n  value?: Date;\n  onChange?: (date: Date) => void;\n  mode?: 'date' | 'time' | 'datetime';\n  placeholder?: string;\n  disabled?: boolean;\n}\n\nexport const DateTimePicker: React.FC<DateTimePickerProps> = ({\n  value,\n  onChange,\n  mode = 'datetime',\n  placeholder = 'Select date and time'",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../components/ui/ColorPicker",
+      "filePath": "components/ui/ColorPicker.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/components/ui/ColorPicker.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "ColorPicker"
+      ],
+      "expectedComponentName": "ColorPicker",
+      "content": "import React, { useState } from 'react';\nimport { View, Text, StyleSheet, TouchableOpacity } from 'react-native';\nimport { useTheme } from '../../contexts/ThemeContext';\n\ninterface ColorPickerProps {\n  selectedColor?: string;\n  onColorChange?: (color: string) => void;\n  colors?: string[];\n  title?: string;\n}\n\nexport const ColorPicker: React.FC<ColorPickerProps> = ({\n  selectedColor = '#8B5CF6',\n  onColorChange,\n  colors = [\n    '#EF4444', '#F97316', '#F59E0B', '#EAB308',\n    '#84CC16', '#22C55E'",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../components/ui/MapView",
+      "filePath": "components/ui/MapView.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/components/ui/MapView.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "MapView"
+      ],
+      "expectedComponentName": "MapView",
+      "content": "import React, { useState } from 'react';\nimport { View, Text, StyleSheet, TouchableOpacity, Alert } from 'react-native';\nimport { useTheme } from '../../contexts/ThemeContext';\n\ninterface MapLocation {\n  id: string;\n  name: string;\n  latitude: number;\n  longitude: number;\n  type: 'home' | 'work' | 'school' | 'store' | 'other';\n}\n\ninterface MapViewProps {\n  locations?: MapLocation[];\n  onLocationPress?: (location: MapLocation) => void;\n  showUserLocation?: boolean;\n  title?: string;\n}\n\nexport con",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/settings/components/ThemeCustomizer",
+      "filePath": "features/settings/components/ThemeCustomizer.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/settings/components/ThemeCustomizer.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "ThemeCustomizer"
+      ],
+      "expectedComponentName": "ThemeCustomizer",
+      "content": "import React, { useState } from 'react';\nimport { View, Text, StyleSheet, TouchableOpacity, Switch, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\ninterface ThemeCustomizerProps {\n  onThemeChange?: (theme: any) => void;\n}\n\nexport const ThemeCustomizer: React.FC<ThemeCustomizerProps> = ({ onThemeChange }) => {\n  const { colors } = useTheme();\n  const [isDarkMode, setIsDarkMode] = useState(false);\n  const [selectedAccent, setSelectedAccent] = useState",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/settings/components/NotificationPreferences",
+      "filePath": "features/settings/components/NotificationPreferences.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/settings/components/NotificationPreferences.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "NotificationPreferences"
+      ],
+      "expectedComponentName": "NotificationPreferences",
+      "content": "import React, { useState } from 'react';\nimport { View, Text, StyleSheet, Switch, TouchableOpacity, ScrollView } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\ninterface NotificationPreferencesProps {\n  onPreferencesChange?: (preferences: any) => void;\n}\n\nexport const NotificationPreferences: React.FC<NotificationPreferencesProps> = ({ \n  onPreferencesChange \n}) => {\n  const { colors } = useTheme();\n  \n  const [preferences, setPreferences] = useState({\n    pushN",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/settings/components/SecuritySettings",
+      "filePath": "features/settings/components/SecuritySettings.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/settings/components/SecuritySettings.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "SecuritySettings"
+      ],
+      "expectedComponentName": "SecuritySettings",
+      "content": "import React, { useState } from 'react';\nimport { View, Text, StyleSheet, Switch, TouchableOpacity, ScrollView, Alert } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\ninterface SecuritySettingsProps {\n  onSecurityChange?: (settings: any) => void;\n}\n\nexport const SecuritySettings: React.FC<SecuritySettingsProps> = ({ onSecurityChange }) => {\n  const { colors } = useTheme();\n  \n  const [settings, setSettings] = useState({\n    biometricAuth: false,\n    twoFactorAut",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    },
+    {
+      "importPath": "../../features/settings/components/AccessibilitySettings",
+      "filePath": "features/settings/components/AccessibilitySettings.tsx",
+      "absolutePath": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/settings/components/AccessibilitySettings.tsx",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "hasExpectedNamedExport": true,
+      "exportedNames": [
+        "AccessibilitySettings"
+      ],
+      "expectedComponentName": "AccessibilitySettings",
+      "content": "import React, { useState } from 'react';\nimport { View, Text, StyleSheet, Switch, TouchableOpacity, ScrollView, Slider } from 'react-native';\nimport { useTheme } from '../../../contexts/ThemeContext';\n\ninterface AccessibilitySettingsProps {\n  onSettingsChange?: (settings: any) => void;\n}\n\nexport const AccessibilitySettings: React.FC<AccessibilitySettingsProps> = ({ \n  onSettingsChange \n}) => {\n  const { colors } = useTheme();\n  \n  const [settings, setSettings] = useState({\n    // Visual\n    high",
+      "status": "valid",
+      "needsAction": false,
+      "recommendation": "Component has both exports - no action needed"
+    }
+  ],
+  "summary": {
+    "totalComponents": 113,
+    "validComponents": 113,
+    "invalidComponents": 0,
+    "missingFiles": 0,
+    "validPercentage": 100,
+    "needsActionCount": 0,
+    "categories": {
+      "valid": 78,
+      "needs_default_export": 0,
+      "default_only": 35,
+      "missing": 0,
+      "error": 0,
+      "unknown": 0
+    }
+  },
+  "timestamp": "2025-10-28T09:50:20.234Z",
+  "fixSuggestions": []
+}

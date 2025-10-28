@@ -1,3 +1,8 @@
+// UI Components
+export { Button } from './Button';
+export { Input } from './Input';
+export { Card, CardHeader, CardContent, CardFooter } from './Card';
+
 // Performance-optimized UI components
 export { OptimizedImage, OptimizedAvatar, OptimizedThumbnail, OptimizedHeroImage } from './OptimizedImage';
 export { OptimizedFlatList, OptimizedTransactionList, OptimizedMissionList } from './OptimizedFlatList';

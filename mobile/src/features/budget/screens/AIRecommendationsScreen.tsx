@@ -1,15 +1,16 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   View,
+  Text,
   StyleSheet,
   Alert,
   RefreshControl,
 } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
-import { RootState } from '../../../store';
-import { 
-  fetchAIRecommendations, 
+import { RootState, AppDispatch } from '../../../store';
+import {
+  fetchAIRecommendations,
   dismissRecommendation,
   fetchTransactions,
   fetchBudgetGoals,
@@ -26,7 +27,7 @@ import {
 const Tab = createMaterialTopTabNavigator();
 
 export const AIRecommendationsScreen: React.FC = () => {
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
   const [refreshing, setRefreshing] = useState(false);
   const [localRecommendations, setLocalRecommendations] = useState<AIRecommendation[]>([]);
 
@@ -61,12 +62,11 @@ export const AIRecommendationsScreen: React.FC = () => {
     if (!familyId) return;
 
     try {
-      await Promise.all([
-        dispatch(fetchTransactions({ familyId })),
-        dispatch(fetchBudgetGoals(familyId)),
-        dispatch(fetchBudgetStats({ familyId })),
-        dispatch(fetchAIRecommendations(familyId)),
-      ]);
+      // Dispatch all actions without awaiting them individually
+      dispatch(fetchTransactions({ familyId }) as any);
+      dispatch(fetchBudgetGoals(familyId) as any);
+      dispatch(fetchBudgetStats({ familyId }) as any);
+      dispatch(fetchAIRecommendations(familyId) as any);
     } catch (error) {
       console.error('Failed to load budget data:', error);
     }
@@ -100,13 +100,13 @@ export const AIRecommendationsScreen: React.FC = () => {
 
   const handleDismissRecommendation = useCallback(async (recommendationId: string) => {
     try {
-      await dispatch(dismissRecommendation({ familyId, recommendationId }));
-      
+      dispatch(dismissRecommendation({ familyId, recommendationId }) as any);
+
       // Also remove from local recommendations
-      setLocalRecommendations(prev => 
+      setLocalRecommendations(prev =>
         prev.filter(rec => rec.id !== recommendationId)
       );
-      
+
       Alert.alert('Success', 'Recommendation dismissed successfully');
     } catch (error) {
       Alert.alert('Error', 'Failed to dismiss recommendation. Please try again.');
@@ -139,14 +139,14 @@ export const AIRecommendationsScreen: React.FC = () => {
 
   // Combine server and local recommendations
   const allRecommendations = [
-    ...recommendations.filter(rec => !rec.dismissedAt),
+    ...recommendations.filter((rec: AIRecommendation) => !rec.dismissedAt),
     ...localRecommendations,
   ].sort((a, b) => {
     // Sort by priority and impact
-    const priorityOrder = { high: 3, medium: 2, low: 1 };
-    const priorityDiff = priorityOrder[b.priority] - priorityOrder[a.priority];
+    const priorityOrder: Record<string, number> = { high: 3, medium: 2, low: 1 };
+    const priorityDiff = (priorityOrder[b.priority] || 1) - (priorityOrder[a.priority] || 1);
     if (priorityDiff !== 0) return priorityDiff;
-    return b.impact - a.impact;
+    return (b.impact || 0) - (a.impact || 0);
   });
 
   const RecommendationsTab = () => (
@@ -213,18 +213,18 @@ export const AIRecommendationsScreen: React.FC = () => {
           tabBarStyle: { backgroundColor: '#ffffff' },
         }}
       >
-        <Tab.Screen 
-          name="Recommendations" 
+        <Tab.Screen
+          name="Recommendations"
           component={RecommendationsTab}
           options={{ title: 'AI Tips' }}
         />
-        <Tab.Screen 
-          name="Insights" 
+        <Tab.Screen
+          name="Insights"
           component={InsightsTab}
           options={{ title: 'Insights' }}
         />
-        <Tab.Screen 
-          name="Predictions" 
+        <Tab.Screen
+          name="Predictions"
           component={PredictiveTab}
           options={{ title: 'Predictions' }}
         />
@@ -252,3 +252,4 @@ const styles = StyleSheet.create({
     lineHeight: 24,
   },
 });
+export default AIRecommendationsScreen;

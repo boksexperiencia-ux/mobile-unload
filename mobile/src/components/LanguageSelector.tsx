@@ -31,9 +31,8 @@ export function LanguageSelector({
           {supportedLanguages.map(language => (
             <Picker.Item
               key={language.code}
-              label={`${showFlags ? `${language.flag} ` : ''}${
-                showNativeNames ? language.nativeName : language.name
-              }`}
+              label={`${showFlags ? `${language.flag} ` : ''}${showNativeNames ? language.nativeName : language.name
+                }`}
               value={language.code}
             />
           ))}

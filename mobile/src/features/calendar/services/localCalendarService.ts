@@ -1,12 +1,10 @@
-import { CalendarRepository } from '../../../services/storage/repositories/CalendarRepository';
+import { calendarRepository } from '../../../services/storage/repositories';
 import { CalendarEvent, Reminder, RecurrenceRule } from '../types/calendar';
 import { DatabaseResult } from '../../../types/database';
 
 export class LocalCalendarService {
-  private calendarRepository: CalendarRepository;
-
-  constructor() {
-    this.calendarRepository = new CalendarRepository();
+  private get calendarRepository() {
+    return calendarRepository.instance;
   }
 
   // Event CRUD operations

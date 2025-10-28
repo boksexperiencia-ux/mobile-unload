@@ -5,7 +5,7 @@ import { useTheme } from '../../../contexts/ThemeContext';
 import { useAuth } from '../../../contexts/AuthContext';
 import { Button, Input } from '../../../components/ui';
 import { FormField } from '../../../components/forms';
-import { authService } from '../services/authService';
+import { authService } from '../services';
 
 export interface LoginFormProps {
   onSignUpPress: () => void;
@@ -15,7 +15,7 @@ export interface LoginFormProps {
 export function LoginForm({ onSignUpPress, onForgotPasswordPress }: LoginFormProps) {
   const { colors } = useTheme();
   const { signIn } = useAuth();
-  
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);

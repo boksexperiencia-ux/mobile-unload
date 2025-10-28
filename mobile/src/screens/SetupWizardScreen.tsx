@@ -17,8 +17,8 @@ import { useNavigation } from '@react-navigation/native';
 import {
   getAvailableLanguages,
   getAvailableTimezones,
-} from '@/services/settingsService';
-import type { Language, Theme } from '@/types/settings';
+} from '../features/settings/services/settingsService';
+import type { Language, Theme } from '../types/settings';
 
 type Step = 'welcome' | 'language' | 'theme' | 'notifications' | 'complete';
 

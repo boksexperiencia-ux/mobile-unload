@@ -1,18 +1,6 @@
 import { CalendarEvent } from '../types/calendar';
-import { CalendarApi } from './calendarApi';
+import { CalendarApi, EventInvitation } from './calendarApi';
 import { EventNotificationService } from './notificationService';
-
-export interface EventInvitation {
-  id: string;
-  eventId: string;
-  inviterId: string;
-  inviteeId: string;
-  inviteeEmail?: string;
-  status: 'pending' | 'accepted' | 'declined';
-  sentAt: string;
-  respondedAt?: string;
-  message?: string;
-}
 
 export interface ShareEventOptions {
   includeDescription: boolean;
@@ -43,13 +31,13 @@ export class EventSharingService {
         // Don't invite the event creator
         if (memberId === event.createdBy) continue;
 
-        const invitation: EventInvitation = {
-          id: `invitation_${Date.now()}_${memberId}`,
+        const invitation: Omit<EventInvitation, 'id'> = {
           eventId: event.id,
           inviterId: event.createdBy,
           inviteeId: memberId,
           status: 'pending',
           sentAt: new Date().toISOString(),
+          createdAt: new Date().toISOString(),
           message: options.message,
         };
 
@@ -88,20 +76,20 @@ export class EventSharingService {
   ): Promise<{ success: boolean; shareUrl?: string; calendarData?: string }> {
     try {
       const shareContent = this.generateShareContent(event, options);
-      
+
       switch (method) {
         case 'email':
           return await this.shareViaEmail(event, shareContent, recipients);
-        
+
         case 'sms':
           return await this.shareViaSMS(event, shareContent, recipients);
-        
+
         case 'copy':
           return await this.copyToClipboard(shareContent);
-        
+
         case 'calendar':
           return await this.generateCalendarFile(event);
-        
+
         default:
           throw new Error(`Unsupported sharing method: ${method}`);
       }
@@ -173,9 +161,9 @@ export class EventSharingService {
   private static generateShareContent(event: CalendarEvent, options: ShareEventOptions): string {
     const startDate = new Date(event.startDate);
     const endDate = new Date(event.endDate);
-    
+
     let content = `📅 ${event.title}\n\n`;
-    
+
     // Date and time
     if (event.isAllDay) {
       content += `📆 ${startDate.toLocaleDateString('en-US', {
@@ -244,9 +232,9 @@ export class EventSharingService {
       const subject = encodeURIComponent(`Event: ${event.title}`);
       const body = encodeURIComponent(content);
       const to = recipients ? recipients.join(',') : '';
-      
+
       const mailtoUrl = `mailto:${to}?subject=${subject}&body=${body}`;
-      
+
       // In a real implementation, you'd use Expo's MailComposer or similar
       // For now, we'll return the URL
       return {
@@ -271,9 +259,9 @@ export class EventSharingService {
       // This would integrate with the device's SMS client
       const body = encodeURIComponent(content);
       const to = recipients ? recipients.join(',') : '';
-      
+
       const smsUrl = `sms:${to}?body=${body}`;
-      
+
       return {
         success: true,
         shareUrl: smsUrl,
@@ -307,7 +295,7 @@ export class EventSharingService {
     try {
       const startDate = new Date(event.startDate);
       const endDate = new Date(event.endDate);
-      
+
       // Format dates for ICS format (YYYYMMDDTHHMMSSZ)
       const formatICSDate = (date: Date) => {
         return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
@@ -362,9 +350,13 @@ export class EventSharingService {
       const params = new URLSearchParams({
         id: eventId,
         share: 'true',
-        ...options,
+        includeDescription: options.includeDescription.toString(),
+        includeLocation: options.includeLocation.toString(),
+        includeAttendees: options.includeAttendees.toString(),
+        allowRSVP: options.allowRSVP.toString(),
+        ...(options.message && { message: options.message }),
       });
-      
+
       return `${baseUrl}?${params.toString()}`;
     } catch (error) {
       console.error('Failed to create shareable link:', error);
@@ -379,7 +371,7 @@ export class EventSharingService {
     try {
       const url = new URL(shareUrl);
       const eventId = url.searchParams.get('id');
-      
+
       if (!eventId) {
         throw new Error('Invalid share URL: missing event ID');
       }

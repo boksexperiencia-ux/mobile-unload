@@ -119,11 +119,11 @@ const GameCard: React.FC<GameCardProps> = ({
         <View style={styles.statsContainer}>
           <View style={styles.statItem}>
             <Text style={styles.statValue}>{stats.highScore}</Text>
-            <Text style={styles.statLabel}>High Score</Text>
+            <Text style={styles.gameStatLabel}>High Score</Text>
           </View>
           <View style={styles.statItem}>
             <Text style={styles.statValue}>{stats.totalSessions}</Text>
-            <Text style={styles.statLabel}>Played</Text>
+            <Text style={styles.gameStatLabel}>Played</Text>
           </View>
         </View>
       )}
@@ -586,7 +586,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#333',
   },
-  statLabel: {
+  gameStatLabel: {
     fontSize: 10,
     color: '#666',
   },
@@ -644,3 +644,4 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
 });
+export default ArcadeRoomScreen;

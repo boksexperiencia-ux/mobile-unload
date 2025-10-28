@@ -1,0 +1,45 @@
+{
+  "timestamp": "2025-10-28T11:54:47.862Z",
+  "healthScore": 0,
+  "summary": {
+    "totalIssues": 26,
+    "criticalIssues": 26,
+    "recommendations": 2
+  },
+  "details": {
+    "dependencyAnalysis": {
+      "totalModules": 468,
+      "circularDependencies": 2,
+      "importErrors": 0
+    },
+    "importValidation": {
+      "totalImports": 1456,
+      "validImports": 1432,
+      "invalidImports": 24
+    },
+    "metroAnalysis": {
+      "configExists": true,
+      "issues": 0,
+      "recommendations": 2
+    },
+    "summary": {
+      "totalIssues": 26,
+      "criticalIssues": 26,
+      "recommendations": 2
+    }
+  },
+  "actionItems": [
+    {
+      "priority": "critical",
+      "title": "Fix circular dependencies",
+      "description": "Found 2 circular dependency chains that must be resolved",
+      "command": "Check dependency-analysis-report.json for details"
+    },
+    {
+      "priority": "high",
+      "title": "Fix invalid import paths",
+      "description": "Found 24 invalid import paths",
+      "command": "node scripts/import-path-validator.js --fix"
+    }
+  ]
+}

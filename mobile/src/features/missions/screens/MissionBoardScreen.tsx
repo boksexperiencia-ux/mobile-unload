@@ -7,7 +7,7 @@ import { useAppSelector, useAppDispatch } from '../../../store/hooks';
 import { Mission, setFilters } from '../store/missionSlice';
 import { MissionGrid, CategoryTabs, MissionFilters } from '../components';
 
-export function MissionBoardScreen() {
+function MissionBoardScreen() {
   const navigation = useNavigation();
   const { colors } = useTheme();
   const dispatch = useAppDispatch();
@@ -105,3 +105,8 @@ const styles = StyleSheet.create({
     borderBottomColor: '#E5E7EB',
   },
 });
+// Named export for backward compatibility
+export { MissionBoardScreen };
+
+// Default export for lazy loading
+export default MissionBoardScreen;

@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { useTheme } from '../../../contexts/ThemeContext';
 
-export default function BudgetHubScreen() {
+function BudgetHubScreen() {
   const { colors } = useTheme();
 
   return (
@@ -80,3 +80,9 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
 });
+
+// Named export for backward compatibility
+export { BudgetHubScreen };
+
+// Default export for lazy loading
+export default BudgetHubScreen;

@@ -6,7 +6,7 @@ import { useMemoryManager } from '../../services/performance/memoryManager';
 interface PerformanceOptimizedComponentProps {
   children: React.ReactNode;
   componentName: string;
-  style?: ViewStyle;
+  style?: ViewStyle | ViewStyle[];
   enableMemoryCleanup?: boolean;
   enableRenderTracking?: boolean;
   enableLazyRendering?: boolean;
@@ -25,7 +25,7 @@ export const PerformanceOptimizedComponent: React.FC<PerformanceOptimizedCompone
   const { startRenderMeasurement, endRenderMeasurement } = usePerformanceMonitor();
   const componentPerformance = useComponentPerformance(componentName);
   const { registerCleanupTask } = useMemoryManager();
-  
+
   const [isVisible, setIsVisible] = React.useState(!enableLazyRendering);
   const [hasRendered, setHasRendered] = React.useState(false);
   const viewRef = React.useRef<View>(null);
@@ -54,7 +54,7 @@ export const PerformanceOptimizedComponent: React.FC<PerformanceOptimizedCompone
     setTimeout(() => {
       const renderTime = performance.now() - renderStartTime.current;
       endRenderMeasurement();
-      
+
       if (renderTime > 50) {
         console.warn(`Slow render in ${componentName}: ${renderTime.toFixed(2)}ms`);
       }
@@ -69,9 +69,9 @@ export const PerformanceOptimizedComponent: React.FC<PerformanceOptimizedCompone
       if (viewRef.current) {
         viewRef.current.measure((x, y, width, height, pageX, pageY) => {
           // Simple visibility check - can be enhanced with Intersection Observer equivalent
-          const isInViewport = pageY < window.innerHeight + renderThreshold && 
-                              pageY + height > -renderThreshold;
-          
+          const isInViewport = pageY < window.innerHeight + renderThreshold &&
+            pageY + height > -renderThreshold;
+
           if (isInViewport && !isVisible) {
             setIsVisible(true);
             setHasRendered(true);
@@ -88,7 +88,7 @@ export const PerformanceOptimizedComponent: React.FC<PerformanceOptimizedCompone
   // Don't render if lazy rendering is enabled and component is not visible
   if (enableLazyRendering && !isVisible && !hasRendered) {
     return (
-      <View 
+      <View
         ref={viewRef}
         style={[style, { minHeight: 50 }]} // Placeholder height
       />
@@ -131,7 +131,7 @@ export const withPerformanceOptimization = <P extends object>(
   ));
 
   OptimizedComponent.displayName = `withPerformanceOptimization(${componentName})`;
-  
+
   return OptimizedComponent;
 };
 
@@ -141,7 +141,7 @@ export const MemoizedPerformanceComponent = <P extends object>(
   areEqual?: (prevProps: P, nextProps: P) => boolean
 ) => {
   const MemoizedComponent = React.memo(Component, areEqual);
-  
+
   return withPerformanceOptimization(MemoizedComponent, {
     componentName: Component.displayName || Component.name,
     enableRenderTracking: true,
@@ -190,12 +190,18 @@ export const OptimizedScreen: React.FC<{
 
   React.useEffect(() => {
     startRenderMeasurement();
-    
+
     // Preload related screens if enabled
     if (enablePreloading) {
-      import('../../services/performance/lazyLoading').then(({ preloadRelatedScreens }) => {
-        preloadRelatedScreens(screenName);
-      });
+      // Use setTimeout to avoid blocking the main thread
+      setTimeout(() => {
+        try {
+          const { preloadRelatedScreens } = require('../../services/performance/lazyLoading');
+          preloadRelatedScreens(screenName);
+        } catch (error) {
+          console.warn('Failed to preload related screens:', error);
+        }
+      }, 100);
     }
 
     return () => {
@@ -203,10 +209,12 @@ export const OptimizedScreen: React.FC<{
     };
   }, [screenName, enablePreloading, startRenderMeasurement, endRenderMeasurement]);
 
+  const combinedStyle = style ? [{ flex: 1 }, style] : { flex: 1 };
+  
   return (
     <PerformanceOptimizedComponent
       componentName={screenName}
-      style={[{ flex: 1 }, style]}
+      style={combinedStyle}
       enableMemoryCleanup={true}
       enableRenderTracking={true}
     >

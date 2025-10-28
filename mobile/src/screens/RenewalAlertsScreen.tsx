@@ -29,9 +29,9 @@ import {
   checkAlertsToSend,
   muteAlerts,
   unmuteAlerts,
-} from '@/services/renewalService';
+} from '../services/renewalService';
 
-import type { RenewalAlert } from '@/types/renewal';
+import type { RenewalAlert } from '../types/renewal';
 
 const colors = {
   background: '#0f172a',
@@ -188,9 +188,7 @@ export default function RenewalAlertsScreen(): React.ReactElement {
           <TouchableOpacity
             style={[styles.actionButton, styles.primaryButton]}
             onPress={() =>
-              navigation.navigate('RenewalDetail', {
-                renewalId: alert.renewalId,
-              })
+              (navigation as any).navigate('RenewalDetail', { renewalId: alert.renewalId })
             }
           >
             <Check size={16} color={colors.text} />

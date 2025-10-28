@@ -3,7 +3,7 @@ import { View, Text, TouchableOpacity, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../../contexts/ThemeContext';
 import { Button } from '../../../components/ui';
-import { authService } from '../services/authService';
+import { authService } from '../services';
 
 export interface BiometricAuthProps {
   onSuccess: () => void;
@@ -23,7 +23,7 @@ export function BiometricAuth({ onSuccess, onFallback, onCancel }: BiometricAuth
   const checkBiometricAvailability = async () => {
     const available = await authService.isBiometricAvailable();
     setIsAvailable(available);
-    
+
     if (!available) {
       onFallback();
     }
@@ -89,7 +89,7 @@ export function BiometricAuth({ onSuccess, onFallback, onCancel }: BiometricAuth
             color={colors.primaryForeground}
           />
         </View>
-        
+
         <Text style={{
           fontSize: 24,
           fontWeight: 'bold',
@@ -99,7 +99,7 @@ export function BiometricAuth({ onSuccess, onFallback, onCancel }: BiometricAuth
         }}>
           Biometric Authentication
         </Text>
-        
+
         <Text style={{
           fontSize: 16,
           color: colors.mutedForeground,
@@ -117,14 +117,14 @@ export function BiometricAuth({ onSuccess, onFallback, onCancel }: BiometricAuth
           loading={isLoading}
           style={{ marginBottom: 16 }}
         />
-        
+
         <Button
           title="Use Password Instead"
           onPress={onFallback}
           variant="outline"
           style={{ marginBottom: 16 }}
         />
-        
+
         {onCancel && (
           <TouchableOpacity
             onPress={onCancel}

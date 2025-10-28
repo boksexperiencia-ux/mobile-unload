@@ -175,6 +175,19 @@ export class DatabaseService {
             );
           `);
 
+          // Offline actions queue table
+          tx.executeSql(`
+            CREATE TABLE IF NOT EXISTS offline_actions (
+              id TEXT PRIMARY KEY,
+              type TEXT NOT NULL,
+              payload TEXT NOT NULL,
+              timestamp TEXT NOT NULL,
+              retry_count INTEGER DEFAULT 0,
+              status TEXT DEFAULT 'pending',
+              priority TEXT DEFAULT 'medium'
+            );
+          `);
+
           // Database metadata table for migrations
           tx.executeSql(`
             CREATE TABLE IF NOT EXISTS database_metadata (
@@ -198,6 +211,8 @@ export class DatabaseService {
           tx.executeSql('CREATE INDEX IF NOT EXISTS idx_calendar_events_family_id ON calendar_events (family_id);');
           tx.executeSql('CREATE INDEX IF NOT EXISTS idx_calendar_events_date ON calendar_events (start_date);');
           tx.executeSql('CREATE INDEX IF NOT EXISTS idx_budget_items_family_id ON budget_items (family_id);');
+          tx.executeSql('CREATE INDEX IF NOT EXISTS idx_offline_actions_status ON offline_actions (status);');
+          tx.executeSql('CREATE INDEX IF NOT EXISTS idx_offline_actions_timestamp ON offline_actions (timestamp);');
           tx.executeSql('CREATE INDEX IF NOT EXISTS idx_budget_items_date ON budget_items (date);');
           tx.executeSql('CREATE INDEX IF NOT EXISTS idx_achievements_family_id ON achievements (family_id);');
           tx.executeSql('CREATE INDEX IF NOT EXISTS idx_chat_channels_family_id ON chat_channels (family_id);');

@@ -90,12 +90,12 @@ export const AIRecommendationsWidget: React.FC<AIRecommendationsWidgetProps> = (
 
   // Combine server and local recommendations, show top 3
   const allRecommendations = [
-    ...recommendations.filter(rec => !rec.dismissedAt),
+    ...recommendations.filter((rec: AIRecommendation) => !rec.dismissedAt),
     ...localRecommendations,
   ]
     .sort((a, b) => {
-      const priorityOrder = { high: 3, medium: 2, low: 1 };
-      const priorityDiff = priorityOrder[b.priority] - priorityOrder[a.priority];
+      const priorityOrder: Record<'high' | 'medium' | 'low', number> = { high: 3, medium: 2, low: 1 };
+      const priorityDiff = priorityOrder[b.priority as 'high' | 'medium' | 'low'] - priorityOrder[a.priority as 'high' | 'medium' | 'low'];
       if (priorityDiff !== 0) return priorityDiff;
       return b.impact - a.impact;
     })
@@ -103,7 +103,7 @@ export const AIRecommendationsWidget: React.FC<AIRecommendationsWidgetProps> = (
 
   const styles = StyleSheet.create({
     container: {
-      backgroundColor: colors.surface,
+      backgroundColor: colors.card,
       borderRadius: 12,
       padding: 16,
       shadowColor: '#000',
@@ -121,7 +121,7 @@ export const AIRecommendationsWidget: React.FC<AIRecommendationsWidgetProps> = (
     title: {
       fontSize: 18,
       fontWeight: '600',
-      color: colors.text,
+      color: colors.foreground,
     },
     viewAllButton: {
       paddingHorizontal: 12,
@@ -141,7 +141,7 @@ export const AIRecommendationsWidget: React.FC<AIRecommendationsWidgetProps> = (
     },
     loadingText: {
       fontSize: 14,
-      color: colors.textSecondary,
+      color: colors.secondary,
       marginTop: 8,
     },
     emptyContainer: {
@@ -151,7 +151,7 @@ export const AIRecommendationsWidget: React.FC<AIRecommendationsWidgetProps> = (
     },
     emptyText: {
       fontSize: 14,
-      color: colors.textSecondary,
+      color: colors.secondary,
       textAlign: 'center',
     },
     recommendationItem: {
@@ -172,7 +172,7 @@ export const AIRecommendationsWidget: React.FC<AIRecommendationsWidgetProps> = (
     recommendationTitle: {
       fontSize: 14,
       fontWeight: '600',
-      color: colors.text,
+      color: colors.primary,
       flex: 1,
     },
     dismissButton: {
@@ -180,11 +180,11 @@ export const AIRecommendationsWidget: React.FC<AIRecommendationsWidgetProps> = (
     },
     dismissText: {
       fontSize: 12,
-      color: colors.textSecondary,
+      color: colors.secondary,
     },
     recommendationDescription: {
       fontSize: 12,
-      color: colors.textSecondary,
+      color: colors.secondary,
       lineHeight: 16,
       marginLeft: 24,
     },

@@ -90,7 +90,7 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
 
   const loadParentalControls = async () => {
     try {
-      await dispatch(fetchParentalControls({ familyId, walletId })).unwrap();
+      await dispatch(fetchParentalControls({ familyId, walletId }) as any).unwrap();
     } catch (error) {
       console.error('Failed to load parental controls:', error);
     }
@@ -173,7 +173,7 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
             walletId,
             controlId: editingControl.id,
             updates: controlData,
-          })
+          }) as any
         ).unwrap();
         Alert.alert('Success', 'Parental control updated successfully');
       } else {
@@ -182,7 +182,7 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
             familyId,
             walletId,
             control: controlData,
-          })
+          }) as any
         ).unwrap();
         Alert.alert('Success', 'Parental control created successfully');
       }
@@ -206,7 +206,7 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
           onPress: async () => {
             try {
               await dispatch(
-                deleteParentalControl({ familyId, walletId, controlId })
+                deleteParentalControl({ familyId, walletId, controlId }) as any
               ).unwrap();
               Alert.alert('Success', 'Parental control deleted successfully');
             } catch (error) {
@@ -222,7 +222,7 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
   const toggleCategory = (category: string, type: 'blocked' | 'allowed') => {
     const key = type === 'blocked' ? 'blockedCategories' : 'allowedCategories';
     const currentList = formData[key];
-    
+
     if (currentList.includes(category)) {
       setFormData({
         ...formData,
@@ -257,7 +257,7 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
 
   const getAvailableChildren = () => {
     // Only show participants who are not the current user and don't already have controls
-    const existingChildIds = parentalControls.map(c => c.childUserId);
+    const existingChildIds = parentalControls.map((c: any) => c.childUserId);
     return participants.filter(
       p => p.userId !== currentUserId && !existingChildIds.includes(p.userId)
     );
@@ -400,7 +400,7 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
 
       <View style={styles.formSection}>
         <Text style={styles.sectionTitle}>Spending Limits</Text>
-        
+
         <View style={styles.inputGroup}>
           <Text style={styles.inputLabel}>Require Approval Over</Text>
           <TextInput
@@ -456,7 +456,7 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
 
       <View style={styles.formSection}>
         <Text style={styles.sectionTitle}>Category Restrictions</Text>
-        
+
         <Text style={styles.subsectionTitle}>Blocked Categories</Text>
         <View style={styles.categoryGrid}>
           {categories.map(category => (
@@ -483,7 +483,7 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
 
       <View style={styles.formSection}>
         <Text style={styles.sectionTitle}>Time Restrictions</Text>
-        
+
         <View style={styles.timeInputs}>
           <View style={styles.timeInputGroup}>
             <Text style={styles.inputLabel}>Start Time</Text>
@@ -549,8 +549,8 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
             {isLoading
               ? 'Saving...'
               : editingControl
-              ? 'Update Control'
-              : 'Create Control'
+                ? 'Update Control'
+                : 'Create Control'
             }
           </Text>
         </TouchableOpacity>

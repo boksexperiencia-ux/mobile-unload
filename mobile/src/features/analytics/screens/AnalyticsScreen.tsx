@@ -8,16 +8,16 @@ export default function AnalyticsScreen() {
   return (
     <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={styles.header}>
-        <Text style={[styles.title, { color: colors.text }]}>Analytics</Text>
-        <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
+        <Text style={[styles.title, { color: colors.foreground }]}>Analytics</Text>
+        <Text style={[styles.subtitle, { color: colors.mutedForeground }]}>
           View your family's activity insights
         </Text>
       </View>
 
       <View style={styles.content}>
-        <View style={[styles.card, { backgroundColor: colors.surface }]}>
-          <Text style={[styles.cardTitle, { color: colors.text }]}>Activity Analytics</Text>
-          <Text style={[styles.cardContent, { color: colors.textSecondary }]}>
+        <View style={[styles.card, { backgroundColor: colors.card }]}>
+          <Text style={[styles.cardTitle, { color: colors.cardForeground }]}>Activity Analytics</Text>
+          <Text style={[styles.cardContent, { color: colors.mutedForeground }]}>
             Analytics charts and insights will be displayed here.
           </Text>
         </View>

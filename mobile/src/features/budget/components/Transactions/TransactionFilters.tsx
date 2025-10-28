@@ -32,7 +32,7 @@ export function TransactionFilters({
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [tempFilters, setTempFilters] = useState<TransactionSearchFilters>(filters);
 
-  const activeFiltersCount = Object.values(filters).filter(value => 
+  const activeFiltersCount = Object.values(filters).filter(value =>
     value !== undefined && value !== '' && value !== null
   ).length - 3; // Exclude sortBy, sortOrder, and page which are always present
 
@@ -115,7 +115,7 @@ export function TransactionFilters({
                 <Input
                   label="From"
                   value={tempFilters.startDate || ''}
-                  onChangeText={(value) => 
+                  onChangeText={(value) =>
                     setTempFilters(prev => ({ ...prev, startDate: value || undefined }))
                   }
                   placeholder="YYYY-MM-DD"
@@ -124,7 +124,7 @@ export function TransactionFilters({
                 <Input
                   label="To"
                   value={tempFilters.endDate || ''}
-                  onChangeText={(value) => 
+                  onChangeText={(value) =>
                     setTempFilters(prev => ({ ...prev, endDate: value || undefined }))
                   }
                   placeholder="YYYY-MM-DD"
@@ -141,12 +141,12 @@ export function TransactionFilters({
               <View style={styles.typeButtons}>
                 {[
                   { value: undefined, label: 'All' },
-                  { value: 'income', label: 'Income' },
-                  { value: 'expense', label: 'Expense' },
+                  { value: 'income' as const, label: 'Income' },
+                  { value: 'expense' as const, label: 'Expense' },
                 ].map((option) => (
                   <TouchableOpacity
                     key={option.label}
-                    onPress={() => 
+                    onPress={() =>
                       setTempFilters(prev => ({ ...prev, type: option.value }))
                     }
                     style={[
@@ -181,10 +181,10 @@ export function TransactionFilters({
                 categories={categories}
                 selectedCategory={tempFilters.category}
                 transactionType={tempFilters.type || 'expense'}
-                onCategorySelect={(categoryId) => 
-                  setTempFilters(prev => ({ 
-                    ...prev, 
-                    category: categoryId === prev.category ? undefined : categoryId 
+                onCategorySelect={(categoryId) =>
+                  setTempFilters(prev => ({
+                    ...prev,
+                    category: categoryId === prev.category ? undefined : categoryId
                   }))
                 }
                 placeholder="All categories"
@@ -200,10 +200,10 @@ export function TransactionFilters({
                 <Input
                   label="Min Amount"
                   value={tempFilters.minAmount?.toString() || ''}
-                  onChangeText={(value) => 
-                    setTempFilters(prev => ({ 
-                      ...prev, 
-                      minAmount: value ? parseFloat(value) : undefined 
+                  onChangeText={(value) =>
+                    setTempFilters(prev => ({
+                      ...prev,
+                      minAmount: value ? parseFloat(value) : undefined
                     }))
                   }
                   keyboardType="decimal-pad"
@@ -213,10 +213,10 @@ export function TransactionFilters({
                 <Input
                   label="Max Amount"
                   value={tempFilters.maxAmount?.toString() || ''}
-                  onChangeText={(value) => 
-                    setTempFilters(prev => ({ 
-                      ...prev, 
-                      maxAmount: value ? parseFloat(value) : undefined 
+                  onChangeText={(value) =>
+                    setTempFilters(prev => ({
+                      ...prev,
+                      maxAmount: value ? parseFloat(value) : undefined
                     }))
                   }
                   keyboardType="decimal-pad"
@@ -231,10 +231,10 @@ export function TransactionFilters({
               <Input
                 label="Tags"
                 value={tempFilters.tags?.join(', ') || ''}
-                onChangeText={(value) => 
-                  setTempFilters(prev => ({ 
-                    ...prev, 
-                    tags: value ? value.split(',').map(tag => tag.trim()).filter(Boolean) : undefined 
+                onChangeText={(value) =>
+                  setTempFilters(prev => ({
+                    ...prev,
+                    tags: value ? value.split(',').map(tag => tag.trim()).filter(Boolean) : undefined
                   }))
                 }
                 placeholder="tag1, tag2, tag3"
@@ -256,7 +256,7 @@ export function TransactionFilters({
                 ].map((option) => (
                   <TouchableOpacity
                     key={option.value}
-                    onPress={() => 
+                    onPress={() =>
                       setTempFilters(prev => ({ ...prev, sortBy: option.value as any }))
                     }
                     style={[
@@ -280,7 +280,7 @@ export function TransactionFilters({
                   </TouchableOpacity>
                 ))}
               </View>
-              
+
               <View style={styles.orderButtons}>
                 {[
                   { value: 'desc', label: 'Newest First', icon: 'arrow-down' },
@@ -288,7 +288,7 @@ export function TransactionFilters({
                 ].map((option) => (
                   <TouchableOpacity
                     key={option.value}
-                    onPress={() => 
+                    onPress={() =>
                       setTempFilters(prev => ({ ...prev, sortOrder: option.value as any }))
                     }
                     style={[
@@ -303,7 +303,7 @@ export function TransactionFilters({
                     <Ionicons
                       name={option.icon as any}
                       size={16}
-                      color={tempFilters.sortOrder === option.value ? 
+                      color={tempFilters.sortOrder === option.value ?
                         colors.primaryForeground : colors.foreground}
                     />
                     <Text style={[

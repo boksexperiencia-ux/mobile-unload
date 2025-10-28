@@ -1,4 +1,4 @@
-import { BudgetRepository } from '../../../services/storage/repositories/BudgetRepository';
+import { budgetRepository } from '../../../services/storage/repositories';
 import { 
   Transaction, 
   BudgetGoal, 
@@ -19,10 +19,8 @@ import {
 import { DatabaseResult } from '../../../types/database';
 
 export class LocalBudgetService {
-  private budgetRepository: BudgetRepository;
-
-  constructor() {
-    this.budgetRepository = new BudgetRepository();
+  private get budgetRepository() {
+    return budgetRepository.instance;
   }
 
   // Transaction operations

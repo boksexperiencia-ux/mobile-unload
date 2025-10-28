@@ -1,4 +1,4 @@
-import { Mission } from '../features/missions/store/missionSlice';
+import { Mission } from '../features/missions/types';
 import { FamilyMember } from '../features/family/store/familySlice';
 import { CalendarEvent } from '../features/calendar/store/calendarSlice';
 import { UserStats, Reward, LeaderboardEntry } from '../features/gamification/store/gamificationSlice';
@@ -195,7 +195,10 @@ export const mockCalendarEvents: CalendarEvent[] = [
     attendees: ['user1'],
     reminders: [],
     isRecurring: true,
-    recurrenceRule: 'WEEKLY',
+    recurrenceRule: {
+      frequency: 'weekly',
+      interval: 1,
+    },
   },
   {
     id: 'event2',

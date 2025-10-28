@@ -1,4 +1,4 @@
-import { budgetApi } from './budgetApi';
+import { localBudgetService } from './localBudgetService';
 import { AIRecommendationEngine, generateSpendingAlerts, calculateFinancialHealthScore } from './aiRecommendations';
 import {
   Transaction,
@@ -21,7 +21,7 @@ export class BudgetService {
     filters?: TransactionFilters
   ): Promise<Transaction[]> {
     try {
-      return await budgetApi.getTransactions(familyId, filters);
+      return await localBudgetService.getTransactions(familyId, filters);
     } catch (error) {
       console.error('Failed to fetch transactions:', error);
       throw new Error('Unable to load transactions. Please try again.');
@@ -36,7 +36,7 @@ export class BudgetService {
       // Validate transaction data
       this.validateTransactionData(transaction);
       
-      return await budgetApi.createTransaction(familyId, transaction);
+      return await localBudgetService.createTransaction(familyId, transaction);
     } catch (error) {
       console.error('Failed to create transaction:', error);
       // Re-throw validation errors with their specific messages
@@ -53,7 +53,7 @@ export class BudgetService {
     updates: UpdateTransactionRequest
   ): Promise<Transaction> {
     try {
-      return await budgetApi.updateTransaction(familyId, transactionId, updates);
+      return await localBudgetService.updateTransaction(familyId, transactionId, updates);
     } catch (error) {
       console.error('Failed to update transaction:', error);
       throw new Error('Unable to update transaction. Please try again.');
@@ -62,7 +62,7 @@ export class BudgetService {
 
   static async deleteTransaction(familyId: string, transactionId: string): Promise<void> {
     try {
-      await budgetApi.deleteTransaction(familyId, transactionId);
+      await localBudgetService.deleteTransaction(familyId, transactionId);
     } catch (error) {
       console.error('Failed to delete transaction:', error);
       throw new Error('Unable to delete transaction. Please try again.');
@@ -72,7 +72,7 @@ export class BudgetService {
   // Budget Goal services
   static async getBudgetGoals(familyId: string): Promise<BudgetGoal[]> {
     try {
-      return await budgetApi.getBudgetGoals(familyId);
+      return await localBudgetService.getBudgetGoals(familyId);
     } catch (error) {
       console.error('Failed to fetch budget goals:', error);
       throw new Error('Unable to load budget goals. Please try again.');
@@ -87,7 +87,7 @@ export class BudgetService {
       // Validate goal data
       this.validateGoalData(goal);
       
-      return await budgetApi.createBudgetGoal(familyId, goal);
+      return await localBudgetService.createBudgetGoal(familyId, goal);
     } catch (error) {
       console.error('Failed to create budget goal:', error);
       // Re-throw validation errors with their specific messages
@@ -104,7 +104,7 @@ export class BudgetService {
     updates: UpdateBudgetGoalRequest
   ): Promise<BudgetGoal> {
     try {
-      return await budgetApi.updateBudgetGoal(familyId, goalId, updates);
+      return await localBudgetService.updateBudgetGoal(familyId, goalId, updates);
     } catch (error) {
       console.error('Failed to update budget goal:', error);
       throw new Error('Unable to update budget goal. Please try again.');
@@ -113,7 +113,7 @@ export class BudgetService {
 
   static async deleteBudgetGoal(familyId: string, goalId: string): Promise<void> {
     try {
-      await budgetApi.deleteBudgetGoal(familyId, goalId);
+      await localBudgetService.deleteBudgetGoal(familyId, goalId);
     } catch (error) {
       console.error('Failed to delete budget goal:', error);
       throw new Error('Unable to delete budget goal. Please try again.');
@@ -127,7 +127,7 @@ export class BudgetService {
     endDate?: string
   ): Promise<BudgetStats> {
     try {
-      return await budgetApi.getBudgetStats(familyId, startDate, endDate);
+      return await localBudgetService.getBudgetStats(familyId, startDate, endDate);
     } catch (error) {
       console.error('Failed to fetch budget stats:', error);
       throw new Error('Unable to load budget statistics. Please try again.');
@@ -136,7 +136,7 @@ export class BudgetService {
 
   static async getBudgetProjections(familyId: string): Promise<BudgetProjection[]> {
     try {
-      return await budgetApi.getBudgetProjections(familyId);
+      return await localBudgetService.getBudgetProjections(familyId);
     } catch (error) {
       console.error('Failed to fetch budget projections:', error);
       throw new Error('Unable to load budget projections. Please try again.');
@@ -146,7 +146,7 @@ export class BudgetService {
   // AI Recommendations services
   static async getAIRecommendations(familyId: string): Promise<AIRecommendation[]> {
     try {
-      return await budgetApi.getAIRecommendations(familyId);
+      return await localBudgetService.getAIRecommendations(familyId);
     } catch (error) {
       console.error('Failed to fetch AI recommendations:', error);
       throw new Error('Unable to load recommendations. Please try again.');
@@ -170,7 +170,7 @@ export class BudgetService {
 
   static async dismissRecommendation(familyId: string, recommendationId: string): Promise<void> {
     try {
-      await budgetApi.dismissRecommendation(familyId, recommendationId);
+      await localBudgetService.dismissRecommendation(familyId, recommendationId);
     } catch (error) {
       console.error('Failed to dismiss recommendation:', error);
       throw new Error('Unable to dismiss recommendation. Please try again.');
@@ -180,7 +180,7 @@ export class BudgetService {
   // Budget Alerts services
   static async getBudgetAlerts(familyId: string): Promise<BudgetAlert[]> {
     try {
-      return await budgetApi.getBudgetAlerts(familyId);
+      return await localBudgetService.getBudgetAlerts(familyId);
     } catch (error) {
       console.error('Failed to fetch budget alerts:', error);
       throw new Error('Unable to load budget alerts. Please try again.');

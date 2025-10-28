@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction, createAsyncThunk } from '@reduxjs/toolkit';
-import { LocalBudgetService } from '../services/localBudgetService';
+import { BudgetService } from '../services/budgetService';
 import {
   Transaction,
   BudgetGoal,
@@ -62,14 +62,14 @@ const initialState: BudgetState = {
 export const fetchTransactions = createAsyncThunk(
   'budget/fetchTransactions',
   async ({ familyId, filters }: { familyId: string; filters?: TransactionFilters }) => {
-    return await LocalBudgetService.getTransactions(familyId, filters);
+    return await BudgetService.getTransactions(familyId, filters);
   }
 );
 
 export const createTransaction = createAsyncThunk(
   'budget/createTransaction',
-  async ({ familyId, transaction }: { familyId: string; transaction: CreateTransactionRequest }, { dispatch }) => {
-    const result = await LocalBudgetService.createTransaction(familyId, transaction);
+  async ({ familyId, transaction }: { familyId: string; transaction: CreateTransactionRequest }) => {
+    const result = await BudgetService.createTransaction(familyId, transaction);
     // Optimistic update - the result is already in local storage
     return result;
   }
@@ -77,23 +77,23 @@ export const createTransaction = createAsyncThunk(
 
 export const updateTransaction = createAsyncThunk(
   'budget/updateTransaction',
-  async ({ 
-    familyId, 
-    transactionId, 
-    updates 
-  }: { 
-    familyId: string; 
-    transactionId: string; 
+  async ({
+    familyId,
+    transactionId,
+    updates
+  }: {
+    familyId: string;
+    transactionId: string;
     updates: UpdateTransactionRequest;
   }) => {
-    return await LocalBudgetService.updateTransaction(familyId, transactionId, updates);
+    return await BudgetService.updateTransaction(familyId, transactionId, updates);
   }
 );
 
 export const deleteTransaction = createAsyncThunk(
   'budget/deleteTransaction',
   async ({ familyId, transactionId }: { familyId: string; transactionId: string }) => {
-    await LocalBudgetService.deleteTransaction(familyId, transactionId);
+    await BudgetService.deleteTransaction(familyId, transactionId);
     return transactionId;
   }
 );
@@ -101,62 +101,62 @@ export const deleteTransaction = createAsyncThunk(
 export const fetchBudgetGoals = createAsyncThunk(
   'budget/fetchBudgetGoals',
   async (familyId: string) => {
-    return await LocalBudgetService.getBudgetGoals(familyId);
+    return await BudgetService.getBudgetGoals(familyId);
   }
 );
 
 export const createBudgetGoal = createAsyncThunk(
   'budget/createBudgetGoal',
   async ({ familyId, goal }: { familyId: string; goal: CreateBudgetGoalRequest }) => {
-    return await LocalBudgetService.createBudgetGoal(familyId, goal);
+    return await BudgetService.createBudgetGoal(familyId, goal);
   }
 );
 
 export const updateBudgetGoal = createAsyncThunk(
   'budget/updateBudgetGoal',
-  async ({ 
-    familyId, 
-    goalId, 
-    updates 
-  }: { 
-    familyId: string; 
-    goalId: string; 
+  async ({
+    familyId,
+    goalId,
+    updates
+  }: {
+    familyId: string;
+    goalId: string;
     updates: UpdateBudgetGoalRequest;
   }) => {
-    return await LocalBudgetService.updateBudgetGoal(familyId, goalId, updates);
+    return await BudgetService.updateBudgetGoal(familyId, goalId, updates);
   }
 );
 
 export const deleteBudgetGoal = createAsyncThunk(
   'budget/deleteBudgetGoal',
   async ({ familyId, goalId }: { familyId: string; goalId: string }) => {
-    await LocalBudgetService.deleteBudgetGoal(familyId, goalId);
+    await BudgetService.deleteBudgetGoal(familyId, goalId);
     return goalId;
   }
 );
 
 export const fetchBudgetStats = createAsyncThunk(
   'budget/fetchBudgetStats',
-  async ({ familyId, startDate, endDate }: { 
-    familyId: string; 
-    startDate?: string; 
+  async ({ familyId, startDate, endDate }: {
+    familyId: string;
+    startDate?: string;
     endDate?: string;
   }) => {
-    return await LocalBudgetService.getBudgetStats(familyId, startDate, endDate);
+    return await BudgetService.getBudgetStats(familyId, startDate, endDate);
   }
 );
 
 export const fetchAIRecommendations = createAsyncThunk(
   'budget/fetchAIRecommendations',
   async (familyId: string) => {
-    return await LocalBudgetService.getAIRecommendations(familyId);
+    return await BudgetService.getAIRecommendations(familyId);
   }
 );
 
 export const dismissRecommendation = createAsyncThunk(
   'budget/dismissRecommendation',
   async ({ familyId, recommendationId }: { familyId: string; recommendationId: string }) => {
-    await LocalBudgetService.dismissRecommendation(familyId, recommendationId);
+    await BudgetService.dismissRecommendation(familyId, recommendationId);
     return recommendationId;
   }
 );
@@ -170,7 +170,7 @@ export const generateAIRecommendations = createAsyncThunk(
     goals: BudgetGoal[];
     stats: BudgetStats;
   }) => {
-    return await LocalBudgetService.generateAIRecommendations(familyId, transactions, goals, stats);
+    return await BudgetService.generateAIRecommendations(familyId, transactions, goals, stats);
   }
 );
 
@@ -178,7 +178,7 @@ export const generateAIRecommendations = createAsyncThunk(
 export const fetchBudgetAlerts = createAsyncThunk(
   'budget/fetchBudgetAlerts',
   async (familyId: string) => {
-    return await LocalBudgetService.getBudgetAlerts(familyId);
+    return await BudgetService.getBudgetAlerts(familyId);
   }
 );
 
@@ -261,7 +261,7 @@ const budgetSlice = createSlice({
       .addCase(deleteTransaction.fulfilled, (state, action) => {
         state.transactions = state.transactions.filter(t => t.id !== action.payload);
       })
-      
+
     // Budget Goals
     builder
       .addCase(fetchBudgetGoals.pending, (state) => {
@@ -289,7 +289,7 @@ const budgetSlice = createSlice({
       .addCase(deleteBudgetGoal.fulfilled, (state, action) => {
         state.goals = state.goals.filter(g => g.id !== action.payload);
       })
-      
+
     // Budget Stats
     builder
       .addCase(fetchBudgetStats.pending, (state) => {
@@ -305,7 +305,7 @@ const budgetSlice = createSlice({
         state.isLoadingStats = false;
         state.error = action.error.message || 'Failed to fetch budget stats';
       })
-      
+
     // AI Recommendations
     builder
       .addCase(fetchAIRecommendations.fulfilled, (state, action) => {
@@ -314,7 +314,7 @@ const budgetSlice = createSlice({
       .addCase(generateAIRecommendations.fulfilled, (state, action) => {
         // Add generated recommendations to existing ones
         const existingIds = new Set(state.recommendations.map(r => r.id));
-        const newRecommendations = action.payload.filter(r => !existingIds.has(r.id));
+        const newRecommendations = action.payload.filter((r: AIRecommendation) => !existingIds.has(r.id));
         state.recommendations = [...state.recommendations, ...newRecommendations];
       })
       .addCase(dismissRecommendation.fulfilled, (state, action) => {
@@ -344,21 +344,6 @@ export const {
   updateLastSyncTime,
 } = budgetSlice.actions;
 
-// Export async thunks
-export {
-  fetchTransactions,
-  createTransaction,
-  updateTransaction,
-  deleteTransaction,
-  fetchBudgetGoals,
-  createBudgetGoal,
-  updateBudgetGoal,
-  deleteBudgetGoal,
-  fetchBudgetStats,
-  fetchAIRecommendations,
-  generateAIRecommendations,
-  dismissRecommendation,
-  fetchBudgetAlerts,
-};
+
 
 export default budgetSlice.reducer;

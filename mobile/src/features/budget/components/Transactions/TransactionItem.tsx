@@ -11,7 +11,7 @@ import { useTheme } from '../../../../contexts/ThemeContext';
 import { Transaction } from '../../types/budget';
 import { Card } from '../../../../components/ui/Card';
 import { formatCurrency } from '../../utils/formatters';
-import { getCategoryIcon, getCategoryColor } from '../../utils/categoryHelpers';
+import { CategoryHelpers } from '../../utils/categoryHelpers';
 
 export interface TransactionItemProps {
   transaction: Transaction;
@@ -62,8 +62,8 @@ export function TransactionItem({
     );
   };
 
-  const categoryIcon = getCategoryIcon(transaction.category);
-  const categoryColor = getCategoryColor(transaction.category);
+  const categoryIcon = CategoryHelpers.getIcon(transaction.category);
+  const categoryColor = CategoryHelpers.getColor(transaction.category);
   const isIncome = transaction.type === 'income';
   const amountColor = isIncome ? colors.success : colors.destructive;
 
@@ -74,7 +74,7 @@ export function TransactionItem({
           {/* Category Icon */}
           <View style={[styles.iconContainer, { backgroundColor: categoryColor + '20' }]}>
             <Ionicons
-              name={categoryIcon}
+              name={categoryIcon as any}
               size={24}
               color={categoryColor}
             />
