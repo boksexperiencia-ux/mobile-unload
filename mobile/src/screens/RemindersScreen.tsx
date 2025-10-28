@@ -9,7 +9,7 @@ import {
   FlatList,
   Switch,
 } from 'react-native';
-import { useCalendarReminders } from '@/hooks/useCalendarReminders';
+import { useCalendarReminders } from '../hooks/useCalendarReminders';
 
 const styles = StyleSheet.create({
   container: {

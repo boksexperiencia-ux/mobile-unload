@@ -13,8 +13,8 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import DateTimePicker from '@react-native-community/datetimepicker';
-import type { CalendarEvent, EventType } from '@/types/calendar';
-import { DEFAULT_EVENT_COLORS } from '@/types/calendar';
+import type { CalendarEvent, EventType } from '../features/calendar/types/calendar';
+import { DEFAULT_EVENT_COLORS } from '../features/calendar/types/calendar';
 import {
   createEvent,
   updateEvent,

@@ -1,15 +1,15 @@
 {
   "summary": {
-    "totalImports": 1456,
-    "validImports": 1432,
-    "invalidImports": 24,
+    "totalImports": 1461,
+    "validImports": 1461,
+    "invalidImports": 0,
     "pathAliases": [
       [
         "@",
         "./src"
       ]
     ],
-    "timestamp": "2025-10-28T11:54:47.774Z"
+    "timestamp": "2025-10-28T13:14:03.699Z"
   },
   "validPaths": [
     {
@@ -1064,7 +1064,7 @@
     },
     {
       "file": "data/mockData.ts",
-      "import": "../features/missions/store/missionSlice",
+      "import": "../features/missions/types",
       "line": 1,
       "type": "relative"
     },
@@ -2972,6 +2972,12 @@
     },
     {
       "file": "features/calendar/services/eventSharingService.ts",
+      "import": "./calendarApi",
+      "line": 2,
+      "type": "relative"
+    },
+    {
+      "file": "features/calendar/services/eventSharingService.ts",
       "import": "./notificationService",
       "line": 3,
       "type": "relative"
@@ -2992,6 +2998,12 @@
       "file": "features/calendar/services/googleCalendarService.ts",
       "import": "../types/calendar",
       "line": 4,
+      "type": "relative"
+    },
+    {
+      "file": "features/calendar/services/googleCalendarService.ts",
+      "import": "./calendarApi",
+      "line": 5,
       "type": "relative"
     },
     {
@@ -3368,6 +3380,18 @@
     },
     {
       "file": "features/chat/hooks/useChat.ts",
+      "import": "../services/websocketService",
+      "line": 3,
+      "type": "relative"
+    },
+    {
+      "file": "features/chat/hooks/useChat.ts",
+      "import": "../services/chatApi",
+      "line": 4,
+      "type": "relative"
+    },
+    {
+      "file": "features/chat/hooks/useChat.ts",
       "import": "../services/notificationService",
       "line": 5,
       "type": "relative"
@@ -3547,9 +3571,21 @@
       "type": "external"
     },
     {
+      "file": "features/chat/services/chatApi.ts",
+      "import": "../types/chat",
+      "line": 1,
+      "type": "relative"
+    },
+    {
       "file": "features/chat/services/chatSearchService.ts",
       "import": "../types/chat",
       "line": 1,
+      "type": "relative"
+    },
+    {
+      "file": "features/chat/services/chatSearchService.ts",
+      "import": "./chatApi",
+      "line": 2,
       "type": "relative"
     },
     {
@@ -3571,21 +3607,15 @@
       "type": "relative"
     },
     {
-      "file": "features/chat/services/notificationService.ts",
-      "import": "expo-notifications",
-      "line": 1,
-      "type": "external"
-    },
-    {
-      "file": "features/chat/services/notificationService.ts",
-      "import": "react-native",
+      "file": "features/chat/services/missionIntegrationService.ts",
+      "import": "./chatApi",
       "line": 2,
-      "type": "external"
+      "type": "relative"
     },
     {
       "file": "features/chat/services/notificationService.ts",
       "import": "../types/chat",
-      "line": 3,
+      "line": 1,
       "type": "relative"
     },
     {
@@ -3655,6 +3685,18 @@
       "type": "external"
     },
     {
+      "file": "features/family/services/documentsApi.ts",
+      "import": "../types/family",
+      "line": 1,
+      "type": "relative"
+    },
+    {
+      "file": "features/family/services/documentsService.ts",
+      "import": "./documentsApi",
+      "line": 1,
+      "type": "relative"
+    },
+    {
       "file": "features/family/services/localFamilyService.ts",
       "import": "../../../services/storage/repositories",
       "line": 1,
@@ -3716,7 +3758,7 @@
     },
     {
       "file": "features/gamification/components/AchievementsList.tsx",
-      "import": "../../missions/store/missionSlice",
+      "import": "../../missions/types",
       "line": 5,
       "type": "relative"
     },
@@ -4177,6 +4219,18 @@
       "type": "relative"
     },
     {
+      "file": "features/health/services/healthApi.ts",
+      "import": "../types/health",
+      "line": 1,
+      "type": "relative"
+    },
+    {
+      "file": "features/health/services/healthService.ts",
+      "import": "./healthApi",
+      "line": 1,
+      "type": "relative"
+    },
+    {
       "file": "features/health/store/healthSlice.ts",
       "import": "@reduxjs/toolkit",
       "line": 1,
@@ -4450,6 +4504,18 @@
       "file": "features/meals/screens/RecipeFinderScreen.tsx",
       "import": "../types/meals",
       "line": 23,
+      "type": "relative"
+    },
+    {
+      "file": "features/meals/services/mealsApi.ts",
+      "import": "../types/meals",
+      "line": 1,
+      "type": "relative"
+    },
+    {
+      "file": "features/meals/services/mealsService.ts",
+      "import": "./mealsApi",
+      "line": 1,
       "type": "relative"
     },
     {
@@ -4868,7 +4934,7 @@
     },
     {
       "file": "features/missions/services/localMissionService.ts",
-      "import": "../store/missionSlice",
+      "import": "../types",
       "line": 2,
       "type": "relative"
     },
@@ -4876,6 +4942,12 @@
       "file": "features/missions/services/localMissionService.ts",
       "import": "../../../types/database",
       "line": 3,
+      "type": "relative"
+    },
+    {
+      "file": "features/missions/services/missionApi.ts",
+      "import": "../types",
+      "line": 1,
       "type": "relative"
     },
     {
@@ -4894,6 +4966,12 @@
       "file": "features/missions/store/missionSlice.ts",
       "import": "../services/localMissionService",
       "line": 2,
+      "type": "relative"
+    },
+    {
+      "file": "features/missions/store/missionSlice.ts",
+      "import": "../types",
+      "line": 3,
       "type": "relative"
     },
     {
@@ -5141,6 +5219,18 @@
       "import": "react",
       "line": 1,
       "type": "external"
+    },
+    {
+      "file": "hooks/useCalendarReminders.ts",
+      "import": "react",
+      "line": 1,
+      "type": "external"
+    },
+    {
+      "file": "hooks/useCalendarReminders.ts",
+      "import": "../features/calendar/types/calendar",
+      "line": 2,
+      "type": "relative"
     },
     {
       "file": "hooks/useCompletionTracking.ts",
@@ -6043,10 +6133,22 @@
       "type": "external"
     },
     {
+      "file": "screens/BudgetOverviewScreen.tsx",
+      "import": "../services/aiRecommendationsService",
+      "line": 27,
+      "type": "relative"
+    },
+    {
       "file": "screens/BudgetRecommendationsScreen.tsx",
       "import": "@expo/vector-icons",
       "line": 14,
       "type": "external"
+    },
+    {
+      "file": "screens/BudgetRecommendationsScreen.tsx",
+      "import": "../services/aiRecommendationsService",
+      "line": 21,
+      "type": "relative"
     },
     {
       "file": "screens/BudgetTransactionsScreen.tsx",
@@ -6215,6 +6317,12 @@
       "import": "@react-native-community/datetimepicker",
       "line": 15,
       "type": "external"
+    },
+    {
+      "file": "screens/CreateEventScreen.tsx",
+      "import": "../features/calendar/types/calendar",
+      "line": 17,
+      "type": "relative"
     },
     {
       "file": "screens/CreateGoalScreen.tsx",
@@ -6583,6 +6691,12 @@
       "type": "external"
     },
     {
+      "file": "screens/RemindersScreen.tsx",
+      "import": "../hooks/useCalendarReminders",
+      "line": 12,
+      "type": "relative"
+    },
+    {
       "file": "screens/RenewalAlertsScreen.tsx",
       "import": "@react-navigation/native",
       "line": 26,
@@ -6607,10 +6721,22 @@
       "type": "external"
     },
     {
+      "file": "screens/RenewalBudgetScreen.tsx",
+      "import": "../services/renewalService",
+      "line": 21,
+      "type": "relative"
+    },
+    {
       "file": "screens/RenewalDetailScreen.tsx",
       "import": "expo-linear-gradient",
       "line": 29,
       "type": "external"
+    },
+    {
+      "file": "screens/RenewalDetailScreen.tsx",
+      "import": "../services/renewalCalendarService",
+      "line": 36,
+      "type": "relative"
     },
     {
       "file": "screens/RenewalOnboardingScreen.tsx",
@@ -6647,6 +6773,12 @@
       "import": "expo-file-system",
       "line": 29,
       "type": "external"
+    },
+    {
+      "file": "screens/RenewalSettingsScreen.tsx",
+      "import": "../services/renewalService",
+      "line": 30,
+      "type": "relative"
     },
     {
       "file": "screens/RenewalsScreen.tsx",
@@ -8113,6 +8245,12 @@
       "type": "relative"
     },
     {
+      "file": "services/renewalCalendarService.ts",
+      "import": "../features/calendar/services/calendarService",
+      "line": 1,
+      "type": "relative"
+    },
+    {
       "file": "services/renewalService.ts",
       "import": "@react-native-async-storage/async-storage",
       "line": 1,
@@ -8252,8 +8390,26 @@
     },
     {
       "file": "services/storage/offlineQueue.ts",
+      "import": "../../features/missions/services/missionApi",
+      "line": 4,
+      "type": "relative"
+    },
+    {
+      "file": "services/storage/offlineQueue.ts",
+      "import": "../../features/budget/services/budgetApi",
+      "line": 5,
+      "type": "relative"
+    },
+    {
+      "file": "services/storage/offlineQueue.ts",
       "import": "../../features/calendar/services/calendarApi",
       "line": 6,
+      "type": "relative"
+    },
+    {
+      "file": "services/storage/offlineQueue.ts",
+      "import": "../../features/chat/services/chatApi",
+      "line": 7,
       "type": "relative"
     },
     {
@@ -8438,8 +8594,32 @@
     },
     {
       "file": "services/storage/syncService.ts",
+      "import": "../../features/missions/services/missionApi",
+      "line": 154,
+      "type": "relative"
+    },
+    {
+      "file": "services/storage/syncService.ts",
       "import": "../../features/calendar/services/calendarApi",
       "line": 202,
+      "type": "relative"
+    },
+    {
+      "file": "services/storage/syncService.ts",
+      "import": "../../features/budget/services/budgetApi",
+      "line": 235,
+      "type": "relative"
+    },
+    {
+      "file": "services/storage/syncService.ts",
+      "import": "../../features/chat/services/chatApi",
+      "line": 269,
+      "type": "relative"
+    },
+    {
+      "file": "services/storage/syncService.ts",
+      "import": "../../features/family/services/familyApi",
+      "line": 304,
       "type": "relative"
     },
     {
@@ -8558,20 +8738,14 @@
     },
     {
       "file": "store/middleware.ts",
-      "import": "./index",
+      "import": "../services/storage/offlineQueue",
       "line": 3,
       "type": "relative"
     },
     {
       "file": "store/middleware.ts",
-      "import": "../services/storage/offlineQueue",
-      "line": 4,
-      "type": "relative"
-    },
-    {
-      "file": "store/middleware.ts",
       "import": "./syncSlice",
-      "line": 5,
+      "line": 4,
       "type": "relative"
     },
     {
@@ -8605,176 +8779,7 @@
       "type": "relative"
     }
   ],
-  "invalidPaths": [
-    {
-      "file": "features/calendar/services/eventSharingService.ts",
-      "import": "@/features/calendar/services/calendarApi",
-      "line": 2,
-      "error": "Aliased path does not exist: /Users/lissette/Documents/mobile-gofam/mobile/src/src/features/calendar/services/calendarApi",
-      "suggestion": null
-    },
-    {
-      "file": "features/calendar/services/googleCalendarService.ts",
-      "import": "@/features/calendar/services/calendarApi",
-      "line": 5,
-      "error": "Aliased path does not exist: /Users/lissette/Documents/mobile-gofam/mobile/src/src/features/calendar/services/calendarApi",
-      "suggestion": null
-    },
-    {
-      "file": "features/chat/hooks/useChat.ts",
-      "import": "../services/websocketService",
-      "line": 3,
-      "error": "Relative path does not exist: /Users/lissette/Documents/mobile-gofam/mobile/src/features/chat/services/websocketService",
-      "suggestion": null
-    },
-    {
-      "file": "features/chat/hooks/useChat.ts",
-      "import": "../services/chatApi",
-      "line": 4,
-      "error": "Relative path does not exist: /Users/lissette/Documents/mobile-gofam/mobile/src/features/chat/services/chatApi",
-      "suggestion": null
-    },
-    {
-      "file": "features/chat/services/chatSearchService.ts",
-      "import": "./chatApi",
-      "line": 2,
-      "error": "Relative path does not exist: /Users/lissette/Documents/mobile-gofam/mobile/src/features/chat/services/chatApi",
-      "suggestion": null
-    },
-    {
-      "file": "features/chat/services/missionIntegrationService.ts",
-      "import": "./chatApi",
-      "line": 2,
-      "error": "Relative path does not exist: /Users/lissette/Documents/mobile-gofam/mobile/src/features/chat/services/chatApi",
-      "suggestion": null
-    },
-    {
-      "file": "features/family/services/documentsService.ts",
-      "import": "./documentsApi",
-      "line": 1,
-      "error": "Relative path does not exist: /Users/lissette/Documents/mobile-gofam/mobile/src/features/family/services/documentsApi",
-      "suggestion": null
-    },
-    {
-      "file": "features/health/services/healthService.ts",
-      "import": "./healthApi",
-      "line": 1,
-      "error": "Relative path does not exist: /Users/lissette/Documents/mobile-gofam/mobile/src/features/health/services/healthApi",
-      "suggestion": null
-    },
-    {
-      "file": "features/meals/services/mealsService.ts",
-      "import": "./mealsApi",
-      "line": 1,
-      "error": "Relative path does not exist: /Users/lissette/Documents/mobile-gofam/mobile/src/features/meals/services/mealsApi",
-      "suggestion": null
-    },
-    {
-      "file": "screens/BudgetOverviewScreen.tsx",
-      "import": "../client/services/aiRecommendationsService",
-      "line": 27,
-      "error": "Relative path does not exist: /Users/lissette/Documents/mobile-gofam/mobile/src/client/services/aiRecommendationsService",
-      "suggestion": null
-    },
-    {
-      "file": "screens/BudgetRecommendationsScreen.tsx",
-      "import": "../client/services/aiRecommendationsService",
-      "line": 21,
-      "error": "Relative path does not exist: /Users/lissette/Documents/mobile-gofam/mobile/src/client/services/aiRecommendationsService",
-      "suggestion": null
-    },
-    {
-      "file": "screens/CreateEventScreen.tsx",
-      "import": "@/types/calendar",
-      "line": 17,
-      "error": "Aliased path does not exist: /Users/lissette/Documents/mobile-gofam/mobile/src/src/types/calendar",
-      "suggestion": "/Users/lissette/Documents/mobile-gofam/mobile/src/features/calendar"
-    },
-    {
-      "file": "screens/RemindersScreen.tsx",
-      "import": "@/hooks/useCalendarReminders",
-      "line": 12,
-      "error": "Aliased path does not exist: /Users/lissette/Documents/mobile-gofam/mobile/src/src/hooks/useCalendarReminders",
-      "suggestion": null
-    },
-    {
-      "file": "screens/RenewalBudgetScreen.tsx",
-      "import": "@/services/renewalService",
-      "line": 21,
-      "error": "Aliased path does not exist: /Users/lissette/Documents/mobile-gofam/mobile/src/src/services/renewalService",
-      "suggestion": "/Users/lissette/Documents/mobile-gofam/mobile/src/services/renewalService.ts"
-    },
-    {
-      "file": "screens/RenewalDetailScreen.tsx",
-      "import": "@/services/renewalCalendarService",
-      "line": 36,
-      "error": "Aliased path does not exist: /Users/lissette/Documents/mobile-gofam/mobile/src/src/services/renewalCalendarService",
-      "suggestion": "/Users/lissette/Documents/mobile-gofam/mobile/src/services/renewalCalendarService.ts"
-    },
-    {
-      "file": "screens/RenewalSettingsScreen.tsx",
-      "import": "@/services/renewalService",
-      "line": 30,
-      "error": "Aliased path does not exist: /Users/lissette/Documents/mobile-gofam/mobile/src/src/services/renewalService",
-      "suggestion": "/Users/lissette/Documents/mobile-gofam/mobile/src/services/renewalService.ts"
-    },
-    {
-      "file": "services/renewalCalendarService.ts",
-      "import": "./calendarService",
-      "line": 1,
-      "error": "Relative path does not exist: /Users/lissette/Documents/mobile-gofam/mobile/src/services/calendarService",
-      "suggestion": "/Users/lissette/Documents/mobile-gofam/mobile/src/services/renewalCalendarService.ts"
-    },
-    {
-      "file": "services/storage/offlineQueue.ts",
-      "import": "../../features/missions/services/missionApi",
-      "line": 4,
-      "error": "Relative path does not exist: /Users/lissette/Documents/mobile-gofam/mobile/src/features/missions/services/missionApi",
-      "suggestion": null
-    },
-    {
-      "file": "services/storage/offlineQueue.ts",
-      "import": "../../features/budget/services/budgetApi",
-      "line": 5,
-      "error": "Relative path does not exist: /Users/lissette/Documents/mobile-gofam/mobile/src/features/budget/services/budgetApi",
-      "suggestion": null
-    },
-    {
-      "file": "services/storage/offlineQueue.ts",
-      "import": "../../features/chat/services/chatApi",
-      "line": 7,
-      "error": "Relative path does not exist: /Users/lissette/Documents/mobile-gofam/mobile/src/features/chat/services/chatApi",
-      "suggestion": null
-    },
-    {
-      "file": "services/storage/syncService.ts",
-      "import": "../../features/missions/services/missionApi",
-      "line": 154,
-      "error": "Relative path does not exist: /Users/lissette/Documents/mobile-gofam/mobile/src/features/missions/services/missionApi",
-      "suggestion": null
-    },
-    {
-      "file": "services/storage/syncService.ts",
-      "import": "../../features/budget/services/budgetApi",
-      "line": 235,
-      "error": "Relative path does not exist: /Users/lissette/Documents/mobile-gofam/mobile/src/features/budget/services/budgetApi",
-      "suggestion": null
-    },
-    {
-      "file": "services/storage/syncService.ts",
-      "import": "../../features/chat/services/chatApi",
-      "line": 268,
-      "error": "Relative path does not exist: /Users/lissette/Documents/mobile-gofam/mobile/src/features/chat/services/chatApi",
-      "suggestion": null
-    },
-    {
-      "file": "services/storage/syncService.ts",
-      "import": "../../features/family/services/familyApi",
-      "line": 303,
-      "error": "Relative path does not exist: /Users/lissette/Documents/mobile-gofam/mobile/src/features/family/services/familyApi",
-      "suggestion": null
-    }
-  ],
+  "invalidPaths": [],
   "pathAliases": {
     "@": "./src"
   }

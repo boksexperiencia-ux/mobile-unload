@@ -10,7 +10,7 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
-import type { CalendarEvent } from '@/types/calendar';
+import type { CalendarEvent } from '../features/calendar/types/calendar';
 import {
   exportCalendarMobile,
   type ExportFormat,

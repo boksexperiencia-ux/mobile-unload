@@ -18,7 +18,7 @@ import {
   getGoals,
   getTransactions,
 } from '../client/services/budgetService';
-import { createRecommendationEngine } from '../client/services/aiRecommendationsService';
+import { createRecommendationEngine } from '../services/aiRecommendationsService';
 
 const BudgetRecommendationsScreen = () => {
   const [recommendations, setRecommendations] = useState<AIRecommendation[]>(

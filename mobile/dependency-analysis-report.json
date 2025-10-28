@@ -1,22 +1,11 @@
 {
   "summary": {
-    "totalModules": 468,
-    "circularDependencies": 2,
+    "totalModules": 480,
+    "circularDependencies": 0,
     "importErrors": 0,
-    "timestamp": "2025-10-28T11:54:41.508Z"
+    "timestamp": "2025-10-28T13:12:29.947Z"
   },
-  "circularDependencies": [
-    [
-      "features/missions/store/missionSlice.ts",
-      "features/missions/services/localMissionService.ts",
-      "features/missions/store/missionSlice.ts"
-    ],
-    [
-      "store/index.ts",
-      "store/middleware.ts",
-      "store/index.ts"
-    ]
-  ],
+  "circularDependencies": [],
   "importErrors": [],
   "modules": [
     {
@@ -909,6 +898,13 @@
       "isCircular": false
     },
     {
+      "path": "features/budget/services/budgetApi.ts",
+      "importsCount": 0,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
       "path": "features/budget/services/budgetService.ts",
       "importsCount": 3,
       "exportsCount": 1,
@@ -1420,6 +1416,13 @@
       "isCircular": false
     },
     {
+      "path": "features/chat/services/chatApi.ts",
+      "importsCount": 1,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
       "path": "features/chat/services/chatSearchService.ts",
       "importsCount": 2,
       "exportsCount": 1,
@@ -1449,9 +1452,16 @@
     },
     {
       "path": "features/chat/services/notificationService.ts",
-      "importsCount": 3,
+      "importsCount": 1,
       "exportsCount": 1,
       "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "features/chat/services/websocketService.ts",
+      "importsCount": 0,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
       "isCircular": false
     },
     {
@@ -1497,10 +1507,24 @@
       "isCircular": false
     },
     {
+      "path": "features/family/services/documentsApi.ts",
+      "importsCount": 1,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
       "path": "features/family/services/documentsService.ts",
       "importsCount": 2,
       "exportsCount": 1,
       "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/family/services/familyApi.ts",
+      "importsCount": 0,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
       "isCircular": false
     },
     {
@@ -1721,6 +1745,13 @@
       "isCircular": false
     },
     {
+      "path": "features/health/services/healthApi.ts",
+      "importsCount": 1,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
       "path": "features/health/services/healthService.ts",
       "importsCount": 2,
       "exportsCount": 1,
@@ -1851,6 +1882,13 @@
       "importsCount": 6,
       "exportsCount": 2,
       "dependenciesCount": 3,
+      "isCircular": false
+    },
+    {
+      "path": "features/meals/services/mealsApi.ts",
+      "importsCount": 1,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
       "isCircular": false
     },
     {
@@ -2033,7 +2071,14 @@
       "importsCount": 3,
       "exportsCount": 2,
       "dependenciesCount": 3,
-      "isCircular": true
+      "isCircular": false
+    },
+    {
+      "path": "features/missions/services/missionApi.ts",
+      "importsCount": 1,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
+      "isCircular": false
     },
     {
       "path": "features/missions/services/missionService.ts",
@@ -2044,10 +2089,17 @@
     },
     {
       "path": "features/missions/store/missionSlice.ts",
-      "importsCount": 2,
+      "importsCount": 3,
       "exportsCount": 8,
-      "dependenciesCount": 1,
-      "isCircular": true
+      "dependenciesCount": 2,
+      "isCircular": false
+    },
+    {
+      "path": "features/missions/types/index.ts",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "dependenciesCount": 0,
+      "isCircular": false
     },
     {
       "path": "features/notifications/screens/NotificationsScreen.tsx",
@@ -2208,6 +2260,13 @@
       "importsCount": 7,
       "exportsCount": 3,
       "dependenciesCount": 6,
+      "isCircular": false
+    },
+    {
+      "path": "hooks/useCalendarReminders.ts",
+      "importsCount": 2,
+      "exportsCount": 1,
+      "dependenciesCount": 1,
       "isCircular": false
     },
     {
@@ -2771,6 +2830,13 @@
       "isCircular": false
     },
     {
+      "path": "services/aiRecommendationsService.ts",
+      "importsCount": 0,
+      "exportsCount": 2,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
       "path": "services/analytics/abTestingService.ts",
       "importsCount": 3,
       "exportsCount": 1,
@@ -3146,20 +3212,27 @@
       "importsCount": 13,
       "exportsCount": 2,
       "dependenciesCount": 10,
-      "isCircular": true
+      "isCircular": false
     },
     {
       "path": "store/middleware.ts",
-      "importsCount": 5,
+      "importsCount": 4,
       "exportsCount": 4,
-      "dependenciesCount": 3,
-      "isCircular": true
+      "dependenciesCount": 2,
+      "isCircular": false
     },
     {
       "path": "store/syncSlice.ts",
       "importsCount": 3,
       "exportsCount": 7,
       "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "store/types.ts",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "dependenciesCount": 0,
       "isCircular": false
     },
     {

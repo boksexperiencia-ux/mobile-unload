@@ -24,7 +24,7 @@ import {
   getGoals,
   getBudgetProjections,
 } from '../client/services/budgetService';
-import { calculateFinancialHealthScore } from '../client/services/aiRecommendationsService';
+import { calculateFinancialHealthScore } from '../services/aiRecommendationsService';
 
 const BudgetOverviewScreen = ({ navigation }: any) => {
   const [stats, setStats] = useState<BudgetStats | null>(null);

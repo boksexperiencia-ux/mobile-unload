@@ -1017,6 +1017,14 @@
       "exportsCount": 3
     },
     {
+      "id": "features/budget/services/budgetApi.ts",
+      "label": "budgetApi.ts",
+      "fullPath": "features/budget/services/budgetApi.ts",
+      "isCircular": false,
+      "importsCount": 0,
+      "exportsCount": 1
+    },
+    {
       "id": "features/budget/services/budgetService.ts",
       "label": "budgetService.ts",
       "fullPath": "features/budget/services/budgetService.ts",
@@ -1601,6 +1609,14 @@
       "exportsCount": 3
     },
     {
+      "id": "features/chat/services/chatApi.ts",
+      "label": "chatApi.ts",
+      "fullPath": "features/chat/services/chatApi.ts",
+      "isCircular": false,
+      "importsCount": 1,
+      "exportsCount": 1
+    },
+    {
       "id": "features/chat/services/chatSearchService.ts",
       "label": "chatSearchService.ts",
       "fullPath": "features/chat/services/chatSearchService.ts",
@@ -1637,7 +1653,15 @@
       "label": "notificationService.ts",
       "fullPath": "features/chat/services/notificationService.ts",
       "isCircular": false,
-      "importsCount": 3,
+      "importsCount": 1,
+      "exportsCount": 1
+    },
+    {
+      "id": "features/chat/services/websocketService.ts",
+      "label": "websocketService.ts",
+      "fullPath": "features/chat/services/websocketService.ts",
+      "isCircular": false,
+      "importsCount": 0,
       "exportsCount": 1
     },
     {
@@ -1689,11 +1713,27 @@
       "exportsCount": 2
     },
     {
+      "id": "features/family/services/documentsApi.ts",
+      "label": "documentsApi.ts",
+      "fullPath": "features/family/services/documentsApi.ts",
+      "isCircular": false,
+      "importsCount": 1,
+      "exportsCount": 1
+    },
+    {
       "id": "features/family/services/documentsService.ts",
       "label": "documentsService.ts",
       "fullPath": "features/family/services/documentsService.ts",
       "isCircular": false,
       "importsCount": 2,
+      "exportsCount": 1
+    },
+    {
+      "id": "features/family/services/familyApi.ts",
+      "label": "familyApi.ts",
+      "fullPath": "features/family/services/familyApi.ts",
+      "isCircular": false,
+      "importsCount": 0,
       "exportsCount": 1
     },
     {
@@ -1945,6 +1985,14 @@
       "exportsCount": 2
     },
     {
+      "id": "features/health/services/healthApi.ts",
+      "label": "healthApi.ts",
+      "fullPath": "features/health/services/healthApi.ts",
+      "isCircular": false,
+      "importsCount": 1,
+      "exportsCount": 1
+    },
+    {
       "id": "features/health/services/healthService.ts",
       "label": "healthService.ts",
       "fullPath": "features/health/services/healthService.ts",
@@ -2095,6 +2143,14 @@
       "isCircular": false,
       "importsCount": 6,
       "exportsCount": 2
+    },
+    {
+      "id": "features/meals/services/mealsApi.ts",
+      "label": "mealsApi.ts",
+      "fullPath": "features/meals/services/mealsApi.ts",
+      "isCircular": false,
+      "importsCount": 1,
+      "exportsCount": 1
     },
     {
       "id": "features/meals/services/mealsService.ts",
@@ -2300,9 +2356,17 @@
       "id": "features/missions/services/localMissionService.ts",
       "label": "localMissionService.ts",
       "fullPath": "features/missions/services/localMissionService.ts",
-      "isCircular": true,
+      "isCircular": false,
       "importsCount": 3,
       "exportsCount": 2
+    },
+    {
+      "id": "features/missions/services/missionApi.ts",
+      "label": "missionApi.ts",
+      "fullPath": "features/missions/services/missionApi.ts",
+      "isCircular": false,
+      "importsCount": 1,
+      "exportsCount": 1
     },
     {
       "id": "features/missions/services/missionService.ts",
@@ -2316,9 +2380,17 @@
       "id": "features/missions/store/missionSlice.ts",
       "label": "missionSlice.ts",
       "fullPath": "features/missions/store/missionSlice.ts",
-      "isCircular": true,
-      "importsCount": 2,
+      "isCircular": false,
+      "importsCount": 3,
       "exportsCount": 8
+    },
+    {
+      "id": "features/missions/types/index.ts",
+      "label": "index.ts",
+      "fullPath": "features/missions/types/index.ts",
+      "isCircular": false,
+      "importsCount": 0,
+      "exportsCount": 0
     },
     {
       "id": "features/notifications/screens/NotificationsScreen.tsx",
@@ -2503,6 +2575,14 @@
       "isCircular": false,
       "importsCount": 7,
       "exportsCount": 3
+    },
+    {
+      "id": "hooks/useCalendarReminders.ts",
+      "label": "useCalendarReminders.ts",
+      "fullPath": "hooks/useCalendarReminders.ts",
+      "isCircular": false,
+      "importsCount": 2,
+      "exportsCount": 1
     },
     {
       "id": "hooks/useCompletionTracking.ts",
@@ -3145,6 +3225,14 @@
       "exportsCount": 1
     },
     {
+      "id": "services/aiRecommendationsService.ts",
+      "label": "aiRecommendationsService.ts",
+      "fullPath": "services/aiRecommendationsService.ts",
+      "isCircular": false,
+      "importsCount": 0,
+      "exportsCount": 2
+    },
+    {
       "id": "services/analytics/abTestingService.ts",
       "label": "abTestingService.ts",
       "fullPath": "services/analytics/abTestingService.ts",
@@ -3572,7 +3660,7 @@
       "id": "store/index.ts",
       "label": "index.ts",
       "fullPath": "store/index.ts",
-      "isCircular": true,
+      "isCircular": false,
       "importsCount": 13,
       "exportsCount": 2
     },
@@ -3580,8 +3668,8 @@
       "id": "store/middleware.ts",
       "label": "middleware.ts",
       "fullPath": "store/middleware.ts",
-      "isCircular": true,
-      "importsCount": 5,
+      "isCircular": false,
+      "importsCount": 4,
       "exportsCount": 4
     },
     {
@@ -3591,6 +3679,14 @@
       "isCircular": false,
       "importsCount": 3,
       "exportsCount": 7
+    },
+    {
+      "id": "store/types.ts",
+      "label": "types.ts",
+      "fullPath": "store/types.ts",
+      "isCircular": false,
+      "importsCount": 0,
+      "exportsCount": 0
     },
     {
       "id": "types/achievement.ts",
@@ -4148,7 +4244,7 @@
     },
     {
       "from": "data/mockData.ts",
-      "to": "features/missions/store/missionSlice.ts",
+      "to": "features/missions/types/index.ts",
       "isCircular": false
     },
     {
@@ -5428,6 +5524,16 @@
     },
     {
       "from": "features/chat/hooks/useChat.ts",
+      "to": "features/chat/services/websocketService.ts",
+      "isCircular": false
+    },
+    {
+      "from": "features/chat/hooks/useChat.ts",
+      "to": "features/chat/services/chatApi.ts",
+      "isCircular": false
+    },
+    {
+      "from": "features/chat/hooks/useChat.ts",
       "to": "features/chat/services/notificationService.ts",
       "isCircular": false
     },
@@ -5552,8 +5658,18 @@
       "isCircular": false
     },
     {
+      "from": "features/chat/services/chatApi.ts",
+      "to": "features/chat/types/chat.ts",
+      "isCircular": false
+    },
+    {
       "from": "features/chat/services/chatSearchService.ts",
       "to": "features/chat/types/chat.ts",
+      "isCircular": false
+    },
+    {
+      "from": "features/chat/services/chatSearchService.ts",
+      "to": "features/chat/services/chatApi.ts",
       "isCircular": false
     },
     {
@@ -5564,6 +5680,11 @@
     {
       "from": "features/chat/services/missionIntegrationService.ts",
       "to": "features/chat/types/chat.ts",
+      "isCircular": false
+    },
+    {
+      "from": "features/chat/services/missionIntegrationService.ts",
+      "to": "features/chat/services/chatApi.ts",
       "isCircular": false
     },
     {
@@ -5594,6 +5715,16 @@
     {
       "from": "features/family/screens/FamilyMemoriesScreen.tsx",
       "to": "features/family/types/documents.ts",
+      "isCircular": false
+    },
+    {
+      "from": "features/family/services/documentsApi.ts",
+      "to": "features/family/types/family.ts",
+      "isCircular": false
+    },
+    {
+      "from": "features/family/services/documentsService.ts",
+      "to": "features/family/services/documentsApi.ts",
       "isCircular": false
     },
     {
@@ -5633,7 +5764,7 @@
     },
     {
       "from": "features/gamification/components/AchievementsList.tsx",
-      "to": "features/missions/store/missionSlice.ts",
+      "to": "features/missions/types/index.ts",
       "isCircular": false
     },
     {
@@ -5842,6 +5973,16 @@
       "isCircular": false
     },
     {
+      "from": "features/health/services/healthApi.ts",
+      "to": "features/health/types/health.ts",
+      "isCircular": false
+    },
+    {
+      "from": "features/health/services/healthService.ts",
+      "to": "features/health/services/healthApi.ts",
+      "isCircular": false
+    },
+    {
       "from": "features/health/services/healthService.ts",
       "to": "features/health/types/health.ts",
       "isCircular": false
@@ -6009,6 +6150,16 @@
     {
       "from": "features/meals/screens/RecipeFinderScreen.tsx",
       "to": "features/meals/types/meals.ts",
+      "isCircular": false
+    },
+    {
+      "from": "features/meals/services/mealsApi.ts",
+      "to": "features/meals/types/meals.ts",
+      "isCircular": false
+    },
+    {
+      "from": "features/meals/services/mealsService.ts",
+      "to": "features/meals/services/mealsApi.ts",
       "isCircular": false
     },
     {
@@ -6208,12 +6359,17 @@
     },
     {
       "from": "features/missions/services/localMissionService.ts",
-      "to": "features/missions/store/missionSlice.ts",
-      "isCircular": true
+      "to": "features/missions/types/index.ts",
+      "isCircular": false
     },
     {
       "from": "features/missions/services/localMissionService.ts",
       "to": "types/database.ts",
+      "isCircular": false
+    },
+    {
+      "from": "features/missions/services/missionApi.ts",
+      "to": "features/missions/types/index.ts",
       "isCircular": false
     },
     {
@@ -6224,7 +6380,12 @@
     {
       "from": "features/missions/store/missionSlice.ts",
       "to": "features/missions/services/localMissionService.ts",
-      "isCircular": true
+      "isCircular": false
+    },
+    {
+      "from": "features/missions/store/missionSlice.ts",
+      "to": "features/missions/types/index.ts",
+      "isCircular": false
     },
     {
       "from": "features/notifications/screens/NotificationsScreen.tsx",
@@ -6359,6 +6520,11 @@
     {
       "from": "hooks/useAnalytics.ts",
       "to": "services/analytics/featureUsageAnalytics.ts",
+      "isCircular": false
+    },
+    {
+      "from": "hooks/useCalendarReminders.ts",
+      "to": "features/calendar/types/calendar.ts",
       "isCircular": false
     },
     {
@@ -6727,6 +6893,16 @@
       "isCircular": false
     },
     {
+      "from": "screens/BudgetOverviewScreen.tsx",
+      "to": "services/aiRecommendationsService.ts",
+      "isCircular": false
+    },
+    {
+      "from": "screens/BudgetRecommendationsScreen.tsx",
+      "to": "services/aiRecommendationsService.ts",
+      "isCircular": false
+    },
+    {
       "from": "screens/CalendarScreen.tsx",
       "to": "contexts/ThemeContext.tsx",
       "isCircular": false
@@ -6769,6 +6945,11 @@
     {
       "from": "screens/ChatScreen.tsx",
       "to": "contexts/ThemeContext.tsx",
+      "isCircular": false
+    },
+    {
+      "from": "screens/CreateEventScreen.tsx",
+      "to": "features/calendar/types/calendar.ts",
       "isCircular": false
     },
     {
@@ -6874,6 +7055,11 @@
     {
       "from": "screens/ProfileScreen.tsx",
       "to": "features/gamification/components/index.ts",
+      "isCircular": false
+    },
+    {
+      "from": "screens/RemindersScreen.tsx",
+      "to": "hooks/useCalendarReminders.ts",
       "isCircular": false
     },
     {
@@ -7612,6 +7798,11 @@
       "isCircular": false
     },
     {
+      "from": "services/renewalCalendarService.ts",
+      "to": "features/calendar/services/calendarService.ts",
+      "isCircular": false
+    },
+    {
       "from": "services/renewalService.ts",
       "to": "types/renewal.ts",
       "isCircular": false
@@ -7688,7 +7879,22 @@
     },
     {
       "from": "services/storage/offlineQueue.ts",
+      "to": "features/missions/services/missionApi.ts",
+      "isCircular": false
+    },
+    {
+      "from": "services/storage/offlineQueue.ts",
+      "to": "features/budget/services/budgetApi.ts",
+      "isCircular": false
+    },
+    {
+      "from": "services/storage/offlineQueue.ts",
       "to": "features/calendar/services/calendarApi.ts",
+      "isCircular": false
+    },
+    {
+      "from": "services/storage/offlineQueue.ts",
+      "to": "features/chat/services/chatApi.ts",
       "isCircular": false
     },
     {
@@ -7818,7 +8024,27 @@
     },
     {
       "from": "services/storage/syncService.ts",
+      "to": "features/missions/services/missionApi.ts",
+      "isCircular": false
+    },
+    {
+      "from": "services/storage/syncService.ts",
       "to": "features/calendar/services/calendarApi.ts",
+      "isCircular": false
+    },
+    {
+      "from": "services/storage/syncService.ts",
+      "to": "features/budget/services/budgetApi.ts",
+      "isCircular": false
+    },
+    {
+      "from": "services/storage/syncService.ts",
+      "to": "features/chat/services/chatApi.ts",
+      "isCircular": false
+    },
+    {
+      "from": "services/storage/syncService.ts",
+      "to": "features/family/services/familyApi.ts",
       "isCircular": false
     },
     {
@@ -7864,7 +8090,7 @@
     {
       "from": "store/index.ts",
       "to": "features/missions/store/missionSlice.ts",
-      "isCircular": true
+      "isCircular": false
     },
     {
       "from": "store/index.ts",
@@ -7884,12 +8110,7 @@
     {
       "from": "store/index.ts",
       "to": "store/middleware.ts",
-      "isCircular": true
-    },
-    {
-      "from": "store/middleware.ts",
-      "to": "store/index.ts",
-      "isCircular": true
+      "isCircular": false
     },
     {
       "from": "store/middleware.ts",
@@ -7928,9 +8149,9 @@
     }
   ],
   "metadata": {
-    "totalNodes": 468,
-    "totalEdges": 836,
-    "circularNodes": 4,
-    "timestamp": "2025-10-28T11:54:41.510Z"
+    "totalNodes": 480,
+    "totalEdges": 861,
+    "circularNodes": 0,
+    "timestamp": "2025-10-28T13:12:29.955Z"
   }
 }
