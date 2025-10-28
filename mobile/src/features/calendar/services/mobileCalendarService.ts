@@ -35,16 +35,16 @@ export class MobileCalendarService {
       }
 
       const calendars = await Calendar.getCalendarsAsync(Calendar.EntityTypes.EVENT);
-      
+
       return calendars.map(calendar => ({
         id: calendar.id,
-        title: calendar.title,
+        title: calendar.title || 'Untitled Calendar',
         source: {
-          name: calendar.source.name,
-          type: calendar.source.type,
+          name: calendar.source.name || 'Unknown Source',
+          type: calendar.source.type || 'Unknown Type',
         },
-        color: calendar.color,
-        allowsModifications: calendar.allowsModifications,
+        color: calendar.color || '#3B82F6',
+        allowsModifications: calendar.allowsModifications ?? false,
         isPrimary: calendar.isPrimary,
       }));
     } catch (error) {
@@ -60,11 +60,11 @@ export class MobileCalendarService {
 
     try {
       const calendars = await this.getCalendars();
-      
+
       // Find the primary calendar or the first writable calendar
       const primaryCalendar = calendars.find(cal => cal.isPrimary && cal.allowsModifications);
       const writableCalendar = calendars.find(cal => cal.allowsModifications);
-      
+
       if (primaryCalendar) {
         this.defaultCalendarId = primaryCalendar.id;
       } else if (writableCalendar) {
@@ -88,29 +88,37 @@ export class MobileCalendarService {
         throw new Error('Calendar permissions not granted');
       }
 
-      const defaultCalendarSource = Platform.select({
-        ios: await Calendar.getDefaultCalendarAsync(),
-        android: {
-          isLocalAccount: true,
-          name: 'NestQuest',
-          type: Calendar.CalendarType.LOCAL,
-        },
-      });
+      let defaultCalendarSource;
 
-      const calendarId = await Calendar.createCalendarAsync({
+      if (Platform.OS === 'ios') {
+        defaultCalendarSource = await Calendar.getDefaultCalendarAsync();
+      } else {
+        // For Android, we'll use undefined and handle it in the calendar creation
+        defaultCalendarSource = undefined;
+      }
+
+      const calendarConfig: any = {
         title,
         color,
         entityType: Calendar.EntityTypes.EVENT,
-        sourceId: defaultCalendarSource?.source?.id,
-        source: defaultCalendarSource?.source || {
-          isLocalAccount: true,
-          name: 'NestQuest',
-          type: Calendar.CalendarType.LOCAL,
-        },
         name: title,
         ownerAccount: 'personal',
         accessLevel: Calendar.CalendarAccessLevel.OWNER,
-      });
+      };
+
+      if (Platform.OS === 'ios' && defaultCalendarSource) {
+        calendarConfig.sourceId = defaultCalendarSource.source?.id;
+        calendarConfig.source = defaultCalendarSource.source;
+      } else if (Platform.OS === 'android') {
+        // For Android, create a local calendar source
+        calendarConfig.source = {
+          isLocalAccount: true,
+          name: 'NestQuest',
+          type: Calendar.CalendarType.LOCAL,
+        };
+      }
+
+      const calendarId = await Calendar.createCalendarAsync(calendarConfig);
 
       return calendarId;
     } catch (error) {
@@ -122,21 +130,26 @@ export class MobileCalendarService {
   static async exportEvent(event: CalendarEvent, calendarId?: string): Promise<string> {
     try {
       const targetCalendarId = calendarId || await this.getDefaultCalendar();
-      
-      const eventDetails: Calendar.Event = {
+
+      const eventDetails: Partial<Calendar.Event> & {
+        title: string;
+        startDate: Date;
+        endDate: Date;
+        calendarId: string;
+      } = {
         title: event.title,
-        notes: event.description,
-        location: event.location,
+        notes: event.description || '',
+        location: event.location || '',
         startDate: new Date(event.startDate),
         endDate: new Date(event.endDate),
-        allDay: event.isAllDay,
+        allDay: event.isAllDay || false,
         calendarId: targetCalendarId,
       };
 
       // Add recurrence rule if the event is recurring
       if (event.isRecurring && event.recurrenceRule) {
         const { frequency, interval } = event.recurrenceRule;
-        
+
         let recurrenceRule: Calendar.RecurrenceRule = {
           frequency: this.convertFrequency(frequency),
           interval,
@@ -154,14 +167,14 @@ export class MobileCalendarService {
       }
 
       const eventId = await Calendar.createEventAsync(targetCalendarId, eventDetails);
-      
+
       // Add reminders
       if (event.reminders.length > 0) {
         for (const reminder of event.reminders) {
           await Calendar.createReminderAsync(eventId, {
             relativeOffset: -reminder.minutesBefore,
             method: Calendar.AlarmMethod.ALERT,
-          });
+          } as any); // Type assertion needed due to expo-calendar type definitions
         }
       }
 
@@ -256,7 +269,7 @@ export class MobileCalendarService {
     }
   }
 
-  private static convertFrequency(frequency: string): Calendar.Frequency {
+  private static convertFrequency(frequency: string): typeof Calendar.Frequency[keyof typeof Calendar.Frequency] {
     switch (frequency.toLowerCase()) {
       case 'daily':
         return Calendar.Frequency.DAILY;
@@ -282,8 +295,8 @@ export class MobileCalendarService {
       description: mobileEvent.notes,
       location: mobileEvent.location,
       category: 'Personal', // Default category
-      startDate: mobileEvent.startDate.toISOString(),
-      endDate: mobileEvent.endDate.toISOString(),
+      startDate: (mobileEvent.startDate instanceof Date ? mobileEvent.startDate : new Date(mobileEvent.startDate)).toISOString(),
+      endDate: (mobileEvent.endDate instanceof Date ? mobileEvent.endDate : new Date(mobileEvent.endDate)).toISOString(),
       isAllDay: mobileEvent.allDay || false,
       familyId,
       createdBy,
@@ -293,13 +306,16 @@ export class MobileCalendarService {
       recurrenceRule: mobileEvent.recurrenceRule ? {
         frequency: this.convertFrequencyBack(mobileEvent.recurrenceRule.frequency),
         interval: mobileEvent.recurrenceRule.interval || 1,
-        endDate: mobileEvent.recurrenceRule.endDate?.toISOString(),
+        endDate: mobileEvent.recurrenceRule.endDate ?
+          (mobileEvent.recurrenceRule.endDate instanceof Date ?
+            mobileEvent.recurrenceRule.endDate :
+            new Date(mobileEvent.recurrenceRule.endDate)).toISOString() : undefined,
         count: mobileEvent.recurrenceRule.occurrence,
       } : undefined,
     };
   }
 
-  private static convertFrequencyBack(frequency: Calendar.Frequency): 'daily' | 'weekly' | 'monthly' | 'yearly' {
+  private static convertFrequencyBack(frequency: typeof Calendar.Frequency[keyof typeof Calendar.Frequency]): 'daily' | 'weekly' | 'monthly' | 'yearly' {
     switch (frequency) {
       case Calendar.Frequency.DAILY:
         return 'daily';

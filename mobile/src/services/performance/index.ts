@@ -26,9 +26,9 @@ export const initializePerformanceServices = async (): Promise<void> => {
     const { performanceOptimizer } = await import('./performanceOptimizer');
     await performanceOptimizer.initialize('balanced');
     
-    // Preload critical screens
-    const { preloadCriticalScreens } = await import('./lazyLoading');
-    await preloadCriticalScreens();
+    // Preload critical screens - TEMPORARILY DISABLED to fix unknown module error
+    // const { preloadCriticalScreens } = await import('./lazyLoading');
+    // await preloadCriticalScreens();
     
     console.log('Performance services initialized');
   } catch (error) {

@@ -2,8 +2,7 @@ import { configureStore, combineReducers } from '@reduxjs/toolkit';
 import { persistStore, persistReducer } from 'redux-persist';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-
-// Import feature slices
+// Feature slices
 import authSlice from '../features/auth/store/authSlice';
 import budgetSlice from '../features/budget/store/budgetSlice';
 import sharedWalletSlice from '../features/budget/store/sharedWalletSlice';
@@ -14,17 +13,36 @@ import familySlice from '../features/family/store/familySlice';
 import gamificationSlice from '../features/gamification/store/gamificationSlice';
 import syncSlice from './syncSlice';
 
-// Import middleware
-import { localStorageMiddleware, optimisticUpdateMiddleware, networkMiddleware, loggingMiddleware } from './middleware';
+// App middlewares
+import {
+  localStorageMiddleware,
+  optimisticUpdateMiddleware,
+  networkMiddleware,
+  // ⛔ we intentionally do NOT import loggingMiddleware anymore
+  // loggingMiddleware,
+} from './middleware';
 
-// Persist configuration
+// ✅ NEW lightweight logger that won't blow up Expo logs
+import { lightweightLoggerMiddleware } from './lightweightLoggerMiddleware';
+
+// 1. PERSIST CONFIG
 const persistConfig = {
   key: 'root',
   storage: AsyncStorage,
-  whitelist: ['auth', 'budget', 'sharedWallet', 'calendar', 'missions', 'family', 'gamification', 'chat', 'sync'], // Only persist these slices
+  whitelist: [
+    'auth',
+    'budget',
+    'sharedWallet',
+    'calendar',
+    'missions',
+    'family',
+    'gamification',
+    'chat',
+    'sync',
+  ],
 };
 
-// Root reducer
+// 2. ROOT REDUCER (plain non-persisted)
 const rootReducer = combineReducers({
   auth: authSlice,
   budget: budgetSlice,
@@ -37,10 +55,29 @@ const rootReducer = combineReducers({
   sync: syncSlice,
 });
 
-// Persisted reducer
+// 3. EXPORTED STATE TYPE (✅ important change)
+// Use rootReducer instead of store.getState() so we don't create a circular type.
+export type RootState = ReturnType<typeof rootReducer>;
+
+// 4. PERSISTED REDUCER (this is what we actually pass to the store)
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 
-// Configure store
+// 5. BUILD MIDDLEWARE ARRAYS WITH EXPLICIT TYPES
+// These are arrays of Redux middlewares. We don't need super-strong typing here.
+// Giving them explicit types prevents TypeScript from trying to recursively
+// inspect and infer everything (which caused your 7022 + 7023 errors).
+
+const baseMiddleware: any[] = [
+  localStorageMiddleware,
+  optimisticUpdateMiddleware,
+  networkMiddleware,
+];
+
+const devMiddleware: any[] = __DEV__
+  ? [...baseMiddleware, lightweightLoggerMiddleware]
+  : baseMiddleware;
+
+// 6. CREATE STORE
 export const store = configureStore({
   reducer: persistedReducer,
   middleware: (getDefaultMiddleware) =>
@@ -48,17 +85,13 @@ export const store = configureStore({
       serializableCheck: {
         ignoredActions: ['persist/PERSIST', 'persist/REHYDRATE'],
       },
-    })
-    .concat(localStorageMiddleware)
-    .concat(optimisticUpdateMiddleware)
-    .concat(networkMiddleware)
-    .concat(loggingMiddleware),
+    }).concat(devMiddleware),
   devTools: __DEV__,
 });
 
-// Create persistor
+// 7. PERSISTOR
 export const persistor = persistStore(store);
 
-// Export types
-export type RootState = ReturnType<typeof store.getState>;
+// 8. EXPORTED DISPATCH TYPE
+// Now that store exists, we can safely derive AppDispatch.
 export type AppDispatch = typeof store.dispatch;

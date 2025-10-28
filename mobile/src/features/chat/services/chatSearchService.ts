@@ -39,29 +39,29 @@ export class ChatSearchService {
       let filteredMessages = messages;
 
       if (filters.senderId) {
-        filteredMessages = filteredMessages.filter(msg => msg.senderId === filters.senderId);
+        filteredMessages = filteredMessages.filter((msg: Message) => msg.senderId === filters.senderId);
       }
 
       if (filters.messageType) {
-        filteredMessages = filteredMessages.filter(msg => msg.type === filters.messageType);
+        filteredMessages = filteredMessages.filter((msg: Message) => msg.type === filters.messageType);
       }
 
-      if (filters.dateRange) {
-        filteredMessages = filteredMessages.filter(msg => {
+      if (filters.dateRange && filters.dateRange.start && filters.dateRange.end) {
+        filteredMessages = filteredMessages.filter((msg: Message) => {
           const msgDate = new Date(msg.timestamp);
           return msgDate >= filters.dateRange!.start && msgDate <= filters.dateRange!.end;
         });
       }
 
       if (filters.hasAttachments !== undefined) {
-        filteredMessages = filteredMessages.filter(msg => 
+        filteredMessages = filteredMessages.filter((msg: Message) =>
           filters.hasAttachments ? msg.attachments.length > 0 : msg.attachments.length === 0
         );
       }
 
       // Sort results
       if (options.sortBy === 'date') {
-        filteredMessages.sort((a, b) => {
+        filteredMessages.sort((a: Message, b: Message) => {
           const dateA = new Date(a.timestamp).getTime();
           const dateB = new Date(b.timestamp).getTime();
           return options.sortOrder === 'desc' ? dateB - dateA : dateA - dateB;
@@ -74,7 +74,7 @@ export class ChatSearchService {
       const paginatedMessages = filteredMessages.slice(offset, offset + limit);
 
       // Convert to search results with highlighting
-      return paginatedMessages.map(message => ({
+      return paginatedMessages.map((message: Message) => ({
         message,
         channel: { id: message.channelId } as ChatChannel, // Would need to fetch channel info
         highlightedContent: this.highlightSearchTerms(message.content, query),
@@ -230,9 +230,17 @@ export class ChatSearchService {
         const date = new Date(dateStr);
         if (!isNaN(date.getTime())) {
           if (token.startsWith('before:')) {
-            filters.dateRange = { ...filters.dateRange, end: date };
+            if (filters.dateRange?.start) {
+              filters.dateRange = { start: filters.dateRange.start, end: date };
+            } else {
+              filters.dateRange = { start: new Date(0), end: date };
+            }
           } else {
-            filters.dateRange = { ...filters.dateRange, start: date };
+            if (filters.dateRange?.end) {
+              filters.dateRange = { start: date, end: filters.dateRange.end };
+            } else {
+              filters.dateRange = { start: date, end: new Date() };
+            }
           }
         }
       } else {

@@ -1,4 +1,4 @@
-import { Message } from '../types/chat';
+import { Message, ChatChannel } from '../types/chat';
 
 export class ChatNotificationService {
   private static instance: ChatNotificationService;
@@ -49,6 +49,47 @@ export class ChatNotificationService {
     } catch (error) {
       console.error('Error getting unread notification count:', error);
       return 0;
+    }
+  }
+
+  static showMessageNotification(message: Message, channel: ChatChannel, userId: string): void {
+    try {
+      // Show notification if the message is not from the current user
+      if (message.senderId !== userId) {
+        console.log('Showing message notification:', {
+          messageId: message.id,
+          channelId: channel.id,
+          channelName: channel.name,
+          senderName: message.senderName || 'Unknown',
+          content: message.content,
+        });
+        
+        // Here you would integrate with actual notification service
+        // For example, Expo Notifications:
+        // await Notifications.scheduleNotificationAsync({
+        //   content: {
+        //     title: `New message in ${channel.name}`,
+        //     body: `${message.senderName}: ${message.content}`,
+        //     data: { channelId: channel.id, messageId: message.id },
+        //   },
+        //   trigger: null,
+        // });
+      }
+    } catch (error) {
+      console.error('Error showing message notification:', error);
+    }
+  }
+
+  static clearChannelNotifications(channelId: string): void {
+    try {
+      console.log('Clearing notifications for channel:', channelId);
+      
+      // Here you would clear/cancel notifications for the specific channel
+      // For example, with Expo Notifications:
+      // await Notifications.dismissAllNotificationsAsync();
+      // Or filter by channel ID if your notification system supports it
+    } catch (error) {
+      console.error('Error clearing channel notifications:', error);
     }
   }
 }

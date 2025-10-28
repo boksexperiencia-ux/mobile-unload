@@ -314,11 +314,11 @@ export class DocumentsService {
   // Utility Methods
   static formatFileSize(bytes: number): string {
     if (bytes === 0) return '0 Bytes';
-    
+
     const k = 1024;
     const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
     const i = Math.floor(Math.log(bytes) / Math.log(k));
-    
+
     return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
   }
 
@@ -347,10 +347,10 @@ export class DocumentsService {
   }
 
   static canPreview(mimeType: string): boolean {
-    return this.isImageFile(mimeType) || 
-           this.isVideoFile(mimeType) || 
-           mimeType.includes('pdf') ||
-           mimeType.includes('text');
+    return this.isImageFile(mimeType) ||
+      this.isVideoFile(mimeType) ||
+      mimeType.includes('pdf') ||
+      mimeType.includes('text');
   }
 
   static groupDocumentsByCategory(documents: FamilyDocument[]): { [category: string]: FamilyDocument[] } {
@@ -387,7 +387,7 @@ export class DocumentsService {
   static getExpiringDocuments(documents: FamilyDocument[], days: number = 30): FamilyDocument[] {
     const cutoffDate = new Date();
     cutoffDate.setDate(cutoffDate.getDate() + days);
-    
+
     return documents.filter(doc => {
       if (!doc.expirationDate) return false;
       const expirationDate = new Date(doc.expirationDate);
@@ -407,10 +407,10 @@ export class DocumentsService {
       const date = new Date(memory.date);
       const year = date.getFullYear().toString();
       const month = date.toLocaleString('default', { month: 'long' });
-      
+
       if (!timeline[year]) timeline[year] = {};
       if (!timeline[year][month]) timeline[year][month] = [];
-      
+
       timeline[year][month].push(memory);
       return timeline;
     }, {} as { [year: string]: { [month: string]: FamilyMemory[] } });

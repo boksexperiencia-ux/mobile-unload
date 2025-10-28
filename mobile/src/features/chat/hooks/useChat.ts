@@ -28,9 +28,9 @@ export const useChat = () => {
   const dispatch = useAppDispatch();
   const chatState = useAppSelector(state => state.chat);
   const { user } = useAppSelector(state => state.auth);
-  const { currentFamily } = useAppSelector(state => state.family);
-  
-  const wsService = useRef(WebSocketService.getInstance());
+  const { family: currentFamily } = useAppSelector(state => state.family);
+
+  const wsService = useRef<WebSocketService>(WebSocketService.getInstance());
   const typingTimeoutRef = useRef<NodeJS.Timeout>();
 
   // Initialize WebSocket connection
@@ -50,7 +50,7 @@ export const useChat = () => {
 
     const handleNewMessage = (message: Message) => {
       dispatch(addMessage(message));
-      
+
       // Show notification if not in active channel
       if (message.channelId !== chatState.activeChannelId) {
         const channel = chatState.channels.find(c => c.id === message.channelId);
@@ -174,13 +174,13 @@ export const useChat = () => {
     try {
       // Send via WebSocket for real-time delivery
       wsService.current.sendMessage(channelId, messageData.content, messageData.type);
-      
+
       // Also send via API for persistence
       const message = await ChatApi.sendMessage(channelId, {
         ...messageData,
         senderId: user.id,
       });
-      
+
       dispatch(clearError());
       return message;
     } catch (error) {
@@ -192,12 +192,12 @@ export const useChat = () => {
 
   const sendTypingIndicator = useCallback((channelId: string, isTyping: boolean) => {
     wsService.current.sendTypingIndicator(channelId, isTyping);
-    
+
     // Clear typing timeout
     if (typingTimeoutRef.current) {
       clearTimeout(typingTimeoutRef.current);
     }
-    
+
     // Auto-stop typing after 3 seconds
     if (isTyping) {
       typingTimeoutRef.current = setTimeout(() => {
@@ -261,7 +261,7 @@ export const useChat = () => {
 
   const setActiveChannelId = useCallback((channelId: string | null) => {
     dispatch(setActiveChannel(channelId));
-    
+
     // Mark channel as read when activated
     if (channelId && user) {
       ChatApi.markChannelAsRead(channelId, user.id).catch(console.error);
@@ -334,7 +334,7 @@ export const useChat = () => {
     isLoading: chatState.isLoading,
     error: chatState.error,
     connectionStatus: chatState.connectionStatus,
-    
+
     // Actions
     loadChannels,
     loadMessages,
@@ -348,13 +348,13 @@ export const useChat = () => {
     setActiveChannelId,
     uploadFile,
     createMissionChannel,
-    
+
     // Helpers
     getActiveChannel,
     getChannelMessages,
     getTypingUsers,
     getUnreadCount,
-    
+
     // Connection
     connectToChat,
     disconnectFromChat,

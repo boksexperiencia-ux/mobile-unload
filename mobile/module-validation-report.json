@@ -1,0 +1,186 @@
+{
+  "timestamp": "2025-10-28T13:43:41.791Z",
+  "summary": {
+    "totalComponents": 7,
+    "validComponents": 7,
+    "invalidComponents": 0,
+    "totalSyncServices": 5,
+    "validSyncServices": 0,
+    "invalidSyncServices": 5
+  },
+  "components": [
+    {
+      "name": "BudgetHubScreen",
+      "moduleId": 1523,
+      "expectedPath": "mobile/src/features/budget/screens/BudgetHubScreen.tsx",
+      "importPath": "../../features/budget/screens/BudgetHubScreen",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "actualPath": "mobile/src/features/budget/screens/BudgetHubScreen.tsx",
+      "errors": [],
+      "warnings": [],
+      "isValid": true
+    },
+    {
+      "name": "CalendarScreen",
+      "moduleId": 1531,
+      "expectedPath": "mobile/src/screens/CalendarScreen.tsx",
+      "importPath": "../../screens/CalendarScreen",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "actualPath": "mobile/src/screens/CalendarScreen.tsx",
+      "errors": [],
+      "warnings": [],
+      "isValid": true
+    },
+    {
+      "name": "ChatScreen",
+      "moduleId": 1536,
+      "expectedPath": "mobile/src/features/chat/screens/ChatScreen.tsx",
+      "importPath": "../../features/chat/screens/ChatScreen",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "actualPath": "mobile/src/features/chat/screens/ChatScreen.tsx",
+      "errors": [],
+      "warnings": [],
+      "isValid": true
+    },
+    {
+      "name": "MissionBoardScreen",
+      "moduleId": 1541,
+      "expectedPath": "mobile/src/features/missions/screens/MissionBoardScreen.tsx",
+      "importPath": "../../features/missions/screens/MissionBoardScreen",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "actualPath": "mobile/src/features/missions/screens/MissionBoardScreen.tsx",
+      "errors": [],
+      "warnings": [],
+      "isValid": true
+    },
+    {
+      "name": "SimpleDashboardScreen",
+      "moduleId": 1564,
+      "expectedPath": "mobile/src/screens/SimpleDashboardScreen.tsx",
+      "importPath": "../../screens/SimpleDashboardScreen",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "actualPath": "mobile/src/screens/SimpleDashboardScreen.tsx",
+      "errors": [],
+      "warnings": [],
+      "isValid": true
+    },
+    {
+      "name": "HomeDashboardScreen",
+      "moduleId": 1565,
+      "expectedPath": "mobile/src/screens/HomeDashboardScreen.tsx",
+      "importPath": "../../screens/HomeDashboardScreen",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": true,
+      "actualPath": "mobile/src/screens/HomeDashboardScreen.tsx",
+      "errors": [],
+      "warnings": [],
+      "isValid": true
+    },
+    {
+      "name": "ProfileScreen",
+      "moduleId": 1566,
+      "expectedPath": "mobile/src/screens/ProfileScreen.tsx",
+      "importPath": "../../screens/ProfileScreen",
+      "exists": true,
+      "hasDefaultExport": true,
+      "hasNamedExport": false,
+      "actualPath": "mobile/src/screens/ProfileScreen.tsx",
+      "errors": [],
+      "warnings": [],
+      "isValid": true
+    }
+  ],
+  "syncServices": [
+    {
+      "name": "mission",
+      "serviceFile": "mobile/src/features/missions/services/missionService.ts",
+      "storeFile": "mobile/src/features/missions/store/missionSlice.ts",
+      "serviceExists": true,
+      "storeExists": true,
+      "apiExists": true,
+      "dynamicImportValid": false,
+      "errors": [
+        "Dynamic import validation failed for mission sync"
+      ],
+      "warnings": [],
+      "isValid": false
+    },
+    {
+      "name": "calendar",
+      "serviceFile": "mobile/src/features/calendar/services/calendarService.ts",
+      "storeFile": "mobile/src/features/calendar/store/calendarSlice.ts",
+      "serviceExists": true,
+      "storeExists": true,
+      "apiExists": true,
+      "dynamicImportValid": false,
+      "errors": [
+        "Dynamic import validation failed for calendar sync"
+      ],
+      "warnings": [],
+      "isValid": false
+    },
+    {
+      "name": "budget",
+      "serviceFile": "mobile/src/features/budget/services/budgetService.ts",
+      "storeFile": "mobile/src/features/budget/store/budgetSlice.ts",
+      "serviceExists": true,
+      "storeExists": true,
+      "apiExists": true,
+      "dynamicImportValid": false,
+      "errors": [
+        "Dynamic import validation failed for budget sync"
+      ],
+      "warnings": [],
+      "isValid": false
+    },
+    {
+      "name": "chat",
+      "serviceFile": "mobile/src/features/chat/services/chatService.ts",
+      "storeFile": "mobile/src/features/chat/store/chatSlice.ts",
+      "apiFile": "mobile/src/features/chat/services/chatApi.ts",
+      "serviceExists": true,
+      "storeExists": true,
+      "apiExists": true,
+      "dynamicImportValid": false,
+      "errors": [
+        "Dynamic import validation failed for chat sync"
+      ],
+      "warnings": [],
+      "isValid": false
+    },
+    {
+      "name": "family",
+      "serviceFile": "mobile/src/features/family/services/familyService.ts",
+      "storeFile": "mobile/src/features/family/store/familySlice.ts",
+      "serviceExists": false,
+      "storeExists": true,
+      "apiExists": true,
+      "dynamicImportValid": false,
+      "errors": [
+        "Service file not found: mobile/src/features/family/services/familyService.ts",
+        "Dynamic import validation failed for family sync"
+      ],
+      "warnings": [],
+      "isValid": false
+    }
+  ],
+  "recommendations": [
+    {
+      "type": "error",
+      "service": "family",
+      "issue": "Missing service file",
+      "action": "Create mobile/src/features/family/services/familyService.ts"
+    }
+  ]
+}
