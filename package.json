@@ -9,5 +9,8 @@
     "build:ios": "cd mobile && npm run build:ios",
     "test": "cd mobile && npm test"
   },
-  "private": true
+  "private": true,
+  "dependencies": {
+    "uuidv4": "^6.2.13"
+  }
 }
