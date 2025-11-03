@@ -150,7 +150,7 @@ export const HealthRecordsScreen: React.FC<HealthRecordsScreenProps> = ({
   const memberRecords = healthRecords[familyMemberId] || [];
 
   const filteredRecords = selectedType
-    ? memberRecords.filter(record => record.type === selectedType)
+    ? memberRecords.filter((record: any) => record.type === selectedType)
     : memberRecords;
 
   const recordTypes = [

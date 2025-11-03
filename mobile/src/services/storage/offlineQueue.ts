@@ -73,13 +73,13 @@ class OfflineQueueManager {
     };
 
     await sqliteHelpers.executeQuery(
-      `INSERT INTO offline_actions (id, type, payload, timestamp, retry_count, status)
-       VALUES (?, ?, ?, ?, ?, ?)`,
-      [action.id, action.type, action.payload, action.timestamp, action.retryCount, action.status]
+      `INSERT INTO offline_actions (id, type, payload, timestamp, retry_count, status, priority)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      [action.id, action.type, action.payload, action.timestamp, action.retryCount, action.status, action.priority]
     );
 
     this.notifyListeners();
-    
+
     // Try to process immediately if online
     const netInfo = await NetInfo.fetch();
     if (netInfo.isConnected) {
@@ -96,7 +96,7 @@ class OfflineQueueManager {
         `SELECT * FROM offline_actions
          WHERE status IN ('pending', 'failed')
          ORDER BY
-           CASE priority
+           CASE COALESCE(priority, 'medium')
              WHEN 'high' THEN 1
              WHEN 'medium' THEN 2
              WHEN 'low' THEN 3
@@ -114,6 +114,7 @@ class OfflineQueueManager {
           timestamp: row.timestamp,
           retryCount: row.retry_count,
           status: row.status,
+          priority: row.priority || 'medium',
         });
       }
 

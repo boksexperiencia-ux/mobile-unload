@@ -31,7 +31,7 @@ export function AchievementsList({ achievements, unlockedAchievements }: Achieve
       <Card style={[
         styles.achievementCard,
         isUnlocked && { borderColor: categoryColor, borderWidth: 2 }
-      ]}>
+      ] as any}>
         <CardContent style={styles.achievementContent}>
           <View style={styles.achievementHeader}>
             <View style={[styles.categoryBadge, { backgroundColor: categoryColor }]}>

@@ -1,11 +1,23 @@
+export type ChannelType =
+  | 'public'
+  | 'private'
+  | 'direct'
+  | 'family'
+  | 'parents'
+  | 'help'
+  | 'health'
+  | 'events'
+  | 'custom';
+
 export interface Channel {
   id: string;
   name: string;
   description?: string;
-  type: 'public' | 'private' | 'direct';
-  memberCount: number;
+  type: ChannelType;
+  memberCount: number | Record<string, number>; // Can be simple number or map of user participation
   lastMessage?: Message;
-  unreadCount: number;
+  lastMessageAt?: string; // ISO timestamp
+  unreadCount: number | Record<string, number>; // Can be simple number or per-user unread counts
   createdAt: string;
   updatedAt: string;
 }

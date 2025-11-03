@@ -54,7 +54,8 @@ const languageDetector = {
       }
 
       // Fall back to device locale
-      const deviceLocale = Localization.locale.split('-')[0];
+      const locales = Localization.getLocales();
+      const deviceLocale = locales[0]?.languageCode || DEFAULT_LANGUAGE;
       if (isSupportedLanguage(deviceLocale)) {
         callback(deviceLocale);
         return;

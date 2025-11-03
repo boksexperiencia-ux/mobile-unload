@@ -19,7 +19,7 @@ interface QuickActionButtonProps {
   title: string;
   subtitle: string;
   color: string;
-  onPress: () => void;
+  onPress?: () => void;
 }
 
 const QuickActionButton: React.FC<QuickActionButtonProps> = ({
@@ -66,6 +66,7 @@ export const QuickActionsWidget: React.FC<QuickActionsWidgetProps> = ({
       title: 'Add Health Record',
       subtitle: 'Store medical documents',
       color: '#2196F3',
+      onPress: onAddHealthRecord,
     },
     {
       icon: 'flag',

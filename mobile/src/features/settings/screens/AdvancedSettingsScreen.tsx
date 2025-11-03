@@ -256,10 +256,11 @@ export const AdvancedSettingsScreen: React.FC<AdvancedSettingsScreenProps> = ({
 
     try {
       // Update settings locally
+      const categorySettings = settings[category as keyof AppSettings];
       const updatedSettings = {
         ...settings,
         [category]: {
-          ...settings[category as keyof AppSettings],
+          ...(typeof categorySettings === 'object' && categorySettings !== null ? categorySettings : {}),
           [setting]: value,
         },
       };

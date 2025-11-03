@@ -37,14 +37,14 @@ export function Modal({
       borderRadius: 12,
       padding: 20,
       margin: 20,
-      maxHeight: '90%',
+      maxHeight: '90%' as any,
     };
 
-    const sizeStyles = {
-      sm: { width: '80%' },
-      md: { width: '90%' },
-      lg: { width: '95%' },
-      full: { width: '100%', height: '100%', margin: 0, borderRadius: 0 },
+    const sizeStyles: Record<string, ViewStyle> = {
+      sm: { width: '80%' as any },
+      md: { width: '90%' as any },
+      lg: { width: '95%' as any },
+      full: { width: '100%' as any, height: '100%' as any, margin: 0, borderRadius: 0 },
     };
 
     return {

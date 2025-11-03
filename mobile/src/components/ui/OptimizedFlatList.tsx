@@ -56,7 +56,7 @@ export function OptimizedFlatList<T>({
 
   // Optimized render item with memory management
   const renderItemWithCleanup = React.useCallback((info: any) => {
-    return flatListProps.renderItem?.(info);
+    return flatListProps.renderItem?.(info) || null;
   }, [flatListProps.renderItem]);
 
   // Handle end reached for infinite scroll

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Image, ImageProps, ImageStyle, ViewStyle, View, ActivityIndicator, ImageURISource, Dimensions, StyleProp } from 'react-native';
+import { SaveFormat } from 'expo-image-manipulator';
 import { getOptimizedImageUri } from '../../services/performance/imageOptimization';
 import { memoryManager } from '../../services/performance/memoryManager';
 
@@ -9,7 +10,7 @@ export interface OptimizedImageProps extends Omit<ImageProps, 'source'> {
   maxWidth?: number;
   maxHeight?: number;
   quality?: number;
-  format?: 'jpeg' | 'png' | 'webp';
+  format?: SaveFormat;
   placeholder?: ImageURISource | number;
 }
 
@@ -95,7 +96,7 @@ export const OptimizedImage: React.FC<EnhancedOptimizedImageProps> = ({
 
   const containerStyle: ViewStyle = {
     position: 'relative',
-    ...(style as ViewStyle),
+    ...(typeof style === 'object' ? (style as ViewStyle) : {}),
   };
 
   const loadingContainerStyle: ViewStyle = {
@@ -107,7 +108,7 @@ export const OptimizedImage: React.FC<EnhancedOptimizedImageProps> = ({
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: 'rgba(245, 245, 245, 0.8)',
-    ...loadingStyle,
+    ...(typeof loadingStyle === 'object' ? (loadingStyle as ViewStyle) : {}),
   };
 
   if (isLoading) {

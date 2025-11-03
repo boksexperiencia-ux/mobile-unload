@@ -37,9 +37,10 @@ export const SecuritySettings: React.FC<SecuritySettingsProps> = ({ onSecurityCh
   };
 
   const updateNestedSetting = (parent: string, key: string, value: any) => {
+    const parentSettings = settings[parent as keyof typeof settings];
     const newSettings = {
       ...settings,
-      [parent]: { ...settings[parent as keyof typeof settings], [key]: value }
+      [parent]: { ...(typeof parentSettings === 'object' ? parentSettings : {}), [key]: value }
     };
     setSettings(newSettings);
     onSecurityChange?.(newSettings);

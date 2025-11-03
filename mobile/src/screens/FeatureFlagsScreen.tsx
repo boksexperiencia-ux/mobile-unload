@@ -162,24 +162,30 @@ export default function FeatureFlagsScreen() {
           </HStack>
 
           {/* Search */}
-          <Input
-            placeholder="Search features..."
-            value={searchTerm}
-            onChangeText={setSearchTerm}
-            leftIcon={
-              <Ionicons
-                name="search"
-                size={16}
-                color="#9CA3AF"
-                style={{ marginLeft: 8 }}
-              />
-            }
-            fontSize="sm"
+          <HStack
             bg="white"
             borderColor="gray.300"
+            borderWidth={1}
             rounded="lg"
-            p={3}
-          />
+            alignItems="center"
+            px={3}
+          >
+            <Ionicons
+              name="search"
+              size={16}
+              color="#9CA3AF"
+            />
+            <Input
+              placeholder="Search features..."
+              value={searchTerm}
+              onChangeText={setSearchTerm}
+              fontSize="sm"
+              bg="white"
+              borderWidth={0}
+              flex={1}
+              _focus={{ borderWidth: 0 }}
+            />
+          </HStack>
 
           {/* Categories */}
           <VStack space={2}>

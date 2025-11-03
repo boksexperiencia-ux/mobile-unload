@@ -93,17 +93,16 @@ export default function TasksScreen() {
   const loadMissions = useCallback(async () => {
     try {
       setLoading(true);
-      const fetchedMissions = await getMissionsByFamily(MOCK_FAMILY_ID, {
-        status: 'active',
-        limit: 50,
-      });
-      setMissions(fetchedMissions);
+      const response = await getMissionsByFamily(MOCK_FAMILY_ID);
+      if (response.success && response.data) {
+        setMissions(response.data);
+      }
     } catch (error) {
       console.error('Error loading missions:', error);
       toast.show({
         title: 'Error',
         description: 'Failed to load missions. Please try again.',
-        status: 'error',
+        bg: 'error.500',
       });
     } finally {
       setLoading(false);
@@ -119,9 +118,7 @@ export default function TasksScreen() {
     try {
       setCompletingMission(missionId);
 
-      const response = await completeMission(missionId, {
-        memberId: MOCK_MEMBER_ID,
-      });
+      const response = await completeMission(missionId, MOCK_MEMBER_ID);
 
       if (response.success && response.data) {
         // Update local state
@@ -138,7 +135,7 @@ export default function TasksScreen() {
         toast.show({
           title: 'Mission Completed! 🎉',
           description: `You earned ${reward.xp} XP and ${reward.tickets} tickets!`,
-          status: 'success',
+          bg: 'success.500',
         });
       } else {
         throw new Error(response.error || 'Failed to complete mission');
@@ -148,7 +145,7 @@ export default function TasksScreen() {
       toast.show({
         title: 'Error',
         description: 'Failed to complete mission. Please try again.',
-        status: 'error',
+        bg: 'error.500',
       });
     } finally {
       setCompletingMission(null);
@@ -517,7 +514,7 @@ export default function TasksScreen() {
                             h={2}
                             borderRadius="full"
                             bg={
-                              mission.status === 'active'
+                              mission.status === 'available' || mission.status === 'in_progress'
                                 ? 'blue.500'
                                 : 'green.500'
                             }
@@ -527,9 +524,13 @@ export default function TasksScreen() {
                             color="gray.500"
                             fontWeight="medium"
                           >
-                            {mission.status === 'active'
+                            {mission.status === 'available'
                               ? 'Available'
-                              : 'Completed'}
+                              : mission.status === 'in_progress'
+                              ? 'In Progress'
+                              : mission.status === 'completed'
+                              ? 'Completed'
+                              : 'Expired'}
                           </Text>
                         </HStack>
 
@@ -649,13 +650,7 @@ export default function TasksScreen() {
         renderInPortal={false}
         shadow={8}
         size="lg"
-        bg={{
-          linearGradient: {
-            colors: ['magical.purple', 'magical.pink'],
-            start: [0, 0],
-            end: [1, 1],
-          },
-        }}
+        bg="magical.purple"
         onPress={() => navigation.navigate('CreateQuest' as never)}
         icon={<Ionicons name="add" size={24} color="white" />}
         position="absolute"

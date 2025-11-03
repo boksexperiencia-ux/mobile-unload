@@ -296,7 +296,7 @@ export function RemindersScreen() {
               >
                 <View style={styles.notificationIcon}>
                   <Text style={styles.emptyStateIcon}>
-                    {getEventTypeIcon(item.eventType)}
+                    {getEventTypeIcon(item.eventType || '')}
                   </Text>
                 </View>
                 <View style={styles.notificationContent}>
@@ -354,13 +354,20 @@ export function RemindersScreen() {
     </ScrollView>
   );
 
-  const renderSettingsTab = () => (
+  const renderSettingsTab = () => {
+    // Convert preferences object to array for display
+    const preferencesArray = Object.entries((preferences as any).categories || {}).map(([eventType, enabled]) => ({
+      eventType,
+      enableReminders: enabled,
+    }));
+
+    return (
     <ScrollView style={styles.content}>
       <View style={styles.preferencesSection}>
         <Text style={styles.preferencesTitle}>
           Preferencias de recordatorios
         </Text>
-        {preferences.map(pref => (
+        {preferencesArray.map((pref: any) => (
           <View key={pref.eventType} style={styles.preferenceItem}>
             <View style={styles.preferenceHeader}>
               <View style={styles.preferenceLabel}>
@@ -394,7 +401,7 @@ export function RemindersScreen() {
                       key={timing}
                       onPress={() => {
                         const newTimings = pref.defaultTimings.includes(timing)
-                          ? pref.defaultTimings.filter(t => t !== timing)
+                          ? pref.defaultTimings.filter((t: any) => t !== timing)
                           : [...pref.defaultTimings, timing];
                         updatePreference(pref.eventType, {
                           defaultTimings: newTimings as any,
@@ -458,7 +465,8 @@ export function RemindersScreen() {
         ))}
       </View>
     </ScrollView>
-  );
+    );
+  };
 
   return (
     <SafeAreaView style={styles.container}>

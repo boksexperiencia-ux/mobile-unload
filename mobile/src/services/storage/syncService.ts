@@ -149,20 +149,17 @@ class DataSyncService {
   // Sync missions data
   private async syncMissions(result: SyncResult): Promise<void> {
     try {
-      // Import store to dispatch RTK Query
-      const store = await import('../../store');
+      // Import mission API
       const { missionApi } = await import('../../features/missions/services/missionApi');
-      
-      // Get server data using RTK Query
-      const serverMissionsResult = await store.store.dispatch(
-        missionApi.endpoints.getMissions.initiate({ familyId: 'current' })
-      );
-      
+
+      // Get server data
+      const serverMissionsResult = await missionApi.endpoints.getMissions.initiate({ familyId: 'current' });
+
       if (serverMissionsResult.error) {
         throw new Error('Failed to fetch missions from server');
       }
-      
-      const serverMissions = serverMissionsResult.data || [];
+
+      const serverMissions = (serverMissionsResult.data || []) as any[];
       
       // Get local cached data
       const localMissions = await sqliteHelpers.getAll('cached_missions');

@@ -1,15 +1,17 @@
-export interface AIRecommendation {
-  id: string;
-  type: 'budget' | 'savings' | 'investment' | 'spending';
-  title: string;
-  description: string;
-  impact: 'low' | 'medium' | 'high';
-  confidence: number;
-  actionItems: string[];
-  estimatedSavings?: number;
-  timeframe?: string;
-  createdAt: string;
-}
+// Import and re-export AIRecommendation from client types for consistency
+import type {
+  AIRecommendation,
+  RecommendationType,
+  RecommendationPriority,
+  RecommendationSeverity,
+} from '@/client/types/budget';
+
+export type {
+  AIRecommendation,
+  RecommendationType,
+  RecommendationPriority,
+  RecommendationSeverity,
+};
 
 export interface FinancialHealthScore {
   score: number;
@@ -72,10 +74,12 @@ export function createRecommendationEngine() {
         {
           id: '1',
           type: 'budget',
+          priority: 'medium',
+          severity: 'warning',
           title: 'Reduce Dining Out Expenses',
           description: 'You spent 25% more on dining out this month compared to your budget.',
           impact: 'medium',
-          confidence: 0.85,
+          confidence: 85,
           actionItems: [
             'Set a weekly dining out limit',
             'Plan meals in advance',
@@ -88,10 +92,12 @@ export function createRecommendationEngine() {
         {
           id: '2',
           type: 'savings',
+          priority: 'high',
+          severity: 'info',
           title: 'Increase Emergency Fund',
           description: 'Your emergency fund covers only 1.5 months of expenses. Aim for 3-6 months.',
           impact: 'high',
-          confidence: 0.95,
+          confidence: 95,
           actionItems: [
             'Set up automatic transfers to savings',
             'Allocate tax refunds to emergency fund',

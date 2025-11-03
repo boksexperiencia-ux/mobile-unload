@@ -1,4 +1,4 @@
-import { Mission, Achievement, MissionProgress } from '../store/missionSlice';
+import { Mission, Achievement, MissionProgress } from '../types';
 
 export class MissionService {
   // Mission validation
@@ -134,8 +134,8 @@ export class MissionService {
           comparison = new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
           break;
         case 'difficulty':
-          const difficultyOrder = { easy: 1, medium: 2, hard: 3 };
-          comparison = difficultyOrder[a.difficulty] - difficultyOrder[b.difficulty];
+          const difficultyOrder: Record<string, number> = { easy: 1, medium: 2, hard: 3 };
+          comparison = (difficultyOrder[a.difficulty] || 0) - (difficultyOrder[b.difficulty] || 0);
           break;
         case 'reward':
           comparison = a.reward.xp - b.reward.xp;
@@ -169,10 +169,10 @@ export class MissionService {
     );
     
     // Check mission count achievements
-    const missionCountAchievements = currentAchievements.filter(a => 
+    const missionCountAchievements = currentAchievements.filter(a =>
       a.requirements.some(r => r.type === 'missions_completed')
     );
-    
+
     missionCountAchievements.forEach(achievement => {
       const requirement = achievement.requirements.find(r => r.type === 'missions_completed');
       if (requirement && completedMissions.length >= requirement.target && !achievement.unlockedAt) {

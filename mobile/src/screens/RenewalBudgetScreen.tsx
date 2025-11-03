@@ -44,6 +44,8 @@ export default function RenewalBudgetScreen(): React.ReactElement {
   const navigation = useNavigation();
   const [renewals, setRenewals] = useState<Renewal[]>([]);
   const [impact, setImpact] = useState<AggregatedBudgetImpact | null>(null);
+  const [recommendations, setRecommendations] = useState<string[]>([]);
+  const [projections, setProjections] = useState<number[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
 
@@ -59,8 +61,28 @@ export default function RenewalBudgetScreen(): React.ReactElement {
       const result = await fetchRenewals();
       if (result.success && result.data) {
         setRenewals(result.data);
-        const budgetImpact = getAggregatedBudgetImpact(result.data);
-        setImpact(budgetImpact);
+
+        // Load budget impact
+        const budgetImpactResult = await getAggregatedBudgetImpact(result.data);
+        if (budgetImpactResult.success && budgetImpactResult.data) {
+          setImpact(budgetImpactResult.data);
+        }
+
+        // Load health recommendations
+        const healthResult = await analyzeBudgetHealth(result.data);
+        if (healthResult.success && healthResult.data) {
+          setRecommendations(healthResult.data.recommendations);
+        }
+
+        // Load projections for next 6 months
+        const projectionsData: number[] = [];
+        for (let i = 1; i <= 6; i++) {
+          const projResult = await projectBudgetForMonths(i, result.data);
+          if (projResult.success && projResult.data !== undefined) {
+            projectionsData.push(projResult.data);
+          }
+        }
+        setProjections(projectionsData);
       }
     } catch (error) {
       console.error('Failed to load budget data:', error);
@@ -74,9 +96,6 @@ export default function RenewalBudgetScreen(): React.ReactElement {
     await loadData();
     setIsRefreshing(false);
   };
-
-  const recommendations = analyzeBudgetHealth(renewals);
-  const projections = projectBudgetForMonths(renewals, 6);
 
   if (isLoading) {
     return (
@@ -208,7 +227,7 @@ export default function RenewalBudgetScreen(): React.ReactElement {
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>Recomendaciones</Text>
             <View style={styles.recommendationsList}>
-              {recommendations.map((rec, idx) => (
+              {recommendations.map((rec: any, idx: number) => (
                 <View key={idx} style={styles.recommendationItem}>
                   {rec.type === 'success' ? (
                     <CheckCircle size={20} color={colors.success} />
@@ -231,7 +250,7 @@ export default function RenewalBudgetScreen(): React.ReactElement {
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Proyección 6 Meses</Text>
           <View style={styles.projectionList}>
-            {projections.map(proj => (
+            {projections.map((proj: any) => (
               <View key={proj.month} style={styles.projectionItem}>
                 <View style={styles.projectionInfo}>
                   <Text style={styles.projectionMonth}>{proj.month}</Text>
@@ -253,7 +272,7 @@ export default function RenewalBudgetScreen(): React.ReactElement {
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>Este Mes</Text>
             <View style={styles.upcomingList}>
-              {impact.upcomingThisMonth.map(item => (
+              {impact.upcomingThisMonth.map((item: any) => (
                 <View key={item.renewalId} style={styles.upcomingItem}>
                   <View style={styles.upcomingInfo}>
                     <Text style={styles.upcomingTitle}>{item.title}</Text>

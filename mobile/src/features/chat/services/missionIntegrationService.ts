@@ -93,7 +93,7 @@ export class MissionIntegrationService {
     }
 
     try {
-      let message: string;
+      let message: string | null = null;
       let shouldNotify = false;
 
       switch (update.type) {

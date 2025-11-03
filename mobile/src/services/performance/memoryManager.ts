@@ -19,6 +19,7 @@ class MemoryManager {
   private isCleaningUp = false;
   private memoryCheckInterval: NodeJS.Timeout | null = null;
   private listeners: Array<(warning: MemoryWarning) => void> = [];
+  private appStateSubscription: any = null;
 
   constructor() {
     this.setupAppStateListener();
@@ -27,7 +28,7 @@ class MemoryManager {
 
   // Setup app state listener for background cleanup
   private setupAppStateListener(): void {
-    AppState.addEventListener('change', this.handleAppStateChange);
+    this.appStateSubscription = AppState.addEventListener('change', this.handleAppStateChange);
   }
 
   // Handle app state changes
@@ -312,7 +313,9 @@ class MemoryManager {
   // Destroy memory manager
   destroy(): void {
     this.stopMemoryMonitoring();
-    AppState.removeEventListener('change', this.handleAppStateChange);
+    if (this.appStateSubscription && this.appStateSubscription.remove) {
+      this.appStateSubscription.remove();
+    }
     this.cleanupTasks = [];
     this.listeners = [];
     this.memoryWarnings = [];

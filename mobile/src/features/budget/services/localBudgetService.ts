@@ -181,8 +181,8 @@ export class LocalBudgetService {
     const trends = trendsResult.success ? trendsResult.data || [] : [];
 
     // Convert category breakdown
-    const categoryBreakdown: CategoryBreakdown[] = Object.entries(summary.categoryBreakdown)
-      .map(([category, data]) => ({
+    const categoryBreakdown: CategoryBreakdown[] = Object.entries(summary.categoryBreakdown || {})
+      .map(([category, data]: [string, any]) => ({
         category,
         amount: data.expenses,
         percentage: summary.totalExpenses > 0 ? (data.expenses / summary.totalExpenses) * 100 : 0,
@@ -191,7 +191,7 @@ export class LocalBudgetService {
       }))
       .sort((a, b) => b.amount - a.amount);
 
-    const budgetTrends: BudgetTrend[] = trends.map(trend => ({
+    const budgetTrends: BudgetTrend[] = (trends || []).map((trend: any) => ({
       period: trend.month,
       income: trend.income,
       expenses: trend.expenses,

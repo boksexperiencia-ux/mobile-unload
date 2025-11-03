@@ -76,7 +76,7 @@ class PushNotificationManager {
   private defaultPreferences: NotificationPreferencesExtended = {
     enabled: true,
     categories: {
-      [NotificationCategories.MISSION]: {
+      MISSION: {
         enabled: true,
         priority: 'normal',
         sound: true,
@@ -84,7 +84,7 @@ class PushNotificationManager {
         showPreview: true,
         quietHours: false,
       },
-      [NotificationCategories.BUDGET]: {
+      BUDGET: {
         enabled: true,
         priority: 'normal',
         sound: true,
@@ -92,7 +92,7 @@ class PushNotificationManager {
         showPreview: true,
         quietHours: true,
       },
-      [NotificationCategories.CALENDAR]: {
+      CALENDAR: {
         enabled: true,
         priority: 'high',
         sound: true,
@@ -100,7 +100,7 @@ class PushNotificationManager {
         showPreview: true,
         quietHours: false,
       },
-      [NotificationCategories.CHAT]: {
+      CHAT: {
         enabled: true,
         priority: 'normal',
         sound: true,
@@ -108,7 +108,7 @@ class PushNotificationManager {
         showPreview: true,
         quietHours: true,
       },
-      [NotificationCategories.HEALTH]: {
+      HEALTH: {
         enabled: true,
         priority: 'high',
         sound: true,
@@ -116,7 +116,7 @@ class PushNotificationManager {
         showPreview: true,
         quietHours: false,
       },
-      [NotificationCategories.FAMILY]: {
+      FAMILY: {
         enabled: true,
         priority: 'normal',
         sound: true,
@@ -124,7 +124,7 @@ class PushNotificationManager {
         showPreview: true,
         quietHours: true,
       },
-      [NotificationCategories.SYSTEM]: {
+      SYSTEM: {
         enabled: true,
         priority: 'low',
         sound: false,

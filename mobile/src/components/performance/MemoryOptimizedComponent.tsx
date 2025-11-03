@@ -86,6 +86,7 @@ export const withMemoryOptimization = <P extends object>(
   } = {}
 ) => {
   const OptimizedComponent = React.forwardRef<unknown, P>((props, ref) => {
+    const componentProps = ref ? { ...props, ref } : props;
     return (
       <MemoryOptimizedComponent
         componentName={componentName}
@@ -93,7 +94,7 @@ export const withMemoryOptimization = <P extends object>(
         trackPerformance={options.trackPerformance}
         memoryThreshold={options.memoryThreshold}
       >
-        <WrappedComponent {...props} {...(ref ? { ref } : {})} />
+        <WrappedComponent {...componentProps as P} />
       </MemoryOptimizedComponent>
     );
   });

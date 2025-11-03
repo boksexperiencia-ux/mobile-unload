@@ -54,10 +54,10 @@ const BudgetGoalsScreen = () => {
       const gls = await getGoals(householdId);
       setGoals(gls);
     } catch (error) {
-      toast({
+      toast.show({
         title: 'Error',
         description: 'No se pudieron cargar las metas',
-        status: 'error',
+        bg: 'error.500',
       });
     } finally {
       setLoading(false);
@@ -71,32 +71,33 @@ const BudgetGoalsScreen = () => {
         !formData.targetAmount ||
         formData.targetAmount <= 0
       ) {
-        toast({
+        toast.show({
           title: 'Error',
           description: 'Completa los campos requeridos',
-          status: 'error',
+          bg: 'warning.500',
         });
         return;
       }
 
       if (editingId) {
-        await updateGoal(editingId, {
+        await updateGoal({
+          id: editingId,
           name: formData.name,
           targetAmount: formData.targetAmount,
           targetDate: formData.targetDate,
           type: formData.type,
         });
-        toast({
+        toast.show({
           title: 'Éxito',
           description: 'Meta actualizada',
-          status: 'success',
+          bg: 'success.500',
         });
       } else {
-        await createGoal(householdId, userId, formData as CreateGoalInput);
-        toast({
+        await createGoal(formData as CreateGoalInput);
+        toast.show({
           title: 'Éxito',
           description: 'Meta creada',
-          status: 'success',
+          bg: 'success.500',
         });
       }
 
@@ -112,10 +113,10 @@ const BudgetGoalsScreen = () => {
       setIsOpen(false);
       await loadGoals();
     } catch (error) {
-      toast({
+      toast.show({
         title: 'Error',
         description: 'No se pudo guardar la meta',
-        status: 'error',
+        bg: 'error.500',
       });
     }
   };
@@ -123,51 +124,55 @@ const BudgetGoalsScreen = () => {
   const handleDelete = async (id: string) => {
     try {
       await deleteGoal(id);
-      toast({
+      toast.show({
         title: 'Éxito',
         description: 'Meta eliminada',
-        status: 'success',
+        bg: 'success.500',
       });
       await loadGoals();
     } catch (error) {
-      toast({
+      toast.show({
         title: 'Error',
         description: 'No se pudo eliminar',
-        status: 'error',
+        bg: 'error.500',
       });
     }
   };
 
   const handleUpdateProgress = async (goalId: string, newAmount: number) => {
     try {
-      await updateGoal(goalId, { currentAmount: newAmount });
+      await updateGoal({ id: goalId, currentAmount: newAmount });
       await loadGoals();
-      toast({
+      toast.show({
         title: 'Éxito',
         description: 'Progreso actualizado',
-        status: 'success',
+        bg: 'success.500',
       });
     } catch (error) {
-      toast({
+      toast.show({
         title: 'Error',
         description: 'No se pudo actualizar',
-        status: 'error',
+        bg: 'error.500',
       });
     }
   };
 
-  const activeGoals = goals.filter(g => g.status === 'in_progress');
+  const activeGoals = goals.filter(g => g.status === 'active');
   const completedGoals = goals.filter(g => g.status === 'completed');
 
   const renderGoalCard = (goal: FinancialGoal) => {
     const progress = (goal.currentAmount / goal.targetAmount) * 100;
     const isCompleted = goal.status === 'completed';
 
-    const typeLabel = {
+    const typeLabel: Record<string, string> = {
       savings: '💰 Ahorro',
       debt_payoff: '💳 Pagar Deuda',
       expense_reduction: '📉 Reducir Gastos',
-    }[goal.type];
+      investment: '📈 Inversión',
+      purchase: '🛍️ Compra',
+    };
+
+    const goalTypeLabel = typeLabel[goal.type] || goal.type;
 
     return (
       <Card
@@ -180,13 +185,13 @@ const BudgetGoalsScreen = () => {
           <HStack justifyContent="space-between" alignItems="center">
             <VStack flex={1}>
               <Text fontSize="sm" fontWeight="600">
-                {goal.emoji} {goal.name}
+                {goal.name}
               </Text>
               <Badge
                 fontSize="xs"
                 colorScheme={goal.type === 'savings' ? 'success' : 'warning'}
               >
-                {typeLabel}
+                {goalTypeLabel}
               </Badge>
             </VStack>
             <Button
@@ -233,15 +238,15 @@ const BudgetGoalsScreen = () => {
                 bg="purple.600"
                 onPress={() => {
                   if (goal.currentAmount >= goal.targetAmount) {
-                    updateGoal(goal.id, {
+                    updateGoal({
+                      id: goal.id,
                       status: 'completed',
-                      completedAt: new Date().toISOString(),
                     });
                     loadGoals();
-                    toast({
+                    toast.show({
                       title: '¡Felicidades!',
                       description: 'Meta completada 🎉',
-                      status: 'success',
+                      bg: 'success.500',
                     });
                   }
                 }}
@@ -315,50 +320,58 @@ const BudgetGoalsScreen = () => {
             {editingId ? 'Editar Meta' : 'Nueva Meta Financiera'}
           </Modal.Header>
           <Modal.Body>
-            <FormControl space={3}>
-              <FormControl.Label>Nombre</FormControl.Label>
-              <Input
-                placeholder="Ej: Fondo de Emergencia"
-                value={formData.name || ''}
-                onChangeText={v => setFormData({ ...formData, name: v })}
-              />
-
-              <FormControl.Label>Tipo</FormControl.Label>
-              <Select
-                selectedValue={formData.type}
-                onValueChange={(v: any) =>
-                  setFormData({ ...formData, type: v })
-                }
-              >
-                <Select.Item label="💰 Ahorro" value="savings" />
-                <Select.Item label="💳 Pagar Deuda" value="debt_payoff" />
-                <Select.Item
-                  label="📉 Reducir Gastos"
-                  value="expense_reduction"
+            <VStack space={3}>
+              <FormControl>
+                <FormControl.Label>Nombre</FormControl.Label>
+                <Input
+                  placeholder="Ej: Fondo de Emergencia"
+                  value={formData.name || ''}
+                  onChangeText={v => setFormData({ ...formData, name: v })}
                 />
-              </Select>
+              </FormControl>
 
-              <FormControl.Label>Monto Objetivo</FormControl.Label>
-              <Input
-                keyboardType="decimal-pad"
-                placeholder="0.00"
-                value={formData.targetAmount?.toString() || ''}
-                onChangeText={v =>
-                  setFormData({ ...formData, targetAmount: parseFloat(v) || 0 })
-                }
-              />
+              <FormControl>
+                <FormControl.Label>Tipo</FormControl.Label>
+                <Select
+                  selectedValue={formData.type}
+                  onValueChange={(v: any) =>
+                    setFormData({ ...formData, type: v })
+                  }
+                >
+                  <Select.Item label="💰 Ahorro" value="savings" />
+                  <Select.Item label="💳 Pagar Deuda" value="debt_payoff" />
+                  <Select.Item
+                    label="📉 Reducir Gastos"
+                    value="expense_reduction"
+                  />
+                </Select>
+              </FormControl>
 
-              <FormControl.Label>Fecha Objetivo</FormControl.Label>
-              <Input
-                placeholder="YYYY-MM-DD"
-                value={formData.targetDate || ''}
-                onChangeText={v => setFormData({ ...formData, targetDate: v })}
-              />
+              <FormControl>
+                <FormControl.Label>Monto Objetivo</FormControl.Label>
+                <Input
+                  keyboardType="decimal-pad"
+                  placeholder="0.00"
+                  value={formData.targetAmount?.toString() || ''}
+                  onChangeText={v =>
+                    setFormData({ ...formData, targetAmount: parseFloat(v) || 0 })
+                  }
+                />
+              </FormControl>
+
+              <FormControl>
+                <FormControl.Label>Fecha Objetivo</FormControl.Label>
+                <Input
+                  placeholder="YYYY-MM-DD"
+                  value={formData.targetDate || ''}
+                  onChangeText={v => setFormData({ ...formData, targetDate: v })}
+                />
+              </FormControl>
 
               <Button bg="purple.600" onPress={handleSubmit} mt={4}>
                 {editingId ? 'Actualizar' : 'Crear Meta'}
               </Button>
-            </FormControl>
+            </VStack>
           </Modal.Body>
         </Modal.Content>
       </Modal>

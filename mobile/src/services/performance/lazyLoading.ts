@@ -41,6 +41,7 @@ export class LazyLoader {
         children: React.createElement(React.Suspense, {
           fallback: fallback ? React.createElement(fallback) : React.createElement(DefaultLoadingFallback)
         },
+          // @ts-ignore - React.createElement overload compatibility
           React.createElement(LazyComponent, { ...props, ref })
         )
       })

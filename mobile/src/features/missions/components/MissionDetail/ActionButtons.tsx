@@ -58,7 +58,7 @@ export function ActionButtons({
             title="Completed ✓"
             onPress={() => {}}
             disabled
-            style={[styles.primaryButton, styles.completedButton]}
+            style={[styles.primaryButton, styles.completedButton] as any}
           />
         );
       case 'expired':
@@ -67,7 +67,7 @@ export function ActionButtons({
             title="Expired"
             onPress={() => {}}
             disabled
-            style={[styles.primaryButton, styles.expiredButton]}
+            style={[styles.primaryButton, styles.expiredButton] as any}
           />
         );
       default:
@@ -96,7 +96,7 @@ export function ActionButtons({
               title="Delete"
               onPress={handleDelete}
               variant="outline"
-              style={[styles.secondaryButton, styles.deleteButton]}
+              style={[styles.secondaryButton, styles.deleteButton] as any}
             />
           )}
         </View>

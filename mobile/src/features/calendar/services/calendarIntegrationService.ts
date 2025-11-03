@@ -256,7 +256,7 @@ export class CalendarIntegrationService {
       const backupName = name || `Backup ${new Date().toLocaleDateString()}`;
       const result = await CalendarApi.backupCalendar(familyId);
       
-      if (result.success) {
+      if (result.success && result.backupId) {
         // Store backup metadata locally for quick access
         await this.storeBackupMetadata({
           id: result.backupId,

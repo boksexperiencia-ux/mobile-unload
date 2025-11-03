@@ -1,3 +1,3 @@
 export { MissionBoardScreen } from './MissionBoardScreen';
 export { MissionDetailScreen } from './MissionDetailScreen';
-export { CreateMissionScreen } from './CreateMissionScreen';
+export { default as CreateMissionScreen } from './CreateMissionScreen';

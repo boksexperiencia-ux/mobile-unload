@@ -50,7 +50,7 @@ export function LeaderboardList({
         <Card style={[
           styles.entryContainer,
           isCurrentUser && { borderColor: colors.primary, borderWidth: 2 }
-        ]}>
+        ] as any}>
           <CardContent style={styles.entryContent}>
             <View style={styles.rankContainer}>
               <Text style={[styles.rankText, { color: getRankColor(item.rank) }]}>

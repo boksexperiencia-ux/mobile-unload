@@ -14,6 +14,9 @@ export interface Reminder {
   type: 'notification' | 'email' | 'sms' | 'medical' | 'medication' | 'activity' | 'other';
   createdAt: string;
   isRead?: boolean;
+  eventType?: string; // Event type for icon display
+  message?: string; // Message content for notifications
+  read?: boolean; // Read status (alias for isRead)
 }
 
 export interface NotificationPreferences {

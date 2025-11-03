@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, StyleSheet, FlatList } from 'react-native';
+import { View, StyleSheet, FlatList, RefreshControlProps } from 'react-native';
 import { Mission } from '../../store/missionSlice';
 import { MissionCard } from './MissionCard';
 
@@ -7,7 +7,7 @@ interface MissionGridProps {
   missions: Mission[];
   onMissionPress: (mission: Mission) => void;
   numColumns?: number;
-  refreshControl?: React.ReactElement;
+  refreshControl?: React.ReactElement<RefreshControlProps>;
 }
 
 export function MissionGrid({ missions, onMissionPress, numColumns = 2, refreshControl }: MissionGridProps) {

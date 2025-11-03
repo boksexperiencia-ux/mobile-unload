@@ -57,7 +57,6 @@ export const LoadingState: React.FC<LoadingStateProps> = ({
             style={[
               styles.dot,
               { backgroundColor: colors.primary },
-              { animationDelay: `${index * 0.2}s` },
             ]}
           />
         ))}

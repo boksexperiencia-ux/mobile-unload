@@ -25,15 +25,18 @@ export function SimpleDashboardScreen() {
   }), [missions]);
 
   // Memoized StatCard component for better performance
-  const StatCard = React.memo(({ title, value, color }: { title: string; value: number; color: string }) => (
-    <AnimatedCard 
-      style={[styles.statCard, { backgroundColor: colors.card, borderColor: colors.border }]}
-      animateOnMount={true}
-    >
-      <Text style={[styles.statValue, { color }]}>{value}</Text>
-      <Text style={[styles.statTitle, { color: colors.foreground }]}>{title}</Text>
-    </AnimatedCard>
-  ));
+  const StatCard = React.memo(({ title, value, color }: { title: string; value: number; color: string }) => {
+    const cardStyle = [styles.statCard, { backgroundColor: colors.card, borderColor: colors.border }];
+    return (
+      <AnimatedCard
+        style={cardStyle as any}
+        animateOnMount={true}
+      >
+        <Text style={[styles.statValue, { color }]}>{value}</Text>
+        <Text style={[styles.statTitle, { color: colors.foreground }]}>{title}</Text>
+      </AnimatedCard>
+    );
+  });
 
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>

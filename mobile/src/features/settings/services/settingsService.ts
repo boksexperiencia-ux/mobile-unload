@@ -1,11 +1,12 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { 
-  UserSettings, 
-  Theme, 
-  Language, 
-  AccessibilitySettings, 
+import {
+  UserSettings,
+  Theme,
+  Language,
+  LanguageInfo,
+  AccessibilitySettings,
   HouseholdSettings,
-  FeatureFlag 
+  FeatureFlag
 } from '../../../types/settings';
 
 const STORAGE_KEYS = {
@@ -43,6 +44,27 @@ const DEFAULT_ACCESSIBILITY_SETTINGS: AccessibilitySettings = {
   captions: false,
 };
 
+const DEFAULT_HOUSEHOLD_SETTINGS: HouseholdSettings = {
+  householdId: 'household_456',
+  name: 'Smith Family',
+  adminId: 'user_123',
+  language: 'en',
+  timezone: 'America/New_York',
+  currency: 'USD',
+  dateFormat: 'MM/DD/YYYY',
+  timeFormat: '12h',
+  generalPrivacy: {
+    allowAnalytics: true,
+    allowThirdPartySharing: false,
+  },
+  ai: {
+    intensity: 'medium',
+    tone: 'friendly',
+    requireConfirmationForSensitive: true,
+    privacyMode: false,
+  },
+};
+
 const MOCK_FEATURE_FLAGS: FeatureFlag[] = [
   {
     id: 'advanced_analytics',
@@ -78,15 +100,31 @@ export const getUserSettings = async (): Promise<{ success: boolean; data?: User
   try {
     const stored = await AsyncStorage.getItem(STORAGE_KEYS.USER_SETTINGS);
     const settings = stored ? JSON.parse(stored) : DEFAULT_USER_SETTINGS;
-    
+
     // Save default if not exists
     if (!stored) {
       await AsyncStorage.setItem(STORAGE_KEYS.USER_SETTINGS, JSON.stringify(DEFAULT_USER_SETTINGS));
     }
-    
+
     return { success: true, data: settings };
   } catch (error) {
     return { success: false, error: 'Failed to load user settings' };
+  }
+};
+
+export const getHouseholdSettings = async (): Promise<{ success: boolean; data?: HouseholdSettings; error?: string }> => {
+  try {
+    const stored = await AsyncStorage.getItem(STORAGE_KEYS.HOUSEHOLD_SETTINGS);
+    const settings = stored ? JSON.parse(stored) : DEFAULT_HOUSEHOLD_SETTINGS;
+
+    // Save default if not exists
+    if (!stored) {
+      await AsyncStorage.setItem(STORAGE_KEYS.HOUSEHOLD_SETTINGS, JSON.stringify(DEFAULT_HOUSEHOLD_SETTINGS));
+    }
+
+    return { success: true, data: settings };
+  } catch (error) {
+    return { success: false, error: 'Failed to load household settings' };
   }
 };
 
@@ -138,31 +176,28 @@ export const updateAccessibilitySettings = async (
   }
 };
 
-export const getAvailableLanguages = async (): Promise<{ success: boolean; data?: Language[]; error?: string }> => {
-  try {
-    const languages: Language[] = ['en', 'es', 'fr', 'de'];
-    return { success: true, data: languages };
-  } catch (error) {
-    return { success: false, error: 'Failed to load languages' };
-  }
+// Synchronous function - no async needed for static data
+export const getAvailableLanguages = (): LanguageInfo[] => {
+  return [
+    { code: 'en', name: 'English', nativeName: 'English', flag: '🇺🇸' },
+    { code: 'es', name: 'Spanish', nativeName: 'Español', flag: '🇪🇸' },
+    { code: 'fr', name: 'French', nativeName: 'Français', flag: '🇫🇷' },
+    { code: 'de', name: 'German', nativeName: 'Deutsch', flag: '🇩🇪' },
+  ];
 };
 
-export const getAvailableTimezones = async (): Promise<{ success: boolean; data?: string[]; error?: string }> => {
-  try {
-    const timezones = [
-      'America/New_York',
-      'America/Chicago',
-      'America/Denver',
-      'America/Los_Angeles',
-      'Europe/London',
-      'Europe/Paris',
-      'Asia/Tokyo',
-      'Australia/Sydney',
-    ];
-    return { success: true, data: timezones };
-  } catch (error) {
-    return { success: false, error: 'Failed to load timezones' };
-  }
+// Synchronous function - no async needed for static data
+export const getAvailableTimezones = (): string[] => {
+  return [
+    'America/New_York',
+    'America/Chicago',
+    'America/Denver',
+    'America/Los_Angeles',
+    'Europe/London',
+    'Europe/Paris',
+    'Asia/Tokyo',
+    'Australia/Sydney',
+  ];
 };
 
 export const getAllFeatureFlags = async (): Promise<{ success: boolean; data?: FeatureFlag[]; error?: string }> => {

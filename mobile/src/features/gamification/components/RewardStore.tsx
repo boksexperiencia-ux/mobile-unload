@@ -103,7 +103,7 @@ export function RewardStore({ rewards, userTickets, onPurchase }: RewardStorePro
             style={[
               styles.purchaseButton,
               !canAfford && styles.disabledButton
-            ]}
+            ] as any}
           />
         </CardContent>
       </Card>

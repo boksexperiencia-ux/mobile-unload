@@ -72,15 +72,15 @@ export function CreateMissionForm({ onSubmit, onCancel, categories }: CreateMiss
             <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
               Basic Information
             </Text>
-            
+
             <Input
               label="Mission Title"
               value={formData.title}
               onChangeText={(value) => updateFormData('title', value)}
               placeholder="Enter mission title..."
-              style={styles.input}
+              containerStyle={styles.input}
             />
-            
+
             <Input
               label="Description"
               value={formData.description}
@@ -88,7 +88,8 @@ export function CreateMissionForm({ onSubmit, onCancel, categories }: CreateMiss
               placeholder="Describe what needs to be done..."
               multiline
               numberOfLines={4}
-              style={[styles.input, styles.textArea]}
+              containerStyle={styles.input}
+              inputStyle={styles.textArea}
             />
           </View>
           
@@ -107,22 +108,22 @@ export function CreateMissionForm({ onSubmit, onCancel, categories }: CreateMiss
               selectedDifficulty={formData.difficulty}
               onDifficultySelect={(difficulty) => updateFormData('difficulty', difficulty)}
             />
-            
+
             <Input
               label="Number of Steps"
               value={formData.totalSteps.toString()}
               onChangeText={(value) => updateFormData('totalSteps', parseInt(value) || 1)}
               keyboardType="numeric"
               placeholder="1"
-              style={styles.input}
+              containerStyle={styles.input}
             />
-            
+
             <Input
               label="Due Date (Optional)"
               value={formData.dueDate}
               onChangeText={(value) => updateFormData('dueDate', value)}
               placeholder="YYYY-MM-DD"
-              style={styles.input}
+              containerStyle={styles.input}
             />
           </View>
           

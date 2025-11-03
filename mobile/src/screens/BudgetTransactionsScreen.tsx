@@ -61,10 +61,10 @@ const BudgetTransactionsScreen = () => {
       const txns = await getTransactions(householdId);
       setTransactions(txns);
     } catch (error) {
-      toast({
+      toast.show({
         title: 'Error',
         description: 'No se pudieron cargar las transacciones',
-        status: 'error',
+        bg: 'error.500',
       });
     } finally {
       setLoading(false);
@@ -74,31 +74,34 @@ const BudgetTransactionsScreen = () => {
   const handleSubmit = async () => {
     try {
       if (!formData.description || !formData.amount || formData.amount <= 0) {
-        toast({
+        toast.show({
           title: 'Error',
           description: 'Completa todos los campos',
-          status: 'error',
+          bg: 'warning.500',
         });
         return;
       }
 
       if (editingId) {
-        await updateTransaction(editingId, formData as any);
-        toast({
+        await updateTransaction({
+          id: editingId,
+          ...formData,
+        });
+        toast.show({
           title: 'Éxito',
           description: 'Transacción actualizada',
-          status: 'success',
+          bg: 'success.500',
         });
       } else {
-        await createTransaction(
+        await createTransaction({
+          ...(formData as CreateTransactionInput),
           householdId,
           userId,
-          formData as CreateTransactionInput
-        );
-        toast({
+        });
+        toast.show({
           title: 'Éxito',
           description: 'Transacción registrada',
-          status: 'success',
+          bg: 'success.500',
         });
       }
 
@@ -113,10 +116,10 @@ const BudgetTransactionsScreen = () => {
       setIsOpen(false);
       await loadTransactions();
     } catch (error) {
-      toast({
+      toast.show({
         title: 'Error',
         description: 'No se pudo guardar la transacción',
-        status: 'error',
+        bg: 'error.500',
       });
     }
   };
@@ -124,17 +127,17 @@ const BudgetTransactionsScreen = () => {
   const handleDelete = async (id: string) => {
     try {
       await deleteTransaction(id);
-      toast({
+      toast.show({
         title: 'Éxito',
         description: 'Transacción eliminada',
-        status: 'success',
+        bg: 'success.500',
       });
       await loadTransactions();
     } catch (error) {
-      toast({
+      toast.show({
         title: 'Error',
         description: 'No se pudo eliminar',
-        status: 'error',
+        bg: 'error.500',
       });
     }
   };
@@ -276,66 +279,76 @@ const BudgetTransactionsScreen = () => {
             {editingId ? 'Editar Transacción' : 'Nueva Transacción'}
           </Modal.Header>
           <Modal.Body>
-            <FormControl space={3}>
-              <FormControl.Label>Tipo</FormControl.Label>
-              <Select
-                selectedValue={formData.type}
-                onValueChange={(value: any) =>
-                  setFormData({
-                    ...formData,
-                    type: value,
-                    category: value === 'income' ? 'salary' : 'groceries',
-                  })
-                }
-              >
-                <Select.Item label="Gasto" value="expense" />
-                <Select.Item label="Ingreso" value="income" />
-              </Select>
+            <VStack space={3}>
+              <FormControl>
+                <FormControl.Label>Tipo</FormControl.Label>
+                <Select
+                  selectedValue={formData.type}
+                  onValueChange={(value: any) =>
+                    setFormData({
+                      ...formData,
+                      type: value,
+                      category: value === 'income' ? 'salary' : 'groceries',
+                    })
+                  }
+                >
+                  <Select.Item label="Gasto" value="expense" />
+                  <Select.Item label="Ingreso" value="income" />
+                </Select>
+              </FormControl>
 
-              <FormControl.Label>Categoría</FormControl.Label>
-              <Select
-                selectedValue={formData.category as string}
-                onValueChange={(value: any) =>
-                  setFormData({ ...formData, category: value })
-                }
-              >
-                {categories.map(cat => (
-                  <Select.Item key={cat.id} label={cat.name} value={cat.id} />
-                ))}
-              </Select>
+              <FormControl>
+                <FormControl.Label>Categoría</FormControl.Label>
+                <Select
+                  selectedValue={formData.category as string}
+                  onValueChange={(value: any) =>
+                    setFormData({ ...formData, category: value })
+                  }
+                >
+                  {categories.map((cat: any) => (
+                    <Select.Item key={cat.id} label={cat.name} value={cat.id} />
+                  ))}
+                </Select>
+              </FormControl>
 
-              <FormControl.Label>Monto</FormControl.Label>
-              <Input
-                keyboardType="decimal-pad"
-                placeholder="0.00"
-                value={formData.amount?.toString() || ''}
-                onChangeText={value =>
-                  setFormData({ ...formData, amount: parseFloat(value) || 0 })
-                }
-              />
+              <FormControl>
+                <FormControl.Label>Monto</FormControl.Label>
+                <Input
+                  keyboardType="decimal-pad"
+                  placeholder="0.00"
+                  value={formData.amount?.toString() || ''}
+                  onChangeText={value =>
+                    setFormData({ ...formData, amount: parseFloat(value) || 0 })
+                  }
+                />
+              </FormControl>
 
-              <FormControl.Label>Descripción</FormControl.Label>
-              <Input
-                placeholder="Ej: Compra en Costco"
-                value={formData.description || ''}
-                onChangeText={value =>
-                  setFormData({ ...formData, description: value })
-                }
-              />
+              <FormControl>
+                <FormControl.Label>Descripción</FormControl.Label>
+                <Input
+                  placeholder="Ej: Compra en Costco"
+                  value={formData.description || ''}
+                  onChangeText={value =>
+                    setFormData({ ...formData, description: value })
+                  }
+                />
+              </FormControl>
 
-              <FormControl.Label>Fecha</FormControl.Label>
-              <Input
-                type="date"
-                value={formData.date || ''}
-                onChangeText={value =>
-                  setFormData({ ...formData, date: value })
-                }
-              />
+              <FormControl>
+                <FormControl.Label>Fecha</FormControl.Label>
+                <Input
+                  placeholder="YYYY-MM-DD"
+                  value={formData.date || ''}
+                  onChangeText={value =>
+                    setFormData({ ...formData, date: value })
+                  }
+                />
+              </FormControl>
 
               <Button bg="purple.600" onPress={handleSubmit} mt={4}>
                 {editingId ? 'Actualizar' : 'Guardar'}
               </Button>
-            </FormControl>
+            </VStack>
           </Modal.Body>
         </Modal.Content>
       </Modal>

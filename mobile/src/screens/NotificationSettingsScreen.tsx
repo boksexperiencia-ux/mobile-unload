@@ -195,7 +195,7 @@ const NotificationSettingsScreen: React.FC = () => {
         { text: 'Cancel', style: 'cancel' },
         {
           text: 'Set',
-          onPress: (time) => {
+          onPress: (time?: string) => {
             if (time && /^([01]?[0-9]|2[0-3]):[0-5][0-9]$/.test(time)) {
               onTimeSelected(time);
             } else {
@@ -250,49 +250,49 @@ const NotificationSettingsScreen: React.FC = () => {
 
               <CategorySettings
                 title="Missions & Tasks"
-                category="mission"
+                category="MISSION"
                 preferences={preferences}
                 onUpdate={updateCategoryPreferences}
               />
 
               <CategorySettings
                 title="Budget & Finance"
-                category="budget"
+                category="BUDGET"
                 preferences={preferences}
                 onUpdate={updateCategoryPreferences}
               />
 
               <CategorySettings
                 title="Calendar & Events"
-                category="calendar"
+                category="CALENDAR"
                 preferences={preferences}
                 onUpdate={updateCategoryPreferences}
               />
 
               <CategorySettings
                 title="Chat & Messages"
-                category="chat"
+                category="CHAT"
                 preferences={preferences}
                 onUpdate={updateCategoryPreferences}
               />
 
               <CategorySettings
                 title="Health & Wellness"
-                category="health"
+                category="HEALTH"
                 preferences={preferences}
                 onUpdate={updateCategoryPreferences}
               />
 
               <CategorySettings
                 title="Family Updates"
-                category="family"
+                category="FAMILY"
                 preferences={preferences}
                 onUpdate={updateCategoryPreferences}
               />
 
               <CategorySettings
                 title="System Notifications"
-                category="system"
+                category="SYSTEM"
                 preferences={preferences}
                 onUpdate={updateCategoryPreferences}
               />

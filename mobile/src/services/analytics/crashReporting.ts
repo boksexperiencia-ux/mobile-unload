@@ -107,14 +107,15 @@ class CrashReportingManager {
 
     // Handle unhandled promise rejections
     const originalHandler = global.onunhandledrejection;
+    const self = this;
     global.onunhandledrejection = (event: any) => {
       console.error('Unhandled promise rejection:', event.reason);
-      
+
       const error = event.reason instanceof Error ? event.reason : new Error(String(event.reason));
-      this.reportCrash(error, { type: 'unhandled_promise_rejection' });
+      self.reportCrash(error, { type: 'unhandled_promise_rejection' });
 
       if (originalHandler) {
-        originalHandler(event);
+        originalHandler.call(global as any, event);
       }
     };
   }

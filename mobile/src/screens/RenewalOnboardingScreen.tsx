@@ -491,7 +491,6 @@ const styles = StyleSheet.create({
   indicator: {
     height: 8,
     borderRadius: 4,
-    transition: 'all 300ms ease-out',
   },
   actionsContainer: {
     flexDirection: 'row',

@@ -181,13 +181,7 @@ interface ExportCalendarScreenProps {
 
 const EXPORT_FORMATS = [
   {
-    id: 'pdf' as ExportFormat,
-    title: 'PDF',
-    icon: '📄',
-    description: 'Documento imprimible',
-  },
-  {
-    id: 'icalendar' as ExportFormat,
+    id: 'ics' as ExportFormat,
     title: 'iCalendar',
     icon: '📅',
     description: 'Google Calendar, Outlook',
@@ -199,22 +193,10 @@ const EXPORT_FORMATS = [
     description: 'Hojas de cálculo',
   },
   {
-    id: 'whatsapp' as ExportFormat,
-    title: 'WhatsApp',
-    icon: '💬',
-    description: 'Compartir por WhatsApp',
-  },
-  {
-    id: 'files' as ExportFormat,
-    title: 'Guardar',
+    id: 'json' as ExportFormat,
+    title: 'JSON',
     icon: '💾',
-    description: 'Guardar en archivos',
-  },
-  {
-    id: 'share' as ExportFormat,
-    title: 'Compartir',
-    icon: '📤',
-    description: 'Email, Messages, etc.',
+    description: 'Formato de datos estructurados',
   },
 ];
 
@@ -224,7 +206,7 @@ export function ExportCalendarScreen({
   currentDate,
   onClose,
 }: ExportCalendarScreenProps) {
-  const [selectedFormat, setSelectedFormat] = useState<ExportFormat>('pdf');
+  const [selectedFormat, setSelectedFormat] = useState<ExportFormat>('ics');
   const [startDate, setStartDate] = useState(
     new Date(currentDate.getFullYear(), currentDate.getMonth(), 1)
   );
@@ -234,7 +216,7 @@ export function ExportCalendarScreen({
   const [isExporting, setIsExporting] = useState(false);
 
   const filteredEventCount = events.filter(event => {
-    const eventDate = new Date(event.startDateTime);
+    const eventDate = new Date(event.startDateTime || event.startDate);
     return eventDate >= startDate && eventDate <= endDate;
   }).length;
 
@@ -242,12 +224,7 @@ export function ExportCalendarScreen({
     try {
       setIsExporting(true);
 
-      await exportCalendarMobile({
-        events,
-        format: selectedFormat,
-        startDate,
-        endDate,
-      });
+      await exportCalendarMobile(selectedFormat);
 
       Alert.alert('Éxito', 'Calendario exportado correctamente');
       onClose();
@@ -346,18 +323,12 @@ export function ExportCalendarScreen({
         <View style={styles.infoCard}>
           <Text style={styles.infoTitle}>ℹ️ Información</Text>
           <Text style={styles.infoText}>
-            {selectedFormat === 'pdf' &&
-              'Se abrirá una vista previa para guardar como PDF o imprimir.'}
-            {selectedFormat === 'icalendar' &&
+            {selectedFormat === 'ics' &&
               'Compatible con Google Calendar, Outlook, Apple Calendar y otros.'}
             {selectedFormat === 'csv' &&
               'Archivo compatible con Excel, Google Sheets y otras aplicaciones.'}
-            {selectedFormat === 'whatsapp' &&
-              'Comparte un resumen formateado directamente en WhatsApp. Requiere WhatsApp instalado.'}
-            {selectedFormat === 'files' &&
-              'Guarda el archivo en la aplicación Archivos del dispositivo.'}
-            {selectedFormat === 'share' &&
-              'Comparte el calendario por Email, Messages, Telegram y más.'}
+            {selectedFormat === 'json' &&
+              'Formato de datos estructurados compatible con aplicaciones modernas.'}
           </Text>
         </View>
       </ScrollView>

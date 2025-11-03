@@ -45,21 +45,18 @@ const BudgetRecommendationsScreen = () => {
       const [txns, gls, stats] = await Promise.all([
         getTransactions(householdId),
         getGoals(householdId),
-        getBudgetStats(
-          householdId,
-          monthStart.toISOString(),
-          monthEnd.toISOString()
-        ),
+        getBudgetStats(householdId, 'month'),
       ]);
 
-      const engine = createRecommendationEngine(householdId);
-      const recs = await engine.generateRecommendations(txns, gls, stats);
+      const engine = createRecommendationEngine();
+      const financialData = { transactions: txns, goals: gls, stats };
+      const recs = await engine.generateRecommendations('user_1', financialData);
       setRecommendations(recs);
     } catch (error) {
-      toast({
+      toast.show({
         title: 'Error',
         description: 'No se pudieron cargar las recomendaciones',
-        status: 'error',
+        bg: 'error.500',
       });
     } finally {
       setLoading(false);
@@ -72,7 +69,7 @@ const BudgetRecommendationsScreen = () => {
 
   const filtered = recommendations.filter(r => !dismissed.has(r.id));
 
-  const getIcon = (type: string, severity: string) => {
+  const getIcon = (type: string, severity?: string) => {
     if (severity === 'success') return 'check-circle';
     if (severity === 'warning') return 'alert-circle';
     if (type === 'savings_opportunity') return 'lightning-bolt';
@@ -80,7 +77,7 @@ const BudgetRecommendationsScreen = () => {
     return 'lightning-bolt';
   };
 
-  const getColorScheme = (severity: string) => {
+  const getColorScheme = (severity?: string) => {
     if (severity === 'success') return 'success';
     if (severity === 'warning') return 'error';
     return 'info';

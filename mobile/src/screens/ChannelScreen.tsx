@@ -188,7 +188,7 @@ export default function ChannelScreen({ navigation }: ChannelScreenProps) {
             marginLeft: 8,
           }}
         >
-          {(item.unreadCount['user_1'] || 0) > 0 && (
+          {((typeof item.unreadCount === 'object' ? item.unreadCount['user_1'] : item.unreadCount) || 0) > 0 && (
             <View
               style={{
                 paddingHorizontal: 8,
@@ -200,7 +200,7 @@ export default function ChannelScreen({ navigation }: ChannelScreenProps) {
               }}
             >
               <Text style={{ color: '#fff', fontSize: 12, fontWeight: '600' }}>
-                {Math.min(item.unreadCount['user_1'], 99)}
+                {Math.min(typeof item.unreadCount === 'object' ? item.unreadCount['user_1'] || 0 : item.unreadCount, 99)}
               </Text>
             </View>
           )}

@@ -303,7 +303,7 @@ export default function ChoresScreen() {
                       p={3}
                       rounded="lg"
                       shadow={1}
-                      borderL={4}
+                      borderLeftWidth={4}
                       borderColor={getAreaColor(chore.area)}
                     >
                       <HStack
@@ -530,7 +530,7 @@ export default function ChoresScreen() {
                       bg="yellow.50"
                       p={3}
                       rounded="lg"
-                      borderL={4}
+                      borderLeftWidth={4}
                       borderColor="yellow.500"
                     >
                       <Text

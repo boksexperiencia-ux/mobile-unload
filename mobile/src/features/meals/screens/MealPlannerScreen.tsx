@@ -145,7 +145,7 @@ export const MealPlannerScreen: React.FC<MealPlannerScreenProps> = ({
 
   const { mealPlans, loading } = useSelector((state: RootState) => state.meals);
 
-  const filteredMealPlans = mealPlans.filter(plan => {
+  const filteredMealPlans = mealPlans.filter((plan: any) => {
     if (viewMode === 'active') {
       return plan.isActive;
     }
@@ -284,7 +284,7 @@ export const MealPlannerScreen: React.FC<MealPlannerScreenProps> = ({
             </TouchableOpacity>
           </View>
         ) : (
-          filteredMealPlans.map((mealPlan) => (
+          filteredMealPlans.map((mealPlan: any) => (
             <MealPlanCard
               key={mealPlan.id}
               mealPlan={mealPlan}

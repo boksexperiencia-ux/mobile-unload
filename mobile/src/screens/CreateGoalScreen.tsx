@@ -118,6 +118,7 @@ export default function CreateGoalScreen(): React.ReactElement {
         category: selectedCategory,
         scope: selectedScope,
         priority: selectedPriority,
+        targetDate: formData.dueDate,
         dueDate: formData.dueDate,
         targetValue: formData.targetValue
           ? parseFloat(formData.targetValue)
@@ -125,8 +126,6 @@ export default function CreateGoalScreen(): React.ReactElement {
         unit: formData.unit || undefined,
         responsibles: selectedMembers,
         trackingType,
-        icon: selectedIcon,
-        visibility: 'family',
       };
 
       const result = await createGoal(input);
@@ -322,7 +321,7 @@ export default function CreateGoalScreen(): React.ReactElement {
                 { text: 'Cancel', onPress: () => {} },
                 {
                   text: 'OK',
-                  onPress: date => setFormData({ ...formData, dueDate: date }),
+                  onPress: (date?: string) => setFormData({ ...formData, dueDate: date || '' }),
                 },
               ]);
             }}

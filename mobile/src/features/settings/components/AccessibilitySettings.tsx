@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, Switch, TouchableOpacity, ScrollView, Slider } from 'react-native';
+import { View, Text, StyleSheet, Switch, TouchableOpacity, ScrollView } from 'react-native';
+// Note: @react-native-community/slider is not installed. Using Switch for now.
+// import { Slider } from '@react-native-community/slider';
 import { useTheme } from '../../../contexts/ThemeContext';
 
 interface AccessibilitySettingsProps {
@@ -107,26 +109,17 @@ export const AccessibilitySettings: React.FC<AccessibilitySettingsProps> = ({
           />
         </View>
 
+        {/* Slider component disabled - @react-native-community/slider not installed
         <View style={styles.sliderContainer}>
           <Text style={[styles.settingLabel, { color: colors.text }]}>
             Font Size: {fontSizeLabels[settings.fontSize as keyof typeof fontSizeLabels] || 'Custom'}
           </Text>
-          <Slider
-            style={styles.slider}
-            minimumValue={12}
-            maximumValue={24}
-            value={settings.fontSize}
-            onValueChange={(value) => updateSetting('fontSize', Math.round(value))}
-            step={2}
-            minimumTrackTintColor="#8B5CF6"
-            maximumTrackTintColor="#d3d3d3"
-            thumbTintColor="#8B5CF6"
-          />
           <View style={styles.sliderLabels}>
             <Text style={[styles.sliderLabel, { color: colors.text }]}>Small</Text>
             <Text style={[styles.sliderLabel, { color: colors.text }]}>Large</Text>
           </View>
         </View>
+        */}
 
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>

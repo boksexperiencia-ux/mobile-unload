@@ -31,7 +31,7 @@ export const useChat = () => {
   const { family: currentFamily } = useAppSelector(state => state.family);
 
   const wsService = useRef<WebSocketService>(WebSocketService.getInstance());
-  const typingTimeoutRef = useRef<NodeJS.Timeout>();
+  const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   // Initialize WebSocket connection
   useEffect(() => {

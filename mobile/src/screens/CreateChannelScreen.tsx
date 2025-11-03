@@ -30,7 +30,7 @@ export default function CreateChannelScreen({
 }: CreateChannelScreenProps) {
   const [channelName, setChannelName] = useState('');
   const [description, setDescription] = useState('');
-  const [channelType, setChannelType] = useState<ChannelType>('custom');
+  const [channelType, setChannelType] = useState<ChannelType>('private');
   const [selectedMembers, setSelectedMembers] = useState<string[]>([]);
   const [allowReactions, setAllowReactions] = useState(true);
   const [allowMedia, setAllowMedia] = useState(true);
@@ -105,43 +105,13 @@ export default function CreateChannelScreen({
       // Mock channel creation
       const newChannel: Channel = {
         id: `channel_${Date.now()}`,
-        householdId: 'household_1',
         name: channelName,
         type: channelType,
         description: description.trim() || undefined,
-        members: selectedMembers,
-        roles: selectedMembers.reduce(
-          (acc, memberId) => {
-            acc[memberId] = memberId === 'user_1' ? 'admin' : 'member';
-            return acc;
-          },
-          {} as Record<string, string>
-        ),
-        createdBy: 'user_1',
+        memberCount: selectedMembers.length,
+        unreadCount: 0,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
-        isActive: true,
-        messageCount: 0,
-        unreadCount: selectedMembers.reduce(
-          (acc, memberId) => {
-            acc[memberId] = 0;
-            return acc;
-          },
-          {} as Record<string, number>
-        ),
-        settings: {
-          allowReactions,
-          allowMedia,
-          allowVoice,
-          requireModeration,
-          muteNotifications: selectedMembers.reduce(
-            (acc, memberId) => {
-              acc[memberId] = false;
-              return acc;
-            },
-            {} as Record<string, boolean>
-          ),
-        },
       };
 
       // Simulate API call

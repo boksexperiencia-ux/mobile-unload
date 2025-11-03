@@ -272,7 +272,7 @@ export default function StoreScreen() {
                     >
                       {/* Rarity Gradient Background */}
                       <LinearGradient
-                        colors={[...rarityColors[reward.rarity], 'transparent']}
+                        colors={[rarityColors[reward.rarity][0], rarityColors[reward.rarity][1], 'transparent']}
                         start={{ x: 0, y: 0 }}
                         end={{ x: 1, y: 1 }}
                         style={{

@@ -44,12 +44,12 @@ export const SharedWalletScreen: React.FC<SharedWalletScreenProps> = ({
   } | null>(null);
 
   // Mock family members data - in a real app, this would come from the family store
-  const familyMembers = currentFamily?.members.map((member: FamilyMember) => ({
+  const familyMembers = (currentFamily?.members || []).map((member: FamilyMember) => ({
     id: member.id,
     name: member.name,
-    email: member.email || '',
+    email: '',
     avatar: member.avatar,
-  })) || [];
+  }));
 
   useEffect(() => {
     // Handle navigation params if coming from other screens

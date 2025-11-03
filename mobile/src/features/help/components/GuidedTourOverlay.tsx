@@ -262,7 +262,7 @@ export const GuidedTourOverlay: React.FC<GuidedTourOverlayProps> = ({
   );
 };
 
-const getActionIcon = (action: string): string => {
+const getActionIcon = (action: string): any => {
   switch (action) {
     case 'tap':
       return 'finger-print-outline';

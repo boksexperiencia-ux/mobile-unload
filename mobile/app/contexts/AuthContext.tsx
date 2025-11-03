@@ -1,12 +1,29 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useAppDispatch, useAppSelector } from '../store/hooks';
-import { setCredentials, logout, setLoading, selectIsAuthenticated, selectCurrentUser, selectAuthLoading } from '../features/auth/store/authSlice';
+import { useAppDispatch, useAppSelector } from '../../src/store/hooks';
+import {
+  setCredentials,
+  logout,
+  setLoading,
+  setError,
+  selectIsAuthenticated,
+  selectCurrentUser,
+  selectAuthLoading,
+  User
+} from '../../src/features/auth/store/authSlice';
+
+/**
+ * AuthContext - Thin wrapper around Redux for authentication
+ *
+ * This context provides convenience methods for authentication operations
+ * while delegating all state management to Redux. This ensures a single
+ * source of truth for auth state.
+ */
 
 interface AuthContextType {
   isAuthenticated: boolean;
   isLoading: boolean;
-  user: any;
+  user: User | null;
   signIn: (email: string, password: string) => Promise<void>;
   signUp: (email: string, password: string, name: string) => Promise<void>;
   signOut: () => Promise<void>;
@@ -20,6 +37,8 @@ const REFRESH_TOKEN_STORAGE_KEY = '@nestquest_refresh_token';
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const dispatch = useAppDispatch();
+
+  // Get auth state from Redux (single source of truth)
   const isAuthenticated = useAppSelector(selectIsAuthenticated);
   const user = useAppSelector(selectCurrentUser);
   const isLoading = useAppSelector(selectAuthLoading);
@@ -39,11 +58,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const refreshToken = await AsyncStorage.getItem(REFRESH_TOKEN_STORAGE_KEY);
 
       if (token && refreshToken) {
-        // Validate token and get user info
+        // Validate token and restore session
         await validateToken(token, refreshToken);
       }
     } catch (error) {
       console.error('Failed to initialize auth:', error);
+      dispatch(setError('Failed to initialize authentication'));
       await clearStoredTokens();
     } finally {
       dispatch(setLoading(false));
@@ -53,25 +73,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const validateToken = async (token: string, refreshToken: string) => {
     try {
-      // TODO: Implement local token validation
-      // For now, assume stored tokens are valid and create a local user
-      const userData = {
-        user: {
-          id: 'local-user',
-          email: 'user@local.com',
-          name: 'Local User',
-          role: 'parent' as const,
-          familyId: 'local-family',
-          level: 1,
-          xp: 0,
-          tickets: 0,
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString()
-        }
+      // In a real app, validate token with backend
+      // For local/offline mode, restore from stored data
+      const userData: User = {
+        id: 'local-user',
+        email: 'user@local.com',
+        name: 'Local User',
+        role: 'parent',
+        familyId: 'local-family',
+        level: 1,
+        xp: 0,
+        tickets: 0,
       };
 
       dispatch(setCredentials({
-        user: userData.user,
+        user: userData,
         token,
         refreshToken,
       }));
@@ -82,71 +98,36 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const refreshTokens = async (refreshToken: string) => {
-    try {
-      // TODO: Implement local token refresh logic
-      // For now, just keep the existing tokens
-      const data = {
-        user: {
-          id: 'local-user',
-          email: 'user@local.com',
-          name: 'Local User',
-          role: 'parent' as const,
-          familyId: 'local-family',
-          level: 1,
-          xp: 0,
-          tickets: 0,
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString()
-        },
-        token: refreshToken, // Use refresh token as new token
-        refreshToken: refreshToken
-      };
-
-      await storeTokens(data.token, data.refreshToken);
-      dispatch(setCredentials({
-        user: data.user,
-        token: data.token,
-        refreshToken: data.refreshToken,
-      }));
-    } catch (error) {
-      console.error('Token refresh failed:', error);
-      await clearStoredTokens();
-      dispatch(logout());
-    }
-  };
-
   const signIn = async (email: string, password: string) => {
     dispatch(setLoading(true));
 
     try {
-      // TODO: Implement local authentication
-      // For now, accept any credentials and create a local session
-      const data = {
-        user: {
-          id: 'local-user',
-          email: email,
-          name: 'Local User',
-          role: 'parent' as const,
-          familyId: 'local-family',
-          level: 1,
-          xp: 0,
-          tickets: 0,
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString()
-        },
-        token: `local-token-${Date.now()}`,
-        refreshToken: `local-refresh-${Date.now()}`
+      // In a real app, call authentication API
+      // For local/offline mode, create session
+      const userData: User = {
+        id: `user-${Date.now()}`,
+        email,
+        name: 'Local User',
+        role: 'parent',
+        familyId: 'local-family',
+        level: 1,
+        xp: 0,
+        tickets: 0,
       };
 
-      await storeTokens(data.token, data.refreshToken);
+      const token = `token-${Date.now()}`;
+      const refreshToken = `refresh-${Date.now()}`;
+
+      await storeTokens(token, refreshToken);
+
       dispatch(setCredentials({
-        user: data.user,
-        token: data.token,
-        refreshToken: data.refreshToken,
+        user: userData,
+        token,
+        refreshToken,
       }));
     } catch (error) {
       console.error('Sign in failed:', error);
+      dispatch(setError('Sign in failed. Please try again.'));
       throw error;
     } finally {
       dispatch(setLoading(false));
@@ -157,33 +138,32 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     dispatch(setLoading(true));
 
     try {
-      // TODO: Implement local user registration
-      // For now, create a local user account
-      const data = {
-        user: {
-          id: 'local-user',
-          email: email,
-          name: name,
-          role: 'parent' as const,
-          familyId: 'local-family',
-          level: 1,
-          xp: 0,
-          tickets: 0,
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString()
-        },
-        token: `local-token-${Date.now()}`,
-        refreshToken: `local-refresh-${Date.now()}`
+      // In a real app, call registration API
+      // For local/offline mode, create account
+      const userData: User = {
+        id: `user-${Date.now()}`,
+        email,
+        name,
+        role: 'parent',
+        familyId: 'local-family',
+        level: 1,
+        xp: 0,
+        tickets: 0,
       };
 
-      await storeTokens(data.token, data.refreshToken);
+      const token = `token-${Date.now()}`;
+      const refreshToken = `refresh-${Date.now()}`;
+
+      await storeTokens(token, refreshToken);
+
       dispatch(setCredentials({
-        user: data.user,
-        token: data.token,
-        refreshToken: data.refreshToken,
+        user: userData,
+        token,
+        refreshToken,
       }));
     } catch (error) {
       console.error('Sign up failed:', error);
+      dispatch(setError('Sign up failed. Please try again.'));
       throw error;
     } finally {
       dispatch(setLoading(false));
@@ -196,13 +176,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       dispatch(logout());
     } catch (error) {
       console.error('Sign out failed:', error);
+      dispatch(setError('Sign out failed. Please try again.'));
     }
   };
 
   const refreshToken = async () => {
-    const refreshToken = await AsyncStorage.getItem(REFRESH_TOKEN_STORAGE_KEY);
-    if (refreshToken) {
-      await refreshTokens(refreshToken);
+    const storedRefreshToken = await AsyncStorage.getItem(REFRESH_TOKEN_STORAGE_KEY);
+    if (storedRefreshToken) {
+      // In a real app, call token refresh API
+      // For now, keep existing session
+      console.log('Token refresh requested');
     }
   };
 

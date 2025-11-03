@@ -124,7 +124,9 @@ export const usePagination = <T>(
         // Limit cache size
         if (newCache.size > cacheSize) {
           const oldestKey = newCache.keys().next().value;
-          newCache.delete(oldestKey);
+          if (oldestKey !== undefined) {
+            newCache.delete(oldestKey);
+          }
         }
         
         return newCache;
@@ -301,12 +303,12 @@ export const useVirtualPagination = <T>(
   
   // Check if we need to load more data
   useEffect(() => {
-    const threshold = pagination.data.length - (pageSize * 0.5); // Load more when 50% of last page is visible
-    
+    const threshold = pagination.data.length - (config.pageSize * 0.5); // Load more when 50% of last page is visible
+
     if (visibleRange.end >= threshold && pagination.hasNextPage && !pagination.isLoadingMore) {
       pagination.loadMore();
     }
-  }, [visibleRange.end, pagination.data.length, pagination.hasNextPage, pagination.isLoadingMore, pagination.loadMore, pageSize]);
+  }, [visibleRange.end, pagination.data.length, pagination.hasNextPage, pagination.isLoadingMore, pagination.loadMore, config.pageSize]);
   
   return {
     ...pagination,
