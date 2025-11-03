@@ -1,5 +1,5 @@
 import * as Linking from 'expo-linking';
-import { NavigationContainerRef } from '@react-navigation/native';
+import { router } from 'expo-router';
 
 export interface DeepLinkConfig {
   scheme: string;
@@ -15,17 +15,14 @@ export interface DeepLinkAction {
 }
 
 class DeepLinkManager {
-  private navigationRef: NavigationContainerRef<any> | null = null;
   private isReady = false;
   private pendingUrl: string | null = null;
 
   // Initialize deep linking
-  initialize(navigationRef: NavigationContainerRef<any>): void {
-    this.navigationRef = navigationRef;
-    
+  initialize(): void {
     // Handle initial URL (app opened from notification)
     this.handleInitialUrl();
-    
+
     // Listen for URL changes
     this.setupUrlListener();
   }
@@ -33,7 +30,7 @@ class DeepLinkManager {
   // Set navigation ready state
   setReady(ready: boolean): void {
     this.isReady = ready;
-    
+
     // Process pending URL if navigation is ready
     if (ready && this.pendingUrl) {
       this.handleUrl(this.pendingUrl);
@@ -66,7 +63,7 @@ class DeepLinkManager {
 
   // Handle URL navigation
   private handleUrl(url: string): void {
-    if (!this.isReady || !this.navigationRef) {
+    if (!this.isReady) {
       // Store URL to process later
       this.pendingUrl = url;
       return;
@@ -75,7 +72,7 @@ class DeepLinkManager {
     try {
       const parsedUrl = Linking.parse(url);
       console.log('Parsed URL:', parsedUrl);
-      
+
       this.navigateFromUrl(parsedUrl);
     } catch (error) {
       console.error('Error parsing URL:', error);
@@ -85,8 +82,6 @@ class DeepLinkManager {
   // Navigate based on parsed URL
   private navigateFromUrl(parsedUrl: Linking.ParsedURL): void {
     const { hostname, path, queryParams } = parsedUrl;
-
-    if (!this.navigationRef) return;
 
     switch (hostname) {
       case 'mission':
@@ -116,111 +111,95 @@ class DeepLinkManager {
       default:
         console.warn('Unknown deep link hostname:', hostname);
         // Navigate to home as fallback
-        this.navigationRef.navigate('Home' as never);
+        router.push('/');
     }
   }
 
   // Handle mission deep links
   private handleMissionDeepLink(path: string | null, params: Record<string, string>): void {
-    if (!this.navigationRef) return;
-
     if (path === '/detail' && params.id) {
-      this.navigationRef.navigate('MissionDetail' as never, { missionId: params.id } as never);
+      router.push({ pathname: '/missions/[id]', params: { id: params.id } });
     } else if (path === '/create') {
-      this.navigationRef.navigate('CreateMission' as never);
+      router.push('/missions/create');
     } else {
-      this.navigationRef.navigate('MissionBoard' as never);
+      router.push('/missions');
     }
   }
 
   // Handle budget deep links
   private handleBudgetDeepLink(path: string | null, params: Record<string, string>): void {
-    if (!this.navigationRef) return;
-
     if (path === '/transactions') {
-      this.navigationRef.navigate('Transactions' as never);
+      router.push('/budget/transactions');
     } else if (path === '/goals') {
-      this.navigationRef.navigate('BudgetGoals' as never);
+      router.push('/budget/goals');
     } else if (path === '/add-transaction') {
-      this.navigationRef.navigate('AddTransaction' as never);
+      router.push('/budget/add-transaction');
     } else {
-      this.navigationRef.navigate('BudgetHub' as never);
+      router.push('/budget');
     }
   }
 
   // Handle calendar deep links
   private handleCalendarDeepLink(path: string | null, params: Record<string, string>): void {
-    if (!this.navigationRef) return;
-
     if (path === '/event' && params.id) {
-      this.navigationRef.navigate('EventDetail' as never, { eventId: params.id } as never);
+      router.push({ pathname: '/calendar/event', params: { id: params.id } });
     } else if (path === '/create') {
-      this.navigationRef.navigate('CreateEvent' as never);
+      router.push('/calendar/create');
     } else {
-      this.navigationRef.navigate('Calendar' as never);
+      router.push('/calendar');
     }
   }
 
   // Handle chat deep links
   private handleChatDeepLink(path: string | null, params: Record<string, string>): void {
-    if (!this.navigationRef) return;
-
     if (path === '/channel' && params.id) {
-      this.navigationRef.navigate('ChatRoom' as never, { channelId: params.id } as never);
+      router.push({ pathname: '/chat/[id]', params: { id: params.id } });
     } else {
-      this.navigationRef.navigate('ChatDashboard' as never);
+      router.push('/chat');
     }
   }
 
   // Handle health deep links
   private handleHealthDeepLink(path: string | null, params: Record<string, string>): void {
-    if (!this.navigationRef) return;
-
     if (path === '/medications') {
-      this.navigationRef.navigate('MedicationTracker' as never);
+      router.push('/health/medications');
     } else if (path === '/records') {
-      this.navigationRef.navigate('HealthRecords' as never);
+      router.push('/health/records');
     } else {
-      this.navigationRef.navigate('HealthDashboard' as never);
+      router.push('/health');
     }
   }
 
   // Handle family deep links
   private handleFamilyDeepLink(path: string | null, params: Record<string, string>): void {
-    if (!this.navigationRef) return;
-
     if (path === '/documents') {
-      this.navigationRef.navigate('FamilyDocuments' as never);
+      router.push('/family/documents');
     } else if (path === '/memories') {
-      this.navigationRef.navigate('FamilyMemories' as never);
+      router.push('/family/memories');
     } else {
-      this.navigationRef.navigate('FamilyDashboard' as never);
+      router.push('/family');
     }
   }
 
   // Handle arcade deep links
   private handleArcadeDeepLink(path: string | null, params: Record<string, string>): void {
-    if (!this.navigationRef) return;
-
     if (path === '/claw-quest') {
-      this.navigationRef.navigate('ClawQuest' as never);
+      router.push('/arcade/claw-quest');
     } else if (path === '/family-fortune') {
-      this.navigationRef.navigate('FamilyFortune' as never);
+      router.push('/arcade/family-fortune');
     } else {
-      this.navigationRef.navigate('ArcadeRoom' as never);
+      router.push('/arcade');
     }
   }
 
   // Handle settings deep links
   private handleSettingsDeepLink(path: string | null, params: Record<string, string>): void {
-    if (!this.navigationRef) return;
-
     if (path === '/notifications') {
-      this.navigationRef.navigate('NotificationSettings' as never);
+      router.push('/settings/notifications');
     } else if (path === '/security') {
-      this.navigationRef.navigate('SecuritySettings' as never);
+      router.push('/settings/security');
     } else {
-      this.navigationRef.navigate('Settings' as never);
+      router.push('/settings');
     }
   }
 

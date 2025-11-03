@@ -36,7 +36,9 @@ export const ClawQuestGame: React.FC<ClawQuestGameProps> = ({
     if (!isPlaying || attempts <= 0) return;
 
     const moveDistance = 20;
+    // @ts-ignore - Animated.Value has private _value property for current value access
     let newX = clawPosition.x._value;
+    // @ts-ignore - Animated.Value has private _value property for current value access
     let newY = clawPosition.y._value;
 
     switch (direction) {

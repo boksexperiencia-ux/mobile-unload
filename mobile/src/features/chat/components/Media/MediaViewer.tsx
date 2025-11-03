@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Image, Dimensions, Alert, Share } from 'react-native';
-import { PinchGestureHandler, State } from 'react-native-gesture-handler';
+import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
-  useAnimatedGestureHandler,
   withSpring,
 } from 'react-native-reanimated';
-import * as FileSystem from 'expo-file-system';
+import { Paths, File } from 'expo-file-system';
 import * as MediaLibrary from 'expo-media-library';
 import { useTheme } from '../../../../contexts/ThemeContext';
 import { MessageAttachment } from '../../types/chat';
@@ -29,24 +28,24 @@ export const MediaViewer: React.FC<MediaViewerProps> = ({
   const scale = useSharedValue(1);
   const focalX = useSharedValue(0);
   const focalY = useSharedValue(0);
+  const savedScale = useSharedValue(1);
 
-  const pinchHandler = useAnimatedGestureHandler({
-    onStart: (event, context) => {
-      context.startScale = scale.value;
-    },
-    onActive: (event, context) => {
-      scale.value = context.startScale * event.scale;
+  const pinchGesture = Gesture.Pinch()
+    .onStart(() => {
+      savedScale.value = scale.value;
+    })
+    .onUpdate((event) => {
+      scale.value = savedScale.value * event.scale;
       focalX.value = event.focalX;
       focalY.value = event.focalY;
-    },
-    onEnd: () => {
+    })
+    .onEnd(() => {
       if (scale.value < 1) {
         scale.value = withSpring(1);
       } else if (scale.value > 3) {
         scale.value = withSpring(3);
       }
-    },
-  });
+    });
 
   const animatedStyle = useAnimatedStyle(() => {
     return {
@@ -85,17 +84,29 @@ export const MediaViewer: React.FC<MediaViewerProps> = ({
         return;
       }
 
-      // Download the file
-      const fileUri = FileSystem.documentDirectory + attachment.name;
-      const downloadResult = await FileSystem.downloadAsync(attachment.url, fileUri);
+      // Download the file using new API
+      const file = new File(Paths.cache, attachment.name);
+      const response = await fetch(attachment.url);
+      const blob = await response.blob();
 
-      if (downloadResult.status === 200) {
-        // Save to media library
-        await MediaLibrary.saveToLibraryAsync(downloadResult.uri);
-        Alert.alert('Success', 'Image saved to your photo library!');
-      } else {
-        throw new Error('Download failed');
+      // Write to file
+      await file.create();
+      const writer = file.writableStream().getWriter();
+      const reader = blob.stream().getReader();
+
+      let done = false;
+      while (!done) {
+        const { value, done: streamDone } = await reader.read();
+        done = streamDone;
+        if (value) {
+          await writer.write(value);
+        }
       }
+      await writer.close();
+
+      // Save to media library
+      await MediaLibrary.saveToLibraryAsync(file.uri);
+      Alert.alert('Success', 'Image saved to your photo library!');
     } catch (error) {
       Alert.alert('Error', 'Failed to save image');
       console.error('Download error:', error);
@@ -157,7 +168,7 @@ export const MediaViewer: React.FC<MediaViewerProps> = ({
       {/* Content */}
       <View style={styles.content}>
         {isImage ? (
-          <PinchGestureHandler onGestureEvent={pinchHandler}>
+          <GestureDetector gesture={pinchGesture}>
             <Animated.View style={[styles.imageContainer, animatedStyle]}>
               <TouchableOpacity
                 onPress={handleDoubleTap}
@@ -172,7 +183,7 @@ export const MediaViewer: React.FC<MediaViewerProps> = ({
                 />
               </TouchableOpacity>
             </Animated.View>
-          </PinchGestureHandler>
+          </GestureDetector>
         ) : (
           <View style={styles.filePreview}>
             <View style={[styles.fileIcon, { backgroundColor: colors.muted }]}>

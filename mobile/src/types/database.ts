@@ -4,8 +4,8 @@ import * as SQLite from 'expo-sqlite';
 export interface DatabaseMigration {
   version: number;
   description: string;
-  up: (tx: SQLite.SQLTransaction) => Promise<void> | void;
-  down?: (tx: SQLite.SQLTransaction) => Promise<void> | void;
+  up: (db: SQLite.SQLiteDatabase) => Promise<void> | void;
+  down?: (db: SQLite.SQLiteDatabase) => Promise<void> | void;
 }
 
 // Database schema interfaces

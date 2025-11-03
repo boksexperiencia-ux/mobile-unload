@@ -91,32 +91,38 @@ class OfflineQueueManager {
 
   // Get all pending actions
   async getPendingActions(): Promise<OfflineAction[]> {
-    const result = await sqliteHelpers.executeQuery(
-      `SELECT * FROM offline_actions 
-       WHERE status IN ('pending', 'failed') 
-       ORDER BY 
-         CASE priority 
-           WHEN 'high' THEN 1 
-           WHEN 'medium' THEN 2 
-           WHEN 'low' THEN 3 
-         END,
-         timestamp ASC`
-    );
+    try {
+      const result = await sqliteHelpers.executeQuery(
+        `SELECT * FROM offline_actions
+         WHERE status IN ('pending', 'failed')
+         ORDER BY
+           CASE priority
+             WHEN 'high' THEN 1
+             WHEN 'medium' THEN 2
+             WHEN 'low' THEN 3
+           END,
+           timestamp ASC`
+      );
 
-    const actions: OfflineAction[] = [];
-    for (let i = 0; i < result.rows.length; i++) {
-      const row = result.rows.item(i);
-      actions.push({
-        id: row.id,
-        type: row.type,
-        payload: JSON.parse(row.payload),
-        timestamp: row.timestamp,
-        retryCount: row.retry_count,
-        status: row.status,
-      });
+      const actions: OfflineAction[] = [];
+      for (let i = 0; i < result.rows.length; i++) {
+        const row = result.rows.item(i);
+        actions.push({
+          id: row.id,
+          type: row.type,
+          payload: JSON.parse(row.payload),
+          timestamp: row.timestamp,
+          retryCount: row.retry_count,
+          status: row.status,
+        });
+      }
+
+      return actions;
+    } catch (error) {
+      // Database might not be initialized yet - return empty array
+      console.warn('Could not fetch pending actions (database may not be ready):', error);
+      return [];
     }
-
-    return actions;
   }
 
   // Process the offline queue
@@ -254,28 +260,40 @@ class OfflineQueueManager {
 
   // Get queue statistics
   async getQueueStats(): Promise<QueueStats> {
-    const result = await sqliteHelpers.executeQuery(
-      `SELECT status, COUNT(*) as count FROM offline_actions GROUP BY status`
-    );
+    try {
+      const result = await sqliteHelpers.executeQuery(
+        `SELECT status, COUNT(*) as count FROM offline_actions GROUP BY status`
+      );
 
-    const stats: QueueStats = {
-      pending: 0,
-      syncing: 0,
-      failed: 0,
-      completed: 0,
-      total: 0,
-    };
+      const stats: QueueStats = {
+        pending: 0,
+        syncing: 0,
+        failed: 0,
+        completed: 0,
+        total: 0,
+      };
 
-    for (let i = 0; i < result.rows.length; i++) {
-      const row = result.rows.item(i);
-      const status = row.status as keyof QueueStats;
-      if (status in stats) {
-        stats[status] = row.count;
-        stats.total += row.count;
+      for (let i = 0; i < result.rows.length; i++) {
+        const row = result.rows.item(i);
+        const status = row.status as keyof QueueStats;
+        if (status in stats) {
+          stats[status] = row.count;
+          stats.total += row.count;
+        }
       }
-    }
 
-    return stats;
+      return stats;
+    } catch (error) {
+      // Database might not be initialized yet - return empty stats
+      console.warn('Could not fetch queue stats (database may not be ready):', error);
+      return {
+        pending: 0,
+        syncing: 0,
+        failed: 0,
+        completed: 0,
+        total: 0,
+      };
+    }
   }
 
   // Clear completed actions

@@ -12,7 +12,10 @@
     "assetBundlePatterns": [
       "**/*"
     ],
-    "platforms": ["ios", "android"],
+    "platforms": [
+      "ios",
+      "android"
+    ],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.nestquest.mobile"
@@ -23,13 +26,11 @@
       },
       "package": "com.nestquest.mobile"
     },
-
     "scheme": "nestquest",
     "extra": {
       "router": {
         "origin": false
       },
-
       "appName": "NestQuest Mobile",
       "appVersion": "1.0.0",
       "enableDevTools": "true",
@@ -42,7 +43,12 @@
         {
           "color": "#8B5CF6"
         }
-      ]
+      ],
+      "expo-router",
+      "expo-localization",
+      "expo-secure-store",
+      "expo-sqlite",
+      "expo-web-browser"
     ],
     "notification": {
       "color": "#8B5CF6",

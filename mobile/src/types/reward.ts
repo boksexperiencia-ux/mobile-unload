@@ -4,7 +4,7 @@ import {
   BaseEntity,
   AuditableEntity,
   EntityId,
-  RewardCategory,
+  RewardCategory as RewardCategoryType,
   Rarity,
   PurchaseStatus,
 } from './common';
@@ -17,7 +17,7 @@ export interface RewardCost {
 export interface Reward extends AuditableEntity {
   title: string;
   description: string;
-  category: RewardCategory;
+  category: RewardCategoryType;
   cost: RewardCost;
   rarity: Rarity;
   isActive: boolean;
@@ -64,7 +64,7 @@ export interface RewardCategory {
 export interface RewardTemplate extends BaseEntity {
   title: string;
   description: string;
-  category: RewardCategory;
+  category: RewardCategoryType;
   suggestedCost: RewardCost;
   rarity: Rarity;
   tags: string[];
@@ -77,7 +77,7 @@ export interface MemberRewardHistory {
   memberId: EntityId;
   totalPurchases: number;
   totalSpent: RewardCost;
-  favoriteCategory: RewardCategory;
+  favoriteCategory: RewardCategoryType;
   recentPurchases: RewardPurchase[];
   availableBalance: {
     tickets: number;

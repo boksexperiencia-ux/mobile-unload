@@ -1,4 +1,4 @@
-import * as FileSystem from 'expo-file-system';
+import { Paths, File } from 'expo-file-system';
 import * as DocumentPicker from 'expo-document-picker';
 // import * as Sharing from 'expo-sharing';
 import { CalendarEvent, RecurrenceRule } from '../types/calendar';
@@ -29,19 +29,25 @@ export class ICSService {
     try {
       const icsContent = this.generateICSContent(events, calendarName);
       const fileName = `${calendarName.replace(/[^a-zA-Z0-9]/g, '_')}_${Date.now()}.ics`;
-      const filePath = `${FileSystem.documentDirectory}${fileName}`;
-      
-      await FileSystem.writeAsStringAsync(filePath, icsContent);
-      
+
+      const documentDirectory = Paths.document.uri + '/';
+      if (!documentDirectory) {
+        return { success: false, error: 'Document directory not available' };
+      }
+
+      const file = new File(documentDirectory + fileName);
+      file.create();
+      file.write(icsContent);
+
       // Share the file (would use expo-sharing in production)
       // if (await Sharing.isAvailableAsync()) {
-      //   await Sharing.shareAsync(filePath, {
+      //   await Sharing.shareAsync(file.uri, {
       //     mimeType: 'text/calendar',
       //     dialogTitle: 'Export Calendar',
       //   });
       // }
 
-      return { success: true, filePath };
+      return { success: true, filePath: file.uri };
     } catch (error) {
       return {
         success: false,
@@ -65,7 +71,8 @@ export class ICSService {
         return { success: false, error: 'Import cancelled' };
       }
 
-      const fileContent = await FileSystem.readAsStringAsync(result.assets[0].uri);
+      const file = new File(result.assets[0].uri);
+      const fileContent = await file.text();
       const events = this.parseICSContent(fileContent, familyId, createdBy);
 
       return { success: true, events };

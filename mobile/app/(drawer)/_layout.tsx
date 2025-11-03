@@ -2,6 +2,11 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { Drawer } from 'expo-router/drawer';
 import { Ionicons } from '@expo/vector-icons';
 
+interface DrawerIconProps {
+  color: string;
+  size: number;
+}
+
 export default function DrawerLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
@@ -21,7 +26,7 @@ export default function DrawerLayout() {
           options={{
             drawerLabel: 'Home',
             title: 'NestQuest',
-            drawerIcon: ({ color, size }) => (
+            drawerIcon: ({ color, size }: DrawerIconProps) => (
               <Ionicons name="home-outline" size={size} color={color} />
             ),
           }}
@@ -33,7 +38,7 @@ export default function DrawerLayout() {
           options={{
             drawerLabel: 'Budget Hub',
             title: 'Budget Hub',
-            drawerIcon: ({ color, size }) => (
+            drawerIcon: ({ color, size }: DrawerIconProps) => (
               <Ionicons name="wallet-outline" size={size} color={color} />
             ),
           }}
@@ -43,7 +48,7 @@ export default function DrawerLayout() {
           options={{
             drawerLabel: 'Transactions',
             title: 'Transactions',
-            drawerIcon: ({ color, size }) => (
+            drawerIcon: ({ color, size }: DrawerIconProps) => (
               <Ionicons name="receipt-outline" size={size} color={color} />
             ),
           }}
@@ -55,7 +60,7 @@ export default function DrawerLayout() {
           options={{
             drawerLabel: 'Meal Planner',
             title: 'Meal Planner',
-            drawerIcon: ({ color, size }) => (
+            drawerIcon: ({ color, size }: DrawerIconProps) => (
               <Ionicons name="restaurant-outline" size={size} color={color} />
             ),
           }}
@@ -65,7 +70,7 @@ export default function DrawerLayout() {
           options={{
             drawerLabel: 'Recipe Finder',
             title: 'Recipe Finder',
-            drawerIcon: ({ color, size }) => (
+            drawerIcon: ({ color, size }: DrawerIconProps) => (
               <Ionicons name="book-outline" size={size} color={color} />
             ),
           }}
@@ -75,7 +80,7 @@ export default function DrawerLayout() {
           options={{
             drawerLabel: 'Grocery List',
             title: 'Grocery List',
-            drawerIcon: ({ color, size }) => (
+            drawerIcon: ({ color, size }: DrawerIconProps) => (
               <Ionicons name="list-outline" size={size} color={color} />
             ),
           }}
@@ -87,7 +92,7 @@ export default function DrawerLayout() {
           options={{
             drawerLabel: 'Health Records',
             title: 'Health Records',
-            drawerIcon: ({ color, size }) => (
+            drawerIcon: ({ color, size }: DrawerIconProps) => (
               <Ionicons name="medical-outline" size={size} color={color} />
             ),
           }}
@@ -97,7 +102,7 @@ export default function DrawerLayout() {
           options={{
             drawerLabel: 'Medications',
             title: 'Medication Tracker',
-            drawerIcon: ({ color, size }) => (
+            drawerIcon: ({ color, size }: DrawerIconProps) => (
               <Ionicons name="medical-outline" size={size} color={color} />
             ),
           }}
@@ -109,7 +114,7 @@ export default function DrawerLayout() {
           options={{
             drawerLabel: 'Documents',
             title: 'Family Documents',
-            drawerIcon: ({ color, size }) => (
+            drawerIcon: ({ color, size }: DrawerIconProps) => (
               <Ionicons name="document-outline" size={size} color={color} />
             ),
           }}
@@ -119,7 +124,7 @@ export default function DrawerLayout() {
           options={{
             drawerLabel: 'Memories',
             title: 'Family Memories',
-            drawerIcon: ({ color, size }) => (
+            drawerIcon: ({ color, size }: DrawerIconProps) => (
               <Ionicons name="images-outline" size={size} color={color} />
             ),
           }}
@@ -129,7 +134,7 @@ export default function DrawerLayout() {
           options={{
             drawerLabel: 'Emergency Contacts',
             title: 'Emergency Contacts',
-            drawerIcon: ({ color, size }) => (
+            drawerIcon: ({ color, size }: DrawerIconProps) => (
               <Ionicons name="call-outline" size={size} color={color} />
             ),
           }}
@@ -141,7 +146,7 @@ export default function DrawerLayout() {
           options={{
             drawerLabel: 'Calendar',
             title: 'Family Calendar',
-            drawerIcon: ({ color, size }) => (
+            drawerIcon: ({ color, size }: DrawerIconProps) => (
               <Ionicons name="calendar-outline" size={size} color={color} />
             ),
           }}
@@ -151,7 +156,7 @@ export default function DrawerLayout() {
           options={{
             drawerLabel: 'Chat',
             title: 'Family Chat',
-            drawerIcon: ({ color, size }) => (
+            drawerIcon: ({ color, size }: DrawerIconProps) => (
               <Ionicons name="chatbubbles-outline" size={size} color={color} />
             ),
           }}
@@ -161,7 +166,7 @@ export default function DrawerLayout() {
           options={{
             drawerLabel: 'Analytics',
             title: 'Analytics',
-            drawerIcon: ({ color, size }) => (
+            drawerIcon: ({ color, size }: DrawerIconProps) => (
               <Ionicons name="analytics-outline" size={size} color={color} />
             ),
           }}
@@ -171,7 +176,7 @@ export default function DrawerLayout() {
           options={{
             drawerLabel: 'Leaderboard',
             title: 'Leaderboard',
-            drawerIcon: ({ color, size }) => (
+            drawerIcon: ({ color, size }: DrawerIconProps) => (
               <Ionicons name="trophy-outline" size={size} color={color} />
             ),
           }}
@@ -181,7 +186,7 @@ export default function DrawerLayout() {
           options={{
             drawerLabel: 'Arcade Room',
             title: 'Arcade Room',
-            drawerIcon: ({ color, size }) => (
+            drawerIcon: ({ color, size }: DrawerIconProps) => (
               <Ionicons
                 name="game-controller-outline"
                 size={size}

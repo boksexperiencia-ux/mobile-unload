@@ -1,8 +1,8 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { StatsCard } from '../../src/components/StatsCard';
-import { useI18n } from '../../src/i18n/hooks';
+import { StatsCard } from '@/components/StatsCard';
+import { useI18n } from '@/i18n/hooks';
 
 export default function DashboardScreen() {
   const { t } = useI18n();

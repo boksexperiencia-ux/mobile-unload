@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, StyleSheet, RefreshControl } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation } from '@/utils/navigation';
 import { useTheme } from '../../../contexts/ThemeContext';
 import { useAppSelector, useAppDispatch } from '../../../store/hooks';
 import { Mission, setFilters } from '../store/missionSlice';

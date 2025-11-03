@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as SQLite from 'expo-sqlite';
 
 // SQLite database for offline data
-const db = SQLite.openDatabase('nestquest_offline.db');
+const db = SQLite.openDatabaseSync('nestquest_offline.db');
 
 // Storage keys
 export const STORAGE_KEYS = {
@@ -14,75 +14,72 @@ export const STORAGE_KEYS = {
 } as const;
 
 // Initialize SQLite tables
-export const initializeOfflineDatabase = (): Promise<void> => {
-  return new Promise((resolve, reject) => {
-    db.transaction(
-      (tx) => {
-        // Offline actions queue table
-        tx.executeSql(`
-          CREATE TABLE IF NOT EXISTS offline_actions (
-            id TEXT PRIMARY KEY,
-            type TEXT NOT NULL,
-            payload TEXT NOT NULL,
-            timestamp INTEGER NOT NULL,
-            retry_count INTEGER DEFAULT 0,
-            status TEXT DEFAULT 'pending'
-          );
-        `);
+export const initializeOfflineDatabase = async (): Promise<void> => {
+  try {
+    // Offline actions queue table
+    await db.execAsync(`
+      CREATE TABLE IF NOT EXISTS offline_actions (
+        id TEXT PRIMARY KEY,
+        type TEXT NOT NULL,
+        payload TEXT NOT NULL,
+        timestamp INTEGER NOT NULL,
+        retry_count INTEGER DEFAULT 0,
+        status TEXT DEFAULT 'pending'
+      );
+    `);
 
-        // Cached missions table
-        tx.executeSql(`
-          CREATE TABLE IF NOT EXISTS cached_missions (
-            id TEXT PRIMARY KEY,
-            data TEXT NOT NULL,
-            last_updated INTEGER NOT NULL
-          );
-        `);
+    // Cached missions table
+    await db.execAsync(`
+      CREATE TABLE IF NOT EXISTS cached_missions (
+        id TEXT PRIMARY KEY,
+        data TEXT NOT NULL,
+        last_updated INTEGER NOT NULL
+      );
+    `);
 
-        // Cached calendar events table
-        tx.executeSql(`
-          CREATE TABLE IF NOT EXISTS cached_events (
-            id TEXT PRIMARY KEY,
-            data TEXT NOT NULL,
-            last_updated INTEGER NOT NULL
-          );
-        `);
+    // Cached calendar events table
+    await db.execAsync(`
+      CREATE TABLE IF NOT EXISTS cached_events (
+        id TEXT PRIMARY KEY,
+        data TEXT NOT NULL,
+        last_updated INTEGER NOT NULL
+      );
+    `);
 
-        // Cached budget transactions table
-        tx.executeSql(`
-          CREATE TABLE IF NOT EXISTS cached_transactions (
-            id TEXT PRIMARY KEY,
-            data TEXT NOT NULL,
-            last_updated INTEGER NOT NULL
-          );
-        `);
+    // Cached budget transactions table
+    await db.execAsync(`
+      CREATE TABLE IF NOT EXISTS cached_transactions (
+        id TEXT PRIMARY KEY,
+        data TEXT NOT NULL,
+        last_updated INTEGER NOT NULL
+      );
+    `);
 
-        // Cached chat messages table
-        tx.executeSql(`
-          CREATE TABLE IF NOT EXISTS cached_messages (
-            id TEXT PRIMARY KEY,
-            channel_id TEXT NOT NULL,
-            data TEXT NOT NULL,
-            last_updated INTEGER NOT NULL
-          );
-        `);
+    // Cached chat messages table
+    await db.execAsync(`
+      CREATE TABLE IF NOT EXISTS cached_messages (
+        id TEXT PRIMARY KEY,
+        channel_id TEXT NOT NULL,
+        data TEXT NOT NULL,
+        last_updated INTEGER NOT NULL
+      );
+    `);
 
-        // Sync conflicts table
-        tx.executeSql(`
-          CREATE TABLE IF NOT EXISTS sync_conflicts (
-            id TEXT PRIMARY KEY,
-            entity_type TEXT NOT NULL,
-            entity_id TEXT NOT NULL,
-            local_data TEXT NOT NULL,
-            server_data TEXT NOT NULL,
-            created_at INTEGER NOT NULL
-          );
-        `);
-      },
-      (error) => reject(error),
-      () => resolve()
-    );
-  });
+    // Sync conflicts table
+    await db.execAsync(`
+      CREATE TABLE IF NOT EXISTS sync_conflicts (
+        id TEXT PRIMARY KEY,
+        entity_type TEXT NOT NULL,
+        entity_id TEXT NOT NULL,
+        local_data TEXT NOT NULL,
+        server_data TEXT NOT NULL,
+        created_at INTEGER NOT NULL
+      );
+    `);
+  } catch (error) {
+    console.error('Failed to initialize offline database:', error);
+    throw error;
+  }
 };
 
 // AsyncStorage helpers
@@ -142,20 +139,14 @@ export const asyncStorageHelpers = {
 // SQLite helpers
 export const sqliteHelpers = {
   // Execute query with parameters
-  executeQuery: (query: string, params: any[] = []): Promise<SQLite.SQLResultSet> => {
-    return new Promise((resolve, reject) => {
-      db.transaction((tx) => {
-        tx.executeSql(
-          query,
-          params,
-          (_, result) => resolve(result),
-          (_, error) => {
-            reject(error);
-            return false;
-          }
-        );
-      });
-    });
+  executeQuery: async (query: string, params: any[] = []): Promise<any> => {
+    try {
+      const result = await db.getAllAsync(query, params);
+      return { rows: { _array: result, length: result.length } };
+    } catch (error) {
+      console.error('Query execution error:', error);
+      throw error;
+    }
   },
 
   // Insert or update data

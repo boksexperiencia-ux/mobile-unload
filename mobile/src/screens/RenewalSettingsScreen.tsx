@@ -23,7 +23,8 @@ import {
   CheckCircle,
   RotateCw,
 } from 'lucide-react-native';
-import { useNavigation, useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect } from '@react-navigation/native';
+import { useNavigation } from '@/utils/navigation';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system';
@@ -111,9 +112,15 @@ export default function RenewalSettingsScreen(): React.ReactElement {
 
   const handleExportJSON = async () => {
     try {
+      const documentDirectory = FileSystem.documentDirectory;
+      if (!documentDirectory) {
+        Alert.alert('Error', 'Document directory not available');
+        return;
+      }
+
       const json = exportRenewalsAsJSON(renewals);
       const fileName = `renovations_${new Date().toISOString().split('T')[0]}.json`;
-      const filePath = `${FileSystem.documentDirectory}${fileName}`;
+      const filePath = `${documentDirectory}${fileName}`;
 
       await FileSystem.writeAsStringAsync(filePath, json);
       Alert.alert('Éxito', `Renovaciones exportadas como ${fileName}`);
@@ -124,9 +131,15 @@ export default function RenewalSettingsScreen(): React.ReactElement {
 
   const handleExportCSV = async () => {
     try {
+      const documentDirectory = FileSystem.documentDirectory;
+      if (!documentDirectory) {
+        Alert.alert('Error', 'Document directory not available');
+        return;
+      }
+
       const csv = exportRenewalsAsCSV(renewals);
       const fileName = `renovations_${new Date().toISOString().split('T')[0]}.csv`;
-      const filePath = `${FileSystem.documentDirectory}${fileName}`;
+      const filePath = `${documentDirectory}${fileName}`;
 
       await FileSystem.writeAsStringAsync(filePath, csv);
       Alert.alert('Éxito', `Renovaciones exportadas como ${fileName}`);

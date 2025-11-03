@@ -267,31 +267,34 @@ class DataSyncService {
     try {
       // TODO: Re-enable when implementing API services for mobile-only architecture
       // const { ChatApi } = await import('../../features/chat/services/chatApi');
-      
-      // Get channels first
-      const channels = await ChatApi.getChannels('current');
-      
-      for (const channel of channels) {
-        const serverMessages = await ChatApi.getMessages(channel.id);
-        const localMessages = await sqliteHelpers.executeQuery(
-          'SELECT * FROM cached_messages WHERE channel_id = ?',
-          [channel.id]
-        );
-        
-        const localMessagesList = [];
-        for (let i = 0; i < localMessages.rows.length; i++) {
-          localMessagesList.push(localMessages.rows.item(i));
-        }
-        
-        for (const serverMessage of serverMessages) {
-          const localMessage = localMessagesList.find(m => JSON.parse(m.data).id === serverMessage.id);
-          
-          if (!localMessage) {
-            await this.cacheMessage(serverMessage, channel.id);
-            result.syncedItems++;
-          }
-        }
-      }
+
+      // // Get channels first
+      // const channels = await ChatApi.getChannels('current');
+      //
+      // for (const channel of channels) {
+      //   const serverMessages = await ChatApi.getMessages(channel.id);
+      //   const localMessages = await sqliteHelpers.executeQuery(
+      //     'SELECT * FROM cached_messages WHERE channel_id = ?',
+      //     [channel.id]
+      //   );
+      //
+      //   const localMessagesList = [];
+      //   for (let i = 0; i < localMessages.rows.length; i++) {
+      //     localMessagesList.push(localMessages.rows.item(i));
+      //   }
+      //
+      //   for (const serverMessage of serverMessages) {
+      //     const localMessage = localMessagesList.find(m => JSON.parse(m.data).id === serverMessage.id);
+      //
+      //     if (!localMessage) {
+      //       await this.cacheMessage(serverMessage, channel.id);
+      //       result.syncedItems++;
+      //     }
+      //   }
+      // }
+
+      console.log('Chat messages sync disabled - ChatApi not yet implemented');
+      // Placeholder until ChatApi is implemented
     } catch (error) {
       console.error('Chat sync failed:', error);
       result.errors.push(`Chat sync: ${error instanceof Error ? error.message : 'Unknown error'}`);

@@ -23,7 +23,8 @@ import {
   Check,
   VolumeX,
 } from 'lucide-react-native';
-import { useNavigation, useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect } from '@react-navigation/native';
+import { useNavigation } from '@/utils/navigation';
 import { LinearGradient } from 'expo-linear-gradient';
 import {
   checkAlertsToSend,

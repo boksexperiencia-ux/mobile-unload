@@ -19,7 +19,8 @@ import {
   Trophy,
   Play,
 } from 'lucide-react-native';
-import { useNavigation, useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect } from '@react-navigation/native';
+import { useNavigation } from '@/utils/navigation';
 import { fetchGoals, getGoalStats, updateGoal } from '../features/gamification/services/goalService';
 import type { Goal, GoalStats } from '../types/goal';
 

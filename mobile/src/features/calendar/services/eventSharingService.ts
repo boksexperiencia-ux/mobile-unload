@@ -2,6 +2,9 @@ import { CalendarEvent } from '../types/calendar';
 import { CalendarApi, EventInvitation } from './calendarApi';
 import { EventNotificationService } from './notificationService';
 
+// Re-export EventInvitation for external use
+export type { EventInvitation };
+
 export interface ShareEventOptions {
   includeDescription: boolean;
   includeLocation: boolean;

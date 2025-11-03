@@ -8,6 +8,7 @@ export interface ValidationRule<T> {
 export interface ValidationResult {
   isValid: boolean;
   errors: string[];
+  message?: string; // Optional summary message
 }
 
 export class Validator<T> {
@@ -114,7 +115,7 @@ export interface FieldError {
   code: string;
 }
 
-export interface ValidationError {
+export interface FormValidationResult {
   message: string;
   errors: FieldError[];
 }
@@ -135,7 +136,7 @@ export class ValidationBuilder {
     return this;
   }
 
-  build(): ValidationError | null {
+  build(): FormValidationResult | null {
     if (this.errors.length === 0) {
       return null;
     }

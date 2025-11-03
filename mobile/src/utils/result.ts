@@ -29,7 +29,7 @@ export abstract class Result<T, E = string> {
     return this._error!;
   }
 
-  public static success<T>(value: T): Result<T> {
+  public static success<T, E = string>(value: T): Result<T, E> {
     return new SuccessResult(value);
   }
 
@@ -39,16 +39,16 @@ export abstract class Result<T, E = string> {
 
   public map<U>(fn: (value: T) => U): Result<U, E> {
     if (this.isSuccess()) {
-      return Result.success(fn(this.getValue()));
+      return Result.success<U, E>(fn(this.getValue()));
     }
-    return Result.failure(this.getError());
+    return Result.failure<U, E>(this.getError());
   }
 
   public flatMap<U>(fn: (value: T) => Result<U, E>): Result<U, E> {
     if (this.isSuccess()) {
       return fn(this.getValue());
     }
-    return Result.failure(this.getError());
+    return Result.failure<U, E>(this.getError());
   }
 
   public fold<U>(onSuccess: (value: T) => U, onFailure: (error: E) => U): U {
@@ -59,7 +59,7 @@ export abstract class Result<T, E = string> {
   }
 }
 
-class SuccessResult<T> extends Result<T> {
+class SuccessResult<T, E = string> extends Result<T, E> {
   constructor(value: T) {
     super(true, value);
   }

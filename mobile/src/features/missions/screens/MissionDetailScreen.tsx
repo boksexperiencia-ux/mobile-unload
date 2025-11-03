@@ -1,7 +1,7 @@
 import React from 'react';
 import { ScrollView, StyleSheet, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRoute, useNavigation } from '@react-navigation/native';
+import { useRoute, useNavigation } from '@/utils/navigation';
 import { useTheme } from '../../../contexts/ThemeContext';
 import { useAppSelector, useAppDispatch } from '../../../store/hooks';
 import { updateMission, removeMission, updateMissionProgress } from '../store/missionSlice';

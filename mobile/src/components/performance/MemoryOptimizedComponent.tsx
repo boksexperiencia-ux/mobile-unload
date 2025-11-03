@@ -85,7 +85,7 @@ export const withMemoryOptimization = <P extends object>(
     memoryThreshold?: number;
   } = {}
 ) => {
-  return React.forwardRef<any, P>((props, ref) => {
+  const OptimizedComponent = React.forwardRef<unknown, P>((props, ref) => {
     return (
       <MemoryOptimizedComponent
         componentName={componentName}
@@ -93,10 +93,13 @@ export const withMemoryOptimization = <P extends object>(
         trackPerformance={options.trackPerformance}
         memoryThreshold={options.memoryThreshold}
       >
-        <WrappedComponent {...props} ref={ref} />
+        <WrappedComponent {...props} {...(ref ? { ref } : {})} />
       </MemoryOptimizedComponent>
     );
   });
+
+  OptimizedComponent.displayName = `withMemoryOptimization(${componentName})`;
+  return OptimizedComponent;
 };
 
 // Memory-aware list component

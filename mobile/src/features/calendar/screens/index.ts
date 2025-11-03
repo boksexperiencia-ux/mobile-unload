@@ -1,2 +1,2 @@
-export { CreateEventScreen } from './CreateEventScreen';
-export { EventDetailScreen } from './EventDetailScreen';
+export { default as CreateEventScreen } from './CreateEventScreen';
+export { default as EventDetailScreen } from './EventDetailScreen';

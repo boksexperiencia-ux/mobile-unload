@@ -17,7 +17,7 @@ import {
 } from 'native-base';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation } from '@/utils/navigation';
 import { LinearGradient } from 'expo-linear-gradient';
 import {
   getAvailableRewards,

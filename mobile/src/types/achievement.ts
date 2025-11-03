@@ -4,7 +4,7 @@ import {
   BaseEntity,
   AuditableEntity,
   EntityId,
-  AchievementCategory,
+  AchievementCategory as AchievementCategoryType,
   Rarity,
 } from './common';
 
@@ -30,7 +30,7 @@ export interface AchievementReward {
 export interface Achievement extends AuditableEntity {
   title: string;
   description: string;
-  category: AchievementCategory;
+  category: AchievementCategoryType;
   rarity: Rarity;
   unlockConditions: UnlockCondition[];
   rewards: AchievementReward;

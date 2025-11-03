@@ -1,6 +1,6 @@
 import React from 'react';
 import { KeyboardAvoidingView, Platform } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation } from '@/utils/navigation';
 import { ScreenContainer } from '../../../components/layout';
 import { SignUpForm } from '../components/SignUpForm';
 

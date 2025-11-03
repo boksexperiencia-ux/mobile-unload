@@ -1,6 +1,34 @@
 import { Message, ChatChannel } from '../types/chat';
 
+export interface NotificationSettings {
+  enabled: boolean;
+  sound: boolean;
+  vibration: boolean;
+  showPreview: boolean;
+  quietHours: {
+    enabled: boolean;
+    start: string;
+    end: string;
+  };
+  channelOverrides: Record<string, {
+    enabled: boolean;
+    sound: boolean;
+  }>;
+}
+
 export class ChatNotificationService {
+  private static settings: NotificationSettings = {
+    enabled: true,
+    sound: true,
+    vibration: true,
+    showPreview: true,
+    quietHours: {
+      enabled: false,
+      start: '22:00',
+      end: '08:00',
+    },
+    channelOverrides: {},
+  };
   private static instance: ChatNotificationService;
 
   static getInstance(): ChatNotificationService {
@@ -83,7 +111,7 @@ export class ChatNotificationService {
   static clearChannelNotifications(channelId: string): void {
     try {
       console.log('Clearing notifications for channel:', channelId);
-      
+
       // Here you would clear/cancel notifications for the specific channel
       // For example, with Expo Notifications:
       // await Notifications.dismissAllNotificationsAsync();
@@ -91,5 +119,18 @@ export class ChatNotificationService {
     } catch (error) {
       console.error('Error clearing channel notifications:', error);
     }
+  }
+
+  static async getSettings(): Promise<NotificationSettings> {
+    return this.settings;
+  }
+
+  static async updateSettings(updates: Partial<NotificationSettings>): Promise<void> {
+    this.settings = {
+      ...this.settings,
+      ...updates,
+    };
+    console.log('Notification settings updated:', this.settings);
+    // TODO: Persist settings to AsyncStorage
   }
 }

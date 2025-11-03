@@ -1,20 +1,18 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Modal } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation } from '@/utils/navigation';
 import { useTheme } from '../contexts/ThemeContext';
 import { useAppSelector, useAppDispatch } from '../store/hooks';
 import { setViewMode, setSelectedDate } from '../features/calendar/store/calendarSlice';
 import { MonthView, WeekView, DayView } from '../features/calendar/components/CalendarView';
 import { EventFilters } from '../features/calendar/components/EventFilters';
 import { CalendarViewMode, EventFilters as EventFiltersType, CalendarEvent } from '../features/calendar/types/calendar';
-import { DrawerScreenProps } from '../navigation/types';
 import Animated, { FadeIn, FadeOut, SlideInRight, SlideOutLeft } from 'react-native-reanimated';
 // import * as Haptics from 'expo-haptics';
 
-type CalendarScreenProps = DrawerScreenProps<'Calendar'>;
-
-const CalendarScreen: React.FC<CalendarScreenProps> = ({ navigation }) => {
+const CalendarScreen: React.FC = () => {
+  const navigation = useNavigation();
   const { colors } = useTheme();
   const dispatch = useAppDispatch();
   const { events, viewMode, selectedDate } = useAppSelector(state => state.calendar);

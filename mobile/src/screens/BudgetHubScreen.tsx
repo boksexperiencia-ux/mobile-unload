@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { View, Text, StyleSheet, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useDispatch, useSelector } from 'react-redux';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation } from '@/utils/navigation';
 import { BudgetDashboard } from '../features/budget/components/BudgetDashboard';
 import { fetchBudgetStats, fetchTransactions, fetchBudgetGoals } from '../features/budget/store/budgetSlice';
 import { useTheme } from '../contexts/ThemeContext';

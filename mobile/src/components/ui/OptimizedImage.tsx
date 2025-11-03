@@ -1,5 +1,5 @@
 import React from 'react';
-import { Image, ImageProps, ImageStyle, ViewStyle, View, ActivityIndicator, ImageURISource, Dimensions } from 'react-native';
+import { Image, ImageProps, ImageStyle, ViewStyle, View, ActivityIndicator, ImageURISource, Dimensions, StyleProp } from 'react-native';
 import { getOptimizedImageUri } from '../../services/performance/imageOptimization';
 import { memoryManager } from '../../services/performance/memoryManager';
 
@@ -9,14 +9,14 @@ export interface OptimizedImageProps extends Omit<ImageProps, 'source'> {
   maxWidth?: number;
   maxHeight?: number;
   quality?: number;
-  format?: 'jpeg' | 'png';
+  format?: 'jpeg' | 'png' | 'webp';
   placeholder?: ImageURISource | number;
 }
 
 interface EnhancedOptimizedImageProps extends OptimizedImageProps {
-  style?: ImageStyle | ViewStyle;
-  loadingStyle?: ViewStyle;
-  errorStyle?: ViewStyle;
+  style?: StyleProp<ImageStyle>;
+  loadingStyle?: StyleProp<ViewStyle>;
+  errorStyle?: StyleProp<ViewStyle>;
   showLoadingIndicator?: boolean;
   loadingIndicatorColor?: string;
   loadingIndicatorSize?: 'small' | 'large';

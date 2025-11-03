@@ -1,12 +1,7 @@
 import { Redirect } from 'expo-router';
-import { useAuth } from '../src/contexts/AuthContext';
+import { View, ActivityIndicator } from 'react-native';
 
 export default function Index() {
-  const { user } = useAuth();
-
-  if (user) {
-    return <Redirect href="/(drawer)/(tabs)/dashboard" />;
-  }
-
+  // Simply redirect to sign-in - auth will be handled there
   return <Redirect href="/(auth)/sign-in" />;
 }

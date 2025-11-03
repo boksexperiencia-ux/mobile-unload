@@ -1,12 +1,11 @@
 import * as Notifications from 'expo-notifications';
-import { NavigationContainerRef } from '@react-navigation/native';
+import { router } from 'expo-router';
 import { deepLinkManager } from './deepLinking';
 import { pushNotificationService } from './pushNotificationService';
 
 export interface NotificationActionContext {
   notification: Notifications.Notification;
   response: Notifications.NotificationResponse;
-  navigationRef?: NavigationContainerRef<any>;
 }
 
 export interface ActionHandler {
@@ -31,7 +30,7 @@ abstract class BaseActionHandler implements ActionHandler {
 // Mission action handlers
 class CompleteMissionHandler extends BaseActionHandler {
   async handle(context: NotificationActionContext): Promise<void> {
-    const { notification, navigationRef } = context;
+    const { notification } = context;
     const { missionId } = notification.request.content.data || {};
 
     if (!missionId) {
@@ -42,14 +41,12 @@ class CompleteMissionHandler extends BaseActionHandler {
     try {
       // TODO: Call mission service to complete mission
       // await missionService.completeMission(missionId);
-      
+
       await this.trackAction('complete_mission', { missionId });
       await this.showFeedback('Mission completed successfully!', 'success');
 
       // Navigate to mission board to show updated status
-      if (navigationRef) {
-        navigationRef.navigate('MissionBoard' as never);
-      }
+      router.push('/missions');
     } catch (error) {
       console.error('Failed to complete mission:', error);
       await this.showFeedback('Failed to complete mission', 'error');
@@ -93,17 +90,15 @@ class SnoozeMissionHandler extends BaseActionHandler {
 // Budget action handlers
 class ViewBudgetHandler extends BaseActionHandler {
   async handle(context: NotificationActionContext): Promise<void> {
-    const { notification, navigationRef } = context;
+    const { notification } = context;
     const { categoryName, goalId } = notification.request.content.data || {};
 
     await this.trackAction('view_budget', { categoryName, goalId });
 
-    if (navigationRef) {
-      if (goalId) {
-        navigationRef.navigate('BudgetGoals' as never, { goalId } as never);
-      } else {
-        navigationRef.navigate('BudgetHub' as never);
-      }
+    if (goalId) {
+      router.push({ pathname: '/budget/goals', params: { goalId } });
+    } else {
+      router.push('/budget');
     }
   }
 }
@@ -121,7 +116,7 @@ class DismissBudgetHandler extends BaseActionHandler {
 // Calendar action handlers
 class ViewEventHandler extends BaseActionHandler {
   async handle(context: NotificationActionContext): Promise<void> {
-    const { notification, navigationRef } = context;
+    const { notification } = context;
     const { eventId } = notification.request.content.data || {};
 
     if (!eventId) {
@@ -131,9 +126,7 @@ class ViewEventHandler extends BaseActionHandler {
 
     await this.trackAction('view_event', { eventId });
 
-    if (navigationRef) {
-      navigationRef.navigate('EventDetail' as never, { eventId } as never);
-    }
+    router.push({ pathname: '/calendar/event', params: { eventId } });
   }
 }
 
@@ -325,7 +318,6 @@ class DeclineInvitationHandler extends BaseActionHandler {
 // Main notification action handler service
 class NotificationActionHandlerService {
   private handlers: Map<string, ActionHandler> = new Map();
-  private navigationRef: NavigationContainerRef<any> | null = null;
 
   constructor() {
     this.registerHandlers();
@@ -358,13 +350,9 @@ class NotificationActionHandlerService {
     this.handlers.set('view_details', new ViewEventHandler());
   }
 
-  setNavigationRef(navigationRef: NavigationContainerRef<any>): void {
-    this.navigationRef = navigationRef;
-  }
-
   async handleNotificationAction(response: Notifications.NotificationResponse): Promise<void> {
     const { actionIdentifier, notification } = response;
-    
+
     // Handle default action (tap notification)
     if (actionIdentifier === Notifications.DEFAULT_ACTION_IDENTIFIER) {
       await this.handleDefaultAction(notification);
@@ -381,7 +369,6 @@ class NotificationActionHandlerService {
     const context: NotificationActionContext = {
       notification,
       response,
-      navigationRef: this.navigationRef,
     };
 
     try {
@@ -393,8 +380,8 @@ class NotificationActionHandlerService {
 
   private async handleDefaultAction(notification: Notifications.Notification): Promise<void> {
     const { data } = notification.request.content;
-    
-    if (data?.deepLink && this.navigationRef) {
+
+    if (data?.deepLink) {
       // Use deep link to navigate
       try {
         const url = data.deepLink as string;
@@ -404,54 +391,52 @@ class NotificationActionHandlerService {
       } catch (error) {
         console.error('Failed to navigate via deep link:', error);
       }
-    } else if (data?.type && this.navigationRef) {
+    } else if (data?.type) {
       // Navigate based on notification type
       await this.navigateByType(data.type, data);
     }
   }
 
   private async navigateByType(type: string, data: any): Promise<void> {
-    if (!this.navigationRef) return;
-
     switch (type) {
       case 'mission':
         if (data.missionId) {
-          this.navigationRef.navigate('MissionDetail' as never, { missionId: data.missionId } as never);
+          router.push({ pathname: '/missions/[id]', params: { id: data.missionId } });
         } else {
-          this.navigationRef.navigate('MissionBoard' as never);
+          router.push('/missions');
         }
         break;
 
       case 'budget':
-        this.navigationRef.navigate('BudgetHub' as never);
+        router.push('/budget');
         break;
 
       case 'calendar':
         if (data.eventId) {
-          this.navigationRef.navigate('EventDetail' as never, { eventId: data.eventId } as never);
+          router.push({ pathname: '/calendar/event', params: { eventId: data.eventId } });
         } else {
-          this.navigationRef.navigate('Calendar' as never);
+          router.push('/calendar');
         }
         break;
 
       case 'chat_message':
         if (data.channelId) {
-          this.navigationRef.navigate('ChatRoom' as never, { channelId: data.channelId } as never);
+          router.push({ pathname: '/chat/[id]', params: { id: data.channelId } });
         } else {
-          this.navigationRef.navigate('ChatDashboard' as never);
+          router.push('/chat');
         }
         break;
 
       case 'health':
-        this.navigationRef.navigate('HealthDashboard' as never);
+        router.push('/health');
         break;
 
       case 'family':
-        this.navigationRef.navigate('FamilyDashboard' as never);
+        router.push('/family');
         break;
 
       default:
-        this.navigationRef.navigate('Home' as never);
+        router.push('/');
     }
   }
 

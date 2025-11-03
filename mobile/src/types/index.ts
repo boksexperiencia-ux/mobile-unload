@@ -8,7 +8,28 @@ export * from './api/missions';
 // Domain Types
 export * from './achievement';
 export * from './chat';
-export * from './common';
+// Export common types selectively to avoid conflicts with achievement and reward
+export {
+  EntityId,
+  BaseEntity,
+  AuditableEntity,
+  DifficultyLevel,
+  UserRole,
+  MissionStatus,
+  Rarity,
+  Theme,
+  RecurrenceFrequency,
+  XPSource,
+  ActivityType,
+  PurchaseStatus,
+  DateRange,
+  Coordinates,
+  Address,
+  ContactInfo,
+  Notification,
+  // Note: AchievementCategory exported from ./achievement (interface version)
+  // Note: RewardCategory exported from ./reward (interface version)
+} from './common';
 export * from './family';
 export * from './goal';
 export * from './mission';

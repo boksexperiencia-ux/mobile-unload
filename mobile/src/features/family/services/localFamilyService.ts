@@ -97,7 +97,7 @@ export class LocalFamilyService {
       throw new Error(result.error || 'Failed to get family members');
     }
 
-    return (result.data || []).map(member => this.convertDbMemberToService(member));
+    return (result.data || []).map((member: DbFamilyMember) => this.convertDbMemberToService(member));
   }
 
   async getFamilyMember(memberId: string): Promise<FamilyMember> {
@@ -245,7 +245,7 @@ export class LocalFamilyService {
       throw new Error(result.error || 'Failed to get parents');
     }
 
-    return (result.data || []).map(member => this.convertDbMemberToService(member));
+    return (result.data || []).map((member: DbFamilyMember) => this.convertDbMemberToService(member));
   }
 
   async getChildren(familyId: string): Promise<FamilyMember[]> {
@@ -255,7 +255,7 @@ export class LocalFamilyService {
       throw new Error(result.error || 'Failed to get children');
     }
 
-    return (result.data || []).map(member => this.convertDbMemberToService(member));
+    return (result.data || []).map((member: DbFamilyMember) => this.convertDbMemberToService(member));
   }
 
   // Family statistics
@@ -313,3 +313,38 @@ export class LocalFamilyService {
 
 // Export singleton instance
 export const localFamilyService = new LocalFamilyService();
+
+// Static wrapper methods for compatibility with familySlice
+export class LocalFamilyServiceStatic {
+  static async getFamily(familyId: string): Promise<Family> {
+    return localFamilyService.getFamilyData(familyId);
+  }
+
+  static async createFamily(familyData: Omit<Family, 'id' | 'createdAt' | 'updatedAt'>): Promise<Family> {
+    return localFamilyService.createFamily(familyData);
+  }
+
+  static async updateFamily(familyId: string, updates: Partial<Family>): Promise<Family> {
+    return localFamilyService.updateFamilyData(familyId, updates);
+  }
+
+  static async getMembers(familyId: string): Promise<FamilyMember[]> {
+    return localFamilyService.getFamilyMembers(familyId);
+  }
+
+  static async addMember(familyId: string, member: Omit<FamilyMember, 'id'>): Promise<FamilyMember> {
+    return localFamilyService.addFamilyMember(familyId, member as Omit<FamilyMember, 'id' | 'createdAt' | 'updatedAt' | 'family_id'>);
+  }
+
+  static async updateMember(familyId: string, memberId: string, updates: Partial<FamilyMember>): Promise<FamilyMember> {
+    return localFamilyService.updateFamilyMember(memberId, updates);
+  }
+
+  static async removeMember(familyId: string, memberId: string): Promise<void> {
+    return localFamilyService.removeFamilyMember(memberId);
+  }
+
+  static async updateFamilySettings(familyId: string, settings: Partial<FamilySettings>): Promise<Family> {
+    return localFamilyService.updateFamilySettings(familyId, settings);
+  }
+}

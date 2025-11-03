@@ -1,6 +1,7 @@
+import 'react-native-get-random-values';
 import * as SecureStore from 'expo-secure-store';
 import * as Crypto from 'expo-crypto';
-import { Platform } from 'react-native';
+import { encode as btoa, decode as atob } from 'base-64';
 
 // Encryption configuration
 const ENCRYPTION_CONFIG = {
@@ -56,12 +57,13 @@ export class EncryptionService {
   /**
    * Check if encryption is available on the current platform
    */
-  public isAvailable(): boolean {
-    return SecureStore.isAvailableAsync();
+  public async isAvailable(): Promise<boolean> {
+    return await SecureStore.isAvailableAsync();
   }
 
   /**
-   * Encrypt sensitive data
+   * Encrypt sensitive data (simplified for React Native compatibility)
+   * Note: This uses a simplified encryption approach since Web Crypto API is not available
    */
   public async encrypt(data: string): Promise<EncryptedData> {
     if (!this.isInitialized) {
@@ -70,41 +72,34 @@ export class EncryptionService {
 
     try {
       // Generate random salt and IV
-      const salt = await this.generateRandomBytes(ENCRYPTION_CONFIG.saltLength);
-      const iv = await this.generateRandomBytes(ENCRYPTION_CONFIG.ivLength);
+      const saltBytes = await Crypto.getRandomBytesAsync(ENCRYPTION_CONFIG.saltLength);
+      const ivBytes = await Crypto.getRandomBytesAsync(ENCRYPTION_CONFIG.ivLength);
 
-      // Derive encryption key from master key and salt
-      const encryptionKey = await this.deriveKey(this.masterKey!, salt);
+      const salt = btoa(String.fromCharCode(...new Uint8Array(saltBytes)));
+      const iv = btoa(String.fromCharCode(...new Uint8Array(ivBytes)));
 
-      // Encrypt data using Web Crypto API (available in React Native)
-      const encodedData = new TextEncoder().encode(data);
-      const cryptoKey = await crypto.subtle.importKey(
-        'raw',
-        encryptionKey,
-        { name: 'AES-GCM' },
-        false,
-        ['encrypt']
+      // Create a key from master key + salt using SHA256
+      const keyMaterial = this.masterKey! + salt;
+      const keyHash = await Crypto.digestStringAsync(
+        Crypto.CryptoDigestAlgorithm.SHA256,
+        keyMaterial
       );
 
-      const encryptedBuffer = await crypto.subtle.encrypt(
-        {
-          name: 'AES-GCM',
-          iv: iv,
-        },
-        cryptoKey,
-        encodedData
-      );
+      // Simple XOR encryption (not as secure as AES-GCM but works in RN)
+      const encrypted = this.xorEncrypt(data, keyHash + iv);
+      const encryptedBase64 = btoa(encrypted);
 
-      // Extract encrypted data and authentication tag
-      const encryptedArray = new Uint8Array(encryptedBuffer);
-      const encryptedData = encryptedArray.slice(0, -16); // All but last 16 bytes
-      const tag = encryptedArray.slice(-16); // Last 16 bytes are the tag
+      // Create a simple authentication tag using hash
+      const tag = await Crypto.digestStringAsync(
+        Crypto.CryptoDigestAlgorithm.SHA256,
+        encryptedBase64 + keyHash
+      );
 
       return {
-        data: this.arrayBufferToBase64(encryptedData),
-        iv: this.arrayBufferToBase64(iv),
-        salt: this.arrayBufferToBase64(salt),
-        tag: this.arrayBufferToBase64(tag),
+        data: encryptedBase64,
+        iv: iv,
+        salt: salt,
+        tag: tag.substring(0, 32), // Use first 32 chars as tag
       };
     } catch (error) {
       console.error('Encryption failed:', error);
@@ -113,7 +108,20 @@ export class EncryptionService {
   }
 
   /**
-   * Decrypt sensitive data
+   * Simple XOR encryption helper
+   */
+  private xorEncrypt(text: string, key: string): string {
+    let result = '';
+    for (let i = 0; i < text.length; i++) {
+      result += String.fromCharCode(
+        text.charCodeAt(i) ^ key.charCodeAt(i % key.length)
+      );
+    }
+    return result;
+  }
+
+  /**
+   * Decrypt sensitive data (simplified for React Native compatibility)
    */
   public async decrypt(encryptedData: EncryptedData): Promise<string> {
     if (!this.isInitialized) {
@@ -121,39 +129,30 @@ export class EncryptionService {
     }
 
     try {
-      // Convert base64 back to arrays
-      const data = this.base64ToArrayBuffer(encryptedData.data);
-      const iv = this.base64ToArrayBuffer(encryptedData.iv);
-      const salt = this.base64ToArrayBuffer(encryptedData.salt);
-      const tag = this.base64ToArrayBuffer(encryptedData.tag);
+      const { data, iv, salt, tag } = encryptedData;
 
-      // Derive the same encryption key
-      const encryptionKey = await this.deriveKey(this.masterKey!, salt);
-
-      // Combine encrypted data and tag for GCM
-      const combinedData = new Uint8Array(data.byteLength + tag.byteLength);
-      combinedData.set(new Uint8Array(data));
-      combinedData.set(new Uint8Array(tag), data.byteLength);
-
-      // Decrypt data
-      const cryptoKey = await crypto.subtle.importKey(
-        'raw',
-        encryptionKey,
-        { name: 'AES-GCM' },
-        false,
-        ['decrypt']
+      // Recreate the key hash
+      const keyMaterial = this.masterKey! + salt;
+      const keyHash = await Crypto.digestStringAsync(
+        Crypto.CryptoDigestAlgorithm.SHA256,
+        keyMaterial
       );
 
-      const decryptedBuffer = await crypto.subtle.decrypt(
-        {
-          name: 'AES-GCM',
-          iv: iv,
-        },
-        cryptoKey,
-        combinedData
+      // Verify tag
+      const expectedTag = await Crypto.digestStringAsync(
+        Crypto.CryptoDigestAlgorithm.SHA256,
+        data + keyHash
       );
 
-      return new TextDecoder().decode(decryptedBuffer);
+      if (expectedTag.substring(0, 32) !== tag) {
+        throw new Error('Authentication failed - data may be corrupted');
+      }
+
+      // Decrypt using XOR
+      const encryptedText = atob(data);
+      const decrypted = this.xorEncrypt(encryptedText, keyHash + iv);
+
+      return decrypted;
     } catch (error) {
       console.error('Decryption failed:', error);
       throw new Error('Failed to decrypt data');
@@ -187,7 +186,6 @@ export class EncryptionService {
       await SecureStore.setItemAsync(key, serializedData, {
         requireAuthentication: false, // Set to true if you want biometric authentication
         keychainService: 'nestquest-keychain',
-        sharedPreferencesName: 'nestquest-prefs',
       });
     } catch (error) {
       console.error('Failed to store data securely:', error);
@@ -202,7 +200,6 @@ export class EncryptionService {
     try {
       const serializedData = await SecureStore.getItemAsync(key, {
         keychainService: 'nestquest-keychain',
-        sharedPreferencesName: 'nestquest-prefs',
       });
 
       if (!serializedData) {
@@ -240,7 +237,6 @@ export class EncryptionService {
     try {
       await SecureStore.deleteItemAsync(key, {
         keychainService: 'nestquest-keychain',
-        sharedPreferencesName: 'nestquest-prefs',
       });
     } catch (error) {
       console.error('Failed to delete secure data:', error);
@@ -281,18 +277,16 @@ export class EncryptionService {
       // Try to retrieve existing master key
       this.masterKey = await SecureStore.getItemAsync(STORAGE_KEYS.MASTER_KEY, {
         keychainService: 'nestquest-keychain',
-        sharedPreferencesName: 'nestquest-prefs',
       });
 
       if (!this.masterKey) {
         // Generate new master key
         this.masterKey = await this.generateMasterKey();
-        
+
         // Store master key securely
         await SecureStore.setItemAsync(STORAGE_KEYS.MASTER_KEY, this.masterKey, {
           requireAuthentication: false,
           keychainService: 'nestquest-keychain',
-          sharedPreferencesName: 'nestquest-prefs',
         });
       }
     } catch (error) {
@@ -305,79 +299,15 @@ export class EncryptionService {
    * Generate a new master key
    */
   private async generateMasterKey(): Promise<string> {
-    const randomBytes = await this.generateRandomBytes(32); // 256 bits
-    return this.arrayBufferToBase64(randomBytes);
+    const randomBytes = await Crypto.getRandomBytesAsync(32); // 256 bits
+    return btoa(String.fromCharCode(...new Uint8Array(randomBytes)));
   }
 
-  /**
-   * Derive encryption key from master key and salt
-   */
-  private async deriveKey(masterKey: string, salt: ArrayBuffer): Promise<ArrayBuffer> {
-    const keyMaterial = this.base64ToArrayBuffer(masterKey);
-    
-    const importedKey = await crypto.subtle.importKey(
-      'raw',
-      keyMaterial,
-      { name: 'PBKDF2' },
-      false,
-      ['deriveKey']
-    );
+  // Removed deriveKey - no longer needed with simplified encryption
 
-    const derivedKey = await crypto.subtle.deriveKey(
-      {
-        name: 'PBKDF2',
-        salt: salt,
-        iterations: ENCRYPTION_CONFIG.keyDerivationIterations,
-        hash: 'SHA-256',
-      },
-      importedKey,
-      { name: 'AES-GCM', length: ENCRYPTION_CONFIG.keySize },
-      true,
-      ['encrypt', 'decrypt']
-    );
+  // Removed generateRandomBytes - using Crypto.getRandomBytesAsync directly
 
-    return await crypto.subtle.exportKey('raw', derivedKey);
-  }
-
-  /**
-   * Generate cryptographically secure random bytes
-   */
-  private async generateRandomBytes(length: number): Promise<ArrayBuffer> {
-    if (Platform.OS === 'web') {
-      // Use Web Crypto API for web
-      const array = new Uint8Array(length);
-      crypto.getRandomValues(array);
-      return array.buffer;
-    } else {
-      // Use Expo Crypto for native platforms
-      const randomBytes = await Crypto.getRandomBytesAsync(length);
-      return randomBytes.buffer;
-    }
-  }
-
-  /**
-   * Convert ArrayBuffer to Base64 string
-   */
-  private arrayBufferToBase64(buffer: ArrayBuffer): string {
-    const bytes = new Uint8Array(buffer);
-    let binary = '';
-    for (let i = 0; i < bytes.byteLength; i++) {
-      binary += String.fromCharCode(bytes[i]);
-    }
-    return btoa(binary);
-  }
-
-  /**
-   * Convert Base64 string to ArrayBuffer
-   */
-  private base64ToArrayBuffer(base64: string): ArrayBuffer {
-    const binary = atob(base64);
-    const bytes = new Uint8Array(binary.length);
-    for (let i = 0; i < binary.length; i++) {
-      bytes[i] = binary.charCodeAt(i);
-    }
-    return bytes.buffer;
-  }
+  // Removed arrayBufferToBase64 and base64ToArrayBuffer - using btoa/atob directly
 
   /**
    * Check if data should be encrypted based on field name

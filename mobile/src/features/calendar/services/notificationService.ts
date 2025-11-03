@@ -8,6 +8,8 @@ Notifications.setNotificationHandler({
     shouldShowAlert: true,
     shouldPlaySound: true,
     shouldSetBadge: true,
+    shouldShowBanner: true,
+    shouldShowList: true,
   }),
 });
 
@@ -144,8 +146,9 @@ export class EventNotificationService {
             },
           },
           trigger: {
+            type: 'date',
             date: reminderTime,
-          },
+          } as Notifications.NotificationTriggerInput,
           identifier: `event_${event.id}_reminder_${reminder.id}`,
         });
       } catch (error) {
@@ -219,8 +222,9 @@ export class EventNotificationService {
               },
             },
             trigger: {
+              type: 'date',
               date: reminderTime,
-            },
+            } as Notifications.NotificationTriggerInput,
             identifier: `event_${event.id}_reminder_${reminder.id}_${occurrenceDate.getTime()}`,
           });
         } catch (error) {
@@ -333,8 +337,9 @@ export class EventNotificationService {
           },
         },
         trigger: {
+          type: 'date',
           date: snoozeTime,
-        },
+        } as Notifications.NotificationTriggerInput,
         identifier: `event_${eventId}_reminder_${reminderId}_snoozed`,
       });
     } catch (error) {

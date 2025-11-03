@@ -1,60 +1,19 @@
 import { createSlice, PayloadAction, createAsyncThunk } from '@reduxjs/toolkit';
-import { LocalFamilyService } from '../services/localFamilyService';
+import { LocalFamilyServiceStatic as LocalFamilyService } from '../services/localFamilyService';
+import type { Family, FamilyMember, FamilySettings } from '../types/family';
 
-export interface FamilyMember {
-  id: string;
-  name: string;
-  email: string;
-  avatar?: string;
-  role: 'parent' | 'child' | 'guardian';
-  level: number;
-  xp: number;
-  tickets: number;
-  achievements: string[];
-  preferences: UserPreferences;
-  isOnline: boolean;
-  lastSeen: string;
-}
+// Re-export for backward compatibility
+export type { Family, FamilyMember, FamilySettings } from '../types/family';
 
-export interface UserPreferences {
-  theme: 'light' | 'dark' | 'system';
-  language: string;
-  notifications: {
-    missions: boolean;
-    chat: boolean;
-    calendar: boolean;
-    budget: boolean;
-  };
-  privacy: {
-    showOnlineStatus: boolean;
-    allowDirectMessages: boolean;
-  };
-}
-
-export interface Family {
-  id: string;
-  name: string;
-  members: FamilyMember[];
-  settings: FamilySettings;
-  subscription: SubscriptionInfo;
-  createdAt: string;
-  updatedAt: string;
-}
-
-export interface FamilySettings {
-  allowChildrenToCreateMissions: boolean;
-  requireParentalApproval: boolean;
-  maxTicketsPerWeek: number;
-  xpMultiplier: number;
-  timezone: string;
-  currency: string;
-  language: string;
-  parentalControls: {
-    bedtime: string;
-    screenTimeLimit: number;
-    allowedApps: string[];
-    blockedWebsites: string[];
-  };
+// Extended types for slice-specific needs
+export interface ExtendedFamilyMember extends FamilyMember {
+  email?: string;
+  level?: number;
+  xp?: number;
+  tickets?: number;
+  achievements?: string[];
+  isOnline?: boolean;
+  lastSeen?: string;
 }
 
 export interface SubscriptionInfo {
@@ -64,9 +23,14 @@ export interface SubscriptionInfo {
   features: string[];
 }
 
+export interface ExtendedFamily extends Family {
+  subscription?: SubscriptionInfo;
+}
+
 export interface FamilyState {
-  family: Family | null;
-  members: FamilyMember[];
+  family: ExtendedFamily | null;
+  currentFamily: ExtendedFamily | null; // Alias for compatibility
+  members: ExtendedFamilyMember[];
   invitations: FamilyInvitation[];
   isLoading: boolean;
   error: string | null;
@@ -85,6 +49,7 @@ export interface FamilyInvitation {
 
 const initialState: FamilyState = {
   family: null,
+  currentFamily: null,
   members: [],
   invitations: [],
   isLoading: false,
@@ -157,38 +122,43 @@ const familySlice = createSlice({
       state.isLoading = action.payload;
     },
     setFamily: (state, action: PayloadAction<Family>) => {
-      state.family = action.payload;
-      state.members = action.payload.members;
+      state.family = action.payload as ExtendedFamily;
+      state.currentFamily = action.payload as ExtendedFamily; // Keep in sync
+      state.members = ((action.payload.members || []) as FamilyMember[]).map(m => m as ExtendedFamilyMember);
     },
     updateFamily: (state, action: PayloadAction<Partial<Family>>) => {
       if (state.family) {
-        state.family = { ...state.family, ...action.payload };
+        state.family = { ...state.family, ...action.payload } as ExtendedFamily;
+        state.currentFamily = state.family; // Keep in sync
       }
     },
     setMembers: (state, action: PayloadAction<FamilyMember[]>) => {
-      state.members = action.payload;
+      state.members = action.payload as ExtendedFamilyMember[];
       if (state.family) {
         state.family.members = action.payload;
       }
     },
     addMember: (state, action: PayloadAction<FamilyMember>) => {
-      state.members.push(action.payload);
-      if (state.family) {
+      state.members.push(action.payload as ExtendedFamilyMember);
+      if (state.family && state.family.members) {
         state.family.members.push(action.payload);
       }
     },
     updateMember: (state, action: PayloadAction<FamilyMember>) => {
       const index = state.members.findIndex(m => m.id === action.payload.id);
       if (index !== -1) {
-        state.members[index] = action.payload;
-        if (state.family) {
-          state.family.members[index] = action.payload;
+        state.members[index] = action.payload as ExtendedFamilyMember;
+        if (state.family && state.family.members) {
+          const familyIndex = state.family.members.findIndex(m => m.id === action.payload.id);
+          if (familyIndex !== -1) {
+            state.family.members[familyIndex] = action.payload;
+          }
         }
       }
     },
     removeMember: (state, action: PayloadAction<string>) => {
       state.members = state.members.filter(m => m.id !== action.payload);
-      if (state.family) {
+      if (state.family && state.family.members) {
         state.family.members = state.family.members.filter(m => m.id !== action.payload);
       }
     },
@@ -239,8 +209,9 @@ const familySlice = createSlice({
       })
       .addCase(fetchFamily.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.family = action.payload;
-        state.members = action.payload.members;
+        state.family = action.payload as ExtendedFamily;
+        state.currentFamily = action.payload as ExtendedFamily; // Keep in sync
+        state.members = ((action.payload.members || []) as FamilyMember[]).map(m => m as ExtendedFamilyMember);
       })
       .addCase(fetchFamily.rejected, (state, action) => {
         state.isLoading = false;
@@ -250,61 +221,67 @@ const familySlice = createSlice({
     // Create family
     builder
       .addCase(createFamily.fulfilled, (state, action) => {
-        state.family = action.payload;
-        state.members = action.payload.members;
+        state.family = action.payload as ExtendedFamily;
+        state.currentFamily = action.payload as ExtendedFamily; // Keep in sync
+        state.members = ((action.payload.members || []) as FamilyMember[]).map(m => m as ExtendedFamilyMember);
       })
-      
+
     // Update family
     builder
       .addCase(updateFamilyData.fulfilled, (state, action) => {
-        state.family = action.payload;
-        state.members = action.payload.members;
+        state.family = action.payload as ExtendedFamily;
+        state.currentFamily = action.payload as ExtendedFamily; // Keep in sync
+        state.members = ((action.payload.members || []) as FamilyMember[]).map(m => m as ExtendedFamilyMember);
       })
-      
+
     // Fetch members
     builder
       .addCase(fetchMembers.fulfilled, (state, action) => {
-        state.members = action.payload;
+        state.members = action.payload as ExtendedFamilyMember[];
         if (state.family) {
           state.family.members = action.payload;
         }
       })
-      
+
     // Add member
     builder
       .addCase(addFamilyMember.fulfilled, (state, action) => {
-        state.members.push(action.payload);
-        if (state.family) {
+        state.members.push(action.payload as ExtendedFamilyMember);
+        if (state.family && state.family.members) {
           state.family.members.push(action.payload);
         }
       })
-      
+
     // Update member
     builder
       .addCase(updateFamilyMember.fulfilled, (state, action) => {
         const index = state.members.findIndex(m => m.id === action.payload.id);
         if (index !== -1) {
-          state.members[index] = action.payload;
-          if (state.family) {
-            state.family.members[index] = action.payload;
+          state.members[index] = action.payload as ExtendedFamilyMember;
+          if (state.family && state.family.members) {
+            const familyIndex = state.family.members.findIndex(m => m.id === action.payload.id);
+            if (familyIndex !== -1) {
+              state.family.members[familyIndex] = action.payload;
+            }
           }
         }
       })
-      
+
     // Remove member
     builder
       .addCase(removeFamilyMember.fulfilled, (state, action) => {
         state.members = state.members.filter(m => m.id !== action.payload);
-        if (state.family) {
+        if (state.family && state.family.members) {
           state.family.members = state.family.members.filter(m => m.id !== action.payload);
         }
       })
-      
+
     // Update family settings
     builder
       .addCase(updateFamilySettingsData.fulfilled, (state, action) => {
         if (state.family) {
-          state.family.settings = action.payload;
+          state.family = action.payload as ExtendedFamily;
+          state.currentFamily = action.payload as ExtendedFamily;
         }
       });
   },

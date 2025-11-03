@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, InteractionManager } from 'react-native';
-import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { useFocusEffect } from '@react-navigation/native';
+import { useNavigation } from '@/utils/navigation';
 import { navigationOptimization } from '../../services/performance/navigationOptimization';
 import { performanceMonitoring } from '../../services/performance/performanceMonitoring';
 

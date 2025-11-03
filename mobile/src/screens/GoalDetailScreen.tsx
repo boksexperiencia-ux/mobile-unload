@@ -30,7 +30,8 @@ declare module 'lucide-react-native' {
     color?: string;
   }
 }
-import { useNavigation, RouteProp } from '@react-navigation/native';
+import { RouteProp } from '@react-navigation/native';
+import { useNavigation } from '@/utils/navigation';
 import {
   fetchGoalById,
   updateGoal,

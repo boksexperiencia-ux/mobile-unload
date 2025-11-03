@@ -1,11 +1,11 @@
-export type Theme = 'Pro' | 'Play';
+export type AppTheme = 'Pro' | 'Play';
 export type Language = 'en' | 'es' | 'fr' | 'de';
 
 export interface UserSettings {
   userId: string;
   householdId: string;
   role: 'admin' | 'user' | 'child';
-  theme: Theme;
+  theme: AppTheme;
   language: Language;
   timezone: string;
   autoSave: boolean;

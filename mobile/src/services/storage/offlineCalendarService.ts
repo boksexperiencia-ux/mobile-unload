@@ -295,7 +295,10 @@ class OfflineCalendarService {
 
       // Import notification service dynamically
       const { notificationService } = await import('../notifications/notificationService');
-      
+
+      // Calculate trigger time (now for immediate notification)
+      const trigger = { seconds: 1 };
+
       await notificationService.scheduleNotification({
         title: `Reminder: ${event.title}`,
         body: reminder.message || `Event starts in ${reminder.minutesBefore} minutes`,
@@ -304,7 +307,7 @@ class OfflineCalendarService {
           eventId: event.id,
           reminderId: reminder.id,
         },
-      });
+      }, trigger);
     } catch (error) {
       console.error('Error triggering reminder:', error);
     }

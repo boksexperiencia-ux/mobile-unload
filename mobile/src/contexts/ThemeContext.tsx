@@ -21,6 +21,10 @@ export interface ThemeColors {
   accentForeground: string;
   destructive: string;
   destructiveForeground: string;
+  error: string;
+  errorForeground: string;
+  warning: string;
+  warningForeground: string;
   success: string;
   successForeground: string;
   text: string;
@@ -48,6 +52,10 @@ const lightColors: ThemeColors = {
   accentForeground: '#0F172A',
   destructive: '#EF4444',
   destructiveForeground: '#FFFFFF',
+  error: '#EF4444',
+  errorForeground: '#FFFFFF',
+  warning: '#F59E0B',
+  warningForeground: '#FFFFFF',
   success: '#10B981',
   successForeground: '#FFFFFF',
   text: '#0F172A',
@@ -75,6 +83,10 @@ const darkColors: ThemeColors = {
   accentForeground: '#F8FAFC',
   destructive: '#EF4444',
   destructiveForeground: '#FFFFFF',
+  error: '#EF4444',
+  errorForeground: '#FFFFFF',
+  warning: '#F59E0B',
+  warningForeground: '#FFFFFF',
   success: '#10B981',
   successForeground: '#FFFFFF',
   text: '#F8FAFC',

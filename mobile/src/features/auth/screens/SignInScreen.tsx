@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { KeyboardAvoidingView, Platform } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation } from '@/utils/navigation';
 import { ScreenContainer } from '../../../components/layout';
 import { LoginForm } from '../components/LoginForm';
 import { BiometricAuth } from '../components/BiometricAuth';

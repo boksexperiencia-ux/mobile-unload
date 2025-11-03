@@ -13,7 +13,7 @@ import {
   ScrollView,
 } from 'native-base';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation } from '@/utils/navigation';
 import {
   getAvailableLanguages,
   getAvailableTimezones,

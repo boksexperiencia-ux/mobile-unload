@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import * as FileSystem from 'expo-file-system';
+import { Paths, File } from 'expo-file-system';
 // import * as Sharing from 'expo-sharing';
 import * as DocumentPicker from 'expo-document-picker';
 import { CalendarEvent } from '../types/calendar';
@@ -212,19 +212,25 @@ export class CalendarBackupService {
       }
 
       const fileName = `calendar_backup_${backupData.metadata.name.replace(/[^a-zA-Z0-9]/g, '_')}_${Date.now()}.json`;
-      const filePath = `${FileSystem.documentDirectory}${fileName}`;
-      
-      await FileSystem.writeAsStringAsync(filePath, JSON.stringify(backupData, null, 2));
-      
+
+      const documentDirectory = Paths.document.uri + '/';
+      if (!documentDirectory) {
+        return { success: false, error: 'Document directory not available' };
+      }
+
+      const file = new File(documentDirectory + fileName);
+      file.create();
+      file.write(JSON.stringify(backupData, null, 2));
+
       // Share the file (would use expo-sharing in production)
       // if (await Sharing.isAvailableAsync()) {
-      //   await Sharing.shareAsync(filePath, {
+      //   await Sharing.shareAsync(file.uri, {
       //     mimeType: 'application/json',
       //     dialogTitle: 'Export Calendar Backup',
       //   });
       // }
 
-      return { success: true, filePath };
+      return { success: true, filePath: file.uri };
     } catch (error) {
       return {
         success: false,
@@ -233,9 +239,9 @@ export class CalendarBackupService {
     }
   }
 
-  static async importBackupFromFile(): Promise<{ 
-    success: boolean; 
-    backupId?: string; 
+  static async importBackupFromFile(): Promise<{
+    success: boolean;
+    backupId?: string;
     metadata?: BackupMetadata;
     error?: string;
   }> {
@@ -249,7 +255,8 @@ export class CalendarBackupService {
         return { success: false, error: 'Import cancelled' };
       }
 
-      const fileContent = await FileSystem.readAsStringAsync(result.assets[0].uri);
+      const file = new File(result.assets[0].uri);
+      const fileContent = await file.text();
       const backupData: BackupData = JSON.parse(fileContent);
 
       // Validate backup

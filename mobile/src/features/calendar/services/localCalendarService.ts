@@ -7,6 +7,44 @@ export class LocalCalendarService {
     return calendarRepository.instance;
   }
 
+  // Static methods that wrap instance methods (for Redux slice compatibility)
+  static async getEvents(familyId: string, startDate?: string, endDate?: string): Promise<CalendarEvent[]> {
+    if (startDate && endDate) {
+      return localCalendarService.getEventsByDateRange(familyId, startDate, endDate);
+    }
+    return localCalendarService.getEvents(familyId);
+  }
+
+  static async createEvent(familyId: string, event: Omit<CalendarEvent, 'id'>): Promise<CalendarEvent> {
+    return localCalendarService.createEvent({ ...event, familyId });
+  }
+
+  static async updateEvent(familyId: string, eventId: string, updates: Partial<CalendarEvent>): Promise<CalendarEvent> {
+    return localCalendarService.updateEvent(eventId, updates);
+  }
+
+  static async deleteEvent(familyId: string, eventId: string): Promise<void> {
+    return localCalendarService.deleteEvent(eventId);
+  }
+
+  static async getReminders(familyId: string): Promise<Reminder[]> {
+    // TODO: Implement family-based reminder fetching
+    // For now, return empty array
+    return [];
+  }
+
+  static async createReminder(familyId: string, reminder: Omit<Reminder, 'id'>): Promise<Reminder> {
+    return localCalendarService.createReminder(reminder);
+  }
+
+  static async updateReminder(familyId: string, reminderId: string, updates: Partial<Reminder>): Promise<Reminder> {
+    return localCalendarService.updateReminder(reminderId, updates);
+  }
+
+  static async deleteReminder(familyId: string, reminderId: string): Promise<void> {
+    return localCalendarService.deleteReminder(reminderId);
+  }
+
   // Event CRUD operations
   async getEvents(familyId: string): Promise<CalendarEvent[]> {
     const result = await this.calendarRepository.findByFamilyId(familyId);

@@ -1,3 +1,3 @@
-export { LeaderboardScreen } from './LeaderboardScreen';
-export { StoreScreen } from './StoreScreen';
-export { AchievementsScreen } from './AchievementsScreen';
+export { default as LeaderboardScreen } from './LeaderboardScreen';
+export { default as StoreScreen } from './StoreScreen';
+export { default as AchievementsScreen } from './AchievementsScreen';

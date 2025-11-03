@@ -12,7 +12,7 @@ import {
   FlatList,
   Modal,
 } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation } from '@/utils/navigation';
 import { ArrowLeft, Plus, X, Calendar, Award } from 'lucide-react-native';
 import { createGoal } from '../features/gamification/services/goalService';
 import type {

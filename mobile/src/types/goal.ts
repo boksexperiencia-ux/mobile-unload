@@ -15,7 +15,7 @@ export interface Goal {
   priority: 'low' | 'medium' | 'high';
   scope?: 'personal' | 'family' | 'shared';
   responsibles?: string[];
-  rewards?: Reward[];
+  rewards?: GoalReward[];
   progress?: {
     percentage: number;
     completedTasks?: number;
@@ -27,7 +27,7 @@ export interface Goal {
   userId: string;
 }
 
-export interface Reward {
+export interface GoalReward {
   type: 'xp' | 'points' | 'badge' | 'privilege';
   amount: number;
   label: string;

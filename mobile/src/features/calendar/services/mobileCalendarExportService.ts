@@ -1,5 +1,6 @@
-import * as FileSystem from 'expo-file-system';
-import * as Sharing from 'expo-sharing';
+import { Paths, File } from 'expo-file-system';
+// expo-sharing is deprecated in Expo SDK 54, using Share from react-native instead
+import { Share } from 'react-native';
 import { getEvents } from './calendarService';
 
 export type ExportFormat = 'ics' | 'csv' | 'json';
@@ -40,23 +41,28 @@ export const exportCalendarMobile = async (format: ExportFormat): Promise<{ succ
     }
     
     // Write to file
-    const fileUri = `${FileSystem.documentDirectory}${fileName}`;
-    await FileSystem.writeAsStringAsync(fileUri, exportContent);
-    
-    // Share the file
-    if (await Sharing.isAvailableAsync()) {
-      await Sharing.shareAsync(fileUri, {
-        mimeType,
-        dialogTitle: 'Export Calendar',
-      });
+    const documentDirectory = Paths.document.uri + '/';
+    if (!documentDirectory) {
+      return { success: false, error: 'Document directory not available' };
     }
-    
-    return { success: true, data: fileUri };
+
+    const file = new File(documentDirectory + fileName);
+    file.create();
+    file.write(exportContent);
+
+    // Share the file using React Native Share API
+    await Share.share({
+      url: file.uri,
+      title: 'Export Calendar',
+    });
+
+    return { success: true, data: file.uri };
   } catch (error) {
     return { success: false, error: 'Failed to export calendar' };
   }
-};const gen
-erateICSContent = (events: any[]): string => {
+};
+
+const generateICSContent = (events: any[]): string => {
   let ics = 'BEGIN:VCALENDAR\r\n';
   ics += 'VERSION:2.0\r\n';
   ics += 'PRODID:-//Family App//Calendar Export//EN\r\n';
