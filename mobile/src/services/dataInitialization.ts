@@ -38,6 +38,17 @@ export const initializeMockData = () => {
         timezone: 'America/New_York',
         currency: 'USD',
         language: 'en',
+        notifications: {
+          missions: true,
+          calendar: true,
+          budget: true,
+          achievements: true,
+        },
+        privacy: {
+          shareLocation: false,
+          shareCalendar: true,
+          allowInvites: true,
+        },
         parentalControls: {
           bedtime: '21:00',
           screenTimeLimit: 120,

@@ -216,6 +216,7 @@ export const withNavigationOptimization = <P extends object>(
       }, 1000);
     }, []);
 
+    // @ts-ignore - React.createElement overload compatibility
     return React.createElement(WrappedComponent, { ...props, ref });
   });
 };

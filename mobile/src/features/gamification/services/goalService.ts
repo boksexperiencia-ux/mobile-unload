@@ -158,16 +158,23 @@ export const getGoalStats = async (): Promise<{ success: boolean; data?: GoalSta
     const completedGoals = goals.filter(g => g.status === 'completed').length;
     const activeGoals = goals.filter(g => g.status === 'active').length;
     const completionRate = totalGoals > 0 ? (completedGoals / totalGoals) * 100 : 0;
-    
+
     // Calculate average completion time (mock calculation)
     const averageCompletionTime = 45; // days
-    
+
+    // Calculate average progress across active goals
+    const activeGoalsList = goals.filter(g => g.status === 'active');
+    const averageProgress = activeGoalsList.length > 0
+      ? activeGoalsList.reduce((sum, g) => sum + (g.progress?.percentage || 0), 0) / activeGoalsList.length
+      : 0;
+
     const stats: GoalStats = {
       totalGoals,
       completedGoals,
       activeGoals,
       completionRate,
       averageCompletionTime,
+      averageProgress,
     };
     
     return { success: true, data: stats };

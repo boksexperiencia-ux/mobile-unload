@@ -65,7 +65,7 @@ export const EmergencyContactsWidget: React.FC<EmergencyContactsWidgetProps> = (
   }, [dispatch, familyId]);
 
   const primaryContacts = emergencyContacts
-    .filter(contact => contact.isPrimary)
+    .filter((contact: any) => contact.isPrimary)
     .slice(0, 2);
 
   const displayContacts = primaryContacts.length > 0 

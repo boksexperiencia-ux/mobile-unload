@@ -1,5 +1,6 @@
 import * as Linking from 'expo-linking';
 import { router } from 'expo-router';
+import { QueryParams, getStringParam } from '@/utils/queryParams';
 
 export interface DeepLinkConfig {
   scheme: string;
@@ -58,8 +59,11 @@ class DeepLinkManager {
       this.handleUrl(event.url);
     });
 
-    return () => subscription?.remove();
+    // Store subscription for cleanup later
+    this.urlSubscription = subscription;
   }
+
+  private urlSubscription: any;
 
   // Handle URL navigation
   private handleUrl(url: string): void {
@@ -83,30 +87,33 @@ class DeepLinkManager {
   private navigateFromUrl(parsedUrl: Linking.ParsedURL): void {
     const { hostname, path, queryParams } = parsedUrl;
 
+    // Ensure queryParams is always an object (never null)
+    const safeQueryParams: QueryParams = queryParams || {};
+
     switch (hostname) {
       case 'mission':
-        this.handleMissionDeepLink(path, queryParams);
+        this.handleMissionDeepLink(path, safeQueryParams);
         break;
       case 'budget':
-        this.handleBudgetDeepLink(path, queryParams);
+        this.handleBudgetDeepLink(path, safeQueryParams);
         break;
       case 'calendar':
-        this.handleCalendarDeepLink(path, queryParams);
+        this.handleCalendarDeepLink(path, safeQueryParams);
         break;
       case 'chat':
-        this.handleChatDeepLink(path, queryParams);
+        this.handleChatDeepLink(path, safeQueryParams);
         break;
       case 'health':
-        this.handleHealthDeepLink(path, queryParams);
+        this.handleHealthDeepLink(path, safeQueryParams);
         break;
       case 'family':
-        this.handleFamilyDeepLink(path, queryParams);
+        this.handleFamilyDeepLink(path, safeQueryParams);
         break;
       case 'arcade':
-        this.handleArcadeDeepLink(path, queryParams);
+        this.handleArcadeDeepLink(path, safeQueryParams);
         break;
       case 'settings':
-        this.handleSettingsDeepLink(path, queryParams);
+        this.handleSettingsDeepLink(path, safeQueryParams);
         break;
       default:
         console.warn('Unknown deep link hostname:', hostname);
@@ -116,9 +123,10 @@ class DeepLinkManager {
   }
 
   // Handle mission deep links
-  private handleMissionDeepLink(path: string | null, params: Record<string, string>): void {
-    if (path === '/detail' && params.id) {
-      router.push({ pathname: '/missions/[id]', params: { id: params.id } });
+  private handleMissionDeepLink(path: string | null, params: QueryParams): void {
+    const id = getStringParam(params, 'id');
+    if (path === '/detail' && id) {
+      router.push({ pathname: '/missions/[id]', params: { id } });
     } else if (path === '/create') {
       router.push('/missions/create');
     } else {
@@ -127,7 +135,7 @@ class DeepLinkManager {
   }
 
   // Handle budget deep links
-  private handleBudgetDeepLink(path: string | null, params: Record<string, string>): void {
+  private handleBudgetDeepLink(path: string | null, params: QueryParams): void {
     if (path === '/transactions') {
       router.push('/budget/transactions');
     } else if (path === '/goals') {
@@ -140,9 +148,10 @@ class DeepLinkManager {
   }
 
   // Handle calendar deep links
-  private handleCalendarDeepLink(path: string | null, params: Record<string, string>): void {
-    if (path === '/event' && params.id) {
-      router.push({ pathname: '/calendar/event', params: { id: params.id } });
+  private handleCalendarDeepLink(path: string | null, params: QueryParams): void {
+    const id = getStringParam(params, 'id');
+    if (path === '/event' && id) {
+      router.push({ pathname: '/calendar/event', params: { id } });
     } else if (path === '/create') {
       router.push('/calendar/create');
     } else {
@@ -151,16 +160,17 @@ class DeepLinkManager {
   }
 
   // Handle chat deep links
-  private handleChatDeepLink(path: string | null, params: Record<string, string>): void {
-    if (path === '/channel' && params.id) {
-      router.push({ pathname: '/chat/[id]', params: { id: params.id } });
+  private handleChatDeepLink(path: string | null, params: QueryParams): void {
+    const id = getStringParam(params, 'id');
+    if (path === '/channel' && id) {
+      router.push({ pathname: '/chat/[id]', params: { id } });
     } else {
       router.push('/chat');
     }
   }
 
   // Handle health deep links
-  private handleHealthDeepLink(path: string | null, params: Record<string, string>): void {
+  private handleHealthDeepLink(path: string | null, params: QueryParams): void {
     if (path === '/medications') {
       router.push('/health/medications');
     } else if (path === '/records') {
@@ -171,7 +181,7 @@ class DeepLinkManager {
   }
 
   // Handle family deep links
-  private handleFamilyDeepLink(path: string | null, params: Record<string, string>): void {
+  private handleFamilyDeepLink(path: string | null, params: QueryParams): void {
     if (path === '/documents') {
       router.push('/family/documents');
     } else if (path === '/memories') {
@@ -182,7 +192,7 @@ class DeepLinkManager {
   }
 
   // Handle arcade deep links
-  private handleArcadeDeepLink(path: string | null, params: Record<string, string>): void {
+  private handleArcadeDeepLink(path: string | null, params: QueryParams): void {
     if (path === '/claw-quest') {
       router.push('/arcade/claw-quest');
     } else if (path === '/family-fortune') {
@@ -193,7 +203,7 @@ class DeepLinkManager {
   }
 
   // Handle settings deep links
-  private handleSettingsDeepLink(path: string | null, params: Record<string, string>): void {
+  private handleSettingsDeepLink(path: string | null, params: QueryParams): void {
     if (path === '/notifications') {
       router.push('/settings/notifications');
     } else if (path === '/security') {

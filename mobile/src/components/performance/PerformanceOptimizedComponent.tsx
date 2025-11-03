@@ -119,16 +119,19 @@ export const withPerformanceOptimization = <P extends object>(
     enableLazyRendering = false,
   } = options;
 
-  const OptimizedComponent = React.forwardRef<unknown, P>((props, ref) => (
-    <PerformanceOptimizedComponent
-      componentName={componentName}
-      enableMemoryCleanup={enableMemoryCleanup}
-      enableRenderTracking={enableRenderTracking}
-      enableLazyRendering={enableLazyRendering}
-    >
-      <WrappedComponent {...props} {...(ref ? { ref } : {})} />
-    </PerformanceOptimizedComponent>
-  ));
+  const OptimizedComponent = React.forwardRef<unknown, P>((props, ref) => {
+    const componentProps = ref ? { ...props, ref } : props;
+    return (
+      <PerformanceOptimizedComponent
+        componentName={componentName}
+        enableMemoryCleanup={enableMemoryCleanup}
+        enableRenderTracking={enableRenderTracking}
+        enableLazyRendering={enableLazyRendering}
+      >
+        <WrappedComponent {...componentProps as P} />
+      </PerformanceOptimizedComponent>
+    );
+  });
 
   OptimizedComponent.displayName = `withPerformanceOptimization(${componentName})`;
 

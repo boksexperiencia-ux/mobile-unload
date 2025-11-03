@@ -297,7 +297,7 @@ class OfflineCalendarService {
       const { notificationService } = await import('../notifications/notificationService');
 
       // Calculate trigger time (now for immediate notification)
-      const trigger = { seconds: 1 };
+      const trigger: any = { seconds: 1, repeats: false };
 
       await notificationService.scheduleNotification({
         title: `Reminder: ${event.title}`,

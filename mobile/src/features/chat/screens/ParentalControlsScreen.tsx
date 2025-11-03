@@ -114,7 +114,7 @@ export const ParentalControlsScreen: React.FC<ParentalControlsScreenProps> = ({ 
         { text: 'Cancel', style: 'cancel' },
         {
           text: 'Set',
-          onPress: (time) => {
+          onPress: (time?: string) => {
             if (time && /^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/.test(time)) {
               updateSetting(`timeRestrictions.allowedHours.${type}`, time);
             } else {

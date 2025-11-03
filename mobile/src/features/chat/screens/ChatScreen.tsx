@@ -91,9 +91,11 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({ channelId }) => {
         content: '',
         type: 'image',
         attachments: [{
-          ...attachment,
+          id: attachment.id,
+          type: attachment.type,
           url: uploadResult.url,
-          thumbnailUrl: uploadResult.thumbnailUrl,
+          name: attachment.name,
+          size: attachment.size,
         }],
       };
 
@@ -161,13 +163,15 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({ channelId }) => {
       case 'React':
         // Show reaction picker
         const reactions = ['👍', '❤️', '😂', '😮', '😢', '😡'];
+        const reactionButtons = reactions.map(emoji => ({
+          text: emoji,
+          onPress: () => addReaction(message.id, emoji),
+        }));
+        const allButtons = [...reactionButtons, { text: 'Cancel', style: 'cancel' as const, onPress: () => {} }];
         Alert.alert(
           'Add Reaction',
           undefined,
-          reactions.map(emoji => ({
-            text: emoji,
-            onPress: () => addReaction(message.id, emoji),
-          })).concat([{ text: 'Cancel', style: 'cancel' }])
+          allButtons as any
         );
         break;
       // Add other options as needed

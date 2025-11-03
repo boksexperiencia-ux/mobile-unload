@@ -50,11 +50,7 @@ const BudgetOverviewScreen = ({ navigation }: any) => {
       const monthEnd = new Date(now.getFullYear(), now.getMonth() + 1, 0);
 
       const [monthlyStats, gls, projs] = await Promise.all([
-        getBudgetStats(
-          householdId,
-          monthStart.toISOString(),
-          monthEnd.toISOString()
-        ),
+        getBudgetStats(householdId, 'month'),
         getGoals(householdId),
         getBudgetProjections(householdId),
       ]);
@@ -63,13 +59,26 @@ const BudgetOverviewScreen = ({ navigation }: any) => {
       setGoals(gls);
       setProjections(projs);
 
-      const score = calculateFinancialHealthScore(monthlyStats, gls);
-      setHealthScore(score);
+      // Calculate savings and debt from goals
+      const savings = gls
+        .filter(g => g.type === 'savings')
+        .reduce((sum, g) => sum + g.currentAmount, 0);
+      const debt = gls
+        .filter(g => g.type === 'debt_payoff')
+        .reduce((sum, g) => sum + (g.targetAmount - g.currentAmount), 0);
+
+      const score = calculateFinancialHealthScore(
+        monthlyStats.totalIncome,
+        monthlyStats.totalExpenses,
+        savings,
+        debt
+      );
+      setHealthScore(score.score);
     } catch (error) {
-      toast({
+      toast.show({
         title: 'Error',
         description: 'No se pudieron cargar los datos',
-        status: 'error',
+        bg: 'error.500',
         duration: 3000,
       });
     } finally {
@@ -107,11 +116,11 @@ const BudgetOverviewScreen = ({ navigation }: any) => {
   const expensePercentage = stats?.totalIncome
     ? (stats.totalExpense / stats.totalIncome) * 100
     : 0;
-  const activeGoals = goals.filter(g => g.status === 'in_progress').length;
+  const activeGoals = goals.filter(g => g.status === 'active').length;
   const completedGoals = goals.filter(g => g.status === 'completed').length;
 
   return (
-    <ScrollView bg="white" safeArea>
+    <ScrollView bg="white">
       <VStack space={4} p={4}>
         {/* Header */}
         <Box>

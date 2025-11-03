@@ -9,6 +9,7 @@ export interface Renewal {
   recurrence: 'monthly' | 'quarterly' | 'yearly' | 'weekly'; // Alias for frequency
   nextDueDate: string;
   dueDate: string; // Alias for nextDueDate
+  nextBillingDate: string; // Alias for nextDueDate (billing compatibility)
   lastPaidDate?: string;
   category: 'subscription' | 'insurance' | 'utilities' | 'membership' | 'other';
   type: 'insurance' | 'subscription' | 'payment' | 'maintenance' | 'education' | 'health' | 'other';
@@ -78,6 +79,12 @@ export interface UpdateRenewalInput {
 export interface AggregatedBudgetImpact {
   monthlyImpact: number;
   yearlyImpact: number;
+  totalMonthlyAmount: number; // Alias for monthlyImpact
+  totalAnnualAmount: number; // Alias for yearlyImpact
   categoryBreakdown: Record<string, number>;
+  byCategory: Record<string, number>; // Alias for categoryBreakdown
   projectedSavings: number;
+  unpaidCount: number;
+  unpaidAmount: number;
+  upcomingThisMonth: Renewal[];
 }

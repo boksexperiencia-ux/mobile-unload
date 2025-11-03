@@ -74,7 +74,7 @@ export const AnimatedContainer: React.FC<{
 // Animated button with press feedback
 export const AnimatedButton: React.FC<PressableProps & {
   children: React.ReactNode;
-  style?: ViewStyle;
+  style?: ViewStyle | ViewStyle[];
   scaleValue?: number;
   hapticFeedback?: boolean;
 }> = ({ 
@@ -290,6 +290,7 @@ export const AnimatedLoadingSpinner: React.FC<{
     startAnimation('spinnerPulse', pulseAnimation);
   }, []);
 
+  const rotationStyle = animationUtils.getRotationStyle(rotateValue);
   const animatedStyle = {
     width: size,
     height: size,
@@ -297,9 +298,8 @@ export const AnimatedLoadingSpinner: React.FC<{
     borderWidth: 3,
     borderColor: color,
     borderTopColor: 'transparent',
-    ...animationUtils.getRotationStyle(rotateValue),
     transform: [
-      ...animationUtils.getRotationStyle(rotateValue).transform,
+      ...((rotationStyle as any).transform || []),
       { scale: pulseValue },
     ],
   };
@@ -346,11 +346,11 @@ export const AnimatedProgressBar: React.FC<{
     overflow: 'hidden' as const,
   };
 
-  const progressStyle = {
-    height: '100%',
+  const progressStyle: any = {
+    height: '100%' as const,
     backgroundColor: progressColor,
     borderRadius: height / 2,
-    width: animated 
+    width: animated
       ? progressValue.interpolate({
           inputRange: [0, 1],
           outputRange: ['0%', '100%'],

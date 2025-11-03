@@ -97,6 +97,17 @@ export function BudgetHubScreen() {
     navigation.navigate('BudgetGoals' as never);
   };
 
+  const handleViewAIRecommendations = () => {
+    // Navigate to AI recommendations screen
+    navigation.navigate('AIRecommendations' as never);
+  };
+
+  const handleDismissRecommendation = (recommendationId: string) => {
+    // Dismiss a specific recommendation
+    console.log('Dismissing recommendation:', recommendationId);
+    // TODO: Implement dismissal logic
+  };
+
   if (error) {
     return (
       <SafeAreaView style={styles.container}>
@@ -125,6 +136,8 @@ export function BudgetHubScreen() {
         onCreateGoal={handleCreateGoal}
         onViewTransactions={handleViewTransactions}
         onViewGoals={handleViewGoals}
+        onViewAIRecommendations={handleViewAIRecommendations}
+        onDismissRecommendation={handleDismissRecommendation}
       />
     </SafeAreaView>
   );

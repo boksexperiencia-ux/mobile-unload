@@ -63,7 +63,9 @@ export default function ParentalControlsScreen() {
     try {
       const result = await getParentalControls(selectedMember);
       if (result.success && result.data) {
-        setControls(result.data);
+        // Ensure we handle both single object and array responses
+        const controlData = Array.isArray(result.data) ? result.data[0] : result.data;
+        setControls(controlData || null);
       }
     } catch {
       toast.show({ description: 'Failed to load settings' });

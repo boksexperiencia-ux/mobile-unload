@@ -188,7 +188,7 @@ const styles = StyleSheet.create({
     marginRight: 24,
   },
   svg: {
-    transform: [{ rotate: '-90deg' }],
+    transform: [{ rotate: '-90deg' }] as any,
   },
   scoreContent: {
     position: 'absolute',

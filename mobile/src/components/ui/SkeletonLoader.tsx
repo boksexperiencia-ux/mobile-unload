@@ -64,7 +64,7 @@ export const SkeletonLoader: React.FC<SkeletonLoaderProps> = ({
       style={[
         styles.skeleton,
         {
-          width,
+          width: typeof width === 'string' ? (width as any) : width,
           height,
           borderRadius,
           backgroundColor,

@@ -60,8 +60,9 @@ export const getEvents = async (): Promise<{ success: boolean; data?: CalendarEv
   } catch (error) {
     return { success: false, error: 'Failed to fetch events' };
   }
-};export 
-const createEvent = async (eventData: Omit<CalendarEvent, 'id' | 'createdAt' | 'updatedAt' | 'userId'>): Promise<{ success: boolean; data?: CalendarEvent; error?: string }> => {
+};
+
+export const createEvent = async (eventData: Omit<CalendarEvent, 'id' | 'createdAt' | 'updatedAt' | 'userId'>, familyId?: string, userId?: string): Promise<{ success: boolean; data?: CalendarEvent; error?: string }> => {
   try {
     const eventsResult = await getEvents();
     if (!eventsResult.success || !eventsResult.data) {

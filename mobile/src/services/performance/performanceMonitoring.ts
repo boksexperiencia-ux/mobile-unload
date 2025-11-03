@@ -67,6 +67,7 @@ class PerformanceMonitoringService {
   private monitoringInterval: NodeJS.Timeout | null = null;
   private listeners: Array<(metrics: PerformanceMetrics) => void> = [];
   private alertListeners: Array<(alert: PerformanceAlert) => void> = [];
+  private appStateSubscription: any = null;
 
   // Start performance monitoring
   startMonitoring() {
@@ -84,7 +85,7 @@ class PerformanceMonitoringService {
     this.collectMetrics();
 
     // Setup app state listener
-    AppState.addEventListener('change', this.handleAppStateChange);
+    this.appStateSubscription = AppState.addEventListener('change', this.handleAppStateChange);
   }
 
   // Stop performance monitoring
@@ -99,7 +100,9 @@ class PerformanceMonitoringService {
       this.monitoringInterval = null;
     }
 
-    AppState.removeEventListener('change', this.handleAppStateChange);
+    if (this.appStateSubscription && this.appStateSubscription.remove) {
+      this.appStateSubscription.remove();
+    }
   }
 
   // Handle app state changes

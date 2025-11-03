@@ -264,7 +264,7 @@ export const CalendarIntegrationsScreen: React.FC = () => {
         { text: 'Cancel', style: 'cancel' },
         {
           text: 'Share',
-          onPress: async (email) => {
+          onPress: async (email?: string) => {
             if (!email) return;
             
             setLoading(true);

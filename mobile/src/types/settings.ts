@@ -1,5 +1,38 @@
 export type AppTheme = 'Pro' | 'Play';
+export type Theme = AppTheme; // Alias for compatibility
 export type Language = 'en' | 'es' | 'fr' | 'de';
+
+// Extended Language type with metadata (used by some screens)
+export interface LanguageInfo {
+  code: Language;
+  name: string;
+  nativeName: string;
+  flag?: string;
+}
+
+// Notification Preferences
+export interface NotificationChannelSettings {
+  enabled: boolean;
+  sound: boolean;
+  vibration: boolean;
+  badge: boolean;
+}
+
+export interface NotificationPreferences {
+  enabled: boolean;
+  missions?: NotificationChannelSettings;
+  budget?: NotificationChannelSettings;
+  calendar?: NotificationChannelSettings;
+  chat?: NotificationChannelSettings;
+  achievements?: NotificationChannelSettings;
+  reminders?: NotificationChannelSettings;
+  quietHours?: {
+    enabled: boolean;
+    startTime: string; // HH:mm format
+    endTime: string;
+  };
+  [key: string]: boolean | NotificationChannelSettings | { enabled: boolean; startTime: string; endTime: string } | undefined;
+}
 
 export interface UserSettings {
   userId: string;
@@ -56,11 +89,22 @@ export interface TrustedDevice {
 export interface HouseholdSettings {
   householdId: string;
   name: string;
+  adminId?: string;
   language: Language;
   timezone: string;
   currency: string;
   dateFormat: string;
   timeFormat: '12h' | '24h';
+  generalPrivacy?: {
+    allowAnalytics: boolean;
+    allowThirdPartySharing: boolean;
+  };
+  ai?: {
+    intensity: 'low' | 'medium' | 'high';
+    tone: 'formal' | 'casual' | 'friendly';
+    requireConfirmationForSensitive: boolean;
+    privacyMode: boolean;
+  };
 }
 
 export interface ParentalControls {
@@ -77,6 +121,8 @@ export interface ParentalControls {
   };
   allowedApps: string[];
   blockedWebsites: string[];
+  ageTemplate?: string; // Age template identifier (e.g., 'toddler', 'child', 'preteen', 'teen')
+  permissions?: Record<string, boolean>; // Custom permissions for various features
 }
 
 export interface FeatureFlag {

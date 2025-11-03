@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useAppDispatch, useAppSelector } from '../store/hooks';
+import { useAppDispatch, useAppSelector } from '../../src/store/hooks';
 import {
   setCredentials,
   logout,
@@ -10,7 +10,7 @@ import {
   selectCurrentUser,
   selectAuthLoading,
   User
-} from '../features/auth/store/authSlice';
+} from '../../src/features/auth/store/authSlice';
 
 /**
  * AuthContext - Thin wrapper around Redux for authentication

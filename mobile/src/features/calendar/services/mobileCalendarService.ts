@@ -292,8 +292,8 @@ export class MobileCalendarService {
     return {
       id: `mobile_${mobileEvent.id}`,
       title: mobileEvent.title || 'Untitled Event',
-      description: mobileEvent.notes,
-      location: mobileEvent.location,
+      description: mobileEvent.notes || undefined,
+      location: mobileEvent.location || undefined,
       category: 'Personal', // Default category
       startDate: (mobileEvent.startDate instanceof Date ? mobileEvent.startDate : new Date(mobileEvent.startDate)).toISOString(),
       endDate: (mobileEvent.endDate instanceof Date ? mobileEvent.endDate : new Date(mobileEvent.endDate)).toISOString(),

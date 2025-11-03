@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, Switch, Slider } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Switch } from 'react-native';
+// Note: @react-native-community/slider is not installed
+// import { Slider } from '@react-native-community/slider';
 import { useTheme } from '../../../contexts/ThemeContext';
 
 export const AccessibilitySettingsScreen: React.FC = () => {
@@ -49,20 +51,11 @@ export const AccessibilitySettingsScreen: React.FC = () => {
           />
         </View>
 
+        {/* Slider component disabled - @react-native-community/slider not installed
         <View style={styles.sliderContainer}>
           <Text style={[styles.settingLabel, { color: colors.text }]}>Font Size: {fontSize}px</Text>
-          <Slider
-            style={styles.slider}
-            minimumValue={12}
-            maximumValue={24}
-            value={fontSize}
-            onValueChange={setFontSize}
-            step={1}
-            minimumTrackTintColor="#8B5CF6"
-            maximumTrackTintColor="#d3d3d3"
-            thumbTintColor="#8B5CF6"
-          />
         </View>
+        */}
       </View>
     </ScrollView>
   );

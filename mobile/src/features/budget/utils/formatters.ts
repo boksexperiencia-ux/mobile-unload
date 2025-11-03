@@ -48,14 +48,14 @@ export function formatDate(
   format: 'short' | 'medium' | 'long' = 'medium'
 ): string {
   const dateObj = typeof date === 'string' ? new Date(date) : date;
-  
-  const options: Intl.DateTimeFormatOptions = {
+
+  const optionsMap: Record<string, Intl.DateTimeFormatOptions> = {
     short: { month: 'short', day: 'numeric' },
     medium: { month: 'short', day: 'numeric', year: 'numeric' },
     long: { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' },
   };
-  
-  return dateObj.toLocaleDateString('en-US', options[format]);
+
+  return dateObj.toLocaleDateString('en-US', optionsMap[format]);
 }
 
 /**

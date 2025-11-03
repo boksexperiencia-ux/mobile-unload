@@ -2,6 +2,7 @@ import { databaseService } from './database';
 import { encryptionService } from './encryption';
 import { secureStorageManager } from './secureStorageManager';
 import { repositoryManager } from './repositories';
+import { initializeOfflineDatabase } from './offlineStorage';
 
 export interface StorageInitializationResult {
   success: boolean;
@@ -79,15 +80,36 @@ export class StorageInitializer {
     try {
       console.log('Starting storage system initialization...');
 
-      // Step 1: Initialize database
+      // Step 1: Initialize main database
       try {
         await databaseService.initialize();
         result.details.database = true;
-        console.log('✓ Database initialized');
+        console.log('✓ Main database initialized');
       } catch (error) {
         console.error('✗ Database initialization failed:', error);
         result.error = `Database initialization failed: ${error instanceof Error ? error.message : 'Unknown error'}`;
         return result;
+      }
+
+      // Step 1b: Initialize offline database
+      try {
+        await initializeOfflineDatabase();
+        console.log('✓ Offline database initialized');
+      } catch (error) {
+        console.error('✗ Offline database initialization failed:', error);
+
+        // Retry once after a short delay
+        console.log('Retrying offline database initialization...');
+        await new Promise(resolve => setTimeout(resolve, 500));
+
+        try {
+          await initializeOfflineDatabase();
+          console.log('✓ Offline database initialized (retry successful)');
+        } catch (retryError) {
+          console.error('✗ Offline database initialization failed after retry:', retryError);
+          // Don't fail initialization - offline database is non-critical
+          console.warn('⚠ Continuing without offline database functionality...');
+        }
       }
 
       // Step 2: Initialize encryption service

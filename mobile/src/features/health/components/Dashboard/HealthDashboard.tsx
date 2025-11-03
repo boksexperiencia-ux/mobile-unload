@@ -136,7 +136,7 @@ export const HealthDashboard: React.FC<HealthDashboardProps> = ({
         />
         <HealthStatsCard
           title="Active Goals"
-          value={memberGoals.filter(goal => goal.isActive).length}
+          value={memberGoals.filter((goal: any) => goal.isActive).length}
           unit="goals"
           trend="up"
           color="#FF9800"

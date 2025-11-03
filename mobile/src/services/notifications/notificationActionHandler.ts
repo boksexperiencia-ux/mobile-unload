@@ -74,9 +74,7 @@ class SnoozeMissionHandler extends BaseActionHandler {
         categoryId: 'mission',
         priority: 'normal',
         data: { missionId, snoozed: true },
-      }, {
-        date: snoozeTime,
-      });
+      }, snoozeTime as any);
 
       await this.trackAction('snooze_mission', { missionId, snoozeTime });
       await this.showFeedback('Mission reminder snoozed for 1 hour', 'success');
@@ -95,7 +93,7 @@ class ViewBudgetHandler extends BaseActionHandler {
 
     await this.trackAction('view_budget', { categoryName, goalId });
 
-    if (goalId) {
+    if (goalId && typeof goalId === 'string') {
       router.push({ pathname: '/budget/goals', params: { goalId } });
     } else {
       router.push('/budget');
@@ -119,7 +117,7 @@ class ViewEventHandler extends BaseActionHandler {
     const { notification } = context;
     const { eventId } = notification.request.content.data || {};
 
-    if (!eventId) {
+    if (!eventId || typeof eventId !== 'string') {
       await this.showFeedback('Event ID not found', 'error');
       return;
     }
@@ -150,9 +148,7 @@ class SnoozeReminderHandler extends BaseActionHandler {
         categoryId: 'calendar',
         priority: 'high',
         data: { eventId, reminderId, snoozed: true },
-      }, {
-        date: snoozeTime,
-      });
+      }, snoozeTime as any);
 
       await this.trackAction('snooze_reminder', { eventId, reminderId, snoozeTime });
       await this.showFeedback('Event reminder snoozed for 15 minutes', 'success');
@@ -255,9 +251,7 @@ class SnoozeMedicationHandler extends BaseActionHandler {
         categoryId: 'health',
         priority: 'high',
         data: { medicationId, medicationName, dosage, snoozed: true },
-      }, {
-        date: snoozeTime,
-      });
+      }, snoozeTime as any);
 
       await this.trackAction('snooze_medication', { medicationId, snoozeTime });
       await this.showFeedback('Medication reminder snoozed for 30 minutes', 'success');
@@ -391,7 +385,7 @@ class NotificationActionHandlerService {
       } catch (error) {
         console.error('Failed to navigate via deep link:', error);
       }
-    } else if (data?.type) {
+    } else if (data?.type && typeof data.type === 'string') {
       // Navigate based on notification type
       await this.navigateByType(data.type, data);
     }

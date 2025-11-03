@@ -109,8 +109,9 @@ const NotificationTestScreen: React.FC = () => {
         categoryId: selectedCategory,
         priority: 'normal',
       }, {
+        type: 'date',
         date: scheduleTime,
-      });
+      } as any);
 
       Alert.alert('Scheduled', 'Notification scheduled for 10 seconds from now');
       loadAnalytics();
@@ -207,14 +208,14 @@ const NotificationTestScreen: React.FC = () => {
     }
   };
 
-  const categories = [
-    { key: NotificationCategories.MISSION, label: 'Mission' },
-    { key: NotificationCategories.BUDGET, label: 'Budget' },
-    { key: NotificationCategories.CALENDAR, label: 'Calendar' },
-    { key: NotificationCategories.CHAT, label: 'Chat' },
-    { key: NotificationCategories.HEALTH, label: 'Health' },
-    { key: NotificationCategories.FAMILY, label: 'Family' },
-    { key: NotificationCategories.SYSTEM, label: 'System' },
+  const categories: Array<{ key: string; label: string }> = [
+    { key: NotificationCategories.MISSION as string, label: 'Mission' },
+    { key: NotificationCategories.BUDGET as string, label: 'Budget' },
+    { key: NotificationCategories.CALENDAR as string, label: 'Calendar' },
+    { key: NotificationCategories.CHAT as string, label: 'Chat' },
+    { key: NotificationCategories.HEALTH as string, label: 'Health' },
+    { key: NotificationCategories.FAMILY as string, label: 'Family' },
+    { key: NotificationCategories.SYSTEM as string, label: 'System' },
   ];
 
   return (
@@ -255,7 +256,7 @@ const NotificationTestScreen: React.FC = () => {
                   styles.categoryButton,
                   selectedCategory === category.key && styles.categoryButtonActive,
                 ]}
-                onPress={() => setSelectedCategory(category.key)}
+                onPress={() => setSelectedCategory(category.key as any)}
               >
                 <Text
                   style={[

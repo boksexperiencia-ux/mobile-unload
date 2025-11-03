@@ -99,13 +99,15 @@ class NotificationManager {
     Notifications.setNotificationHandler({
       handleNotification: async (notification) => {
         const { categoryId } = notification.request.content.data || {};
-        
+
         // Check if notifications are enabled for this category
-        if (!this.shouldShowNotification(categoryId)) {
+        if (!this.shouldShowNotification(categoryId as string | undefined)) {
           return {
             shouldShowAlert: false,
             shouldPlaySound: false,
             shouldSetBadge: false,
+            shouldShowBanner: false,
+            shouldShowList: false,
           };
         }
 
@@ -115,6 +117,8 @@ class NotificationManager {
             shouldShowAlert: false,
             shouldPlaySound: false,
             shouldSetBadge: this.preferences.badge,
+            shouldShowBanner: false,
+            shouldShowList: true,
           };
         }
 
@@ -122,6 +126,8 @@ class NotificationManager {
           shouldShowAlert: true,
           shouldPlaySound: this.preferences.sound,
           shouldSetBadge: this.preferences.badge,
+          shouldShowBanner: true,
+          shouldShowList: true,
         };
       },
     });
@@ -298,7 +304,14 @@ class NotificationManager {
       },
     ];
 
-    await Notifications.setNotificationCategoryAsync(categories);
+    // Set notification categories one by one
+    for (const category of categories) {
+      await Notifications.setNotificationCategoryAsync(
+        category.identifier,
+        category.actions,
+        category.options
+      );
+    }
   }
 
   // Send local notification
@@ -510,7 +523,12 @@ class NotificationManager {
     });
 
     // Handle different actions based on category and action
-    this.processNotificationAction(categoryIdentifier, actionIdentifier, data, response);
+    this.processNotificationAction(
+      categoryIdentifier ?? undefined,
+      actionIdentifier,
+      data,
+      response
+    );
   }
 
   // Process notification actions
@@ -618,8 +636,9 @@ class NotificationManager {
   // Snooze mission reminder
   private async snoozeMissionReminder(missionId: string): Promise<void> {
     // Schedule reminder for 1 hour later
-    const trigger: Notifications.TimeIntervalTriggerInput = {
+    const trigger: any = {
       seconds: 60 * 60, // 1 hour
+      repeats: false,
     };
 
     await this.scheduleNotification({
@@ -633,8 +652,9 @@ class NotificationManager {
   // Snooze event reminder
   private async snoozeEventReminder(eventId: string): Promise<void> {
     // Schedule reminder for 15 minutes later
-    const trigger: Notifications.TimeIntervalTriggerInput = {
+    const trigger: any = {
       seconds: 15 * 60, // 15 minutes
+      repeats: false,
     };
 
     await this.scheduleNotification({
@@ -648,8 +668,9 @@ class NotificationManager {
   // Snooze medication reminder
   private async snoozeMedicationReminder(medicationId: string): Promise<void> {
     // Schedule reminder for 30 minutes later
-    const trigger: Notifications.TimeIntervalTriggerInput = {
+    const trigger: any = {
       seconds: 30 * 60, // 30 minutes
+      repeats: false,
     };
 
     await this.scheduleNotification({

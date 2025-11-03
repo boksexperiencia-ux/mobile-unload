@@ -2,8 +2,22 @@ import * as FileSystem from 'expo-file-system';
 import { manipulateAsync, SaveFormat, ImageResult } from 'expo-image-manipulator';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+// Get cache directory using new API
+const getCacheDirectory = (): string => {
+  try {
+    // Try new API first (Expo SDK 54+)
+    if (FileSystem.Paths?.cache?.uri) {
+      return `${FileSystem.Paths.cache.uri}/images/`;
+    }
+  } catch (e) {
+    // Fallback for older SDK versions
+  }
+  // Fallback to empty string if unavailable
+  return 'images/';
+};
+
 // Image cache configuration
-const CACHE_DIR = `${FileSystem.cacheDirectory}images/`;
+const CACHE_DIR = getCacheDirectory();
 const MAX_CACHE_SIZE = 100 * 1024 * 1024; // 100MB
 const CACHE_EXPIRY = 7 * 24 * 60 * 60 * 1000; // 7 days
 
@@ -78,10 +92,8 @@ const optimizeAndCacheImage = async (
     const { maxWidth = 800, maxHeight = 600, quality = 0.8, format = SaveFormat.JPEG } = options;
     
     // Download image to temp location first
-    const downloadResult = await FileSystem.downloadAsync(
-      uri,
-      `${FileSystem.cacheDirectory}temp_${Date.now()}.jpg`
-    );
+    const tempPath = `${getCacheDirectory()}temp_${Date.now()}.jpg`;
+    const downloadResult = await FileSystem.downloadAsync(uri, tempPath);
     
     // Optimize image
     const optimizedResult: ImageResult = await manipulateAsync(
@@ -242,7 +254,7 @@ export const imageCacheManager = {
               return {
                 name: file,
                 path: filePath,
-                modificationTime: fileInfo.modificationTime || 0,
+                modificationTime: (fileInfo as any).modificationTime || 0,
               };
             })
           );

@@ -340,7 +340,7 @@ export class EncryptionService {
    */
   public getStatus(): {
     isInitialized: boolean;
-    isAvailable: boolean;
+    isAvailable: Promise<boolean>;
     hasMasterKey: boolean;
   } {
     return {

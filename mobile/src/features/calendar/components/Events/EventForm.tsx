@@ -87,7 +87,11 @@ export const EventForm: React.FC<EventFormProps> = ({
     };
 
     if (event) {
-      dispatch(updateEvent(eventData));
+      dispatch(updateEvent({
+        familyId: currentFamily?.id || '',
+        eventId: event.id,
+        updates: eventData,
+      }));
     } else {
       dispatch(addEvent(eventData));
     }

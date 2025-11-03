@@ -219,7 +219,7 @@ const NotificationAnalyticsScreen: React.FC = () => {
                       key={category}
                       label={category.charAt(0).toUpperCase() + category.slice(1)}
                       value={count as number}
-                      maxValue={Math.max(...Object.values(metrics.categoryBreakdown))}
+                      maxValue={Math.max(...Object.values(metrics.categoryBreakdown) as number[])}
                       color={getCategoryColor(category, index)}
                     />
                   ))}
@@ -237,7 +237,7 @@ const NotificationAnalyticsScreen: React.FC = () => {
                       key={hour}
                       label={`${hour}:00`}
                       value={count as number}
-                      maxValue={Math.max(...Object.values(metrics.hourlyDistribution))}
+                      maxValue={Math.max(...Object.values(metrics.hourlyDistribution) as number[])}
                       color="#8B5CF6"
                     />
                   ))}
@@ -256,7 +256,7 @@ const NotificationAnalyticsScreen: React.FC = () => {
                         key={action}
                         label={action.charAt(0).toUpperCase() + action.slice(1)}
                         value={count as number}
-                        maxValue={Math.max(...Object.values(metrics.actionBreakdown))}
+                        maxValue={Math.max(...Object.values(metrics.actionBreakdown) as number[])}
                         color={getActionColor(action, index)}
                       />
                     ))}

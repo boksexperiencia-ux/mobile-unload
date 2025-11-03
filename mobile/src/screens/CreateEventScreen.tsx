@@ -248,6 +248,22 @@ const EVENT_TYPES: EventType[] = [
   'other',
 ];
 
+const EVENT_TYPE_ICONS: Record<EventType, string> = {
+  event: '📅',
+  task: '✓',
+  reminder: '⏰',
+  birthday: '🎂',
+  appointment: '📋',
+  meeting: '👥',
+  medical: '⚕️',
+  medication: '💊',
+  activity: '⚽',
+  school: '🎓',
+  family: '👨‍👩‍👧‍👦',
+  work: '💼',
+  other: '📌',
+};
+
 const RECURRENCE_OPTIONS = [
   { label: 'Una sola vez', value: 'once' },
   { label: 'Diariamente', value: 'daily' },
@@ -290,13 +306,13 @@ export function CreateEventScreen({
     if (event) {
       setTitle(event.title);
       setDescription(event.description || '');
-      setEventType(event.type);
-      setStartDate(new Date(event.startDateTime));
-      setEndDate(new Date(event.endDateTime));
+      setEventType(event.type || 'other');
+      setStartDate(new Date(event.startDateTime || event.startDate));
+      setEndDate(new Date(event.endDateTime || event.endDate));
       setLocation(event.location || '');
-      setRecurrence(event.recurrence.frequency);
-      setNotifications(event.notifications);
-      setAllDay(event.allDay || false);
+      setRecurrence(event.recurrence?.frequency || 'once');
+      setNotifications(event.notifications || []);
+      setAllDay(event.allDay || event.isAllDay || false);
     } else {
       resetForm();
     }
@@ -353,24 +369,40 @@ export function CreateEventScreen({
         title,
         description,
         type: eventType,
+        startDate: startDate.toISOString(),
+        endDate: endDate.toISOString(),
         startDateTime: startDate.toISOString(),
         endDateTime: endDate.toISOString(),
         allDay,
+        isAllDay: allDay,
         location,
-        recurrence: { frequency: recurrence as any },
+        category: eventType,
+        familyId: 'household_1',
+        createdBy: 'user_1',
+        attendees: [],
+        reminders: [],
+        isRecurring: recurrence !== 'once',
+        recurrence: recurrence !== 'once' ? {
+          frequency: recurrence as 'daily' | 'weekly' | 'monthly' | 'yearly',
+          interval: 1
+        } : undefined,
+        recurrenceRule: recurrence !== 'once' ? {
+          frequency: recurrence as 'daily' | 'weekly' | 'monthly' | 'yearly',
+          interval: 1
+        } : undefined,
         notifications,
       };
 
       if (event) {
         const result = await updateEvent(event.id, eventData);
         if (result.success && result.data) {
-          onEventUpdated?.(result.data);
+          onEventUpdated?.(result.data as any);
           Alert.alert('Éxito', 'Evento actualizado');
         }
       } else {
         const result = await createEvent(eventData, 'household_1', 'user_1');
         if (result.success && result.data) {
-          onEventCreated?.(result.data);
+          onEventCreated?.(result.data as any);
           Alert.alert('Éxito', 'Evento creado');
         }
       }
@@ -468,7 +500,7 @@ export function CreateEventScreen({
                 onPress={() => setEventType(type)}
               >
                 <Text style={styles.typeIcon}>
-                  {DEFAULT_EVENT_COLORS[type].icon}
+                  {EVENT_TYPE_ICONS[type]}
                 </Text>
                 <Text
                   style={[

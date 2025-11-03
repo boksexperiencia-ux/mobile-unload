@@ -112,23 +112,25 @@ export const FloatingActionButton: React.FC<FloatingActionButtonProps> = ({
     outputRange: ['0deg', '360deg'],
   });
 
+  const fabStyle = [
+    styles.fab,
+    {
+      width: size,
+      height: size,
+      borderRadius: size / 2,
+      backgroundColor: color,
+      transform: [
+        { scale: scaleAnim },
+        { rotate: rotation },
+      ],
+    },
+    style,
+  ];
+
   return (
     <AnimatedButton
       onPress={onPress}
-      style={[
-        styles.fab,
-        {
-          width: size,
-          height: size,
-          borderRadius: size / 2,
-          backgroundColor: color,
-          transform: [
-            { scale: scaleAnim },
-            { rotate: rotation },
-          ],
-        },
-        style,
-      ]}
+      style={fabStyle as any}
     >
       <Ionicons name={icon as any} size={size * 0.4} color="white" />
     </AnimatedButton>

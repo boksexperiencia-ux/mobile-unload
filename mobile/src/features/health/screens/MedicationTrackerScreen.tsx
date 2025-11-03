@@ -179,7 +179,7 @@ export const MedicationTrackerScreen: React.FC<MedicationTrackerScreenProps> = (
   const { medications, loading } = useSelector((state: RootState) => state.health);
   const memberMedications = medications[familyMemberId] || [];
 
-  const filteredMedications = memberMedications.filter(medication => {
+  const filteredMedications = memberMedications.filter((medication: any) => {
     if (filter === 'active') return medication.isActive;
     if (filter === 'inactive') return !medication.isActive;
     return true;

@@ -1,8 +1,15 @@
+// Type aliases for Goal properties
+export type GoalCategory = 'financial' | 'finances' | 'health' | 'education' | 'family' | 'personal' | 'household' | 'other';
+export type GoalStatus = 'active' | 'completed' | 'paused' | 'cancelled';
+export type GoalPriority = 'low' | 'medium' | 'high' | 'critical';
+export type GoalScope = 'personal' | 'family' | 'shared';
+export type ProgressTrackingType = 'percentage' | 'amount' | 'value' | 'tasks' | 'manual' | 'automatic' | 'hybrid';
+
 export interface Goal {
   id: string;
   title: string;
   description: string;
-  category: 'financial' | 'health' | 'education' | 'family' | 'personal';
+  category: GoalCategory;
   icon?: string;
   targetAmount?: number;
   currentAmount?: number;
@@ -11,9 +18,9 @@ export interface Goal {
   unit?: string;
   targetDate: string;
   dueDate: string;
-  status: 'active' | 'completed' | 'paused' | 'cancelled';
-  priority: 'low' | 'medium' | 'high';
-  scope?: 'personal' | 'family' | 'shared';
+  status: GoalStatus;
+  priority: GoalPriority;
+  scope?: GoalScope;
   responsibles?: string[];
   rewards?: GoalReward[];
   progress?: {
@@ -51,6 +58,7 @@ export interface GoalStats {
   activeGoals: number;
   completionRate: number;
   averageCompletionTime: number;
+  averageProgress: number; // Average progress percentage across all active goals
 }
 
 export interface CreateGoalInput {
@@ -58,8 +66,14 @@ export interface CreateGoalInput {
   description: string;
   category: Goal['category'];
   targetAmount?: number;
+  targetValue?: number;
+  unit?: string;
   targetDate: string;
+  dueDate?: string; // Alias for targetDate for backwards compatibility
   priority: Goal['priority'];
+  scope?: Goal['scope'];
+  responsibles?: string[]; // User IDs responsible for the goal
+  trackingType?: ProgressTrackingType; // How progress should be tracked
   subGoals?: Omit<SubGoal, 'id' | 'completed' | 'completedAt'>[];
 }
 

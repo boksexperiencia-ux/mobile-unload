@@ -1,11 +1,11 @@
-import { Stack } from 'expo-router';
+import { Slot } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
 import { NativeBaseProvider } from 'native-base';
-import { ThemeProvider } from '../src/contexts/ThemeContext';
-import { AuthProvider } from '../src/contexts/AuthContext';
+import { ThemeProvider } from './contexts/ThemeContext';
+import { AuthProvider } from './contexts/AuthContext';
 import { store, persistor } from '../src/store';
 import '../src/i18n/config'; // Initialize i18n
 import { useEffect, useState } from 'react';
@@ -26,36 +26,39 @@ export default function RootLayout() {
   const [initError, setInitError] = useState<string | null>(null);
 
   useEffect(() => {
+    console.log('🔷 [_layout.tsx] useEffect triggered - starting initialization');
     // Initialize storage systems on app startup
     const initializeApp = async () => {
       try {
-        console.log('🚀 Initializing storage systems...');
+        console.log('🚀 [_layout.tsx] Initializing storage systems...');
         const result = await initializeStorage();
+        console.log('🚀 [_layout.tsx] Storage result:', result.success);
 
         if (result.success) {
-          console.log('✅ Storage initialization successful');
+          console.log('✅ [_layout.tsx] Storage initialization successful');
 
           // After storage is initialized, process any pending offline actions
           try {
             const { offlineQueue } = await import('../src/services/storage/offlineQueue');
             await offlineQueue.processQueue();
-            console.log('✅ Offline queue processed');
+            console.log('✅ [_layout.tsx] Offline queue processed');
           } catch (queueError) {
-            console.warn('⚠️ Could not process offline queue:', queueError);
+            console.warn('⚠️ [_layout.tsx] Could not process offline queue:', queueError);
           }
 
+          console.log('✅ [_layout.tsx] Setting storageReady to true');
           setStorageReady(true);
+          console.log('✅ [_layout.tsx] storageReady is now true, app should navigate');
         } else {
-          console.warn('⚠️ Storage initialization failed:', result.error);
+          console.warn('⚠️ [_layout.tsx] Storage initialization failed:', result.error);
           setInitError(result.error || 'Unknown initialization error');
-          // Still allow app to continue even if storage fails
-          // The app can work with limited functionality
+          console.log('⚠️ [_layout.tsx] Setting storageReady despite failure');
           setStorageReady(true);
         }
       } catch (error) {
-        console.error('❌ Critical error during storage initialization:', error);
+        console.error('❌ [_layout.tsx] Critical error during storage initialization:', error);
         setInitError(error instanceof Error ? error.message : 'Critical initialization error');
-        // Still allow app to continue - better to have a partially working app
+        console.log('❌ [_layout.tsx] Setting storageReady despite error');
         setStorageReady(true);
       }
     };
@@ -65,6 +68,7 @@ export default function RootLayout() {
 
   // Show loading screen while storage is initializing
   if (!storageReady) {
+    console.log('🔶 [_layout.tsx] Render: showing loading screen (storageReady=false)');
     return (
       <View style={styles.loadingContainer}>
         <ActivityIndicator size="large" color="#ffffff" />
@@ -76,6 +80,7 @@ export default function RootLayout() {
     );
   }
 
+  console.log('🟢 [_layout.tsx] Render: storage ready, showing app structure with <Slot />');
   return (
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
@@ -83,9 +88,7 @@ export default function RootLayout() {
           <SafeAreaProvider>
             <ThemeProvider>
               <AuthProvider>
-                <Stack screenOptions={{ headerShown: false }}>
-                  <Stack.Screen name="index" />
-                </Stack>
+                <Slot />
                 <StatusBar style="auto" />
               </AuthProvider>
             </ThemeProvider>

@@ -11,6 +11,8 @@ import chatSlice from '../features/chat/store/chatSlice';
 import missionSlice from '../features/missions/store/missionSlice';
 import familySlice from '../features/family/store/familySlice';
 import gamificationSlice from '../features/gamification/store/gamificationSlice';
+import healthSlice from '../features/health/store/healthSlice';
+import mealsSlice from '../features/meals/store/mealsSlice';
 import syncSlice from './syncSlice';
 
 // App middlewares
@@ -38,6 +40,8 @@ const persistConfig = {
     'family',
     'gamification',
     'chat',
+    'health',
+    'meals',
     'sync',
   ],
 };
@@ -52,6 +56,8 @@ const rootReducer = combineReducers({
   missions: missionSlice,
   family: familySlice,
   gamification: gamificationSlice,
+  health: healthSlice,
+  meals: mealsSlice,
   sync: syncSlice,
 });
 

@@ -8,9 +8,11 @@ interface DrawerIconProps {
 }
 
 export default function DrawerLayout() {
+  console.log('🔷 [drawer/_layout.tsx] Drawer layout rendering');
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <Drawer
+        initialRouteName="(tabs)"
         screenOptions={{
           drawerActiveTintColor: '#3b82f6',
           drawerInactiveTintColor: '#6b7280',

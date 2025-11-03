@@ -38,8 +38,8 @@ export default function SetupWizardScreen() {
   const [theme, setTheme] = useState<Theme>('Play');
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
   const [timezone, setTimezone] = useState('America/New_York');
-  const [languages] = useState(getAvailableLanguages());
-  const [timezones] = useState(getAvailableTimezones());
+  const languages = getAvailableLanguages();
+  const timezones = getAvailableTimezones();
 
   const stepIndex = STEPS.findIndex(s => s.id === step);
   const progressPercent = ((stepIndex + 1) / STEPS.length) * 100;

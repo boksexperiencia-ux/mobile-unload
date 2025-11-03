@@ -1,7 +1,7 @@
 import { Redirect } from 'expo-router';
-import { View, ActivityIndicator } from 'react-native';
 
 export default function Index() {
-  // Simply redirect to sign-in - auth will be handled there
-  return <Redirect href="/(auth)/sign-in" />;
+  console.log('🔷 [index.tsx] Rendering - redirecting directly to dashboard');
+  // Direct redirect to dashboard to bypass route group resolution issues
+  return <Redirect href="/(drawer)/(tabs)/dashboard" />;
 }

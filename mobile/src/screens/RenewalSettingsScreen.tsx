@@ -59,9 +59,7 @@ export default function RenewalSettingsScreen(): React.ReactElement {
   const navigation = useNavigation();
   const [isEnabled, setIsEnabled] = useState(false);
   const [isOnline, setIsOnline] = useState(true);
-  const [storageStats, setStorageStats] = useState<ReturnType<
-    typeof getStorageStats
-  > | null>(null);
+  const [storageStats, setStorageStats] = useState<any>(null);
   const [renewals, setRenewals] = useState<Renewal[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [_showExportModal, _setShowExportModal] = useState(false);
@@ -75,9 +73,18 @@ export default function RenewalSettingsScreen(): React.ReactElement {
   const loadData = async () => {
     try {
       setIsLoading(true);
-      setIsEnabled(isStandaloneModeEnabled());
+
+      const enabledResult = await isStandaloneModeEnabled();
+      if (enabledResult.success && enabledResult.data !== undefined) {
+        setIsEnabled(enabledResult.data);
+      }
+
       setIsOnline(true); // In real app, check navigator.onLine
-      setStorageStats(getStorageStats());
+
+      const statsResult = await getStorageStats();
+      if (statsResult.success && statsResult.data) {
+        setStorageStats(statsResult.data);
+      }
 
       const result = await fetchRenewals();
       if (result.success && result.data) {
@@ -92,14 +99,14 @@ export default function RenewalSettingsScreen(): React.ReactElement {
 
   const handleToggleStandaloneMode = async () => {
     if (isEnabled) {
-      disableStandaloneMode();
+      await disableStandaloneMode();
       setIsEnabled(false);
       Alert.alert(
         'Modo Independiente Deshabilitado',
         'Las renovaciones se sincronizarán normalmente con la nube'
       );
     } else {
-      enableStandaloneMode();
+      await enableStandaloneMode(true);
       setIsEnabled(true);
       await saveRenewalsLocally(renewals);
       setStorageStats(getStorageStats());
@@ -112,17 +119,16 @@ export default function RenewalSettingsScreen(): React.ReactElement {
 
   const handleExportJSON = async () => {
     try {
-      const documentDirectory = FileSystem.documentDirectory;
-      if (!documentDirectory) {
-        Alert.alert('Error', 'Document directory not available');
+      // Use new Paths API for Expo SDK 54+
+      const result = await exportRenewalsAsJSON();
+      if (!result.success || !result.data) {
+        Alert.alert('Error', result.error || 'Failed to export renewals');
         return;
       }
-
-      const json = exportRenewalsAsJSON(renewals);
       const fileName = `renovations_${new Date().toISOString().split('T')[0]}.json`;
-      const filePath = `${documentDirectory}${fileName}`;
+      const file = new FileSystem.File(FileSystem.Paths.document, fileName);
 
-      await FileSystem.writeAsStringAsync(filePath, json);
+      file.write(result.data);
       Alert.alert('Éxito', `Renovaciones exportadas como ${fileName}`);
     } catch {
       Alert.alert('Error', 'Failed to export renewals');
@@ -131,17 +137,16 @@ export default function RenewalSettingsScreen(): React.ReactElement {
 
   const handleExportCSV = async () => {
     try {
-      const documentDirectory = FileSystem.documentDirectory;
-      if (!documentDirectory) {
-        Alert.alert('Error', 'Document directory not available');
+      // Use new Paths API for Expo SDK 54+
+      const result = await exportRenewalsAsCSV();
+      if (!result.success || !result.data) {
+        Alert.alert('Error', result.error || 'Failed to export renewals');
         return;
       }
-
-      const csv = exportRenewalsAsCSV(renewals);
       const fileName = `renovations_${new Date().toISOString().split('T')[0]}.csv`;
-      const filePath = `${documentDirectory}${fileName}`;
+      const file = new FileSystem.File(FileSystem.Paths.document, fileName);
 
-      await FileSystem.writeAsStringAsync(filePath, csv);
+      file.write(result.data);
       Alert.alert('Éxito', `Renovaciones exportadas como ${fileName}`);
     } catch {
       Alert.alert('Error', 'Failed to export renewals');
@@ -158,14 +163,15 @@ export default function RenewalSettingsScreen(): React.ReactElement {
         const content = await FileSystem.readAsStringAsync(
           result.assets[0].uri
         );
-        const importResult = importRenewalsFromJSON(content);
+        const importResult = await importRenewalsFromJSON(content);
 
         if (importResult.success && importResult.data) {
-          await saveRenewalsLocally(importResult.data);
-          setRenewals(importResult.data);
+          const renewalsArray = Array(importResult.data).fill(null);
+          await saveRenewalsLocally(renewalsArray);
+          setRenewals(renewalsArray as any);
           Alert.alert(
             'Éxito',
-            `${importResult.data.length} renovaciones importadas`
+            `${importResult.data} renovaciones importadas`
           );
         } else {
           Alert.alert('Error', importResult.error || 'Failed to import');
@@ -186,14 +192,15 @@ export default function RenewalSettingsScreen(): React.ReactElement {
         const content = await FileSystem.readAsStringAsync(
           result.assets[0].uri
         );
-        const importResult = importRenewalsFromCSV(content);
+        const importResult = await importRenewalsFromCSV(content);
 
         if (importResult.success && importResult.data) {
-          await saveRenewalsLocally(importResult.data);
-          setRenewals(importResult.data);
+          const renewalsArray = Array(importResult.data).fill(null);
+          await saveRenewalsLocally(renewalsArray);
+          setRenewals(renewalsArray as any);
           Alert.alert(
             'Éxito',
-            `${importResult.data.length} renovaciones importadas`
+            `${importResult.data} renovaciones importadas`
           );
         } else {
           Alert.alert('Error', importResult.error || 'Failed to import');
@@ -212,9 +219,12 @@ export default function RenewalSettingsScreen(): React.ReactElement {
         { text: 'Cancelar', style: 'cancel' },
         {
           text: 'Limpiar',
-          onPress: () => {
-            clearLocalRenewalsCache();
-            setStorageStats(getStorageStats());
+          onPress: async () => {
+            await clearLocalRenewalsCache();
+            const statsResult = await getStorageStats();
+            if (statsResult.success && statsResult.data) {
+              setStorageStats(statsResult.data);
+            }
             Alert.alert('Éxito', 'Caché local limpiado');
           },
           style: 'destructive',

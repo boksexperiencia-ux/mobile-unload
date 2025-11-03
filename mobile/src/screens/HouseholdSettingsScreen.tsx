@@ -90,14 +90,16 @@ export default function HouseholdSettingsScreen() {
                   {settings.name}
                 </Text>
               </Box>
-              <Box>
-                <Text fontSize="xs" color="gray.600" mb={1} fontWeight="600">
-                  ADMIN
-                </Text>
-                <Text fontSize="md" color="slate.900" fontWeight="bold">
-                  {settings.adminId}
-                </Text>
-              </Box>
+              {settings.adminId && (
+                <Box>
+                  <Text fontSize="xs" color="gray.600" mb={1} fontWeight="600">
+                    ADMIN
+                  </Text>
+                  <Text fontSize="md" color="slate.900" fontWeight="bold">
+                    {settings.adminId}
+                  </Text>
+                </Box>
+              )}
             </VStack>
           </Box>
 
@@ -112,7 +114,7 @@ export default function HouseholdSettingsScreen() {
                   LANGUAGE
                 </Text>
                 <HStack space={2} flexWrap="wrap">
-                  {languages.map(lang => (
+                  {languages.map((lang: any) => (
                     <Pressable
                       key={lang.code}
                       px={4}
@@ -185,7 +187,7 @@ export default function HouseholdSettingsScreen() {
                   </Text>
                 </VStack>
                 <Switch
-                  isChecked={settings.generalPrivacy.allowAnalytics}
+                  isChecked={settings.generalPrivacy?.allowAnalytics ?? true}
                   onToggle={() =>
                     toast.show({ description: 'Analytics toggled' })
                   }
@@ -205,7 +207,7 @@ export default function HouseholdSettingsScreen() {
                   </Text>
                 </VStack>
                 <Switch
-                  isChecked={settings.generalPrivacy.allowThirdPartySharing}
+                  isChecked={settings.generalPrivacy?.allowThirdPartySharing ?? false}
                   onToggle={() =>
                     toast.show({ description: 'Sharing toggled' })
                   }
@@ -227,7 +229,7 @@ export default function HouseholdSettingsScreen() {
                 </Text>
                 <Box bg="purple.100" rounded="full" px={3} py={1}>
                   <Text fontSize="xs" fontWeight="bold" color="purple.700">
-                    {settings.ai.intensity.toUpperCase()}
+                    {(settings.ai?.intensity ?? 'medium').toUpperCase()}
                   </Text>
                 </Box>
               </HStack>
@@ -238,7 +240,7 @@ export default function HouseholdSettingsScreen() {
                 </Text>
                 <Box bg="blue.100" rounded="full" px={3} py={1}>
                   <Text fontSize="xs" fontWeight="bold" color="blue.700">
-                    {settings.ai.tone.toUpperCase()}
+                    {(settings.ai?.tone ?? 'friendly').toUpperCase()}
                   </Text>
                 </Box>
               </HStack>
@@ -250,7 +252,7 @@ export default function HouseholdSettingsScreen() {
                   Require Confirmation
                 </Text>
                 <Switch
-                  isChecked={settings.ai.requireConfirmationForSensitive}
+                  isChecked={settings.ai?.requireConfirmationForSensitive ?? true}
                   onToggle={() => {}}
                   colorScheme="purple"
                 />
@@ -261,7 +263,7 @@ export default function HouseholdSettingsScreen() {
                   Privacy Mode
                 </Text>
                 <Switch
-                  isChecked={settings.ai.privacyMode}
+                  isChecked={settings.ai?.privacyMode ?? false}
                   onToggle={() => {}}
                   colorScheme="purple"
                 />
