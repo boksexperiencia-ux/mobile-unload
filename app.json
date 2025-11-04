@@ -1,8 +1,0 @@
-{
-  "android": {
-    "package": "com.lissetteram.mobilegofam"
-  },
-  "ios": {
-    "bundleIdentifier": "com.lissetteram.mobilegofam"
-  }
-}

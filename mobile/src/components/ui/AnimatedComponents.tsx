@@ -131,10 +131,9 @@ export const AnimatedCard: React.FC<{
   animateOnMount = true 
 }) => {
   const { getAnimatedValue, startAnimation } = useOptimizedAnimation();
-  
+
   const fadeValue = getAnimatedValue('cardFade', animateOnMount ? 0 : 1);
   const scaleValue = getAnimatedValue('cardScale', animateOnMount ? 0.9 : 1);
-  const elevationValue = getAnimatedValue('cardElevation', elevation);
 
   React.useEffect(() => {
     if (animateOnMount) {
@@ -147,48 +146,27 @@ export const AnimatedCard: React.FC<{
   }, [animateOnMount]);
 
   const handlePressIn = React.useCallback(() => {
-    startAnimation('cardPressIn', Animated.parallel([
-      createAnimation.spring(scaleValue, 0.98),
-      Animated.timing(elevationValue, {
-        toValue: elevation + 2,
-        duration: 150,
-        useNativeDriver: false,
-      }),
-    ]));
-  }, [scaleValue, elevationValue, elevation, startAnimation]);
+    startAnimation('cardPressIn', createAnimation.spring(scaleValue, 0.98));
+  }, [scaleValue, startAnimation]);
 
   const handlePressOut = React.useCallback(() => {
-    startAnimation('cardPressOut', Animated.parallel([
-      createAnimation.spring(scaleValue, 1),
-      Animated.timing(elevationValue, {
-        toValue: elevation,
-        duration: 150,
-        useNativeDriver: false,
-      }),
-    ]));
-  }, [scaleValue, elevationValue, elevation, startAnimation]);
+    startAnimation('cardPressOut', createAnimation.spring(scaleValue, 1));
+  }, [scaleValue, startAnimation]);
 
   const animatedStyle = {
     opacity: fadeValue,
     transform: [{ scale: scaleValue }],
-    elevation: elevationValue,
-    shadowOpacity: elevationValue.interpolate({
-      inputRange: [0, 10],
-      outputRange: [0, 0.3],
-      extrapolate: 'clamp',
-    }),
-    shadowRadius: elevationValue.interpolate({
-      inputRange: [0, 10],
-      outputRange: [0, 10],
-      extrapolate: 'clamp',
-    }),
+  };
+
+  // Static shadow styles (not animated to avoid native driver conflicts)
+  const shadowStyle = {
+    elevation: elevation,
+    shadowColor: '#000',
+    shadowOpacity: 0.1,
+    shadowRadius: elevation * 2,
     shadowOffset: {
       width: 0,
-      height: elevationValue.interpolate({
-        inputRange: [0, 10],
-        outputRange: [0, 5],
-        extrapolate: 'clamp',
-      }),
+      height: elevation / 2,
     },
   };
 
@@ -199,7 +177,7 @@ export const AnimatedCard: React.FC<{
         onPressIn={handlePressIn}
         onPressOut={handlePressOut}
       >
-        <Animated.View style={[style, animatedStyle]}>
+        <Animated.View style={[style, shadowStyle, animatedStyle]}>
           {children}
         </Animated.View>
       </Pressable>
@@ -207,7 +185,7 @@ export const AnimatedCard: React.FC<{
   }
 
   return (
-    <Animated.View style={[style, animatedStyle]}>
+    <Animated.View style={[style, shadowStyle, animatedStyle]}>
       {children}
     </Animated.View>
   );

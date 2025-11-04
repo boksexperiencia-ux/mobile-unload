@@ -1,18 +1,37 @@
 {
   "summary": {
-    "totalModules": 480,
-    "circularDependencies": 0,
+    "totalModules": 469,
+    "circularDependencies": 1,
     "importErrors": 0,
-    "timestamp": "2025-10-28T13:15:14.533Z"
+    "timestamp": "2025-11-04T14:39:05.325Z"
   },
-  "circularDependencies": [],
+  "circularDependencies": [
+    [
+      "services/mockData/index.ts",
+      "services/mockData/index.ts"
+    ]
+  ],
   "importErrors": [],
   "modules": [
     {
-      "path": "App.tsx",
-      "importsCount": 10,
-      "exportsCount": 1,
-      "dependenciesCount": 9,
+      "path": "client/services/budgetService.ts",
+      "importsCount": 0,
+      "exportsCount": 4,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "client/services/missionApiService.ts",
+      "importsCount": 1,
+      "exportsCount": 0,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "client/types/budget.ts",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "dependenciesCount": 0,
       "isCircular": false
     },
     {
@@ -82,7 +101,7 @@
       "path": "components/dashboard/ArcadeWidget.tsx",
       "importsCount": 5,
       "exportsCount": 2,
-      "dependenciesCount": 2,
+      "dependenciesCount": 3,
       "isCircular": false
     },
     {
@@ -96,7 +115,7 @@
       "path": "components/dashboard/CalendarWidget.tsx",
       "importsCount": 6,
       "exportsCount": 2,
-      "dependenciesCount": 3,
+      "dependenciesCount": 4,
       "isCircular": false
     },
     {
@@ -110,28 +129,28 @@
       "path": "components/dashboard/FamilyWidget.tsx",
       "importsCount": 6,
       "exportsCount": 2,
-      "dependenciesCount": 3,
+      "dependenciesCount": 4,
       "isCircular": false
     },
     {
       "path": "components/dashboard/RewardsWidget.tsx",
       "importsCount": 6,
       "exportsCount": 1,
-      "dependenciesCount": 3,
+      "dependenciesCount": 4,
       "isCircular": false
     },
     {
       "path": "components/dashboard/TasksWidget.tsx",
       "importsCount": 6,
       "exportsCount": 2,
-      "dependenciesCount": 3,
+      "dependenciesCount": 4,
       "isCircular": false
     },
     {
       "path": "components/dashboard/WellnessWidget.tsx",
       "importsCount": 6,
       "exportsCount": 2,
-      "dependenciesCount": 3,
+      "dependenciesCount": 4,
       "isCircular": false
     },
     {
@@ -194,7 +213,7 @@
       "path": "components/layout/Header.tsx",
       "importsCount": 5,
       "exportsCount": 1,
-      "dependenciesCount": 1,
+      "dependenciesCount": 2,
       "isCircular": false
     },
     {
@@ -248,9 +267,9 @@
     },
     {
       "path": "components/performance/NavigationOptimizer.tsx",
-      "importsCount": 6,
+      "importsCount": 7,
       "exportsCount": 6,
-      "dependenciesCount": 2,
+      "dependenciesCount": 3,
       "isCircular": false
     },
     {
@@ -353,7 +372,7 @@
     },
     {
       "path": "components/ui/OptimizedImage.tsx",
-      "importsCount": 4,
+      "importsCount": 5,
       "exportsCount": 6,
       "dependenciesCount": 2,
       "isCircular": false
@@ -411,20 +430,6 @@
       "path": "config/theme.ts",
       "importsCount": 0,
       "exportsCount": 1,
-      "dependenciesCount": 0,
-      "isCircular": false
-    },
-    {
-      "path": "contexts/AuthContext.tsx",
-      "importsCount": 3,
-      "exportsCount": 2,
-      "dependenciesCount": 2,
-      "isCircular": false
-    },
-    {
-      "path": "contexts/ThemeContext.tsx",
-      "importsCount": 2,
-      "exportsCount": 2,
       "dependenciesCount": 0,
       "isCircular": false
     },
@@ -550,7 +555,7 @@
     {
       "path": "features/auth/index.ts",
       "importsCount": 0,
-      "exportsCount": 5,
+      "exportsCount": 4,
       "dependenciesCount": 0,
       "isCircular": false
     },
@@ -558,21 +563,21 @@
       "path": "features/auth/screens/OnboardingScreen.tsx",
       "importsCount": 5,
       "exportsCount": 1,
-      "dependenciesCount": 3,
+      "dependenciesCount": 4,
       "isCircular": false
     },
     {
       "path": "features/auth/screens/SignInScreen.tsx",
       "importsCount": 6,
       "exportsCount": 1,
-      "dependenciesCount": 4,
+      "dependenciesCount": 5,
       "isCircular": false
     },
     {
       "path": "features/auth/screens/SignUpScreen.tsx",
       "importsCount": 5,
       "exportsCount": 1,
-      "dependenciesCount": 2,
+      "dependenciesCount": 3,
       "isCircular": false
     },
     {
@@ -1201,7 +1206,7 @@
     {
       "path": "features/calendar/services/index.ts",
       "importsCount": 0,
-      "exportsCount": 4,
+      "exportsCount": 5,
       "dependenciesCount": 0,
       "isCircular": false
     },
@@ -1243,7 +1248,7 @@
     {
       "path": "features/calendar/types/calendar.ts",
       "importsCount": 0,
-      "exportsCount": 0,
+      "exportsCount": 1,
       "dependenciesCount": 0,
       "isCircular": false
     },
@@ -1530,7 +1535,7 @@
     {
       "path": "features/family/services/localFamilyService.ts",
       "importsCount": 4,
-      "exportsCount": 2,
+      "exportsCount": 3,
       "dependenciesCount": 3,
       "isCircular": false
     },
@@ -2042,14 +2047,14 @@
       "path": "features/missions/screens/MissionBoardScreen.tsx",
       "importsCount": 7,
       "exportsCount": 2,
-      "dependenciesCount": 4,
+      "dependenciesCount": 5,
       "isCircular": false
     },
     {
       "path": "features/missions/screens/MissionDetailScreen.tsx",
       "importsCount": 8,
       "exportsCount": 2,
-      "dependenciesCount": 4,
+      "dependenciesCount": 5,
       "isCircular": false
     },
     {
@@ -2152,7 +2157,7 @@
     },
     {
       "path": "features/settings/components/AccessibilitySettings.tsx",
-      "importsCount": 2,
+      "importsCount": 3,
       "exportsCount": 2,
       "dependenciesCount": 1,
       "isCircular": false
@@ -2180,7 +2185,7 @@
     },
     {
       "path": "features/settings/screens/AccessibilitySettingsScreen.tsx",
-      "importsCount": 2,
+      "importsCount": 3,
       "exportsCount": 2,
       "dependenciesCount": 1,
       "isCircular": false
@@ -2237,7 +2242,7 @@
     {
       "path": "features/settings/services/settingsService.ts",
       "importsCount": 2,
-      "exportsCount": 8,
+      "exportsCount": 9,
       "dependenciesCount": 1,
       "isCircular": false
     },
@@ -2280,6 +2285,13 @@
       "path": "hooks/useFeatureTracking.ts",
       "importsCount": 2,
       "exportsCount": 3,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "hooks/useMockData.ts",
+      "importsCount": 2,
+      "exportsCount": 13,
       "dependenciesCount": 1,
       "isCircular": false
     },
@@ -2347,139 +2359,6 @@
       "isCircular": false
     },
     {
-      "path": "navigation/AuthNavigator.tsx",
-      "importsCount": 6,
-      "exportsCount": 1,
-      "dependenciesCount": 4,
-      "isCircular": false
-    },
-    {
-      "path": "navigation/DrawerNavigator.tsx",
-      "importsCount": 16,
-      "exportsCount": 1,
-      "dependenciesCount": 13,
-      "isCircular": false
-    },
-    {
-      "path": "navigation/MainNavigator.tsx",
-      "importsCount": 8,
-      "exportsCount": 1,
-      "dependenciesCount": 5,
-      "isCircular": false
-    },
-    {
-      "path": "navigation/ModalNavigator.tsx",
-      "importsCount": 3,
-      "exportsCount": 1,
-      "dependenciesCount": 1,
-      "isCircular": false
-    },
-    {
-      "path": "navigation/RootNavigator.tsx",
-      "importsCount": 16,
-      "exportsCount": 1,
-      "dependenciesCount": 10,
-      "isCircular": false
-    },
-    {
-      "path": "navigation/TabNavigator.tsx",
-      "importsCount": 6,
-      "exportsCount": 1,
-      "dependenciesCount": 3,
-      "isCircular": false
-    },
-    {
-      "path": "navigation/index.ts",
-      "importsCount": 0,
-      "exportsCount": 6,
-      "dependenciesCount": 0,
-      "isCircular": false
-    },
-    {
-      "path": "navigation/stacks/AnalyticsStackNavigator.tsx",
-      "importsCount": 3,
-      "exportsCount": 1,
-      "dependenciesCount": 1,
-      "isCircular": false
-    },
-    {
-      "path": "navigation/stacks/ArcadeStackNavigator.tsx",
-      "importsCount": 3,
-      "exportsCount": 1,
-      "dependenciesCount": 1,
-      "isCircular": false
-    },
-    {
-      "path": "navigation/stacks/BudgetStackNavigator.tsx",
-      "importsCount": 3,
-      "exportsCount": 1,
-      "dependenciesCount": 1,
-      "isCircular": false
-    },
-    {
-      "path": "navigation/stacks/CalendarStackNavigator.tsx",
-      "importsCount": 3,
-      "exportsCount": 1,
-      "dependenciesCount": 1,
-      "isCircular": false
-    },
-    {
-      "path": "navigation/stacks/ChatStackNavigator.tsx",
-      "importsCount": 3,
-      "exportsCount": 1,
-      "dependenciesCount": 1,
-      "isCircular": false
-    },
-    {
-      "path": "navigation/stacks/FamilyStackNavigator.tsx",
-      "importsCount": 3,
-      "exportsCount": 1,
-      "dependenciesCount": 1,
-      "isCircular": false
-    },
-    {
-      "path": "navigation/stacks/HealthStackNavigator.tsx",
-      "importsCount": 3,
-      "exportsCount": 1,
-      "dependenciesCount": 1,
-      "isCircular": false
-    },
-    {
-      "path": "navigation/stacks/HelpStackNavigator.tsx",
-      "importsCount": 3,
-      "exportsCount": 1,
-      "dependenciesCount": 1,
-      "isCircular": false
-    },
-    {
-      "path": "navigation/stacks/MealPlanningStackNavigator.tsx",
-      "importsCount": 3,
-      "exportsCount": 1,
-      "dependenciesCount": 1,
-      "isCircular": false
-    },
-    {
-      "path": "navigation/stacks/NotificationStackNavigator.tsx",
-      "importsCount": 3,
-      "exportsCount": 1,
-      "dependenciesCount": 1,
-      "isCircular": false
-    },
-    {
-      "path": "navigation/stacks/index.ts",
-      "importsCount": 0,
-      "exportsCount": 10,
-      "dependenciesCount": 0,
-      "isCircular": false
-    },
-    {
-      "path": "navigation/types.ts",
-      "importsCount": 4,
-      "exportsCount": 0,
-      "dependenciesCount": 0,
-      "isCircular": false
-    },
-    {
       "path": "providers/AppProviders.tsx",
       "importsCount": 6,
       "exportsCount": 1,
@@ -2490,7 +2369,7 @@
       "path": "screens/AccessibilitySettingsScreen.tsx",
       "importsCount": 5,
       "exportsCount": 1,
-      "dependenciesCount": 1,
+      "dependenciesCount": 2,
       "isCircular": false
     },
     {
@@ -2516,7 +2395,7 @@
     },
     {
       "path": "screens/BudgetGoalsScreen.tsx",
-      "importsCount": 3,
+      "importsCount": 5,
       "exportsCount": 1,
       "dependenciesCount": 1,
       "isCircular": false
@@ -2525,7 +2404,7 @@
       "path": "screens/BudgetHubScreen.tsx",
       "importsCount": 8,
       "exportsCount": 1,
-      "dependenciesCount": 4,
+      "dependenciesCount": 5,
       "isCircular": false
     },
     {
@@ -2544,14 +2423,14 @@
     },
     {
       "path": "screens/BudgetTransactionsScreen.tsx",
-      "importsCount": 3,
+      "importsCount": 5,
       "exportsCount": 1,
       "dependenciesCount": 1,
       "isCircular": false
     },
     {
       "path": "screens/CalendarScreen.tsx",
-      "importsCount": 11,
+      "importsCount": 10,
       "exportsCount": 2,
       "dependenciesCount": 7,
       "isCircular": false
@@ -2574,7 +2453,7 @@
       "path": "screens/ChoresScreen.tsx",
       "importsCount": 6,
       "exportsCount": 1,
-      "dependenciesCount": 0,
+      "dependenciesCount": 1,
       "isCircular": false
     },
     {
@@ -2595,14 +2474,14 @@
       "path": "screens/CreateGoalScreen.tsx",
       "importsCount": 4,
       "exportsCount": 1,
-      "dependenciesCount": 1,
+      "dependenciesCount": 2,
       "isCircular": false
     },
     {
       "path": "screens/CreateQuestScreen.tsx",
       "importsCount": 5,
       "exportsCount": 1,
-      "dependenciesCount": 0,
+      "dependenciesCount": 1,
       "isCircular": false
     },
     {
@@ -2616,21 +2495,21 @@
       "path": "screens/FeatureFlagsScreen.tsx",
       "importsCount": 5,
       "exportsCount": 1,
-      "dependenciesCount": 1,
+      "dependenciesCount": 2,
       "isCircular": false
     },
     {
       "path": "screens/GoalDetailScreen.tsx",
-      "importsCount": 4,
+      "importsCount": 5,
       "exportsCount": 1,
-      "dependenciesCount": 1,
+      "dependenciesCount": 2,
       "isCircular": false
     },
     {
       "path": "screens/GoalsScreen.tsx",
-      "importsCount": 4,
+      "importsCount": 5,
       "exportsCount": 1,
-      "dependenciesCount": 1,
+      "dependenciesCount": 2,
       "isCircular": false
     },
     {
@@ -2644,14 +2523,14 @@
       "path": "screens/HomeScreen.tsx",
       "importsCount": 3,
       "exportsCount": 1,
-      "dependenciesCount": 0,
+      "dependenciesCount": 1,
       "isCircular": false
     },
     {
       "path": "screens/HouseholdSettingsScreen.tsx",
       "importsCount": 5,
       "exportsCount": 1,
-      "dependenciesCount": 1,
+      "dependenciesCount": 2,
       "isCircular": false
     },
     {
@@ -2693,21 +2572,21 @@
       "path": "screens/NotificationsScreen.tsx",
       "importsCount": 5,
       "exportsCount": 2,
-      "dependenciesCount": 0,
+      "dependenciesCount": 1,
       "isCircular": false
     },
     {
       "path": "screens/ParentalControlsScreen.tsx",
       "importsCount": 5,
       "exportsCount": 1,
-      "dependenciesCount": 1,
+      "dependenciesCount": 2,
       "isCircular": false
     },
     {
       "path": "screens/ProfileScreen.tsx",
       "importsCount": 8,
       "exportsCount": 1,
-      "dependenciesCount": 4,
+      "dependenciesCount": 5,
       "isCircular": false
     },
     {
@@ -2726,16 +2605,16 @@
     },
     {
       "path": "screens/RenewalAlertsScreen.tsx",
-      "importsCount": 5,
+      "importsCount": 6,
       "exportsCount": 1,
-      "dependenciesCount": 1,
+      "dependenciesCount": 2,
       "isCircular": false
     },
     {
       "path": "screens/RenewalBudgetScreen.tsx",
-      "importsCount": 6,
+      "importsCount": 7,
       "exportsCount": 1,
-      "dependenciesCount": 2,
+      "dependenciesCount": 3,
       "isCircular": false
     },
     {
@@ -2754,51 +2633,51 @@
     },
     {
       "path": "screens/RenewalSettingsScreen.tsx",
-      "importsCount": 8,
+      "importsCount": 9,
       "exportsCount": 1,
-      "dependenciesCount": 2,
+      "dependenciesCount": 3,
       "isCircular": false
     },
     {
       "path": "screens/RenewalsScreen.tsx",
-      "importsCount": 5,
+      "importsCount": 6,
       "exportsCount": 1,
-      "dependenciesCount": 1,
+      "dependenciesCount": 2,
       "isCircular": false
     },
     {
       "path": "screens/RewardDetailScreen.tsx",
       "importsCount": 5,
       "exportsCount": 1,
-      "dependenciesCount": 0,
+      "dependenciesCount": 1,
       "isCircular": false
     },
     {
       "path": "screens/RoutesScreen.tsx",
       "importsCount": 3,
       "exportsCount": 1,
-      "dependenciesCount": 0,
+      "dependenciesCount": 1,
       "isCircular": false
     },
     {
       "path": "screens/SecuritySettingsScreen.tsx",
       "importsCount": 5,
       "exportsCount": 1,
-      "dependenciesCount": 1,
+      "dependenciesCount": 2,
       "isCircular": false
     },
     {
       "path": "screens/SettingsScreen.tsx",
       "importsCount": 6,
       "exportsCount": 1,
-      "dependenciesCount": 3,
+      "dependenciesCount": 4,
       "isCircular": false
     },
     {
       "path": "screens/SetupWizardScreen.tsx",
       "importsCount": 4,
       "exportsCount": 1,
-      "dependenciesCount": 1,
+      "dependenciesCount": 2,
       "isCircular": false
     },
     {
@@ -2810,23 +2689,23 @@
     },
     {
       "path": "screens/StoreScreen.tsx",
-      "importsCount": 6,
+      "importsCount": 7,
       "exportsCount": 1,
-      "dependenciesCount": 1,
+      "dependenciesCount": 2,
       "isCircular": false
     },
     {
       "path": "screens/TasksScreen.tsx",
       "importsCount": 6,
       "exportsCount": 1,
-      "dependenciesCount": 1,
+      "dependenciesCount": 2,
       "isCircular": false
     },
     {
       "path": "screens/UserProfileScreen.tsx",
       "importsCount": 5,
       "exportsCount": 1,
-      "dependenciesCount": 1,
+      "dependenciesCount": 2,
       "isCircular": false
     },
     {
@@ -2914,10 +2793,31 @@
       "isCircular": false
     },
     {
-      "path": "services/notifications/deepLinking.ts",
-      "importsCount": 2,
-      "exportsCount": 2,
+      "path": "services/mockData/index.ts",
+      "importsCount": 3,
+      "exportsCount": 9,
+      "dependenciesCount": 3,
+      "isCircular": true
+    },
+    {
+      "path": "services/mockData/mockDataGenerator.ts",
+      "importsCount": 1,
+      "exportsCount": 6,
       "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "services/mockData/mockDataGenerator2.ts",
+      "importsCount": 2,
+      "exportsCount": 5,
+      "dependenciesCount": 1,
+      "isCircular": false
+    },
+    {
+      "path": "services/notifications/deepLinking.ts",
+      "importsCount": 3,
+      "exportsCount": 2,
+      "dependenciesCount": 1,
       "isCircular": false
     },
     {
@@ -3035,7 +2935,7 @@
     {
       "path": "services/renewalBudgetService.ts",
       "importsCount": 2,
-      "exportsCount": 2,
+      "exportsCount": 3,
       "dependenciesCount": 2,
       "isCircular": false
     },
@@ -3056,7 +2956,7 @@
     {
       "path": "services/renewalStandaloneModeService.ts",
       "importsCount": 1,
-      "exportsCount": 6,
+      "exportsCount": 12,
       "dependenciesCount": 0,
       "isCircular": false
     },
@@ -3069,7 +2969,7 @@
     },
     {
       "path": "services/storage/encryption.ts",
-      "importsCount": 3,
+      "importsCount": 4,
       "exportsCount": 3,
       "dependenciesCount": 0,
       "isCircular": false
@@ -3112,7 +3012,7 @@
     {
       "path": "services/storage/offlineStorage.ts",
       "importsCount": 2,
-      "exportsCount": 5,
+      "exportsCount": 6,
       "dependenciesCount": 0,
       "isCircular": false
     },
@@ -3174,16 +3074,16 @@
     },
     {
       "path": "services/storage/storageInitializer.ts",
-      "importsCount": 4,
+      "importsCount": 5,
       "exportsCount": 3,
-      "dependenciesCount": 4,
+      "dependenciesCount": 5,
       "isCircular": false
     },
     {
       "path": "services/storage/syncService.ts",
-      "importsCount": 9,
+      "importsCount": 8,
       "exportsCount": 1,
-      "dependenciesCount": 8,
+      "dependenciesCount": 7,
       "isCircular": false
     },
     {
@@ -3209,9 +3109,16 @@
     },
     {
       "path": "store/index.ts",
-      "importsCount": 13,
+      "importsCount": 16,
       "exportsCount": 2,
-      "dependenciesCount": 10,
+      "dependenciesCount": 13,
+      "isCircular": false
+    },
+    {
+      "path": "store/lightweightLoggerMiddleware.ts",
+      "importsCount": 0,
+      "exportsCount": 1,
+      "dependenciesCount": 0,
       "isCircular": false
     },
     {
@@ -3274,6 +3181,13 @@
       "path": "types/api/missions.ts",
       "importsCount": 0,
       "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "types/base-64.d.ts",
+      "importsCount": 0,
+      "exportsCount": 2,
       "dependenciesCount": 0,
       "isCircular": false
     },
@@ -3348,9 +3262,23 @@
       "isCircular": false
     },
     {
+      "path": "utils/navigation.ts",
+      "importsCount": 1,
+      "exportsCount": 3,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
       "path": "utils/pagination.ts",
       "importsCount": 0,
       "exportsCount": 1,
+      "dependenciesCount": 0,
+      "isCircular": false
+    },
+    {
+      "path": "utils/queryParams.ts",
+      "importsCount": 1,
+      "exportsCount": 7,
       "dependenciesCount": 0,
       "isCircular": false
     },

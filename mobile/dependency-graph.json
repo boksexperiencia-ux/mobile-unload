@@ -1,12 +1,28 @@
 {
   "nodes": [
     {
-      "id": "App.tsx",
-      "label": "App.tsx",
-      "fullPath": "App.tsx",
+      "id": "client/services/budgetService.ts",
+      "label": "budgetService.ts",
+      "fullPath": "client/services/budgetService.ts",
       "isCircular": false,
-      "importsCount": 10,
-      "exportsCount": 1
+      "importsCount": 0,
+      "exportsCount": 4
+    },
+    {
+      "id": "client/services/missionApiService.ts",
+      "label": "missionApiService.ts",
+      "fullPath": "client/services/missionApiService.ts",
+      "isCircular": false,
+      "importsCount": 1,
+      "exportsCount": 0
+    },
+    {
+      "id": "client/types/budget.ts",
+      "label": "budget.ts",
+      "fullPath": "client/types/budget.ts",
+      "isCircular": false,
+      "importsCount": 0,
+      "exportsCount": 0
     },
     {
       "id": "components/LanguageSelector.tsx",
@@ -277,7 +293,7 @@
       "label": "NavigationOptimizer.tsx",
       "fullPath": "components/performance/NavigationOptimizer.tsx",
       "isCircular": false,
-      "importsCount": 6,
+      "importsCount": 7,
       "exportsCount": 6
     },
     {
@@ -397,7 +413,7 @@
       "label": "OptimizedImage.tsx",
       "fullPath": "components/ui/OptimizedImage.tsx",
       "isCircular": false,
-      "importsCount": 4,
+      "importsCount": 5,
       "exportsCount": 6
     },
     {
@@ -463,22 +479,6 @@
       "isCircular": false,
       "importsCount": 0,
       "exportsCount": 1
-    },
-    {
-      "id": "contexts/AuthContext.tsx",
-      "label": "AuthContext.tsx",
-      "fullPath": "contexts/AuthContext.tsx",
-      "isCircular": false,
-      "importsCount": 3,
-      "exportsCount": 2
-    },
-    {
-      "id": "contexts/ThemeContext.tsx",
-      "label": "ThemeContext.tsx",
-      "fullPath": "contexts/ThemeContext.tsx",
-      "isCircular": false,
-      "importsCount": 2,
-      "exportsCount": 2
     },
     {
       "id": "data/mockData.ts",
@@ -622,7 +622,7 @@
       "fullPath": "features/auth/index.ts",
       "isCircular": false,
       "importsCount": 0,
-      "exportsCount": 5
+      "exportsCount": 4
     },
     {
       "id": "features/auth/screens/OnboardingScreen.tsx",
@@ -1366,7 +1366,7 @@
       "fullPath": "features/calendar/services/index.ts",
       "isCircular": false,
       "importsCount": 0,
-      "exportsCount": 4
+      "exportsCount": 5
     },
     {
       "id": "features/calendar/services/localCalendarService.ts",
@@ -1414,7 +1414,7 @@
       "fullPath": "features/calendar/types/calendar.ts",
       "isCircular": false,
       "importsCount": 0,
-      "exportsCount": 0
+      "exportsCount": 1
     },
     {
       "id": "features/chat/components/Channels/ChannelItem.tsx",
@@ -1742,7 +1742,7 @@
       "fullPath": "features/family/services/localFamilyService.ts",
       "isCircular": false,
       "importsCount": 4,
-      "exportsCount": 2
+      "exportsCount": 3
     },
     {
       "id": "features/family/store/familySlice.ts",
@@ -2453,7 +2453,7 @@
       "label": "AccessibilitySettings.tsx",
       "fullPath": "features/settings/components/AccessibilitySettings.tsx",
       "isCircular": false,
-      "importsCount": 2,
+      "importsCount": 3,
       "exportsCount": 2
     },
     {
@@ -2485,7 +2485,7 @@
       "label": "AccessibilitySettingsScreen.tsx",
       "fullPath": "features/settings/screens/AccessibilitySettingsScreen.tsx",
       "isCircular": false,
-      "importsCount": 2,
+      "importsCount": 3,
       "exportsCount": 2
     },
     {
@@ -2550,7 +2550,7 @@
       "fullPath": "features/settings/services/settingsService.ts",
       "isCircular": false,
       "importsCount": 2,
-      "exportsCount": 8
+      "exportsCount": 9
     },
     {
       "id": "features/settings/types/settings.ts",
@@ -2599,6 +2599,14 @@
       "isCircular": false,
       "importsCount": 2,
       "exportsCount": 3
+    },
+    {
+      "id": "hooks/useMockData.ts",
+      "label": "useMockData.ts",
+      "fullPath": "hooks/useMockData.ts",
+      "isCircular": false,
+      "importsCount": 2,
+      "exportsCount": 13
     },
     {
       "id": "hooks/useNotifications.ts",
@@ -2673,158 +2681,6 @@
       "exportsCount": 16
     },
     {
-      "id": "navigation/AuthNavigator.tsx",
-      "label": "AuthNavigator.tsx",
-      "fullPath": "navigation/AuthNavigator.tsx",
-      "isCircular": false,
-      "importsCount": 6,
-      "exportsCount": 1
-    },
-    {
-      "id": "navigation/DrawerNavigator.tsx",
-      "label": "DrawerNavigator.tsx",
-      "fullPath": "navigation/DrawerNavigator.tsx",
-      "isCircular": false,
-      "importsCount": 16,
-      "exportsCount": 1
-    },
-    {
-      "id": "navigation/MainNavigator.tsx",
-      "label": "MainNavigator.tsx",
-      "fullPath": "navigation/MainNavigator.tsx",
-      "isCircular": false,
-      "importsCount": 8,
-      "exportsCount": 1
-    },
-    {
-      "id": "navigation/ModalNavigator.tsx",
-      "label": "ModalNavigator.tsx",
-      "fullPath": "navigation/ModalNavigator.tsx",
-      "isCircular": false,
-      "importsCount": 3,
-      "exportsCount": 1
-    },
-    {
-      "id": "navigation/RootNavigator.tsx",
-      "label": "RootNavigator.tsx",
-      "fullPath": "navigation/RootNavigator.tsx",
-      "isCircular": false,
-      "importsCount": 16,
-      "exportsCount": 1
-    },
-    {
-      "id": "navigation/TabNavigator.tsx",
-      "label": "TabNavigator.tsx",
-      "fullPath": "navigation/TabNavigator.tsx",
-      "isCircular": false,
-      "importsCount": 6,
-      "exportsCount": 1
-    },
-    {
-      "id": "navigation/index.ts",
-      "label": "index.ts",
-      "fullPath": "navigation/index.ts",
-      "isCircular": false,
-      "importsCount": 0,
-      "exportsCount": 6
-    },
-    {
-      "id": "navigation/stacks/AnalyticsStackNavigator.tsx",
-      "label": "AnalyticsStackNavigator.tsx",
-      "fullPath": "navigation/stacks/AnalyticsStackNavigator.tsx",
-      "isCircular": false,
-      "importsCount": 3,
-      "exportsCount": 1
-    },
-    {
-      "id": "navigation/stacks/ArcadeStackNavigator.tsx",
-      "label": "ArcadeStackNavigator.tsx",
-      "fullPath": "navigation/stacks/ArcadeStackNavigator.tsx",
-      "isCircular": false,
-      "importsCount": 3,
-      "exportsCount": 1
-    },
-    {
-      "id": "navigation/stacks/BudgetStackNavigator.tsx",
-      "label": "BudgetStackNavigator.tsx",
-      "fullPath": "navigation/stacks/BudgetStackNavigator.tsx",
-      "isCircular": false,
-      "importsCount": 3,
-      "exportsCount": 1
-    },
-    {
-      "id": "navigation/stacks/CalendarStackNavigator.tsx",
-      "label": "CalendarStackNavigator.tsx",
-      "fullPath": "navigation/stacks/CalendarStackNavigator.tsx",
-      "isCircular": false,
-      "importsCount": 3,
-      "exportsCount": 1
-    },
-    {
-      "id": "navigation/stacks/ChatStackNavigator.tsx",
-      "label": "ChatStackNavigator.tsx",
-      "fullPath": "navigation/stacks/ChatStackNavigator.tsx",
-      "isCircular": false,
-      "importsCount": 3,
-      "exportsCount": 1
-    },
-    {
-      "id": "navigation/stacks/FamilyStackNavigator.tsx",
-      "label": "FamilyStackNavigator.tsx",
-      "fullPath": "navigation/stacks/FamilyStackNavigator.tsx",
-      "isCircular": false,
-      "importsCount": 3,
-      "exportsCount": 1
-    },
-    {
-      "id": "navigation/stacks/HealthStackNavigator.tsx",
-      "label": "HealthStackNavigator.tsx",
-      "fullPath": "navigation/stacks/HealthStackNavigator.tsx",
-      "isCircular": false,
-      "importsCount": 3,
-      "exportsCount": 1
-    },
-    {
-      "id": "navigation/stacks/HelpStackNavigator.tsx",
-      "label": "HelpStackNavigator.tsx",
-      "fullPath": "navigation/stacks/HelpStackNavigator.tsx",
-      "isCircular": false,
-      "importsCount": 3,
-      "exportsCount": 1
-    },
-    {
-      "id": "navigation/stacks/MealPlanningStackNavigator.tsx",
-      "label": "MealPlanningStackNavigator.tsx",
-      "fullPath": "navigation/stacks/MealPlanningStackNavigator.tsx",
-      "isCircular": false,
-      "importsCount": 3,
-      "exportsCount": 1
-    },
-    {
-      "id": "navigation/stacks/NotificationStackNavigator.tsx",
-      "label": "NotificationStackNavigator.tsx",
-      "fullPath": "navigation/stacks/NotificationStackNavigator.tsx",
-      "isCircular": false,
-      "importsCount": 3,
-      "exportsCount": 1
-    },
-    {
-      "id": "navigation/stacks/index.ts",
-      "label": "index.ts",
-      "fullPath": "navigation/stacks/index.ts",
-      "isCircular": false,
-      "importsCount": 0,
-      "exportsCount": 10
-    },
-    {
-      "id": "navigation/types.ts",
-      "label": "types.ts",
-      "fullPath": "navigation/types.ts",
-      "isCircular": false,
-      "importsCount": 4,
-      "exportsCount": 0
-    },
-    {
       "id": "providers/AppProviders.tsx",
       "label": "AppProviders.tsx",
       "fullPath": "providers/AppProviders.tsx",
@@ -2869,7 +2725,7 @@
       "label": "BudgetGoalsScreen.tsx",
       "fullPath": "screens/BudgetGoalsScreen.tsx",
       "isCircular": false,
-      "importsCount": 3,
+      "importsCount": 5,
       "exportsCount": 1
     },
     {
@@ -2901,7 +2757,7 @@
       "label": "BudgetTransactionsScreen.tsx",
       "fullPath": "screens/BudgetTransactionsScreen.tsx",
       "isCircular": false,
-      "importsCount": 3,
+      "importsCount": 5,
       "exportsCount": 1
     },
     {
@@ -2909,7 +2765,7 @@
       "label": "CalendarScreen.tsx",
       "fullPath": "screens/CalendarScreen.tsx",
       "isCircular": false,
-      "importsCount": 11,
+      "importsCount": 10,
       "exportsCount": 2
     },
     {
@@ -2989,7 +2845,7 @@
       "label": "GoalDetailScreen.tsx",
       "fullPath": "screens/GoalDetailScreen.tsx",
       "isCircular": false,
-      "importsCount": 4,
+      "importsCount": 5,
       "exportsCount": 1
     },
     {
@@ -2997,7 +2853,7 @@
       "label": "GoalsScreen.tsx",
       "fullPath": "screens/GoalsScreen.tsx",
       "isCircular": false,
-      "importsCount": 4,
+      "importsCount": 5,
       "exportsCount": 1
     },
     {
@@ -3109,7 +2965,7 @@
       "label": "RenewalAlertsScreen.tsx",
       "fullPath": "screens/RenewalAlertsScreen.tsx",
       "isCircular": false,
-      "importsCount": 5,
+      "importsCount": 6,
       "exportsCount": 1
     },
     {
@@ -3117,7 +2973,7 @@
       "label": "RenewalBudgetScreen.tsx",
       "fullPath": "screens/RenewalBudgetScreen.tsx",
       "isCircular": false,
-      "importsCount": 6,
+      "importsCount": 7,
       "exportsCount": 1
     },
     {
@@ -3141,7 +2997,7 @@
       "label": "RenewalSettingsScreen.tsx",
       "fullPath": "screens/RenewalSettingsScreen.tsx",
       "isCircular": false,
-      "importsCount": 8,
+      "importsCount": 9,
       "exportsCount": 1
     },
     {
@@ -3149,7 +3005,7 @@
       "label": "RenewalsScreen.tsx",
       "fullPath": "screens/RenewalsScreen.tsx",
       "isCircular": false,
-      "importsCount": 5,
+      "importsCount": 6,
       "exportsCount": 1
     },
     {
@@ -3205,7 +3061,7 @@
       "label": "StoreScreen.tsx",
       "fullPath": "screens/StoreScreen.tsx",
       "isCircular": false,
-      "importsCount": 6,
+      "importsCount": 7,
       "exportsCount": 1
     },
     {
@@ -3321,11 +3177,35 @@
       "exportsCount": 4
     },
     {
+      "id": "services/mockData/index.ts",
+      "label": "index.ts",
+      "fullPath": "services/mockData/index.ts",
+      "isCircular": true,
+      "importsCount": 3,
+      "exportsCount": 9
+    },
+    {
+      "id": "services/mockData/mockDataGenerator.ts",
+      "label": "mockDataGenerator.ts",
+      "fullPath": "services/mockData/mockDataGenerator.ts",
+      "isCircular": false,
+      "importsCount": 1,
+      "exportsCount": 6
+    },
+    {
+      "id": "services/mockData/mockDataGenerator2.ts",
+      "label": "mockDataGenerator2.ts",
+      "fullPath": "services/mockData/mockDataGenerator2.ts",
+      "isCircular": false,
+      "importsCount": 2,
+      "exportsCount": 5
+    },
+    {
       "id": "services/notifications/deepLinking.ts",
       "label": "deepLinking.ts",
       "fullPath": "services/notifications/deepLinking.ts",
       "isCircular": false,
-      "importsCount": 2,
+      "importsCount": 3,
       "exportsCount": 2
     },
     {
@@ -3462,7 +3342,7 @@
       "fullPath": "services/renewalBudgetService.ts",
       "isCircular": false,
       "importsCount": 2,
-      "exportsCount": 2
+      "exportsCount": 3
     },
     {
       "id": "services/renewalCalendarService.ts",
@@ -3486,7 +3366,7 @@
       "fullPath": "services/renewalStandaloneModeService.ts",
       "isCircular": false,
       "importsCount": 1,
-      "exportsCount": 6
+      "exportsCount": 12
     },
     {
       "id": "services/storage/database.ts",
@@ -3501,7 +3381,7 @@
       "label": "encryption.ts",
       "fullPath": "services/storage/encryption.ts",
       "isCircular": false,
-      "importsCount": 3,
+      "importsCount": 4,
       "exportsCount": 3
     },
     {
@@ -3550,7 +3430,7 @@
       "fullPath": "services/storage/offlineStorage.ts",
       "isCircular": false,
       "importsCount": 2,
-      "exportsCount": 5
+      "exportsCount": 6
     },
     {
       "id": "services/storage/offlineTaskService.ts",
@@ -3621,7 +3501,7 @@
       "label": "storageInitializer.ts",
       "fullPath": "services/storage/storageInitializer.ts",
       "isCircular": false,
-      "importsCount": 4,
+      "importsCount": 5,
       "exportsCount": 3
     },
     {
@@ -3629,7 +3509,7 @@
       "label": "syncService.ts",
       "fullPath": "services/storage/syncService.ts",
       "isCircular": false,
-      "importsCount": 9,
+      "importsCount": 8,
       "exportsCount": 1
     },
     {
@@ -3661,8 +3541,16 @@
       "label": "index.ts",
       "fullPath": "store/index.ts",
       "isCircular": false,
-      "importsCount": 13,
+      "importsCount": 16,
       "exportsCount": 2
+    },
+    {
+      "id": "store/lightweightLoggerMiddleware.ts",
+      "label": "lightweightLoggerMiddleware.ts",
+      "fullPath": "store/lightweightLoggerMiddleware.ts",
+      "isCircular": false,
+      "importsCount": 0,
+      "exportsCount": 1
     },
     {
       "id": "store/middleware.ts",
@@ -3735,6 +3623,14 @@
       "isCircular": false,
       "importsCount": 0,
       "exportsCount": 1
+    },
+    {
+      "id": "types/base-64.d.ts",
+      "label": "base-64.d.ts",
+      "fullPath": "types/base-64.d.ts",
+      "isCircular": false,
+      "importsCount": 0,
+      "exportsCount": 2
     },
     {
       "id": "types/chat.ts",
@@ -3817,12 +3713,28 @@
       "exportsCount": 0
     },
     {
+      "id": "utils/navigation.ts",
+      "label": "navigation.ts",
+      "fullPath": "utils/navigation.ts",
+      "isCircular": false,
+      "importsCount": 1,
+      "exportsCount": 3
+    },
+    {
       "id": "utils/pagination.ts",
       "label": "pagination.ts",
       "fullPath": "utils/pagination.ts",
       "isCircular": false,
       "importsCount": 0,
       "exportsCount": 1
+    },
+    {
+      "id": "utils/queryParams.ts",
+      "label": "queryParams.ts",
+      "fullPath": "utils/queryParams.ts",
+      "isCircular": false,
+      "importsCount": 1,
+      "exportsCount": 7
     },
     {
       "id": "utils/result.ts",
@@ -3843,48 +3755,8 @@
   ],
   "edges": [
     {
-      "from": "App.tsx",
-      "to": "providers/AppProviders.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "App.tsx",
-      "to": "navigation/index.ts",
-      "isCircular": false
-    },
-    {
-      "from": "App.tsx",
-      "to": "services/dataInitialization.ts",
-      "isCircular": false
-    },
-    {
-      "from": "App.tsx",
-      "to": "services/storage/index.ts",
-      "isCircular": false
-    },
-    {
-      "from": "App.tsx",
-      "to": "services/performance/index.ts",
-      "isCircular": false
-    },
-    {
-      "from": "App.tsx",
-      "to": "services/notifications/index.ts",
-      "isCircular": false
-    },
-    {
-      "from": "App.tsx",
-      "to": "services/analytics/index.ts",
-      "isCircular": false
-    },
-    {
-      "from": "App.tsx",
-      "to": "components/debug/PerformanceDashboard.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "App.tsx",
-      "to": "hooks/usePerformanceMonitor.ts",
+      "from": "client/services/missionApiService.ts",
+      "to": "features/missions/types/index.ts",
       "isCircular": false
     },
     {
@@ -3898,33 +3770,13 @@
       "isCircular": false
     },
     {
-      "from": "components/charts/ProgressChart.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "components/common/EmptyState.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
       "from": "components/common/EmptyState.tsx",
       "to": "components/ui/Button.tsx",
       "isCircular": false
     },
     {
       "from": "components/common/ErrorState.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "components/common/ErrorState.tsx",
       "to": "components/ui/Button.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "components/common/LoadingSpinner.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -3944,37 +3796,27 @@
     },
     {
       "from": "components/dashboard/ArcadeWidget.tsx",
-      "to": "components/ui/Card.tsx",
+      "to": "utils/navigation.ts",
       "isCircular": false
     },
     {
       "from": "components/dashboard/ArcadeWidget.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "components/dashboard/BudgetWidget.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "components/dashboard/CalendarWidget.tsx",
       "to": "components/ui/Card.tsx",
       "isCircular": false
     },
     {
       "from": "components/dashboard/CalendarWidget.tsx",
-      "to": "contexts/ThemeContext.tsx",
+      "to": "utils/navigation.ts",
+      "isCircular": false
+    },
+    {
+      "from": "components/dashboard/CalendarWidget.tsx",
+      "to": "components/ui/Card.tsx",
       "isCircular": false
     },
     {
       "from": "components/dashboard/CalendarWidget.tsx",
       "to": "store/hooks.ts",
-      "isCircular": false
-    },
-    {
-      "from": "components/dashboard/CompletionStatusWidget.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -3989,17 +3831,22 @@
     },
     {
       "from": "components/dashboard/FamilyWidget.tsx",
+      "to": "utils/navigation.ts",
+      "isCircular": false
+    },
+    {
+      "from": "components/dashboard/FamilyWidget.tsx",
       "to": "components/ui/Card.tsx",
       "isCircular": false
     },
     {
       "from": "components/dashboard/FamilyWidget.tsx",
-      "to": "contexts/ThemeContext.tsx",
+      "to": "store/hooks.ts",
       "isCircular": false
     },
     {
-      "from": "components/dashboard/FamilyWidget.tsx",
-      "to": "store/hooks.ts",
+      "from": "components/dashboard/RewardsWidget.tsx",
+      "to": "utils/navigation.ts",
       "isCircular": false
     },
     {
@@ -4009,12 +3856,12 @@
     },
     {
       "from": "components/dashboard/RewardsWidget.tsx",
-      "to": "contexts/ThemeContext.tsx",
+      "to": "store/hooks.ts",
       "isCircular": false
     },
     {
-      "from": "components/dashboard/RewardsWidget.tsx",
-      "to": "store/hooks.ts",
+      "from": "components/dashboard/TasksWidget.tsx",
+      "to": "utils/navigation.ts",
       "isCircular": false
     },
     {
@@ -4024,12 +3871,12 @@
     },
     {
       "from": "components/dashboard/TasksWidget.tsx",
-      "to": "contexts/ThemeContext.tsx",
+      "to": "store/hooks.ts",
       "isCircular": false
     },
     {
-      "from": "components/dashboard/TasksWidget.tsx",
-      "to": "store/hooks.ts",
+      "from": "components/dashboard/WellnessWidget.tsx",
+      "to": "utils/navigation.ts",
       "isCircular": false
     },
     {
@@ -4039,17 +3886,7 @@
     },
     {
       "from": "components/dashboard/WellnessWidget.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "components/dashboard/WellnessWidget.tsx",
       "to": "store/hooks.ts",
-      "isCircular": false
-    },
-    {
-      "from": "components/debug/CompletionProgressIndicator.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -4068,43 +3905,8 @@
       "isCircular": false
     },
     {
-      "from": "components/forms/FormField.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "components/forms/Select.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "components/layout/Container.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
       "from": "components/layout/Header.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "components/layout/ScreenContainer.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "components/media/DocumentViewer.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "components/media/ImageGallery.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "components/media/VideoPlayer.tsx",
-      "to": "contexts/ThemeContext.tsx",
+      "to": "utils/navigation.ts",
       "isCircular": false
     },
     {
@@ -4115,6 +3917,11 @@
     {
       "from": "components/performance/MemoryOptimizedComponent.tsx",
       "to": "services/performance/performanceMonitoring.ts",
+      "isCircular": false
+    },
+    {
+      "from": "components/performance/NavigationOptimizer.tsx",
+      "to": "utils/navigation.ts",
       "isCircular": false
     },
     {
@@ -4143,58 +3950,13 @@
       "isCircular": false
     },
     {
-      "from": "components/templates/BasicScreenTemplate.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
       "from": "components/ui/AnimatedComponents.tsx",
       "to": "services/performance/animations.ts",
       "isCircular": false
     },
     {
-      "from": "components/ui/Button.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "components/ui/Card.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "components/ui/ColorPicker.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "components/ui/DateTimePicker.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "components/ui/Input.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "components/ui/LoadingStates.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
       "from": "components/ui/LoadingStates.tsx",
       "to": "components/ui/SkeletonLoader.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "components/ui/MapView.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "components/ui/Modal.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -4218,31 +3980,6 @@
       "isCircular": false
     },
     {
-      "from": "components/ui/RichTextEditor.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "components/ui/SkeletonLoader.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "components/ui/Typography.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "contexts/AuthContext.tsx",
-      "to": "store/hooks.ts",
-      "isCircular": false
-    },
-    {
-      "from": "contexts/AuthContext.tsx",
-      "to": "features/auth/store/authSlice.ts",
-      "isCircular": false
-    },
-    {
       "from": "data/mockData.ts",
       "to": "features/missions/types/index.ts",
       "isCircular": false
@@ -4263,31 +4000,6 @@
       "isCircular": false
     },
     {
-      "from": "features/analytics/screens/AnalyticsScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/arcade/components/Games/ClawQuest/ClawQuestGame.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/arcade/components/Games/FamilyFortune/FamilyFortuneGame.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/arcade/components/Games/QuestDice/QuestDiceGame.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/arcade/components/Games/SpinAndBuild/SpinAndBuildGame.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
       "from": "features/arcade/screens/ArcadeRoomScreen.tsx",
       "to": "features/arcade/services/arcadeApi.ts",
       "isCircular": false
@@ -4305,21 +4017,6 @@
     {
       "from": "features/arcade/screens/ClawQuestGameScreen.tsx",
       "to": "features/arcade/types/games.ts",
-      "isCircular": false
-    },
-    {
-      "from": "features/arcade/screens/FamilyFortuneGameScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/arcade/screens/QuestDiceGameScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/arcade/screens/SpinAndBuildGameScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -4329,27 +4026,12 @@
     },
     {
       "from": "features/auth/components/BiometricAuth.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/auth/components/BiometricAuth.tsx",
       "to": "components/ui/index.ts",
       "isCircular": false
     },
     {
       "from": "features/auth/components/BiometricAuth.tsx",
       "to": "features/auth/services/index.ts",
-      "isCircular": false
-    },
-    {
-      "from": "features/auth/components/LoginForm.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/auth/components/LoginForm.tsx",
-      "to": "contexts/AuthContext.tsx",
       "isCircular": false
     },
     {
@@ -4369,22 +4051,17 @@
     },
     {
       "from": "features/auth/components/SignUpForm.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/auth/components/SignUpForm.tsx",
-      "to": "contexts/AuthContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/auth/components/SignUpForm.tsx",
       "to": "components/ui/index.ts",
       "isCircular": false
     },
     {
       "from": "features/auth/components/SignUpForm.tsx",
       "to": "components/forms/index.ts",
+      "isCircular": false
+    },
+    {
+      "from": "features/auth/screens/OnboardingScreen.tsx",
+      "to": "utils/navigation.ts",
       "isCircular": false
     },
     {
@@ -4398,8 +4075,8 @@
       "isCircular": false
     },
     {
-      "from": "features/auth/screens/OnboardingScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
+      "from": "features/auth/screens/SignInScreen.tsx",
+      "to": "utils/navigation.ts",
       "isCircular": false
     },
     {
@@ -4420,6 +4097,11 @@
     {
       "from": "features/auth/screens/SignInScreen.tsx",
       "to": "features/auth/services/index.ts",
+      "isCircular": false
+    },
+    {
+      "from": "features/auth/screens/SignUpScreen.tsx",
+      "to": "utils/navigation.ts",
       "isCircular": false
     },
     {
@@ -4478,11 +4160,6 @@
       "isCircular": false
     },
     {
-      "from": "features/budget/components/BudgetDashboard/AIRecommendationsWidget.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
       "from": "features/budget/components/BudgetDashboard/BudgetDashboard.tsx",
       "to": "store/index.ts",
       "isCircular": false
@@ -4508,38 +4185,18 @@
       "isCircular": false
     },
     {
-      "from": "features/budget/components/BudgetDashboard/BudgetDashboard.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
       "from": "features/budget/components/BudgetDashboard/BudgetHealthIndicator.tsx",
       "to": "store/index.ts",
       "isCircular": false
     },
     {
-      "from": "features/budget/components/BudgetDashboard/BudgetHealthIndicator.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
       "from": "features/budget/components/BudgetDashboard/QuickActions.tsx",
       "to": "components/ui/index.ts",
       "isCircular": false
     },
     {
-      "from": "features/budget/components/BudgetDashboard/QuickActions.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
       "from": "features/budget/components/BudgetDashboard/SpendingChart.tsx",
       "to": "components/ui/index.ts",
-      "isCircular": false
-    },
-    {
-      "from": "features/budget/components/BudgetDashboard/SpendingChart.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -4554,22 +4211,12 @@
     },
     {
       "from": "features/budget/components/BudgetDashboard/StatsCard.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/budget/components/BudgetDashboard/StatsCard.tsx",
       "to": "features/budget/types/budget.ts",
       "isCircular": false
     },
     {
       "from": "features/budget/components/Goals/GoalCard.tsx",
       "to": "components/ui/index.ts",
-      "isCircular": false
-    },
-    {
-      "from": "features/budget/components/Goals/GoalCard.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -4694,11 +4341,6 @@
     },
     {
       "from": "features/budget/components/Transactions/BulkImport.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/budget/components/Transactions/BulkImport.tsx",
       "to": "features/budget/types/transaction.ts",
       "isCircular": false
     },
@@ -4715,11 +4357,6 @@
     {
       "from": "features/budget/components/Transactions/BulkImport.tsx",
       "to": "components/ui/Input.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/budget/components/Transactions/CategoryPicker.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -4744,22 +4381,12 @@
     },
     {
       "from": "features/budget/components/Transactions/ReceiptUpload.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/budget/components/Transactions/ReceiptUpload.tsx",
       "to": "components/ui/Button.tsx",
       "isCircular": false
     },
     {
       "from": "features/budget/components/Transactions/ReceiptUpload.tsx",
       "to": "components/ui/Card.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/budget/components/Transactions/TransactionFilters.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -4785,11 +4412,6 @@
     {
       "from": "features/budget/components/Transactions/TransactionFilters.tsx",
       "to": "features/budget/components/Transactions/CategoryPicker.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/budget/components/Transactions/TransactionForm.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -4834,11 +4456,6 @@
     },
     {
       "from": "features/budget/components/Transactions/TransactionItem.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/budget/components/Transactions/TransactionItem.tsx",
       "to": "features/budget/types/budget.ts",
       "isCircular": false
     },
@@ -4859,11 +4476,6 @@
     },
     {
       "from": "features/budget/components/Transactions/TransactionList.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/budget/components/Transactions/TransactionList.tsx",
       "to": "features/budget/types/budget.ts",
       "isCircular": false
     },
@@ -4880,11 +4492,6 @@
     {
       "from": "features/budget/components/Transactions/TransactionList.tsx",
       "to": "components/common/LoadingSpinner.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/budget/components/Transactions/TransactionSearch.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -4913,38 +4520,8 @@
       "isCircular": false
     },
     {
-      "from": "features/budget/screens/AddTransactionScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/budget/screens/BudgetGoalsScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/budget/screens/BudgetHubScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/budget/screens/BudgetReportsScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/budget/screens/CreateGoalScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
       "from": "features/budget/screens/SharedWalletScreen.tsx",
       "to": "store/index.ts",
-      "isCircular": false
-    },
-    {
-      "from": "features/budget/screens/SharedWalletScreen.tsx",
-      "to": "contexts/AuthContext.tsx",
       "isCircular": false
     },
     {
@@ -4960,11 +4537,6 @@
     {
       "from": "features/budget/screens/SharedWalletScreen.tsx",
       "to": "features/budget/types/sharedWallet.ts",
-      "isCircular": false
-    },
-    {
-      "from": "features/budget/screens/TransactionsScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -5074,27 +4646,12 @@
     },
     {
       "from": "features/calendar/components/CalendarView/CalendarGrid.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/calendar/components/CalendarView/CalendarGrid.tsx",
       "to": "features/calendar/types/calendar.ts",
       "isCircular": false
     },
     {
       "from": "features/calendar/components/CalendarView/DayView.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/calendar/components/CalendarView/DayView.tsx",
       "to": "features/calendar/types/calendar.ts",
-      "isCircular": false
-    },
-    {
-      "from": "features/calendar/components/CalendarView/MonthView.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -5109,17 +4666,7 @@
     },
     {
       "from": "features/calendar/components/CalendarView/WeekView.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/calendar/components/CalendarView/WeekView.tsx",
       "to": "features/calendar/types/calendar.ts",
-      "isCircular": false
-    },
-    {
-      "from": "features/calendar/components/EventFilters.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -5130,11 +4677,6 @@
     {
       "from": "features/calendar/components/EventFilters.tsx",
       "to": "store/hooks.ts",
-      "isCircular": false
-    },
-    {
-      "from": "features/calendar/components/Events/EventDetail.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -5159,11 +4701,6 @@
     },
     {
       "from": "features/calendar/components/Events/EventForm.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/calendar/components/Events/EventForm.tsx",
       "to": "store/hooks.ts",
       "isCircular": false
     },
@@ -5184,11 +4721,6 @@
     },
     {
       "from": "features/calendar/components/Events/EventSharingModal.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/calendar/components/Events/EventSharingModal.tsx",
       "to": "store/hooks.ts",
       "isCircular": false
     },
@@ -5204,17 +4736,7 @@
     },
     {
       "from": "features/calendar/components/Events/ReminderManager.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/calendar/components/Events/ReminderManager.tsx",
       "to": "features/calendar/types/calendar.ts",
-      "isCircular": false
-    },
-    {
-      "from": "features/calendar/screens/CalendarIntegrationsScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -5235,21 +4757,6 @@
     {
       "from": "features/calendar/screens/CalendarIntegrationsScreen.tsx",
       "to": "features/calendar/services/calendarSharingService.ts",
-      "isCircular": false
-    },
-    {
-      "from": "features/calendar/screens/CreateEventScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/calendar/screens/EventDetailScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/calendar/screens/EventInvitationsScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -5404,17 +4911,7 @@
     },
     {
       "from": "features/chat/components/Channels/ChannelItem.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/chat/components/Channels/ChannelItem.tsx",
       "to": "features/chat/types/chat.ts",
-      "isCircular": false
-    },
-    {
-      "from": "features/chat/components/Channels/ChannelList.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -5429,11 +4926,6 @@
     },
     {
       "from": "features/chat/components/Channels/CreateChannelForm.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/chat/components/Channels/CreateChannelForm.tsx",
       "to": "store/hooks.ts",
       "isCircular": false
     },
@@ -5444,27 +4936,12 @@
     },
     {
       "from": "features/chat/components/ChatRoom/MessageInput.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/chat/components/ChatRoom/MessageInput.tsx",
       "to": "features/chat/types/chat.ts",
       "isCircular": false
     },
     {
       "from": "features/chat/components/ChatRoom/MessageItem.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/chat/components/ChatRoom/MessageItem.tsx",
       "to": "features/chat/types/chat.ts",
-      "isCircular": false
-    },
-    {
-      "from": "features/chat/components/ChatRoom/MessageList.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -5483,33 +4960,13 @@
       "isCircular": false
     },
     {
-      "from": "features/chat/components/ChatRoom/TypingIndicator.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/chat/components/Media/FilePicker.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
       "from": "features/chat/components/Media/FilePicker.tsx",
       "to": "features/chat/types/chat.ts",
       "isCircular": false
     },
     {
       "from": "features/chat/components/Media/ImagePicker.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/chat/components/Media/ImagePicker.tsx",
       "to": "features/chat/types/chat.ts",
-      "isCircular": false
-    },
-    {
-      "from": "features/chat/components/Media/MediaViewer.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -5554,11 +5011,6 @@
     },
     {
       "from": "features/chat/screens/ChannelListScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/chat/screens/ChannelListScreen.tsx",
       "to": "features/chat/hooks/useChat.ts",
       "isCircular": false
     },
@@ -5579,11 +5031,6 @@
     },
     {
       "from": "features/chat/screens/ChatDashboardScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/chat/screens/ChatDashboardScreen.tsx",
       "to": "features/chat/screens/ChannelListScreen.tsx",
       "isCircular": false
     },
@@ -5595,11 +5042,6 @@
     {
       "from": "features/chat/screens/ChatDashboardScreen.tsx",
       "to": "features/chat/types/chat.ts",
-      "isCircular": false
-    },
-    {
-      "from": "features/chat/screens/ChatScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -5719,7 +5161,7 @@
     },
     {
       "from": "features/family/services/documentsApi.ts",
-      "to": "features/family/types/family.ts",
+      "to": "features/family/types/documents.ts",
       "isCircular": false
     },
     {
@@ -5759,27 +5201,12 @@
     },
     {
       "from": "features/gamification/components/AchievementsList.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/gamification/components/AchievementsList.tsx",
       "to": "features/missions/types/index.ts",
-      "isCircular": false
-    },
-    {
-      "from": "features/gamification/components/LeaderboardChart.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
       "from": "features/gamification/components/LeaderboardList.tsx",
       "to": "components/ui/Card.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/gamification/components/LeaderboardList.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -5799,11 +5226,6 @@
     },
     {
       "from": "features/gamification/components/RewardStore.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/gamification/components/RewardStore.tsx",
       "to": "features/gamification/store/gamificationSlice.ts",
       "isCircular": false
     },
@@ -5814,37 +5236,12 @@
     },
     {
       "from": "features/gamification/components/StreakTracker.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/gamification/components/StreakTracker.tsx",
       "to": "features/gamification/store/gamificationSlice.ts",
       "isCircular": false
     },
     {
       "from": "features/gamification/components/XPTracker.tsx",
       "to": "components/ui/Card.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/gamification/components/XPTracker.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/gamification/screens/AchievementsScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/gamification/screens/LeaderboardScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/gamification/screens/StoreScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -5938,11 +5335,6 @@
       "isCircular": false
     },
     {
-      "from": "features/health/screens/HealthDashboardScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
       "from": "features/health/screens/HealthRecordsScreen.tsx",
       "to": "store/index.ts",
       "isCircular": false
@@ -5999,11 +5391,6 @@
     },
     {
       "from": "features/help/components/FAQList.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/help/components/FAQList.tsx",
       "to": "features/help/types/help.ts",
       "isCircular": false
     },
@@ -6014,17 +5401,7 @@
     },
     {
       "from": "features/help/components/GuidedTourOverlay.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/help/components/GuidedTourOverlay.tsx",
       "to": "features/help/types/help.ts",
-      "isCircular": false
-    },
-    {
-      "from": "features/help/components/HelpArticleView.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -6035,11 +5412,6 @@
     {
       "from": "features/help/components/HelpArticleView.tsx",
       "to": "features/help/services/helpService.ts",
-      "isCircular": false
-    },
-    {
-      "from": "features/help/components/HelpSearch.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -6060,11 +5432,6 @@
     {
       "from": "features/help/data/helpContent.ts",
       "to": "features/help/types/help.ts",
-      "isCircular": false
-    },
-    {
-      "from": "features/help/screens/HelpCenterScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -6093,11 +5460,6 @@
       "isCircular": false
     },
     {
-      "from": "features/help/screens/HelpScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
       "from": "features/help/services/helpService.ts",
       "to": "features/help/types/help.ts",
       "isCircular": false
@@ -6115,11 +5477,6 @@
     {
       "from": "features/help/services/tourService.ts",
       "to": "features/help/data/guidedTours.ts",
-      "isCircular": false
-    },
-    {
-      "from": "features/meals/components/Recipes/RecipeForm.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -6178,11 +5535,6 @@
       "isCircular": false
     },
     {
-      "from": "features/missions/components/Creation/CategoryPicker.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
       "from": "features/missions/components/Creation/CreateMissionForm.tsx",
       "to": "components/ui/Input.tsx",
       "isCircular": false
@@ -6195,11 +5547,6 @@
     {
       "from": "features/missions/components/Creation/CreateMissionForm.tsx",
       "to": "components/ui/Card.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/missions/components/Creation/CreateMissionForm.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -6218,43 +5565,18 @@
       "isCircular": false
     },
     {
-      "from": "features/missions/components/Creation/DifficultySelector.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
       "from": "features/missions/components/Creation/RewardCalculator.tsx",
       "to": "components/ui/Card.tsx",
       "isCircular": false
     },
     {
-      "from": "features/missions/components/Creation/RewardCalculator.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/missions/components/MissionBoard/CategoryTabs.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
       "from": "features/missions/components/MissionBoard/MissionCard.tsx",
       "to": "components/ui/Card.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/missions/components/MissionBoard/MissionCard.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
       "from": "features/missions/components/MissionBoard/MissionCard.tsx",
       "to": "features/missions/store/missionSlice.ts",
-      "isCircular": false
-    },
-    {
-      "from": "features/missions/components/MissionBoard/MissionFilters.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -6279,17 +5601,7 @@
     },
     {
       "from": "features/missions/components/MissionDetail/MissionHeader.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/missions/components/MissionDetail/MissionHeader.tsx",
       "to": "features/missions/store/missionSlice.ts",
-      "isCircular": false
-    },
-    {
-      "from": "features/missions/components/MissionDetail/ProgressTracker.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -6303,18 +5615,8 @@
       "isCircular": false
     },
     {
-      "from": "features/missions/components/MissionDetail/RewardDisplay.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/missions/screens/CreateMissionScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
       "from": "features/missions/screens/MissionBoardScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
+      "to": "utils/navigation.ts",
       "isCircular": false
     },
     {
@@ -6334,7 +5636,7 @@
     },
     {
       "from": "features/missions/screens/MissionDetailScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
+      "to": "utils/navigation.ts",
       "isCircular": false
     },
     {
@@ -6374,7 +5676,7 @@
     },
     {
       "from": "features/missions/services/missionService.ts",
-      "to": "features/missions/store/missionSlice.ts",
+      "to": "features/missions/types/index.ts",
       "isCircular": false
     },
     {
@@ -6388,28 +5690,8 @@
       "isCircular": false
     },
     {
-      "from": "features/notifications/screens/NotificationsScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/onboarding/components/FamilySetupWizard.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
       "from": "features/onboarding/components/FamilySetupWizard.tsx",
       "to": "features/onboarding/types/onboarding.ts",
-      "isCircular": false
-    },
-    {
-      "from": "features/onboarding/components/FeatureDiscoveryTour.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/onboarding/components/OnboardingWelcome.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -6428,48 +5710,8 @@
       "isCircular": false
     },
     {
-      "from": "features/settings/components/AccessibilitySettings.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/settings/components/NotificationPreferences.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/settings/components/SecuritySettings.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/settings/components/ThemeCustomizer.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/settings/screens/AccessibilitySettingsScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
       "from": "features/settings/screens/AdvancedSettingsScreen.tsx",
       "to": "features/settings/types/settings.ts",
-      "isCircular": false
-    },
-    {
-      "from": "features/settings/screens/NotificationSettingsScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/settings/screens/ParentalControlSettingsScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "features/settings/screens/SecuritySettingsScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
       "isCircular": false
     },
     {
@@ -6535,6 +5777,11 @@
     {
       "from": "hooks/useFeatureTracking.ts",
       "to": "hooks/useAnalytics.ts",
+      "isCircular": false
+    },
+    {
+      "from": "hooks/useMockData.ts",
+      "to": "services/mockData/index.ts",
       "isCircular": false
     },
     {
@@ -6613,248 +5860,13 @@
       "isCircular": false
     },
     {
-      "from": "navigation/AuthNavigator.tsx",
-      "to": "navigation/types.ts",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/AuthNavigator.tsx",
-      "to": "features/auth/screens/SignInScreen.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/AuthNavigator.tsx",
-      "to": "features/auth/screens/SignUpScreen.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/AuthNavigator.tsx",
-      "to": "features/auth/screens/OnboardingScreen.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/DrawerNavigator.tsx",
-      "to": "navigation/types.ts",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/DrawerNavigator.tsx",
-      "to": "navigation/TabNavigator.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/DrawerNavigator.tsx",
-      "to": "services/performance/lazyLoading.ts",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/DrawerNavigator.tsx",
-      "to": "navigation/stacks/BudgetStackNavigator.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/DrawerNavigator.tsx",
-      "to": "navigation/stacks/CalendarStackNavigator.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/DrawerNavigator.tsx",
-      "to": "navigation/stacks/ChatStackNavigator.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/DrawerNavigator.tsx",
-      "to": "navigation/stacks/MealPlanningStackNavigator.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/DrawerNavigator.tsx",
-      "to": "navigation/stacks/HealthStackNavigator.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/DrawerNavigator.tsx",
-      "to": "navigation/stacks/FamilyStackNavigator.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/DrawerNavigator.tsx",
-      "to": "navigation/stacks/ArcadeStackNavigator.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/DrawerNavigator.tsx",
-      "to": "navigation/stacks/AnalyticsStackNavigator.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/DrawerNavigator.tsx",
-      "to": "navigation/stacks/NotificationStackNavigator.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/DrawerNavigator.tsx",
-      "to": "navigation/stacks/HelpStackNavigator.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/MainNavigator.tsx",
-      "to": "screens/HomeDashboardScreen.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/MainNavigator.tsx",
-      "to": "screens/TasksScreen.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/MainNavigator.tsx",
-      "to": "screens/QuestBoardScreen.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/MainNavigator.tsx",
-      "to": "screens/AchievementsScreen.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/MainNavigator.tsx",
-      "to": "screens/StoreScreen.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/ModalNavigator.tsx",
-      "to": "navigation/types.ts",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/RootNavigator.tsx",
-      "to": "navigation/types.ts",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/RootNavigator.tsx",
-      "to": "navigation/AuthNavigator.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/RootNavigator.tsx",
-      "to": "navigation/DrawerNavigator.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/RootNavigator.tsx",
-      "to": "navigation/ModalNavigator.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/RootNavigator.tsx",
-      "to": "contexts/AuthContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/RootNavigator.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/RootNavigator.tsx",
-      "to": "components/performance/NavigationOptimizer.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/RootNavigator.tsx",
-      "to": "hooks/usePerformanceMonitor.ts",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/RootNavigator.tsx",
-      "to": "services/notifications/notificationActionHandler.ts",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/RootNavigator.tsx",
-      "to": "services/notifications/deepLinking.ts",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/TabNavigator.tsx",
-      "to": "navigation/types.ts",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/TabNavigator.tsx",
-      "to": "services/performance/lazyLoading.ts",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/TabNavigator.tsx",
-      "to": "hooks/usePerformanceMonitor.ts",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/stacks/AnalyticsStackNavigator.tsx",
-      "to": "services/performance/lazyLoading.ts",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/stacks/ArcadeStackNavigator.tsx",
-      "to": "services/performance/lazyLoading.ts",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/stacks/BudgetStackNavigator.tsx",
-      "to": "services/performance/lazyLoading.ts",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/stacks/CalendarStackNavigator.tsx",
-      "to": "services/performance/lazyLoading.ts",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/stacks/ChatStackNavigator.tsx",
-      "to": "services/performance/lazyLoading.ts",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/stacks/FamilyStackNavigator.tsx",
-      "to": "services/performance/lazyLoading.ts",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/stacks/HealthStackNavigator.tsx",
-      "to": "services/performance/lazyLoading.ts",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/stacks/HelpStackNavigator.tsx",
-      "to": "services/performance/lazyLoading.ts",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/stacks/MealPlanningStackNavigator.tsx",
-      "to": "services/performance/lazyLoading.ts",
-      "isCircular": false
-    },
-    {
-      "from": "navigation/stacks/NotificationStackNavigator.tsx",
-      "to": "services/performance/lazyLoading.ts",
-      "isCircular": false
-    },
-    {
       "from": "providers/AppProviders.tsx",
       "to": "store/index.ts",
       "isCircular": false
     },
     {
-      "from": "providers/AppProviders.tsx",
-      "to": "contexts/ThemeContext.tsx",
-      "isCircular": false
-    },
-    {
-      "from": "providers/AppProviders.tsx",
-      "to": "contexts/AuthContext.tsx",
+      "from": "screens/AccessibilitySettingsScreen.tsx",
+      "to": "utils/navigation.ts",
       "isCircular": false
     },
     {
@@ -6868,8 +5880,13 @@
       "isCircular": false
     },
     {
-      "from": "screens/AnalyticsScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
+      "from": "screens/BudgetGoalsScreen.tsx",
+      "to": "client/services/budgetService.ts",
+      "isCircular": false
+    },
+    {
+      "from": "screens/BudgetHubScreen.tsx",
+      "to": "utils/navigation.ts",
       "isCircular": false
     },
     {
@@ -6884,12 +5901,12 @@
     },
     {
       "from": "screens/BudgetHubScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
+      "to": "store/index.ts",
       "isCircular": false
     },
     {
-      "from": "screens/BudgetHubScreen.tsx",
-      "to": "store/index.ts",
+      "from": "screens/BudgetOverviewScreen.tsx",
+      "to": "client/services/budgetService.ts",
       "isCircular": false
     },
     {
@@ -6899,12 +5916,22 @@
     },
     {
       "from": "screens/BudgetRecommendationsScreen.tsx",
+      "to": "client/services/budgetService.ts",
+      "isCircular": false
+    },
+    {
+      "from": "screens/BudgetRecommendationsScreen.tsx",
       "to": "services/aiRecommendationsService.ts",
       "isCircular": false
     },
     {
+      "from": "screens/BudgetTransactionsScreen.tsx",
+      "to": "client/services/budgetService.ts",
+      "isCircular": false
+    },
+    {
       "from": "screens/CalendarScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
+      "to": "utils/navigation.ts",
       "isCircular": false
     },
     {
@@ -6933,18 +5960,13 @@
       "isCircular": false
     },
     {
-      "from": "screens/CalendarScreen.tsx",
-      "to": "navigation/types.ts",
-      "isCircular": false
-    },
-    {
       "from": "screens/ChannelScreen.tsx",
       "to": "features/chat/services/chatService.ts",
       "isCircular": false
     },
     {
-      "from": "screens/ChatScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
+      "from": "screens/ChoresScreen.tsx",
+      "to": "utils/navigation.ts",
       "isCircular": false
     },
     {
@@ -6959,7 +5981,17 @@
     },
     {
       "from": "screens/CreateGoalScreen.tsx",
+      "to": "utils/navigation.ts",
+      "isCircular": false
+    },
+    {
+      "from": "screens/CreateGoalScreen.tsx",
       "to": "features/gamification/services/goalService.ts",
+      "isCircular": false
+    },
+    {
+      "from": "screens/CreateQuestScreen.tsx",
+      "to": "utils/navigation.ts",
       "isCircular": false
     },
     {
@@ -6969,7 +6001,17 @@
     },
     {
       "from": "screens/FeatureFlagsScreen.tsx",
+      "to": "utils/navigation.ts",
+      "isCircular": false
+    },
+    {
+      "from": "screens/FeatureFlagsScreen.tsx",
       "to": "features/settings/services/settingsService.ts",
+      "isCircular": false
+    },
+    {
+      "from": "screens/GoalDetailScreen.tsx",
+      "to": "utils/navigation.ts",
       "isCircular": false
     },
     {
@@ -6979,12 +6021,12 @@
     },
     {
       "from": "screens/GoalsScreen.tsx",
-      "to": "features/gamification/services/goalService.ts",
+      "to": "utils/navigation.ts",
       "isCircular": false
     },
     {
-      "from": "screens/HomeDashboardScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
+      "from": "screens/GoalsScreen.tsx",
+      "to": "features/gamification/services/goalService.ts",
       "isCircular": false
     },
     {
@@ -7000,6 +6042,16 @@
     {
       "from": "screens/HomeDashboardScreen.tsx",
       "to": "components/dashboard/CompletionStatusWidget.tsx",
+      "isCircular": false
+    },
+    {
+      "from": "screens/HomeScreen.tsx",
+      "to": "utils/navigation.ts",
+      "isCircular": false
+    },
+    {
+      "from": "screens/HouseholdSettingsScreen.tsx",
+      "to": "utils/navigation.ts",
       "isCircular": false
     },
     {
@@ -7033,18 +6085,28 @@
       "isCircular": false
     },
     {
+      "from": "screens/NotificationsScreen.tsx",
+      "to": "utils/navigation.ts",
+      "isCircular": false
+    },
+    {
+      "from": "screens/ParentalControlsScreen.tsx",
+      "to": "utils/navigation.ts",
+      "isCircular": false
+    },
+    {
       "from": "screens/ParentalControlsScreen.tsx",
       "to": "features/settings/services/parentalControlService.ts",
       "isCircular": false
     },
     {
       "from": "screens/ProfileScreen.tsx",
-      "to": "components/ui/Card.tsx",
+      "to": "utils/navigation.ts",
       "isCircular": false
     },
     {
       "from": "screens/ProfileScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
+      "to": "components/ui/Card.tsx",
       "isCircular": false
     },
     {
@@ -7064,7 +6126,17 @@
     },
     {
       "from": "screens/RenewalAlertsScreen.tsx",
+      "to": "utils/navigation.ts",
+      "isCircular": false
+    },
+    {
+      "from": "screens/RenewalAlertsScreen.tsx",
       "to": "services/renewalService.ts",
+      "isCircular": false
+    },
+    {
+      "from": "screens/RenewalBudgetScreen.tsx",
+      "to": "utils/navigation.ts",
       "isCircular": false
     },
     {
@@ -7089,6 +6161,11 @@
     },
     {
       "from": "screens/RenewalSettingsScreen.tsx",
+      "to": "utils/navigation.ts",
+      "isCircular": false
+    },
+    {
+      "from": "screens/RenewalSettingsScreen.tsx",
       "to": "services/renewalService.ts",
       "isCircular": false
     },
@@ -7099,7 +6176,27 @@
     },
     {
       "from": "screens/RenewalsScreen.tsx",
+      "to": "utils/navigation.ts",
+      "isCircular": false
+    },
+    {
+      "from": "screens/RenewalsScreen.tsx",
       "to": "services/renewalService.ts",
+      "isCircular": false
+    },
+    {
+      "from": "screens/RewardDetailScreen.tsx",
+      "to": "utils/navigation.ts",
+      "isCircular": false
+    },
+    {
+      "from": "screens/RoutesScreen.tsx",
+      "to": "utils/navigation.ts",
+      "isCircular": false
+    },
+    {
+      "from": "screens/SecuritySettingsScreen.tsx",
+      "to": "utils/navigation.ts",
       "isCircular": false
     },
     {
@@ -7109,12 +6206,12 @@
     },
     {
       "from": "screens/SettingsScreen.tsx",
-      "to": "components/ui/Card.tsx",
+      "to": "utils/navigation.ts",
       "isCircular": false
     },
     {
       "from": "screens/SettingsScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
+      "to": "components/ui/Card.tsx",
       "isCircular": false
     },
     {
@@ -7124,12 +6221,12 @@
     },
     {
       "from": "screens/SetupWizardScreen.tsx",
-      "to": "features/settings/services/settingsService.ts",
+      "to": "utils/navigation.ts",
       "isCircular": false
     },
     {
-      "from": "screens/SimpleDashboardScreen.tsx",
-      "to": "contexts/ThemeContext.tsx",
+      "from": "screens/SetupWizardScreen.tsx",
+      "to": "features/settings/services/settingsService.ts",
       "isCircular": false
     },
     {
@@ -7149,7 +6246,27 @@
     },
     {
       "from": "screens/StoreScreen.tsx",
+      "to": "utils/navigation.ts",
+      "isCircular": false
+    },
+    {
+      "from": "screens/StoreScreen.tsx",
       "to": "services/gamificationApiService.ts",
+      "isCircular": false
+    },
+    {
+      "from": "screens/TasksScreen.tsx",
+      "to": "utils/navigation.ts",
+      "isCircular": false
+    },
+    {
+      "from": "screens/TasksScreen.tsx",
+      "to": "client/services/missionApiService.ts",
+      "isCircular": false
+    },
+    {
+      "from": "screens/UserProfileScreen.tsx",
+      "to": "utils/navigation.ts",
       "isCircular": false
     },
     {
@@ -7245,6 +6362,31 @@
     {
       "from": "services/gamificationApiService.ts",
       "to": "types/api/gamification.ts",
+      "isCircular": false
+    },
+    {
+      "from": "services/mockData/index.ts",
+      "to": "services/mockData/index.ts",
+      "isCircular": true
+    },
+    {
+      "from": "services/mockData/index.ts",
+      "to": "services/mockData/mockDataGenerator.ts",
+      "isCircular": false
+    },
+    {
+      "from": "services/mockData/index.ts",
+      "to": "services/mockData/mockDataGenerator2.ts",
+      "isCircular": false
+    },
+    {
+      "from": "services/mockData/mockDataGenerator2.ts",
+      "to": "services/mockData/mockDataGenerator.ts",
+      "isCircular": false
+    },
+    {
+      "from": "services/notifications/deepLinking.ts",
+      "to": "utils/queryParams.ts",
       "isCircular": false
     },
     {
@@ -8008,6 +7150,11 @@
       "isCircular": false
     },
     {
+      "from": "services/storage/storageInitializer.ts",
+      "to": "services/storage/offlineStorage.ts",
+      "isCircular": false
+    },
+    {
       "from": "services/storage/syncService.ts",
       "to": "services/storage/offlineStorage.ts",
       "isCircular": false
@@ -8015,11 +7162,6 @@
     {
       "from": "services/storage/syncService.ts",
       "to": "services/storage/offlineQueue.ts",
-      "isCircular": false
-    },
-    {
-      "from": "services/storage/syncService.ts",
-      "to": "store/index.ts",
       "isCircular": false
     },
     {
@@ -8104,12 +7246,27 @@
     },
     {
       "from": "store/index.ts",
+      "to": "features/health/store/healthSlice.ts",
+      "isCircular": false
+    },
+    {
+      "from": "store/index.ts",
+      "to": "features/meals/store/mealsSlice.ts",
+      "isCircular": false
+    },
+    {
+      "from": "store/index.ts",
       "to": "store/syncSlice.ts",
       "isCircular": false
     },
     {
       "from": "store/index.ts",
       "to": "store/middleware.ts",
+      "isCircular": false
+    },
+    {
+      "from": "store/index.ts",
+      "to": "store/lightweightLoggerMiddleware.ts",
       "isCircular": false
     },
     {
@@ -8149,9 +7306,9 @@
     }
   ],
   "metadata": {
-    "totalNodes": 480,
-    "totalEdges": 861,
-    "circularNodes": 0,
-    "timestamp": "2025-10-28T13:15:14.554Z"
+    "totalNodes": 469,
+    "totalEdges": 710,
+    "circularNodes": 1,
+    "timestamp": "2025-11-04T14:39:05.328Z"
   }
 }

@@ -1,3 +1,3 @@
-import { QuestBoardScreen } from '@/screens/QuestBoardScreen';
+import MissionBoardScreen from '@/features/missions/screens/MissionBoardScreen';
 
-export default QuestBoardScreen;
+export default MissionBoardScreen;
