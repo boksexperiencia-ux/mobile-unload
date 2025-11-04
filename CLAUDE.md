@@ -29,9 +29,10 @@ npm run ios            # Run on iOS
 
 ### Testing
 ```bash
-npm test                    # Run Jest tests
+npm test                    # Run Jest tests (all tests)
 npm run test:watch          # Jest watch mode
 npm run test:coverage       # Coverage report (70% threshold)
+npm run test:ci             # CI mode (no watch, with coverage)
 npm run type-check          # TypeScript validation
 
 # E2E Testing
@@ -55,13 +56,24 @@ npm run submit:android     # Submit to Play Store
 npm run submit:ios         # Submit to App Store
 ```
 
-### Analysis & Debugging
+### Utilities
 ```bash
-npm run analyze:dependencies  # Dependency analysis
-npm run analyze:imports       # Validate import paths
-npm run fix:imports          # Auto-fix import paths
 npm run clear:cache          # Clear Metro cache
 ```
+
+### Diagnostic Scripts
+
+The `mobile/scripts/` directory contains validation and diagnostic tools for advanced analysis:
+
+```bash
+# Run scripts directly with node or bash
+node scripts/dependency-analyzer.js        # Analyze circular dependencies
+node scripts/import-path-validator.js      # Validate import paths
+node scripts/module-validation.js          # Check module exports
+./scripts/final-validation.sh              # Pre-release validation
+```
+
+See `mobile/scripts/README.md` for complete documentation.
 
 ## Architecture
 
@@ -98,11 +110,27 @@ router.back();
 - Pass params using: `router.push({ pathname: '/missions/[id]', params: { id: '123' } })`
 
 **Root Layout:** [app/_layout.tsx](mobile/app/_layout.tsx) establishes provider hierarchy:
-1. Redux Provider + PersistGate
-2. NativeBaseProvider (UI components)
-3. SafeAreaProvider
-4. ThemeProvider
-5. AuthProvider
+1. **Storage Initialization** - AsyncStorage and offline queue are initialized before app renders
+2. Redux Provider + PersistGate
+3. NativeBaseProvider (UI components)
+4. SafeAreaProvider
+5. ThemeProvider
+6. AuthProvider
+
+**Note:** The app displays a loading screen with "Initializing NestQuest..." until storage systems are ready. This ensures offline-first capabilities are available from the start.
+
+### Recent Route Structure Development
+
+The app recently underwent significant expansion of the drawer navigation routes. Many new screen files have been added to `app/(drawer)/` including:
+- Budget management screens (overview, goals, transactions, recommendations)
+- Calendar features (events, reminders, export)
+- Health tracking (records, medication tracker)
+- Meal planning (planner, recipes, grocery lists)
+- Notification system (settings, analytics, testing)
+- Settings screens (accessibility, security, parental controls, household)
+- And many more feature screens
+
+These new routes represent the full feature set of the NestQuest app and are currently being integrated.
 
 ### Feature-Based Organization
 
@@ -141,7 +169,7 @@ features/[feature-name]/
 - Store configuration: [src/store/index.ts](mobile/src/store/index.ts)
 - Feature slices in `features/[name]/store/`
 - Offline-first with AsyncStorage persistence
-- Custom middleware: localStorage, optimisticUpdate, network, logging
+- Custom middleware: localStorage, optimisticUpdate, network, lightweightLogger (dev only)
 - Type-safe hooks: `useAppDispatch`, `useAppSelector`
 
 **Pattern:**

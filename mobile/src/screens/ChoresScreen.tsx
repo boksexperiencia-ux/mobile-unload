@@ -13,10 +13,9 @@ import {
   useTheme,
   Badge,
   Progress,
-  Modal,
 } from 'native-base';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Animated, Dimensions } from 'react-native';
+import { Animated, Dimensions, Modal as RNModal, StyleSheet, TouchableOpacity, View as RNView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@/utils/navigation';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -446,177 +445,185 @@ export default function ChoresScreen() {
         </ScrollView>
 
         {/* Chore Detail Modal */}
-        <Modal
-          isOpen={showModal}
-          onClose={() => setShowModal(false)}
-          size="full"
+        <RNModal
+          visible={showModal}
+          transparent={true}
+          animationType="slide"
+          onRequestClose={() => setShowModal(false)}
         >
-          <Modal.Content>
-            <Modal.CloseButton />
-            <Modal.Header>
-              <Text fontSize="lg" fontWeight="bold">
-                {selectedChore?.title}
-              </Text>
-            </Modal.Header>
-            <Modal.Body>
-              <VStack space={4}>
-                {/* Area Info */}
-                <Box bg="gray.100" p={3} rounded="lg">
-                  <Text fontSize="xs" color="gray.600" mb={1}>
-                    Área
-                  </Text>
-                  <HStack alignItems="center" space={2}>
-                    <Text fontSize="2xl">
-                      {getAreaEmoji(selectedChore?.area || '')}
-                    </Text>
-                    <Text fontSize="sm" fontWeight="bold" color="gray.900">
-                      {AREAS.find(a => a.id === selectedChore?.area)?.label}
-                    </Text>
-                  </HStack>
-                </Box>
+          <RNView style={modalStyles.overlay}>
+            <RNView style={modalStyles.modalContent}>
+              <RNView style={modalStyles.header}>
+                <Text fontSize="lg" fontWeight="bold">
+                  {selectedChore?.title}
+                </Text>
+                <TouchableOpacity onPress={() => setShowModal(false)} style={modalStyles.closeButton}>
+                  <Text style={modalStyles.closeButtonText}>✕</Text>
+                </TouchableOpacity>
+              </RNView>
 
-                {/* Description */}
-                <Box>
-                  <Text fontSize="xs" color="gray.600" mb={1}>
-                    Descripción
-                  </Text>
-                  <Text fontSize="sm" color="gray.800">
-                    {selectedChore?.description}
-                  </Text>
-                </Box>
-
-                {/* Type & Priority */}
-                <HStack space={3}>
-                  <Box flex={1} bg="gray.100" p={2} rounded="lg">
+              <ScrollView style={modalStyles.body}>
+                <VStack space={4}>
+                  {/* Area Info */}
+                  <Box bg="gray.100" p={3} rounded="lg">
                     <Text fontSize="xs" color="gray.600" mb={1}>
-                      Tipo
+                      Área
                     </Text>
-                    <Badge bg={getTypeColor(selectedChore?.type || '')}>
-                      <Text color="white" fontSize="xs" fontWeight="bold">
-                        {getTypeLabel(selectedChore?.type || '')}
+                    <HStack alignItems="center" space={2}>
+                      <Text fontSize="2xl">
+                        {getAreaEmoji(selectedChore?.area || '')}
                       </Text>
-                    </Badge>
+                      <Text fontSize="sm" fontWeight="bold" color="gray.900">
+                        {AREAS.find(a => a.id === selectedChore?.area)?.label}
+                      </Text>
+                    </HStack>
                   </Box>
-                  <Box flex={1} bg="gray.100" p={2} rounded="lg">
+
+                  {/* Description */}
+                  <Box>
                     <Text fontSize="xs" color="gray.600" mb={1}>
-                      Prioridad
+                      Descripción
                     </Text>
-                    <Text
-                      fontSize="sm"
-                      fontWeight="bold"
-                      color={
-                        selectedChore?.priority === 'high'
-                          ? 'red.600'
-                          : selectedChore?.priority === 'medium'
-                            ? 'orange.600'
-                            : 'blue.600'
-                      }
-                    >
-                      {selectedChore?.priority === 'high'
-                        ? '🔴 Alta'
-                        : selectedChore?.priority === 'medium'
-                          ? '🟡 Media'
-                          : '🟢 Baja'}
+                    <Text fontSize="sm" color="gray.800">
+                      {selectedChore?.description}
                     </Text>
                   </Box>
-                </HStack>
 
-                {/* Rewards */}
-                {selectedChore &&
-                  (selectedChore.reward.xp > 0 ||
-                    selectedChore.reward.coins > 0 ||
-                    selectedChore.reward.tickets > 0) && (
-                    <Box
-                      bg="yellow.50"
-                      p={3}
-                      rounded="lg"
-                      borderLeftWidth={4}
-                      borderColor="yellow.500"
-                    >
-                      <Text
-                        fontSize="xs"
-                        color="yellow.700"
-                        fontWeight="bold"
-                        mb={2}
-                      >
-                        ⭐ Recompensas por completar
+                  {/* Type & Priority */}
+                  <HStack space={3}>
+                    <Box flex={1} bg="gray.100" p={2} rounded="lg">
+                      <Text fontSize="xs" color="gray.600" mb={1}>
+                        Tipo
                       </Text>
-                      <VStack space={1}>
-                        {selectedChore.reward.xp > 0 && (
-                          <HStack alignItems="center" space={2}>
-                            <Text fontSize="lg">⚡</Text>
-                            <Text
-                              fontSize="sm"
-                              color="purple.600"
-                              fontWeight="bold"
-                            >
-                              {selectedChore.reward.xp} XP
-                            </Text>
-                          </HStack>
-                        )}
-                        {selectedChore.reward.coins > 0 && (
-                          <HStack alignItems="center" space={2}>
-                            <Text fontSize="lg">💰</Text>
-                            <Text
-                              fontSize="sm"
-                              color="amber.600"
-                              fontWeight="bold"
-                            >
-                              {selectedChore.reward.coins} Monedas
-                            </Text>
-                          </HStack>
-                        )}
-                        {selectedChore.reward.tickets > 0 && (
-                          <HStack alignItems="center" space={2}>
-                            <Text fontSize="lg">🎟️</Text>
-                            <Text
-                              fontSize="sm"
-                              color="yellow.600"
-                              fontWeight="bold"
-                            >
-                              {selectedChore.reward.tickets} Tickets
-                            </Text>
-                          </HStack>
-                        )}
-                      </VStack>
+                      <Badge bg={getTypeColor(selectedChore?.type || '')}>
+                        <Text color="white" fontSize="xs" fontWeight="bold">
+                          {getTypeLabel(selectedChore?.type || '')}
+                        </Text>
+                      </Badge>
                     </Box>
-                  )}
-              </VStack>
-            </Modal.Body>
-            <Modal.Footer>
-              {selectedChore?.status === 'pending' ? (
-                <Button.Group space={2}>
+                    <Box flex={1} bg="gray.100" p={2} rounded="lg">
+                      <Text fontSize="xs" color="gray.600" mb={1}>
+                        Prioridad
+                      </Text>
+                      <Text
+                        fontSize="sm"
+                        fontWeight="bold"
+                        color={
+                          selectedChore?.priority === 'high'
+                            ? 'red.600'
+                            : selectedChore?.priority === 'medium'
+                              ? 'orange.600'
+                              : 'blue.600'
+                        }
+                      >
+                        {selectedChore?.priority === 'high'
+                          ? '🔴 Alta'
+                          : selectedChore?.priority === 'medium'
+                            ? '🟡 Media'
+                            : '🟢 Baja'}
+                      </Text>
+                    </Box>
+                  </HStack>
+
+                  {/* Rewards */}
+                  {selectedChore &&
+                    (selectedChore.reward.xp > 0 ||
+                      selectedChore.reward.coins > 0 ||
+                      selectedChore.reward.tickets > 0) && (
+                      <Box
+                        bg="yellow.50"
+                        p={3}
+                        rounded="lg"
+                        borderLeftWidth={4}
+                        borderColor="yellow.500"
+                      >
+                        <Text
+                          fontSize="xs"
+                          color="yellow.700"
+                          fontWeight="bold"
+                          mb={2}
+                        >
+                          ⭐ Recompensas por completar
+                        </Text>
+                        <VStack space={1}>
+                          {selectedChore.reward.xp > 0 && (
+                            <HStack alignItems="center" space={2}>
+                              <Text fontSize="lg">⚡</Text>
+                              <Text
+                                fontSize="sm"
+                                color="purple.600"
+                                fontWeight="bold"
+                              >
+                                {selectedChore.reward.xp} XP
+                              </Text>
+                            </HStack>
+                          )}
+                          {selectedChore.reward.coins > 0 && (
+                            <HStack alignItems="center" space={2}>
+                              <Text fontSize="lg">💰</Text>
+                              <Text
+                                fontSize="sm"
+                                color="amber.600"
+                                fontWeight="bold"
+                              >
+                                {selectedChore.reward.coins} Monedas
+                              </Text>
+                            </HStack>
+                          )}
+                          {selectedChore.reward.tickets > 0 && (
+                            <HStack alignItems="center" space={2}>
+                              <Text fontSize="lg">🎟️</Text>
+                              <Text
+                                fontSize="sm"
+                                color="yellow.600"
+                                fontWeight="bold"
+                              >
+                                {selectedChore.reward.tickets} Tickets
+                              </Text>
+                            </HStack>
+                          )}
+                        </VStack>
+                      </Box>
+                    )}
+                </VStack>
+              </ScrollView>
+
+              <RNView style={modalStyles.footer}>
+                {selectedChore?.status === 'pending' ? (
+                  <HStack space={2} width="100%">
+                    <Button
+                      flex={1}
+                      variant="ghost"
+                      onPress={() => setShowModal(false)}
+                    >
+                      Cancelar
+                    </Button>
+                    <Button
+                      flex={1}
+                      bg="green.600"
+                      onPress={() => {
+                        if (selectedChore) {
+                          handleCompleteChore(selectedChore.id);
+                        }
+                        setShowModal(false);
+                      }}
+                    >
+                      ✓ Completar
+                    </Button>
+                  </HStack>
+                ) : (
                   <Button
                     flex={1}
                     variant="ghost"
                     onPress={() => setShowModal(false)}
                   >
-                    Cancelar
+                    Cerrar
                   </Button>
-                  <Button
-                    flex={1}
-                    bg="green.600"
-                    onPress={() => {
-                      if (selectedChore) {
-                        handleCompleteChore(selectedChore.id);
-                      }
-                    }}
-                  >
-                    ✓ Completar
-                  </Button>
-                </Button.Group>
-              ) : (
-                <Button
-                  flex={1}
-                  variant="ghost"
-                  onPress={() => setShowModal(false)}
-                >
-                  Cerrar
-                </Button>
-              )}
-            </Modal.Footer>
-          </Modal.Content>
-        </Modal>
+                )}
+              </RNView>
+            </RNView>
+          </RNView>
+        </RNModal>
 
         {/* FAB for adding chore */}
         <Fab
@@ -631,3 +638,47 @@ export default function ChoresScreen() {
     </SafeAreaView>
   );
 }
+
+const modalStyles = StyleSheet.create({
+  overlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  modalContent: {
+    backgroundColor: 'white',
+    borderRadius: 12,
+    width: '90%',
+    maxHeight: '80%',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 5,
+  },
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: '#e5e5e5',
+  },
+  closeButton: {
+    padding: 4,
+  },
+  closeButtonText: {
+    fontSize: 24,
+    color: '#6b7280',
+    fontWeight: 'bold',
+  },
+  body: {
+    padding: 16,
+  },
+  footer: {
+    padding: 16,
+    borderTopWidth: 1,
+    borderTopColor: '#e5e5e5',
+  },
+});

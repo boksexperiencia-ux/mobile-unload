@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { Modal as RNModal, StyleSheet, TouchableOpacity, View as RNView, Platform } from 'react-native';
+import { Picker } from '@react-native-picker/picker';
 import {
   ScrollView,
   VStack,
@@ -7,10 +9,8 @@ import {
   Text,
   Card,
   Button,
-  Modal,
   FormControl,
   Input,
-  Select,
   useToast,
   Heading,
   Progress,
@@ -313,70 +313,115 @@ const BudgetGoalsScreen = () => {
       </ScrollView>
 
       {/* Modal */}
-      <Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
-        <Modal.Content>
-          <Modal.CloseButton />
-          <Modal.Header>
-            {editingId ? 'Editar Meta' : 'Nueva Meta Financiera'}
-          </Modal.Header>
-          <Modal.Body>
-            <VStack space={3}>
-              <FormControl>
-                <FormControl.Label>Nombre</FormControl.Label>
-                <Input
-                  placeholder="Ej: Fondo de Emergencia"
-                  value={formData.name || ''}
-                  onChangeText={v => setFormData({ ...formData, name: v })}
-                />
-              </FormControl>
+      <RNModal
+        visible={isOpen}
+        transparent={true}
+        animationType="slide"
+        onRequestClose={() => setIsOpen(false)}
+      >
+        <RNView style={modalStyles.overlay}>
+          <RNView style={modalStyles.modalContent}>
+            <RNView style={modalStyles.header}>
+              <Text fontSize="lg" fontWeight="bold">
+                {editingId ? 'Editar Meta' : 'Nueva Meta Financiera'}
+              </Text>
+              <TouchableOpacity onPress={() => setIsOpen(false)}>
+                <Text fontSize="xl" color="gray.500">×</Text>
+              </TouchableOpacity>
+            </RNView>
 
-              <FormControl>
-                <FormControl.Label>Tipo</FormControl.Label>
-                <Select
-                  selectedValue={formData.type}
-                  onValueChange={(v: any) =>
-                    setFormData({ ...formData, type: v })
-                  }
-                >
-                  <Select.Item label="💰 Ahorro" value="savings" />
-                  <Select.Item label="💳 Pagar Deuda" value="debt_payoff" />
-                  <Select.Item
-                    label="📉 Reducir Gastos"
-                    value="expense_reduction"
+            <ScrollView style={modalStyles.body}>
+              <VStack space={3} p={4}>
+                <FormControl>
+                  <FormControl.Label>Nombre</FormControl.Label>
+                  <Input
+                    placeholder="Ej: Fondo de Emergencia"
+                    value={formData.name || ''}
+                    onChangeText={v => setFormData({ ...formData, name: v })}
                   />
-                </Select>
-              </FormControl>
+                </FormControl>
 
-              <FormControl>
-                <FormControl.Label>Monto Objetivo</FormControl.Label>
-                <Input
-                  keyboardType="decimal-pad"
-                  placeholder="0.00"
-                  value={formData.targetAmount?.toString() || ''}
-                  onChangeText={v =>
-                    setFormData({ ...formData, targetAmount: parseFloat(v) || 0 })
-                  }
-                />
-              </FormControl>
+                <FormControl>
+                  <FormControl.Label>Tipo</FormControl.Label>
+                  <Box borderWidth={1} borderColor="gray.300" borderRadius={4}>
+                    <Picker
+                      selectedValue={formData.type}
+                      onValueChange={(v: any) =>
+                        setFormData({ ...formData, type: v })
+                      }
+                    >
+                      <Picker.Item label="💰 Ahorro" value="savings" />
+                      <Picker.Item label="💳 Pagar Deuda" value="debt_payoff" />
+                      <Picker.Item
+                        label="📉 Reducir Gastos"
+                        value="expense_reduction"
+                      />
+                    </Picker>
+                  </Box>
+                </FormControl>
 
-              <FormControl>
-                <FormControl.Label>Fecha Objetivo</FormControl.Label>
-                <Input
-                  placeholder="YYYY-MM-DD"
-                  value={formData.targetDate || ''}
-                  onChangeText={v => setFormData({ ...formData, targetDate: v })}
-                />
-              </FormControl>
+                <FormControl>
+                  <FormControl.Label>Monto Objetivo</FormControl.Label>
+                  <Input
+                    keyboardType="decimal-pad"
+                    placeholder="0.00"
+                    value={formData.targetAmount?.toString() || ''}
+                    onChangeText={v =>
+                      setFormData({ ...formData, targetAmount: parseFloat(v) || 0 })
+                    }
+                  />
+                </FormControl>
 
-              <Button bg="purple.600" onPress={handleSubmit} mt={4}>
-                {editingId ? 'Actualizar' : 'Crear Meta'}
-              </Button>
-            </VStack>
-          </Modal.Body>
-        </Modal.Content>
-      </Modal>
+                <FormControl>
+                  <FormControl.Label>Fecha Objetivo</FormControl.Label>
+                  <Input
+                    placeholder="YYYY-MM-DD"
+                    value={formData.targetDate || ''}
+                    onChangeText={v => setFormData({ ...formData, targetDate: v })}
+                  />
+                </FormControl>
+
+                <Button bg="purple.600" onPress={handleSubmit} mt={4}>
+                  {editingId ? 'Actualizar' : 'Crear Meta'}
+                </Button>
+              </VStack>
+            </ScrollView>
+          </RNView>
+        </RNView>
+      </RNModal>
     </Box>
   );
 };
+
+const modalStyles = StyleSheet.create({
+  overlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  modalContent: {
+    backgroundColor: 'white',
+    borderRadius: 12,
+    width: '90%',
+    maxHeight: '80%',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 5,
+  },
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: '#e5e5e5',
+  },
+  body: {
+    maxHeight: 400,
+  },
+});
 
 export default BudgetGoalsScreen;

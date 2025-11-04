@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { Modal as RNModal, StyleSheet, TouchableOpacity, View as RNView } from 'react-native';
 import {
   ScrollView,
   VStack,
@@ -9,7 +10,6 @@ import {
   Badge,
   Pressable,
   Heading,
-  Modal,
   Center,
   useDisclose,
   useToast,
@@ -483,76 +483,130 @@ export default function StoreScreen() {
       </ScrollView>
 
       {/* Purchase Confirmation Modal */}
-      <Modal isOpen={isOpen} onClose={onClose} size="lg">
-        <Modal.Content borderRadius="3xl" mx={4}>
-          <Modal.CloseButton />
-          <Modal.Header borderBottomWidth={0} pb={2}>
-            <Center>
-              <Text fontSize="4xl" mb={3}>
-                {selectedReward ? getEmojiForReward(selectedReward) : '🎁'}
-              </Text>
-              <Heading size="lg" textAlign="center">
-                Confirm Purchase
-              </Heading>
-            </Center>
-          </Modal.Header>
+      <RNModal
+        visible={isOpen}
+        transparent={true}
+        animationType="slide"
+        onRequestClose={onClose}
+      >
+        <RNView style={modalStyles.overlay}>
+          <RNView style={modalStyles.modalContent}>
+            <RNView style={modalStyles.header}>
+              <Center>
+                <Text fontSize="4xl" mb={3}>
+                  {selectedReward ? getEmojiForReward(selectedReward) : '🎁'}
+                </Text>
+                <Heading size="lg" textAlign="center">
+                  Confirm Purchase
+                </Heading>
+              </Center>
+              <TouchableOpacity onPress={onClose} style={modalStyles.closeButton}>
+                <Text style={modalStyles.closeButtonText}>✕</Text>
+              </TouchableOpacity>
+            </RNView>
 
-          <Modal.Body px={6}>
-            <VStack space={4} alignItems="center">
-              <Text textAlign="center" color="gray.600" fontSize="md">
-                Are you sure you want to purchase{' '}
-                <Text fontWeight="bold">{selectedReward?.name}</Text>?
-              </Text>
+            <ScrollView style={modalStyles.body}>
+              <VStack space={4} alignItems="center">
+                <Text textAlign="center" color="gray.600" fontSize="md">
+                  Are you sure you want to purchase{' '}
+                  <Text fontWeight="bold">{selectedReward?.name}</Text>?
+                </Text>
 
-              <Box
-                bg="magical.yellow:alpha.20"
-                px={4}
-                py={3}
-                borderRadius="2xl"
-                borderWidth={1}
-                borderColor="magical.yellow:alpha.30"
-              >
-                <HStack alignItems="center" space={2}>
-                  <Ionicons name="star" size={28} color="#F59E0B" />
-                  <Text fontSize="2xl" fontWeight="bold" color="magical.yellow">
-                    {selectedReward?.cost} Tickets
-                  </Text>
-                </HStack>
-              </Box>
+                <Box
+                  bg="magical.yellow:alpha.20"
+                  px={4}
+                  py={3}
+                  borderRadius="2xl"
+                  borderWidth={1}
+                  borderColor="magical.yellow:alpha.30"
+                >
+                  <HStack alignItems="center" space={2}>
+                    <Ionicons name="star" size={28} color="#F59E0B" />
+                    <Text fontSize="2xl" fontWeight="bold" color="magical.yellow">
+                      {selectedReward?.cost} Tickets
+                    </Text>
+                  </HStack>
+                </Box>
 
-              <Text fontSize="sm" color="gray.500" textAlign="center">
-                You'll have {userTickets - (selectedReward?.cost || 0)} tickets
-                remaining
-              </Text>
-            </VStack>
-          </Modal.Body>
+                <Text fontSize="sm" color="gray.500" textAlign="center">
+                  You'll have {userTickets - (selectedReward?.cost || 0)} tickets
+                  remaining
+                </Text>
+              </VStack>
+            </ScrollView>
 
-          <Modal.Footer borderTopWidth={0} px={6} pb={6}>
-            <HStack space={3} flex={1}>
-              <Button
-                variant="outline"
-                flex={1}
-                onPress={onClose}
-                borderRadius="2xl"
-                py={4}
-              >
-                Cancel
-              </Button>
-              <Button
-                variant="magical"
-                flex={1}
-                onPress={confirmPurchase}
-                borderRadius="2xl"
-                py={4}
-                leftIcon={<Ionicons name="star" size={16} color="white" />}
-                shadow={6}
-              >
-                Purchase!
-              </Button>
-            </HStack>
-          </Modal.Footer>
-        </Modal.Content>
-      </Modal>
+            <RNView style={modalStyles.footer}>
+              <HStack space={3} width="100%">
+                <Button
+                  variant="outline"
+                  flex={1}
+                  onPress={onClose}
+                  borderRadius="2xl"
+                  py={4}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  variant="magical"
+                  flex={1}
+                  onPress={confirmPurchase}
+                  borderRadius="2xl"
+                  py={4}
+                  leftIcon={<Ionicons name="star" size={16} color="white" />}
+                  shadow={6}
+                >
+                  Purchase!
+                </Button>
+              </HStack>
+            </RNView>
+          </RNView>
+        </RNView>
+      </RNModal>
     </SafeAreaView>
   );
 }
+
+const modalStyles = StyleSheet.create({
+  overlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  modalContent: {
+    backgroundColor: 'white',
+    borderRadius: 24,
+    width: '90%',
+    maxHeight: '70%',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 5,
+  },
+  header: {
+    padding: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: '#e5e5e5',
+    position: 'relative',
+  },
+  closeButton: {
+    position: 'absolute',
+    top: 16,
+    right: 16,
+    padding: 4,
+  },
+  closeButtonText: {
+    fontSize: 24,
+    color: '#6b7280',
+    fontWeight: 'bold',
+  },
+  body: {
+    padding: 16,
+  },
+  footer: {
+    padding: 16,
+    borderTopWidth: 1,
+    borderTopColor: '#e5e5e5',
+  },
+});

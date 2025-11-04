@@ -22,6 +22,8 @@ export default function TabLayout() {
             iconName = focused ? 'trophy' : 'trophy-outline';
           } else if (route.name === 'store') {
             iconName = focused ? 'storefront' : 'storefront-outline';
+          } else if (route.name === 'screens') {
+            iconName = focused ? 'grid' : 'grid-outline';
           } else {
             iconName = 'help-outline';
           }
@@ -72,6 +74,13 @@ export default function TabLayout() {
         options={{
           title: 'Store',
           headerTitle: 'Reward Store',
+        }}
+      />
+      <Tabs.Screen
+        name="screens"
+        options={{
+          title: 'Screens',
+          headerTitle: 'All Screens',
         }}
       />
     </Tabs>

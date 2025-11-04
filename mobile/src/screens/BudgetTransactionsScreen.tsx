@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { Modal as RNModal, StyleSheet, TouchableOpacity, View as RNView } from 'react-native';
+import { Picker } from '@react-native-picker/picker';
 import {
   ScrollView,
   VStack,
@@ -7,10 +9,8 @@ import {
   Text,
   Card,
   Button,
-  Modal,
   FormControl,
   Input,
-  Select,
   useToast,
   Heading,
   Pressable,
@@ -272,88 +272,148 @@ const BudgetTransactionsScreen = () => {
       </ScrollView>
 
       {/* Modal */}
-      <Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
-        <Modal.Content>
-          <Modal.CloseButton />
-          <Modal.Header>
-            {editingId ? 'Editar Transacción' : 'Nueva Transacción'}
-          </Modal.Header>
-          <Modal.Body>
-            <VStack space={3}>
-              <FormControl>
-                <FormControl.Label>Tipo</FormControl.Label>
-                <Select
-                  selectedValue={formData.type}
-                  onValueChange={(value: any) =>
-                    setFormData({
-                      ...formData,
-                      type: value,
-                      category: value === 'income' ? 'salary' : 'groceries',
-                    })
-                  }
-                >
-                  <Select.Item label="Gasto" value="expense" />
-                  <Select.Item label="Ingreso" value="income" />
-                </Select>
-              </FormControl>
+      <RNModal
+        visible={isOpen}
+        transparent={true}
+        animationType="slide"
+        onRequestClose={() => setIsOpen(false)}
+      >
+        <RNView style={modalStyles.overlay}>
+          <RNView style={modalStyles.modalContent}>
+            <RNView style={modalStyles.header}>
+              <Text style={modalStyles.headerText}>
+                {editingId ? 'Editar Transacción' : 'Nueva Transacción'}
+              </Text>
+              <TouchableOpacity onPress={() => setIsOpen(false)} style={modalStyles.closeButton}>
+                <Text style={modalStyles.closeButtonText}>✕</Text>
+              </TouchableOpacity>
+            </RNView>
 
-              <FormControl>
-                <FormControl.Label>Categoría</FormControl.Label>
-                <Select
-                  selectedValue={formData.category as string}
-                  onValueChange={(value: any) =>
-                    setFormData({ ...formData, category: value })
-                  }
-                >
-                  {categories.map((cat: any) => (
-                    <Select.Item key={cat.id} label={cat.name} value={cat.id} />
-                  ))}
-                </Select>
-              </FormControl>
+            <ScrollView style={modalStyles.body}>
+              <VStack space={3}>
+                <FormControl>
+                  <FormControl.Label>Tipo</FormControl.Label>
+                  <Box borderWidth={1} borderColor="gray.300" borderRadius={4}>
+                    <Picker
+                      selectedValue={formData.type}
+                      onValueChange={(value: any) =>
+                        setFormData({
+                          ...formData,
+                          type: value,
+                          category: value === 'income' ? 'salary' : 'groceries',
+                        })
+                      }
+                    >
+                      <Picker.Item label="Gasto" value="expense" />
+                      <Picker.Item label="Ingreso" value="income" />
+                    </Picker>
+                  </Box>
+                </FormControl>
 
-              <FormControl>
-                <FormControl.Label>Monto</FormControl.Label>
-                <Input
-                  keyboardType="decimal-pad"
-                  placeholder="0.00"
-                  value={formData.amount?.toString() || ''}
-                  onChangeText={value =>
-                    setFormData({ ...formData, amount: parseFloat(value) || 0 })
-                  }
-                />
-              </FormControl>
+                <FormControl>
+                  <FormControl.Label>Categoría</FormControl.Label>
+                  <Box borderWidth={1} borderColor="gray.300" borderRadius={4}>
+                    <Picker
+                      selectedValue={formData.category as string}
+                      onValueChange={(value: any) =>
+                        setFormData({ ...formData, category: value })
+                      }
+                    >
+                      {categories.map((cat: any) => (
+                        <Picker.Item key={cat.id} label={cat.name} value={cat.id} />
+                      ))}
+                    </Picker>
+                  </Box>
+                </FormControl>
 
-              <FormControl>
-                <FormControl.Label>Descripción</FormControl.Label>
-                <Input
-                  placeholder="Ej: Compra en Costco"
-                  value={formData.description || ''}
-                  onChangeText={value =>
-                    setFormData({ ...formData, description: value })
-                  }
-                />
-              </FormControl>
+                <FormControl>
+                  <FormControl.Label>Monto</FormControl.Label>
+                  <Input
+                    keyboardType="decimal-pad"
+                    placeholder="0.00"
+                    value={formData.amount?.toString() || ''}
+                    onChangeText={value =>
+                      setFormData({ ...formData, amount: parseFloat(value) || 0 })
+                    }
+                  />
+                </FormControl>
 
-              <FormControl>
-                <FormControl.Label>Fecha</FormControl.Label>
-                <Input
-                  placeholder="YYYY-MM-DD"
-                  value={formData.date || ''}
-                  onChangeText={value =>
-                    setFormData({ ...formData, date: value })
-                  }
-                />
-              </FormControl>
+                <FormControl>
+                  <FormControl.Label>Descripción</FormControl.Label>
+                  <Input
+                    placeholder="Ej: Compra en Costco"
+                    value={formData.description || ''}
+                    onChangeText={value =>
+                      setFormData({ ...formData, description: value })
+                    }
+                  />
+                </FormControl>
 
-              <Button bg="purple.600" onPress={handleSubmit} mt={4}>
-                {editingId ? 'Actualizar' : 'Guardar'}
-              </Button>
-            </VStack>
-          </Modal.Body>
-        </Modal.Content>
-      </Modal>
+                <FormControl>
+                  <FormControl.Label>Fecha</FormControl.Label>
+                  <Input
+                    placeholder="YYYY-MM-DD"
+                    value={formData.date || ''}
+                    onChangeText={value =>
+                      setFormData({ ...formData, date: value })
+                    }
+                  />
+                </FormControl>
+
+                <Button bg="purple.600" onPress={handleSubmit} mt={4}>
+                  {editingId ? 'Actualizar' : 'Guardar'}
+                </Button>
+              </VStack>
+            </ScrollView>
+          </RNView>
+        </RNView>
+      </RNModal>
     </Box>
   );
 };
+
+const modalStyles = StyleSheet.create({
+  overlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  modalContent: {
+    backgroundColor: 'white',
+    borderRadius: 12,
+    width: '90%',
+    maxHeight: '80%',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 5,
+  },
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: '#e5e5e5',
+  },
+  headerText: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#1f2937',
+  },
+  closeButton: {
+    padding: 4,
+  },
+  closeButtonText: {
+    fontSize: 24,
+    color: '#6b7280',
+    fontWeight: 'bold',
+  },
+  body: {
+    padding: 16,
+  },
+});
 
 export default BudgetTransactionsScreen;

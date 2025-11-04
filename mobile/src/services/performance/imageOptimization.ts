@@ -1,18 +1,11 @@
-import * as FileSystem from 'expo-file-system';
+import * as FileSystem from 'expo-file-system/legacy';
 import { manipulateAsync, SaveFormat, ImageResult } from 'expo-image-manipulator';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-// Get cache directory using new API
+// Get cache directory
 const getCacheDirectory = (): string => {
-  try {
-    // Try new API first (Expo SDK 54+)
-    if (FileSystem.Paths?.cache?.uri) {
-      return `${FileSystem.Paths.cache.uri}/images/`;
-    }
-  } catch (e) {
-    // Fallback for older SDK versions
-  }
-  // Fallback to empty string if unavailable
+  // Use a simple relative path for image caching
+  // Using legacy FileSystem API for compatibility
   return 'images/';
 };
 
