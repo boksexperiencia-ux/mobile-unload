@@ -8,7 +8,7 @@ import {
   ViewStyle,
   TextStyle,
 } from 'react-native';
-import { useTheme } from '../../contexts/ThemeContext';
+import { useTheme } from '../../../app/contexts/ThemeContext';
 
 export interface InputProps extends Omit<TextInputProps, 'style'> {
   label?: string;

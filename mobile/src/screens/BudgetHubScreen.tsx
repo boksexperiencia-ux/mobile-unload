@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigation } from '@/utils/navigation';
 import { BudgetDashboard } from '../features/budget/components/BudgetDashboard';
 import { fetchBudgetStats, fetchTransactions, fetchBudgetGoals } from '../features/budget/store/budgetSlice';
-import { useTheme } from '../contexts/ThemeContext';
+import { useTheme } from '../../app/contexts/ThemeContext';
 import { RootState, AppDispatch } from '../store';
 
 export function BudgetHubScreen() {

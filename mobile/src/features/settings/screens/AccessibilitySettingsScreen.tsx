@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Switch } from 'react-native';
 // Note: @react-native-community/slider is not installed
 // import { Slider } from '@react-native-community/slider';
-import { useTheme } from '../../../contexts/ThemeContext';
+import { useTheme } from '../../../../app/contexts/ThemeContext';
 
 export const AccessibilitySettingsScreen: React.FC = () => {
   const { colors } = useTheme();

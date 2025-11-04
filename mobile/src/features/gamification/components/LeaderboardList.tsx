@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, FlatList, TouchableOpacity } from 'react-native';
 import { Card, CardContent } from '../../../components/ui/Card';
-import { useTheme } from '../../../contexts/ThemeContext';
+import { useTheme } from '../../../../app/contexts/ThemeContext';
 import { LeaderboardEntry } from '../store/gamificationSlice';
 
 interface LeaderboardListProps {

@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
-import { useTheme } from '../../../contexts/ThemeContext';
+import { useTheme } from '../../../../app/contexts/ThemeContext';
 
 export const SpinAndBuildGameScreen: React.FC = () => {
   const { colors } = useTheme();

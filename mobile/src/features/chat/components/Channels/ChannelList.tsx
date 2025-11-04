@@ -1,6 +1,6 @@
 import React from 'react';
 import { FlatList, StyleSheet, View, Text, RefreshControl } from 'react-native';
-import { useTheme } from '../../../../contexts/ThemeContext';
+import { useTheme } from '../../../../../app/contexts/ThemeContext';
 import { ChatChannel } from '../../types/chat';
 import { ChannelItem } from './ChannelItem';
 

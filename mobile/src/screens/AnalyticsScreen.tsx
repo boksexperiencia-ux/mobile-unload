@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAnalytics } from '../hooks/useAnalytics';
-import { useTheme } from '../contexts/ThemeContext';
+import { useTheme } from '../../app/contexts/ThemeContext';
 
 const { width } = Dimensions.get('window');
 

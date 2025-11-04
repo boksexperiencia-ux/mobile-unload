@@ -7,18 +7,27 @@
     "start": "cd mobile && npm start",
     "build": "cd mobile && npm run build:android",
     "build:ios": "cd mobile && npm run build:ios",
-    "test": "cd mobile && npm test"
+    "test": "cd mobile && npm test",
+    "android": "expo run:android",
+    "ios": "expo run:ios"
   },
   "private": true,
   "dependencies": {
-    "@react-navigation/material-top-tabs": "^7.4.2",
+    "@react-navigation/bottom-tabs": "^6.5.20",
+    "@react-navigation/drawer": "^6.7.2",
+    "@react-navigation/material-top-tabs": "^6.6.12",
     "@react-navigation/native": "^6.1.18",
+    "@react-navigation/stack": "^6.3.29",
     "expo": "^54.0.21",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-native": "^0.76.3",
+    "react-native": "0.81.5",
     "react-native-svg": "^15.14.0",
     "react-native-worklets-core": "^1.6.2",
     "uuidv4": "^6.2.13"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.46",
+    "typescript": "^5.2.2"
   }
 }

@@ -7,7 +7,7 @@ import Animated, {
   withSpring,
   runOnJS,
 } from 'react-native-reanimated';
-import { useTheme } from '../../../../contexts/ThemeContext';
+import { useTheme } from '../../../../../app/contexts/ThemeContext';
 import { CalendarViewProps, CalendarEvent } from '../../types/calendar';
 
 const { width } = Dimensions.get('window');

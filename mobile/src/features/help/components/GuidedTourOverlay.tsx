@@ -9,7 +9,7 @@ import {
   Animated,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useTheme } from '../../../contexts/ThemeContext';
+import { useTheme } from '../../../../app/contexts/ThemeContext';
 import { GuidedTour, TourStep } from '../types/help';
 
 const { width: screenWidth, height: screenHeight } = Dimensions.get('window');

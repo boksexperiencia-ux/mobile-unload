@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useTheme } from '../contexts/ThemeContext';
+import { useTheme } from '../../app/contexts/ThemeContext';
 
 const ChatScreen: React.FC = () => {
   const { colors } = useTheme();

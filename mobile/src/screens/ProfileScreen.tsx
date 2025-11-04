@@ -3,7 +3,7 @@ import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-nati
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@/utils/navigation';
 import { Card, CardContent } from '../components/ui/Card';
-import { useTheme } from '../contexts/ThemeContext';
+import { useTheme } from '../../app/contexts/ThemeContext';
 import { useAppSelector } from '../store/hooks';
 import { XPTracker, StreakTracker } from '../features/gamification/components';
 

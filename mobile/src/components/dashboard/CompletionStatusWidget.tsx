@@ -10,7 +10,7 @@ import {
   StyleSheet,
   Pressable,
 } from 'react-native';
-import { useTheme } from '../../contexts/ThemeContext';
+import { useTheme } from '../../../app/contexts/ThemeContext';
 import { useCompletionStatus } from '../../hooks/useCompletionTracking';
 import { CompletionProgressIndicator } from '../debug/CompletionProgressIndicator';
 

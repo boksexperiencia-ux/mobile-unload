@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
-import { useTheme } from '../../../contexts/ThemeContext';
+import { useTheme } from '../../../../app/contexts/ThemeContext';
 import { EventFilters as EventFiltersType } from '../types/calendar';
 import { useAppSelector } from '../../../store/hooks';
 

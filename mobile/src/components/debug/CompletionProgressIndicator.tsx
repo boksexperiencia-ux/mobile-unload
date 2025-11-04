@@ -11,7 +11,7 @@ import {
   ScrollView,
   Pressable,
 } from 'react-native';
-import { useTheme } from '../../contexts/ThemeContext';
+import { useTheme } from '../../../app/contexts/ThemeContext';
 import { completionTracker, CompletionStats, FeatureCompletionStatus } from '../../services/completion/completionTracker';
 
 interface CompletionProgressIndicatorProps {

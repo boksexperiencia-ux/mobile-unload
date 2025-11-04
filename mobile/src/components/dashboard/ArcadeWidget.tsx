@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@/utils/navigation';
 import { Card, CardHeader, CardContent } from '../ui/Card';
-import { useTheme } from '../../contexts/ThemeContext';
+import { useTheme } from '../../../app/contexts/ThemeContext';
 
 export function ArcadeWidget() {
   const navigation = useNavigation();

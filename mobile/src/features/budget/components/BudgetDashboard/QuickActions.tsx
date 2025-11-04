@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Card } from '../../../../components/ui';
-import { useTheme } from '../../../../contexts/ThemeContext';
+import { useTheme } from '../../../../../app/contexts/ThemeContext';
 
 export interface QuickActionsProps {
   onAddTransaction: () => void;

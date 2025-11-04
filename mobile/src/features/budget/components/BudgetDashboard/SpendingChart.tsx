@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, Dimensions } from 'react-native';
 import { Card } from '../../../../components/ui';
-import { useTheme } from '../../../../contexts/ThemeContext';
+import { useTheme } from '../../../../../app/contexts/ThemeContext';
 import { BudgetStats } from '../../types/budget';
 
 const { width } = Dimensions.get('window');

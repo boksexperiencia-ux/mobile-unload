@@ -6,7 +6,7 @@ import { StatsCard } from './StatsCard';
 import { SpendingChart } from './SpendingChart';
 import { QuickActions } from './QuickActions';
 import { AIRecommendationsWidget } from './AIRecommendationsWidget';
-import { useTheme } from '../../../../contexts/ThemeContext';
+import { useTheme } from '../../../../../app/contexts/ThemeContext';
 
 export interface BudgetDashboardProps {
   onAddTransaction: () => void;

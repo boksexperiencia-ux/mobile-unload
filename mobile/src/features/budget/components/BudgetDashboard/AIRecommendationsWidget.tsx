@@ -11,7 +11,7 @@ import { useSelector } from 'react-redux';
 import { RootState } from '../../../../store';
 import { BudgetService } from '../../services';
 import { AIRecommendation } from '../../types';
-import { useTheme } from '../../../../contexts/ThemeContext';
+import { useTheme } from '../../../../../app/contexts/ThemeContext';
 
 interface AIRecommendationsWidgetProps {
   onViewAll: () => void;

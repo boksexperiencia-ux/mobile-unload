@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, StyleSheet, Switch, TouchableOpacity, ScrollView } from 'react-native';
 // Note: @react-native-community/slider is not installed. Using Switch for now.
 // import { Slider } from '@react-native-community/slider';
-import { useTheme } from '../../../contexts/ThemeContext';
+import { useTheme } from '../../../../app/contexts/ThemeContext';
 
 interface AccessibilitySettingsProps {
   onSettingsChange?: (settings: any) => void;

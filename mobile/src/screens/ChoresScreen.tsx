@@ -584,15 +584,15 @@ export default function ChoresScreen() {
               </VStack>
             </Modal.Body>
             <Modal.Footer>
-              <Button.Group space={2}>
-                <Button
-                  flex={1}
-                  variant="ghost"
-                  onPress={() => setShowModal(false)}
-                >
-                  Cancelar
-                </Button>
-                {selectedChore?.status === 'pending' && (
+              {selectedChore?.status === 'pending' ? (
+                <Button.Group space={2}>
+                  <Button
+                    flex={1}
+                    variant="ghost"
+                    onPress={() => setShowModal(false)}
+                  >
+                    Cancelar
+                  </Button>
                   <Button
                     flex={1}
                     bg="green.600"
@@ -604,8 +604,16 @@ export default function ChoresScreen() {
                   >
                     ✓ Completar
                   </Button>
-                )}
-              </Button.Group>
+                </Button.Group>
+              ) : (
+                <Button
+                  flex={1}
+                  variant="ghost"
+                  onPress={() => setShowModal(false)}
+                >
+                  Cerrar
+                </Button>
+              )}
             </Modal.Footer>
           </Modal.Content>
         </Modal>

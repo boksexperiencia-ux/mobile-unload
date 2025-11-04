@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, ActivityIndicator, Text, ViewStyle, TextStyle } from 'react-native';
-import { useTheme } from '../../contexts/ThemeContext';
+import { useTheme } from '../../../app/contexts/ThemeContext';
 
 export interface LoadingSpinnerProps {
   size?: 'small' | 'large';

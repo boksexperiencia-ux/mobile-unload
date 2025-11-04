@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Modal } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@/utils/navigation';
-import { useTheme } from '../contexts/ThemeContext';
+import { useTheme } from '../../app/contexts/ThemeContext';
 import { useAppSelector, useAppDispatch } from '../store/hooks';
 import { setViewMode, setSelectedDate } from '../features/calendar/store/calendarSlice';
 import { MonthView, WeekView, DayView } from '../features/calendar/components/CalendarView';

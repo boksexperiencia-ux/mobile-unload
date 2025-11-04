@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, FlatList } from 'react-native';
 import { Card, CardContent } from '../../../components/ui/Card';
-import { useTheme } from '../../../contexts/ThemeContext';
+import { useTheme } from '../../../../app/contexts/ThemeContext';
 import { Achievement } from '../../missions/types';
 
 interface AchievementsListProps {

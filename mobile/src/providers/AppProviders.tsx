@@ -3,8 +3,8 @@ import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
 
 import { store, persistor } from '../store';
-import { ThemeProvider } from '../contexts/ThemeContext';
-import { AuthProvider } from '../contexts/AuthContext';
+import { ThemeProvider } from '../../app/contexts/ThemeContext';
+import { AuthProvider } from '../../app/contexts/AuthContext';
 
 interface AppProvidersProps {
   children: React.ReactNode;

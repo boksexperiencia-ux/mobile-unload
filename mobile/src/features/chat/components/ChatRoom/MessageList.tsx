@@ -1,6 +1,6 @@
 import React, { useRef, useEffect } from 'react';
 import { FlatList, StyleSheet, View, RefreshControl } from 'react-native';
-import { useTheme } from '../../../../contexts/ThemeContext';
+import { useTheme } from '../../../../../app/contexts/ThemeContext';
 import { Message } from '../../types/chat';
 import { MessageItem } from './MessageItem';
 import { TypingIndicator } from './TypingIndicator';

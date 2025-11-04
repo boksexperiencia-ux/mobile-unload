@@ -11,7 +11,7 @@ import {
   Modal,
   ActivityIndicator
 } from 'react-native';
-import { useTheme } from '../../../../contexts/ThemeContext';
+import { useTheme } from '../../../../../app/contexts/ThemeContext';
 import { useAppSelector } from '../../../../store/hooks';
 import { CalendarEvent } from '../../types/calendar';
 import { EventSharingService, ShareEventOptions } from '../../services/eventSharingService';

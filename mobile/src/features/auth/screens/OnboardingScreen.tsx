@@ -3,7 +3,7 @@ import { View, Text, Image, Dimensions } from 'react-native';
 import { useNavigation } from '@/utils/navigation';
 import { ScreenContainer } from '../../../components/layout';
 import { Button } from '../../../components/ui';
-import { useTheme } from '../../../contexts/ThemeContext';
+import { useTheme } from '../../../../app/contexts/ThemeContext';
 
 const { width } = Dimensions.get('window');
 

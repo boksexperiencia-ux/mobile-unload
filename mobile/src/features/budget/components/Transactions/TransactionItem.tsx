@@ -7,7 +7,7 @@ import {
   Alert,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useTheme } from '../../../../contexts/ThemeContext';
+import { useTheme } from '../../../../../app/contexts/ThemeContext';
 import { Transaction } from '../../types/budget';
 import { Card } from '../../../../components/ui/Card';
 import { formatCurrency } from '../../utils/formatters';

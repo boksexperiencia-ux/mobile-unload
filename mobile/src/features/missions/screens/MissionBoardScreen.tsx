@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { View, StyleSheet, RefreshControl } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@/utils/navigation';
-import { useTheme } from '../../../contexts/ThemeContext';
+import { useTheme } from '../../../../app/contexts/ThemeContext';
 import { useAppSelector, useAppDispatch } from '../../../store/hooks';
 import { Mission, setFilters } from '../store/missionSlice';
 import { MissionGrid, CategoryTabs, MissionFilters } from '../components';

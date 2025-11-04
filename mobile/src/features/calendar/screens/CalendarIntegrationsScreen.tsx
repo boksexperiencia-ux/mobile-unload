@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert, Switch, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useTheme } from '../../../contexts/ThemeContext';
+import { useTheme } from '../../../../app/contexts/ThemeContext';
 import { useAppSelector } from '../../../store/hooks';
 import { GoogleCalendarService, MobileCalendarService } from '../services';
 import { CalendarIntegrationService, CalendarSource, BackupInfo } from '../services/calendarIntegrationService';
