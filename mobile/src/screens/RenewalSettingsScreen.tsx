@@ -28,6 +28,7 @@ import { useNavigation } from '@/utils/navigation';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system';
+import { useI18n } from '@/i18n/hooks';
 import { fetchRenewals } from '../services/renewalService';
 import {
   enableStandaloneMode,
@@ -57,6 +58,7 @@ const colors = {
 
 export default function RenewalSettingsScreen(): React.ReactElement {
   const navigation = useNavigation();
+  const { t } = useI18n();
   const [isEnabled, setIsEnabled] = useState(false);
   const [isOnline, setIsOnline] = useState(true);
   const [storageStats, setStorageStats] = useState<any>(null);
@@ -102,8 +104,8 @@ export default function RenewalSettingsScreen(): React.ReactElement {
       await disableStandaloneMode();
       setIsEnabled(false);
       Alert.alert(
-        'Modo Independiente Deshabilitado',
-        'Las renovaciones se sincronizarán normalmente con la nube'
+        t('settings:renewal.standalone.disabledTitle', 'Standalone Mode Disabled'),
+        t('settings:renewal.standalone.disabledMessage', 'Renewals will sync normally with the cloud')
       );
     } else {
       await enableStandaloneMode(true);
@@ -111,8 +113,8 @@ export default function RenewalSettingsScreen(): React.ReactElement {
       await saveRenewalsLocally(renewals);
       setStorageStats(getStorageStats());
       Alert.alert(
-        'Modo Independiente Habilitado',
-        'Las renovaciones funcionarán sin conexión'
+        t('settings:renewal.standalone.enabledTitle', 'Standalone Mode Enabled'),
+        t('settings:renewal.standalone.enabledMessage', 'Renewals will work offline')
       );
     }
   };
@@ -122,16 +124,25 @@ export default function RenewalSettingsScreen(): React.ReactElement {
       // Use new Paths API for Expo SDK 54+
       const result = await exportRenewalsAsJSON();
       if (!result.success || !result.data) {
-        Alert.alert('Error', result.error || 'Failed to export renewals');
+        Alert.alert(
+          t('settings:renewal.importExport.error', 'Error'),
+          result.error || t('settings:renewal.importExport.exportFailed', 'Failed to export renewals')
+        );
         return;
       }
       const fileName = `renovations_${new Date().toISOString().split('T')[0]}.json`;
       const file = new FileSystem.File(FileSystem.Paths.document, fileName);
 
       file.write(result.data);
-      Alert.alert('Éxito', `Renovaciones exportadas como ${fileName}`);
+      Alert.alert(
+        t('settings:renewal.importExport.success', 'Success'),
+        t('settings:renewal.importExport.exportedAs', { fileName })
+      );
     } catch {
-      Alert.alert('Error', 'Failed to export renewals');
+      Alert.alert(
+        t('settings:renewal.importExport.error', 'Error'),
+        t('settings:renewal.importExport.exportFailed', 'Failed to export renewals')
+      );
     }
   };
 
@@ -140,16 +151,25 @@ export default function RenewalSettingsScreen(): React.ReactElement {
       // Use new Paths API for Expo SDK 54+
       const result = await exportRenewalsAsCSV();
       if (!result.success || !result.data) {
-        Alert.alert('Error', result.error || 'Failed to export renewals');
+        Alert.alert(
+          t('settings:renewal.importExport.error', 'Error'),
+          result.error || t('settings:renewal.importExport.exportFailed', 'Failed to export renewals')
+        );
         return;
       }
       const fileName = `renovations_${new Date().toISOString().split('T')[0]}.csv`;
       const file = new FileSystem.File(FileSystem.Paths.document, fileName);
 
       file.write(result.data);
-      Alert.alert('Éxito', `Renovaciones exportadas como ${fileName}`);
+      Alert.alert(
+        t('settings:renewal.importExport.success', 'Success'),
+        t('settings:renewal.importExport.exportedAs', { fileName })
+      );
     } catch {
-      Alert.alert('Error', 'Failed to export renewals');
+      Alert.alert(
+        t('settings:renewal.importExport.error', 'Error'),
+        t('settings:renewal.importExport.exportFailed', 'Failed to export renewals')
+      );
     }
   };
 
@@ -170,15 +190,21 @@ export default function RenewalSettingsScreen(): React.ReactElement {
           await saveRenewalsLocally(renewalsArray);
           setRenewals(renewalsArray as any);
           Alert.alert(
-            'Éxito',
-            `${importResult.data} renovaciones importadas`
+            t('settings:renewal.importExport.success', 'Success'),
+            t('settings:renewal.importExport.imported', { count: importResult.data })
           );
         } else {
-          Alert.alert('Error', importResult.error || 'Failed to import');
+          Alert.alert(
+            t('settings:renewal.importExport.error', 'Error'),
+            importResult.error || t('settings:renewal.importExport.importFailed', 'Failed to import')
+          );
         }
       }
     } catch {
-      Alert.alert('Error', 'Failed to import renewals');
+      Alert.alert(
+        t('settings:renewal.importExport.error', 'Error'),
+        t('settings:renewal.importExport.importFailed', 'Failed to import renewals')
+      );
     }
   };
 
@@ -199,33 +225,42 @@ export default function RenewalSettingsScreen(): React.ReactElement {
           await saveRenewalsLocally(renewalsArray);
           setRenewals(renewalsArray as any);
           Alert.alert(
-            'Éxito',
-            `${importResult.data} renovaciones importadas`
+            t('settings:renewal.importExport.success', 'Success'),
+            t('settings:renewal.importExport.imported', { count: importResult.data })
           );
         } else {
-          Alert.alert('Error', importResult.error || 'Failed to import');
+          Alert.alert(
+            t('settings:renewal.importExport.error', 'Error'),
+            importResult.error || t('settings:renewal.importExport.importFailed', 'Failed to import')
+          );
         }
       }
     } catch {
-      Alert.alert('Error', 'Failed to import renewals');
+      Alert.alert(
+        t('settings:renewal.importExport.error', 'Error'),
+        t('settings:renewal.importExport.importFailed', 'Failed to import renewals')
+      );
     }
   };
 
   const handleClearCache = () => {
     Alert.alert(
-      'Limpiar caché',
-      '¿Estás seguro? Esta acción no se puede deshacer.',
+      t('settings:renewal.cache.confirmTitle', 'Clear cache'),
+      t('settings:renewal.cache.confirmMessage', 'Are you sure? This action cannot be undone.'),
       [
-        { text: 'Cancelar', style: 'cancel' },
+        { text: t('settings:renewal.cache.cancel', 'Cancel'), style: 'cancel' },
         {
-          text: 'Limpiar',
+          text: t('settings:renewal.cache.clear', 'Clear'),
           onPress: async () => {
             await clearLocalRenewalsCache();
             const statsResult = await getStorageStats();
             if (statsResult.success && statsResult.data) {
               setStorageStats(statsResult.data);
             }
-            Alert.alert('Éxito', 'Caché local limpiado');
+            Alert.alert(
+              t('settings:renewal.importExport.success', 'Success'),
+              t('settings:renewal.cache.success', 'Local cache cleared')
+            );
           },
           style: 'destructive',
         },
@@ -254,9 +289,9 @@ export default function RenewalSettingsScreen(): React.ReactElement {
             <ChevronLeft size={24} color="white" />
           </TouchableOpacity>
           <View style={styles.headerText}>
-            <Text style={styles.headerTitle}>Configuración</Text>
+            <Text style={styles.headerTitle}>{t('settings:renewal.title', 'Configuration')}</Text>
             <Text style={styles.headerSubtitle}>
-              Privacidad y almacenamiento
+              {t('settings:renewal.subtitle', 'Privacy and storage')}
             </Text>
           </View>
           <Settings size={24} color="white" />
@@ -275,9 +310,9 @@ export default function RenewalSettingsScreen(): React.ReactElement {
               )}
             </View>
             <View style={styles.headerTextContainer}>
-              <Text style={styles.sectionTitle}>Estado de Conexión</Text>
+              <Text style={styles.sectionTitle}>{t('settings:renewal.connection.title', 'Connection Status')}</Text>
               <Text style={styles.sectionSubtitle}>
-                {isOnline ? 'Conectado a Internet' : 'Sin conexión'}
+                {isOnline ? t('settings:renewal.connection.online', 'Connected to Internet') : t('settings:renewal.connection.offline', 'No connection')}
               </Text>
             </View>
             <View
@@ -287,7 +322,7 @@ export default function RenewalSettingsScreen(): React.ReactElement {
               ]}
             >
               <Text style={styles.statusText}>
-                {isOnline ? 'En línea' : 'Fuera'}
+                {isOnline ? t('settings:renewal.connection.statusOnline', 'Online') : t('settings:renewal.connection.statusOffline', 'Offline')}
               </Text>
             </View>
           </View>
@@ -300,9 +335,9 @@ export default function RenewalSettingsScreen(): React.ReactElement {
               <RotateCw size={20} color={colors.primary} />
             </View>
             <View style={styles.headerTextContainer}>
-              <Text style={styles.sectionTitle}>Modo Independiente</Text>
+              <Text style={styles.sectionTitle}>{t('settings:renewal.standalone.title', 'Standalone Mode')}</Text>
               <Text style={styles.sectionSubtitle}>
-                Accede sin conexión a Internet
+                {t('settings:renewal.standalone.description', 'Access without Internet connection')}
               </Text>
             </View>
             <Switch
@@ -316,8 +351,7 @@ export default function RenewalSettingsScreen(): React.ReactElement {
             <View style={styles.enabledNote}>
               <CheckCircle size={16} color={colors.success} />
               <Text style={styles.enabledText}>
-                El modo independiente está activo. Los cambios se sincronizarán
-                automáticamente.
+                {t('settings:renewal.standalone.enabled', 'Standalone mode is active. Changes will sync automatically.')}
               </Text>
             </View>
           )}
@@ -328,12 +362,12 @@ export default function RenewalSettingsScreen(): React.ReactElement {
           <View style={styles.section}>
             <View style={styles.storageHeader}>
               <HardDrive size={20} color={colors.secondary} />
-              <Text style={styles.sectionTitle}>Almacenamiento Local</Text>
+              <Text style={styles.sectionTitle}>{t('settings:renewal.storage.title', 'Local Storage')}</Text>
             </View>
 
             <View style={styles.storageInfo}>
               <View style={styles.storageRow}>
-                <Text style={styles.storageLabel}>Usado</Text>
+                <Text style={styles.storageLabel}>{t('settings:renewal.storage.used', 'Used')}</Text>
                 <Text style={styles.storageValue}>
                   {(storageStats.used / 1024 / 1024).toFixed(2)} MB
                 </Text>
@@ -356,12 +390,10 @@ export default function RenewalSettingsScreen(): React.ReactElement {
 
               <View style={styles.storageRow}>
                 <Text style={styles.storageLabel}>
-                  {storageStats.percentUsed.toFixed(0)}% de{' '}
-                  {(storageStats.quota / 1024 / 1024).toFixed(2)} MB
+                  {t('settings:renewal.storage.percentOf', { percent: storageStats.percentUsed.toFixed(0), total: (storageStats.quota / 1024 / 1024).toFixed(2) })}
                 </Text>
                 <Text style={styles.storageValue}>
-                  {(storageStats.available / 1024 / 1024).toFixed(2)} MB
-                  disponible
+                  {(storageStats.available / 1024 / 1024).toFixed(2)} MB {t('settings:renewal.storage.available', 'available')}
                 </Text>
               </View>
             </View>
@@ -370,7 +402,7 @@ export default function RenewalSettingsScreen(): React.ReactElement {
 
         {/* Import/Export */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Importar/Exportar</Text>
+          <Text style={styles.sectionTitle}>{t('settings:renewal.importExport.title', 'Import/Export')}</Text>
 
           <View style={styles.buttonGrid}>
             <TouchableOpacity
@@ -378,7 +410,7 @@ export default function RenewalSettingsScreen(): React.ReactElement {
               onPress={handleExportJSON}
             >
               <FileJson size={24} color={colors.primary} />
-              <Text style={styles.gridButtonText}>Exportar JSON</Text>
+              <Text style={styles.gridButtonText}>{t('settings:renewal.importExport.exportJson', 'Export JSON')}</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -386,7 +418,7 @@ export default function RenewalSettingsScreen(): React.ReactElement {
               onPress={handleExportCSV}
             >
               <FileSpreadsheet size={24} color={colors.primary} />
-              <Text style={styles.gridButtonText}>Exportar CSV</Text>
+              <Text style={styles.gridButtonText}>{t('settings:renewal.importExport.exportCsv', 'Export CSV')}</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -394,7 +426,7 @@ export default function RenewalSettingsScreen(): React.ReactElement {
               onPress={handleImportJSON}
             >
               <Upload size={24} color={colors.secondary} />
-              <Text style={styles.gridButtonText}>Importar JSON</Text>
+              <Text style={styles.gridButtonText}>{t('settings:renewal.importExport.importJson', 'Import JSON')}</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -402,23 +434,20 @@ export default function RenewalSettingsScreen(): React.ReactElement {
               onPress={handleImportCSV}
             >
               <Upload size={24} color={colors.secondary} />
-              <Text style={styles.gridButtonText}>Importar CSV</Text>
+              <Text style={styles.gridButtonText}>{t('settings:renewal.importExport.importCsv', 'Import CSV')}</Text>
             </TouchableOpacity>
           </View>
 
           <Text style={styles.exportNote}>
-            Exporta tus renovaciones para hacer copia de seguridad o usarlas en
-            otras aplicaciones. Importa archivos para restaurar o combinar
-            datos.
+            {t('settings:renewal.importExport.description', 'Export your renewals for backup or use in other applications. Import files to restore or combine data.')}
           </Text>
         </View>
 
         {/* Clear Cache */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Gestión de Caché</Text>
+          <Text style={styles.sectionTitle}>{t('settings:renewal.cache.title', 'Cache Management')}</Text>
           <Text style={styles.cacheDescription}>
-            Limpia el caché local para liberar almacenamiento. No afectará tus
-            datos en la nube.
+            {t('settings:renewal.cache.description', 'Clear local cache to free up storage. Will not affect your cloud data.')}
           </Text>
 
           <TouchableOpacity
@@ -426,20 +455,20 @@ export default function RenewalSettingsScreen(): React.ReactElement {
             onPress={handleClearCache}
           >
             <Trash2 size={20} color={colors.text} />
-            <Text style={styles.clearButtonText}>Limpiar Caché Local</Text>
+            <Text style={styles.clearButtonText}>{t('settings:renewal.cache.clearButton', 'Clear Local Cache')}</Text>
           </TouchableOpacity>
         </View>
 
         {/* About */}
         <View style={[styles.section, styles.aboutSection]}>
-          <Text style={styles.aboutTitle}>Acerca de</Text>
+          <Text style={styles.aboutTitle}>{t('settings:renewal.about.title', 'About')}</Text>
           <View style={styles.aboutItem}>
-            <Text style={styles.aboutLabel}>Total de renovaciones</Text>
+            <Text style={styles.aboutLabel}>{t('settings:renewal.about.totalRenewals', 'Total renewals')}</Text>
             <Text style={styles.aboutValue}>{renewals.length}</Text>
           </View>
           <View style={styles.aboutItem}>
-            <Text style={styles.aboutLabel}>Última sincronización</Text>
-            <Text style={styles.aboutValue}>Ahora</Text>
+            <Text style={styles.aboutLabel}>{t('settings:renewal.about.lastSync', 'Last sync')}</Text>
+            <Text style={styles.aboutValue}>{t('settings:renewal.about.now', 'Now')}</Text>
           </View>
         </View>
       </ScrollView>

@@ -17,6 +17,7 @@ import {
   deleteEmergencyContact,
 } from '../store/healthSlice';
 import { EmergencyContact } from '../types/health';
+import { useI18n } from '@/i18n/hooks';
 
 interface EmergencyContactsScreenProps {
   familyId: string;
@@ -36,13 +37,15 @@ const ContactItem: React.FC<ContactItemProps> = ({
   onCall,
   onDelete,
 }) => {
+  const { t } = useI18n();
+
   const handleDelete = () => {
     Alert.alert(
-      'Delete Emergency Contact',
-      `Are you sure you want to delete ${contact.name}?`,
+      t('health:emergencyContacts.deleteContact'),
+      t('health:emergencyContacts.deleteConfirm', { name: contact.name }),
       [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Delete', style: 'destructive', onPress: onDelete },
+        { text: t('common:buttons.cancel'), style: 'cancel' },
+        { text: t('common:buttons.delete'), style: 'destructive', onPress: onDelete },
       ]
     );
   };
@@ -58,7 +61,7 @@ const ContactItem: React.FC<ContactItemProps> = ({
             <Text style={styles.contactName}>{contact.name}</Text>
             {contact.isPrimary && (
               <View style={styles.primaryBadge}>
-                <Text style={styles.primaryBadgeText}>Primary</Text>
+                <Text style={styles.primaryBadgeText}>{t('health:emergencyContacts.primary')}</Text>
               </View>
             )}
           </View>
@@ -121,6 +124,7 @@ export const EmergencyContactsScreen: React.FC<EmergencyContactsScreenProps> = (
   familyId,
   onNavigate,
 }) => {
+  const { t } = useI18n();
   const dispatch = useDispatch<AppDispatch>();
   const [refreshing, setRefreshing] = useState(false);
 
@@ -153,12 +157,12 @@ export const EmergencyContactsScreen: React.FC<EmergencyContactsScreenProps> = (
 
   const handleCall = (contact: EmergencyContact) => {
     Alert.alert(
-      'Call Emergency Contact',
-      `Call ${contact.name} at ${contact.phoneNumber}?`,
+      t('health:emergencyContacts.callContact'),
+      t('health:emergencyContacts.callConfirm', { name: contact.name, phone: contact.phoneNumber }),
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t('common:buttons.cancel'), style: 'cancel' },
         {
-          text: 'Call',
+          text: t('health:emergencyContacts.call'),
           onPress: () => Linking.openURL(`tel:${contact.phoneNumber}`),
         },
       ]
@@ -170,7 +174,7 @@ export const EmergencyContactsScreen: React.FC<EmergencyContactsScreenProps> = (
       await dispatch(deleteEmergencyContact(contactId));
     } catch (error) {
       console.error('Error deleting emergency contact:', error);
-      Alert.alert('Error', 'Failed to delete emergency contact');
+      Alert.alert(t('health:errors.error'), t('health:errors.deleteContactFailed'));
     }
   };
 
@@ -180,12 +184,12 @@ export const EmergencyContactsScreen: React.FC<EmergencyContactsScreenProps> = (
 
   const handleEmergencyCall = () => {
     Alert.alert(
-      'Emergency Services',
-      'Call emergency services (911)?',
+      t('health:emergencyContacts.emergencyServices'),
+      t('health:emergencyContacts.call911Confirm'),
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t('common:buttons.cancel'), style: 'cancel' },
         {
-          text: 'Call 911',
+          text: t('health:emergencyContacts.call911'),
           style: 'destructive',
           onPress: () => Linking.openURL('tel:911'),
         },
@@ -202,7 +206,7 @@ export const EmergencyContactsScreen: React.FC<EmergencyContactsScreenProps> = (
           onPress={handleEmergencyCall}
         >
           <Ionicons name="warning" size={24} color="#fff" />
-          <Text style={styles.emergencyButtonText}>Emergency Services (911)</Text>
+          <Text style={styles.emergencyButtonText}>{t('health:emergencyContacts.call911')}</Text>
         </TouchableOpacity>
       </View>
 
@@ -225,15 +229,15 @@ export const EmergencyContactsScreen: React.FC<EmergencyContactsScreenProps> = (
         ListEmptyComponent={
           <View style={styles.emptyState}>
             <Ionicons name="call" size={64} color="#E0E0E0" />
-            <Text style={styles.emptyText}>No emergency contacts</Text>
+            <Text style={styles.emptyText}>{t('health:emergencyContacts.noContacts')}</Text>
             <Text style={styles.emptySubtext}>
-              Add emergency contacts for quick access during emergencies
+              {t('health:emergencyContacts.noContactsDescription')}
             </Text>
             <TouchableOpacity
               style={styles.addButton}
               onPress={() => onNavigate('AddEmergencyContact')}
             >
-              <Text style={styles.addButtonText}>Add First Contact</Text>
+              <Text style={styles.addButtonText}>{t('health:emergencyContacts.addContact')}</Text>
             </TouchableOpacity>
           </View>
         }
@@ -241,7 +245,7 @@ export const EmergencyContactsScreen: React.FC<EmergencyContactsScreenProps> = (
           sortedContacts.length > 0 ? (
             <View style={styles.headerContainer}>
               <Text style={styles.headerText}>
-                Tap to view details, or use the call button for quick access
+                {t('health:emergencyContacts.instructionsText')}
               </Text>
             </View>
           ) : null

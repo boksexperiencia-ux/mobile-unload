@@ -1,0 +1,181 @@
+{
+  "dashboard": {
+    "title": "Tableau de Bord Chat",
+    "subtitle": "Centre de communication familiale",
+    "unreadMessages": "Messages Non Lus",
+    "activeChannels": "Canaux Actifs",
+    "recentActivity": "Activité Récente"
+  },
+  "channels": {
+    "title": "Canaux",
+    "allChannels": "Tous les Canaux",
+    "createChannel": "Créer Canal",
+    "editChannel": "Modifier Canal",
+    "deleteChannel": "Supprimer Canal",
+    "leaveChannel": "Quitter le Canal",
+    "channelSettings": "Paramètres du Canal",
+    "noChannels": "Aucun canal pour le moment",
+    "noChannelsDescription": "Créez votre premier canal pour commencer à discuter avec votre famille",
+    "channelName": "Nom du Canal",
+    "channelDescription": "Description",
+    "channelType": "Type de Canal",
+    "members": "Membres",
+    "addMembers": "Ajouter Membres",
+    "removeMembers": "Retirer Membres",
+    "general": "Général",
+    "private": "Privé",
+    "announcement": "Annonce"
+  },
+  "messages": {
+    "title": "Messages",
+    "sendMessage": "Envoyer message",
+    "typeMessage": "Tapez un message...",
+    "editMessage": "Modifier Message",
+    "deleteMessage": "Supprimer Message",
+    "copyMessage": "Copier",
+    "replyToMessage": "Répondre",
+    "forwardMessage": "Transférer",
+    "pinMessage": "Épingler Message",
+    "unpinMessage": "Désépingler Message",
+    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer ce message ?",
+    "deleteSuccess": "Message supprimé",
+    "deleteError": "Échec de la suppression du message",
+    "edited": "Modifié",
+    "pinned": "Épinglé",
+    "noMessages": "Aucun message pour le moment",
+    "loadingMessages": "Chargement des messages...",
+    "loadMore": "Charger plus de messages"
+  },
+  "messageOptions": {
+    "copy": "Copier",
+    "react": "Réagir",
+    "reply": "Répondre",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "cancel": "Annuler",
+    "messageOptions": "Options de Message"
+  },
+  "reactions": {
+    "addReaction": "Ajouter Réaction",
+    "removeReaction": "Retirer Réaction"
+  },
+  "attachments": {
+    "addAttachment": "Ajouter Pièce Jointe",
+    "photo": "Photo",
+    "file": "Fichier",
+    "camera": "Caméra",
+    "gallery": "Galerie",
+    "uploadError": "Échec du téléchargement. Veuillez réessayer.",
+    "uploadSuccess": "Téléchargé avec succès"
+  },
+  "typing": {
+    "isTyping": "{{user}} est en train d'écrire...",
+    "areTyping": "{{users}} sont en train d'écrire...",
+    "someoneTyping": "Quelqu'un est en train d'écrire..."
+  },
+  "search": {
+    "title": "Rechercher",
+    "searchMessages": "Rechercher des messages",
+    "searchChannels": "Rechercher des canaux",
+    "noResults": "Aucun résultat trouvé",
+    "searchPlaceholder": "Rechercher...",
+    "recentSearches": "Recherches Récentes",
+    "clearHistory": "Effacer l'Historique"
+  },
+  "messageHistory": {
+    "title": "Historique des Messages",
+    "today": "Aujourd'hui",
+    "yesterday": "Hier",
+    "lastWeek": "La Semaine Dernière",
+    "lastMonth": "Le Mois Dernier",
+    "older": "Plus Ancien",
+    "filter": "Filtrer",
+    "dateRange": "Plage de Dates"
+  },
+  "settings": {
+    "title": "Paramètres de Chat",
+    "notifications": "Notifications",
+    "muteNotifications": "Désactiver les Notifications",
+    "messagePreview": "Aperçu des Messages",
+    "soundEffects": "Effets Sonores",
+    "vibration": "Vibration",
+    "chatWallpaper": "Fond d'Écran du Chat",
+    "fontSize": "Taille de Police",
+    "theme": "Thème",
+    "privacy": "Confidentialité",
+    "blockedUsers": "Utilisateurs Bloqués",
+    "dataUsage": "Utilisation des Données",
+    "autoDownload": "Téléchargement Auto des Médias",
+    "wifiOnly": "WiFi Uniquement",
+    "clearChatHistory": "Effacer l'Historique du Chat"
+  },
+  "parentalControls": {
+    "title": "Contrôles Parentaux",
+    "description": "Gérer la sécurité du chat pour les enfants",
+    "enableControls": "Activer les Contrôles Parentaux",
+    "messageApproval": "Approbation des Messages",
+    "contentFilter": "Filtre de Contenu",
+    "timeRestrictions": "Restrictions Horaires",
+    "allowedContacts": "Contacts Autorisés",
+    "blockedWords": "Mots Bloqués",
+    "activityLog": "Journal d'Activité",
+    "notificationSettings": "Notifications Parentales"
+  },
+  "presence": {
+    "online": "En Ligne",
+    "offline": "Hors Ligne",
+    "away": "Absent",
+    "busy": "Occupé",
+    "lastSeen": "Vu pour la dernière fois {{time}}",
+    "active": "Actif",
+    "inactive": "Inactif"
+  },
+  "quickActions": {
+    "newMessage": "Nouveau Message",
+    "createChannel": "Créer Canal",
+    "searchMessages": "Rechercher",
+    "viewHistory": "Historique"
+  },
+  "notifications": {
+    "newMessage": "Nouveau message de {{sender}}",
+    "newMention": "{{sender}} vous a mentionné",
+    "newChannel": "Ajouté à {{channel}}",
+    "channelUpdated": "{{channel}} a été mis à jour"
+  },
+  "errors": {
+    "sendFailed": "Échec de l'envoi du message",
+    "loadFailed": "Échec du chargement des messages",
+    "deleteFailed": "Échec de la suppression du message",
+    "uploadFailed": "Échec du téléchargement du fichier",
+    "networkError": "Erreur réseau. Veuillez réessayer.",
+    "unauthorized": "Vous n'avez pas la permission de faire cela",
+    "channelNotFound": "Canal non trouvé",
+    "messageNotFound": "Message non trouvé"
+  },
+  "success": {
+    "messageSent": "Message envoyé",
+    "messageDeleted": "Message supprimé",
+    "channelCreated": "Canal créé",
+    "channelUpdated": "Canal mis à jour",
+    "memberAdded": "Membre ajouté",
+    "memberRemoved": "Membre retiré"
+  },
+  "messageTypes": {
+    "text": "Texte",
+    "image": "Image",
+    "file": "Fichier",
+    "video": "Vidéo",
+    "audio": "Audio",
+    "location": "Localisation",
+    "system": "Système"
+  },
+  "mediaViewer": {
+    "title": "Visionneuse de Médias",
+    "download": "Télécharger",
+    "share": "Partager",
+    "close": "Fermer",
+    "zoom": "Zoom",
+    "next": "Suivant",
+    "previous": "Précédent"
+  }
+}

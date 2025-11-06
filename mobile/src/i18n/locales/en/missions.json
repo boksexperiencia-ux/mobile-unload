@@ -1,7 +1,13 @@
 {
   "title": "Missions",
+  "subtitle": "Complete quests and earn rewards",
+  "placeholder": "Quest board interface will be implemented here.",
+  "questBoard": "Quest Board",
+  "myQuests": "My Quests",
+  "availableQuests": "Available Quests",
   "create": {
     "title": "Create Mission",
+    "newMission": "New Mission",
     "form": {
       "title": "Mission Title",
       "description": "Description",
@@ -21,20 +27,79 @@
   "status": {
     "draft": "Draft",
     "active": "Active",
+    "inProgress": "In Progress",
     "completed": "Completed",
     "cancelled": "Cancelled",
-    "overdue": "Overdue"
+    "overdue": "Overdue",
+    "pending": "Pending"
   },
   "actions": {
+    "start": "Start Quest",
     "complete": "Complete",
     "assign": "Assign",
     "edit": "Edit",
     "delete": "Delete",
-    "duplicate": "Duplicate"
+    "duplicate": "Duplicate",
+    "viewDetails": "View Details",
+    "claim": "Claim Reward"
   },
   "rewards": {
     "xp": "XP",
     "tickets": "Tickets",
-    "bonus": "Bonus"
+    "bonus": "Bonus",
+    "earned": "Earned {{amount}} {{type}}",
+    "claimRewards": "Claim Rewards"
+  },
+  "filters": {
+    "all": "All",
+    "active": "Active",
+    "completed": "Completed",
+    "available": "Available",
+    "assigned": "Assigned to Me",
+    "difficulty": "Difficulty",
+    "dueDate": "Due Date",
+    "sortBy": "Sort By"
+  },
+  "categories": {
+    "daily": "Daily",
+    "weekly": "Weekly",
+    "special": "Special",
+    "family": "Family",
+    "personal": "Personal"
+  },
+  "empty": {
+    "title": "No Quests Available",
+    "description": "Check back later for new quests!",
+    "noActive": "No active quests",
+    "noCompleted": "No completed quests yet",
+    "startFirst": "Start your first quest"
+  },
+  "notifications": {
+    "created": "Quest created successfully",
+    "started": "Quest started!",
+    "completed": "Quest completed! 🎉",
+    "failed": "Quest failed",
+    "assigned": "New quest assigned to you",
+    "dueToday": "Quest due today",
+    "dueTomorrow": "Quest due tomorrow",
+    "overdue": "Quest is overdue"
+  },
+  "details": {
+    "title": "Quest Details",
+    "description": "Description",
+    "objectives": "Objectives",
+    "requirements": "Requirements",
+    "timeRemaining": "Time Remaining",
+    "assignedTo": "Assigned To",
+    "createdBy": "Created By",
+    "startedOn": "Started on {{date}}",
+    "completedOn": "Completed on {{date}}",
+    "dueOn": "Due on {{date}}"
+  },
+  "stats": {
+    "total": "Total Quests",
+    "completed": "Completed",
+    "active": "Active",
+    "completionRate": "Completion Rate"
   }
 }

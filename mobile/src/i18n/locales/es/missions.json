@@ -1,7 +1,13 @@
 {
   "title": "Misiones",
+  "subtitle": "Completa misiones y gana recompensas",
+  "placeholder": "La interfaz del tablero de misiones se implementará aquí.",
+  "questBoard": "Tablero de Misiones",
+  "myQuests": "Mis Misiones",
+  "availableQuests": "Misiones Disponibles",
   "create": {
     "title": "Crear Misión",
+    "newMission": "Nueva Misión",
     "form": {
       "title": "Título de la Misión",
       "description": "Descripción",
@@ -21,20 +27,79 @@
   "status": {
     "draft": "Borrador",
     "active": "Activa",
+    "inProgress": "En Progreso",
     "completed": "Completada",
     "cancelled": "Cancelada",
-    "overdue": "Vencida"
+    "overdue": "Vencida",
+    "pending": "Pendiente"
   },
   "actions": {
+    "start": "Comenzar Misión",
     "complete": "Completar",
     "assign": "Asignar",
     "edit": "Editar",
     "delete": "Eliminar",
-    "duplicate": "Duplicar"
+    "duplicate": "Duplicar",
+    "viewDetails": "Ver Detalles",
+    "claim": "Reclamar Recompensa"
   },
   "rewards": {
     "xp": "XP",
     "tickets": "Boletos",
-    "bonus": "Bonificación"
+    "bonus": "Bonificación",
+    "earned": "Ganaste {{amount}} {{type}}",
+    "claimRewards": "Reclamar Recompensas"
+  },
+  "filters": {
+    "all": "Todas",
+    "active": "Activas",
+    "completed": "Completadas",
+    "available": "Disponibles",
+    "assigned": "Asignadas a Mí",
+    "difficulty": "Dificultad",
+    "dueDate": "Fecha Límite",
+    "sortBy": "Ordenar Por"
+  },
+  "categories": {
+    "daily": "Diarias",
+    "weekly": "Semanales",
+    "special": "Especiales",
+    "family": "Familiares",
+    "personal": "Personales"
+  },
+  "empty": {
+    "title": "No Hay Misiones Disponibles",
+    "description": "¡Vuelve más tarde para nuevas misiones!",
+    "noActive": "Sin misiones activas",
+    "noCompleted": "Sin misiones completadas aún",
+    "startFirst": "Comienza tu primera misión"
+  },
+  "notifications": {
+    "created": "Misión creada exitosamente",
+    "started": "¡Misión iniciada!",
+    "completed": "¡Misión completada! 🎉",
+    "failed": "Misión fallida",
+    "assigned": "Nueva misión asignada a ti",
+    "dueToday": "Misión vence hoy",
+    "dueTomorrow": "Misión vence mañana",
+    "overdue": "Misión vencida"
+  },
+  "details": {
+    "title": "Detalles de la Misión",
+    "description": "Descripción",
+    "objectives": "Objetivos",
+    "requirements": "Requisitos",
+    "timeRemaining": "Tiempo Restante",
+    "assignedTo": "Asignada a",
+    "createdBy": "Creada por",
+    "startedOn": "Iniciada el {{date}}",
+    "completedOn": "Completada el {{date}}",
+    "dueOn": "Vence el {{date}}"
+  },
+  "stats": {
+    "total": "Total de Misiones",
+    "completed": "Completadas",
+    "active": "Activas",
+    "completionRate": "Tasa de Finalización"
   }
 }

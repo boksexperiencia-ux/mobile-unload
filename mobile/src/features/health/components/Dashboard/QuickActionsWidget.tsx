@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useI18n } from '@/i18n/hooks';
 
 interface QuickActionsWidgetProps {
   onAddMedication: () => void;
@@ -53,32 +54,34 @@ export const QuickActionsWidget: React.FC<QuickActionsWidgetProps> = ({
   onAddGoal,
   onAddActivity,
 }) => {
+  const { t } = useI18n();
+
   const actions = [
     {
       icon: 'medical',
-      title: 'Add Medication',
-      subtitle: 'Track prescriptions and reminders',
+      title: t('health:quickActions.addMedication'),
+      subtitle: t('health:quickActions.addMedicationDesc'),
       color: '#F44336',
       onPress: onAddMedication,
     },
     {
       icon: 'document-text',
-      title: 'Add Health Record',
-      subtitle: 'Store medical documents',
+      title: t('health:quickActions.addHealthRecord'),
+      subtitle: t('health:quickActions.addHealthRecordDesc'),
       color: '#2196F3',
       onPress: onAddHealthRecord,
     },
     {
       icon: 'flag',
-      title: 'Set Health Goal',
-      subtitle: 'Track wellness objectives',
+      title: t('health:quickActions.setGoal'),
+      subtitle: t('health:quickActions.setGoalDesc'),
       color: '#FF9800',
       onPress: onAddGoal,
     },
     {
       icon: 'fitness',
-      title: 'Log Activity',
-      subtitle: 'Record wellness activities',
+      title: t('health:quickActions.logActivity'),
+      subtitle: t('health:quickActions.logActivityDesc'),
       color: '#4CAF50',
       onPress: onAddActivity,
     },
@@ -87,7 +90,7 @@ export const QuickActionsWidget: React.FC<QuickActionsWidgetProps> = ({
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.title}>Quick Actions</Text>
+        <Text style={styles.title}>{t('health:quickActions.title')}</Text>
       </View>
 
       <View style={styles.actionsContainer}>

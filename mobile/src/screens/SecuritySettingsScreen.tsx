@@ -15,6 +15,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@/utils/navigation';
+import { useI18n } from '@/i18n/hooks';
 import {
   getSecuritySettings,
   getActiveSessions,
@@ -32,6 +33,7 @@ import type {
 export default function SecuritySettingsScreen() {
   const navigation = useNavigation();
   const toast = useToast();
+  const { t } = useI18n();
   const [settings, setSettings] = useState<SecuritySettingsType | null>(null);
   const [sessions, setSessions] = useState<ActiveSession[]>([]);
   const [devices, setDevices] = useState<TrustedDevice[]>([]);
@@ -51,11 +53,13 @@ export default function SecuritySettingsScreen() {
         setSessions(sessionsRes.data);
       if (devicesRes.success && devicesRes.data) setDevices(devicesRes.data);
     } catch {
-      toast.show({ description: 'Failed to load security settings' });
+      toast.show({
+        description: t('settings:security.messages.loadFailed', 'Failed to load security settings')
+      });
     } finally {
       setLoading(false);
     }
-  }, [toast]);
+  }, [toast, t]);
 
   useEffect(() => {
     loadSecurityData();
@@ -66,10 +70,15 @@ export default function SecuritySettingsScreen() {
       const result = await closeSession(sessionId);
       if (result.success && result.data) {
         setSessions(result.data);
-        toast.show({ description: 'Session closed', duration: 2000 });
+        toast.show({
+          description: t('settings:security.messages.sessionClosed', 'Session closed'),
+          duration: 2000
+        });
       }
     } catch {
-      toast.show({ description: 'Failed to close session' });
+      toast.show({
+        description: t('settings:security.messages.sessionCloseFailed', 'Failed to close session')
+      });
     }
   };
 
@@ -78,10 +87,15 @@ export default function SecuritySettingsScreen() {
       const result = await removeTrustedDevice(deviceId);
       if (result.success && result.data) {
         setDevices(result.data);
-        toast.show({ description: 'Device removed', duration: 2000 });
+        toast.show({
+          description: t('settings:security.messages.deviceRemoved', 'Device removed'),
+          duration: 2000
+        });
       }
     } catch {
-      toast.show({ description: 'Failed to remove device' });
+      toast.show({
+        description: t('settings:security.messages.deviceRemoveFailed', 'Failed to remove device')
+      });
     }
   };
 
@@ -89,7 +103,7 @@ export default function SecuritySettingsScreen() {
     return (
       <SafeAreaView style={{ flex: 1, backgroundColor: '#F8FAFC' }}>
         <VStack flex={1} alignItems="center" justifyContent="center">
-          <Text color="gray.600">Loading...</Text>
+          <Text color="gray.600">{t('settings:security.loading', 'Loading...')}</Text>
         </VStack>
       </SafeAreaView>
     );
@@ -108,7 +122,7 @@ export default function SecuritySettingsScreen() {
             onPress={() => navigation.goBack()}
             leftIcon={<Ionicons name="arrow-back" size={20} color="#8B5CF6" />}
           />
-          <Heading size="lg">Security</Heading>
+          <Heading size="lg">{t('settings:security.title', 'Security')}</Heading>
         </HStack>
       </VStack>
 
@@ -125,19 +139,24 @@ export default function SecuritySettingsScreen() {
           >
             <HStack alignItems="center" justifyContent="space-between" mb={2}>
               <Heading size="sm" color="slate.900">
-                🔐 Two-Factor Auth
+                🔐 {t('settings:security.twoFactor.title', 'Two-Factor Auth')}
               </Heading>
               <Badge
                 bg={settings.twoFactorEnabled ? 'green.500' : 'red.500'}
                 rounded="full"
               >
                 <Text color="white" fontSize="xs" fontWeight="bold">
-                  {settings.twoFactorEnabled ? 'Enabled' : 'Disabled'}
+                  {t(
+                    settings.twoFactorEnabled
+                      ? 'settings:security.twoFactor.enabled'
+                      : 'settings:security.twoFactor.disabled',
+                    settings.twoFactorEnabled ? 'Enabled' : 'Disabled'
+                  )}
                 </Text>
               </Badge>
             </HStack>
             <Text fontSize="sm" color="gray.600" mb={3}>
-              Add extra layer of security
+              {t('settings:security.twoFactor.description', 'Add extra layer of security')}
             </Text>
             <Button
               variant={settings.twoFactorEnabled ? 'outline' : 'solid'}
@@ -148,7 +167,12 @@ export default function SecuritySettingsScreen() {
                 fontWeight: 'bold',
               }}
             >
-              {settings.twoFactorEnabled ? 'Disable 2FA' : 'Enable 2FA'}
+              {t(
+                settings.twoFactorEnabled
+                  ? 'settings:security.twoFactor.disable'
+                  : 'settings:security.twoFactor.enable',
+                settings.twoFactorEnabled ? 'Disable 2FA' : 'Enable 2FA'
+              )}
             </Button>
           </Box>
 
@@ -156,7 +180,7 @@ export default function SecuritySettingsScreen() {
           <Box>
             <HStack justifyContent="space-between" alignItems="center" mb={3}>
               <Heading size="sm" color="slate.900">
-                📱 Active Sessions
+                📱 {t('settings:security.sessions.title', 'Active Sessions')}
               </Heading>
               <Badge bg="gray.100" rounded="full">
                 <Text color="slate.900" fontSize="xs" fontWeight="bold">
@@ -190,7 +214,7 @@ export default function SecuritySettingsScreen() {
                         {session.isCurrent && (
                           <Badge bg="purple.500" rounded="full">
                             <Text color="white" fontSize="xs" fontWeight="bold">
-                              Current
+                              {t('settings:security.sessions.current', 'Current')}
                             </Text>
                           </Badge>
                         )}
@@ -222,7 +246,7 @@ export default function SecuritySettingsScreen() {
                 _text={{ color: 'red.500', fontWeight: 'bold' }}
                 onPress={() => closeAllOtherSessions()}
               >
-                Close All Other Sessions
+                {t('settings:security.sessions.closeAll', 'Close All Other Sessions')}
               </Button>
             )}
           </Box>
@@ -231,7 +255,7 @@ export default function SecuritySettingsScreen() {
           <Box>
             <HStack justifyContent="space-between" alignItems="center" mb={3}>
               <Heading size="sm" color="slate.900">
-                ✓ Trusted Devices
+                {t('settings:security.trustedDevices.title', 'Trusted Devices')}
               </Heading>
               <Badge bg="gray.100" rounded="full">
                 <Text color="slate.900" fontSize="xs" fontWeight="bold">
@@ -264,7 +288,9 @@ export default function SecuritySettingsScreen() {
                           </Text>
                         </HStack>
                         <Text fontSize="xs" color="gray.600" ml={6}>
-                          Added {new Date(device.addedAt).toLocaleDateString()}
+                          {t('settings:security.trustedDevices.added', 'Added {{date}}', {
+                            date: new Date(device.addedAt).toLocaleDateString()
+                          })}
                         </Text>
                       </VStack>
                       <Button
@@ -280,7 +306,7 @@ export default function SecuritySettingsScreen() {
                 ))
               ) : (
                 <Text color="gray.600" textAlign="center" py={4}>
-                  No trusted devices yet
+                  {t('settings:security.trustedDevices.empty', 'No trusted devices yet')}
                 </Text>
               )}
             </VStack>
@@ -289,16 +315,16 @@ export default function SecuritySettingsScreen() {
           {/* Security Alerts */}
           <Box bg="white" rounded="xl" p={4} shadow={1}>
             <Heading size="sm" mb={4} color="slate.900">
-              🚨 Security Alerts
+              🚨 {t('settings:security.alerts.title', 'Security Alerts')}
             </Heading>
             <VStack space={4}>
               <HStack justifyContent="space-between" alignItems="center">
                 <VStack flex={1}>
                   <Text fontWeight="600" color="slate.900">
-                    Login Alerts
+                    {t('settings:security.alerts.loginAlerts', 'Login Alerts')}
                   </Text>
                   <Text fontSize="sm" color="gray.600">
-                    Notify of new logins
+                    {t('settings:security.alerts.loginAlertsDescription', 'Notify of new logins')}
                   </Text>
                 </VStack>
                 <Switch
@@ -313,10 +339,10 @@ export default function SecuritySettingsScreen() {
               <HStack justifyContent="space-between" alignItems="center">
                 <VStack flex={1}>
                   <Text fontWeight="600" color="slate.900">
-                    Unusual Activity
+                    {t('settings:security.alerts.unusualActivity', 'Unusual Activity')}
                   </Text>
                   <Text fontSize="sm" color="gray.600">
-                    Alert on suspicious activity
+                    {t('settings:security.alerts.unusualActivityDescription', 'Alert on suspicious activity')}
                   </Text>
                 </VStack>
                 <Switch

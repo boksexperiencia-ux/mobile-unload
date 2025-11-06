@@ -1,0 +1,355 @@
+{
+  "app": {
+    "slides": {
+      "welcome": {
+        "title": "Bienvenido a NestQuest",
+        "description": "Transforma la vida de tu familia con tareas gamificadas, recompensas y colaboración."
+      },
+      "missions": {
+        "title": "Completa Misiones Juntos",
+        "description": "Convierte las tareas domésticas y objetivos en emocionantes misiones familiares con XP y recompensas."
+      },
+      "connected": {
+        "title": "Mantente Conectado",
+        "description": "Mantén a tu familia organizada con calendarios compartidos, chat y gestión de presupuesto."
+      },
+      "progress": {
+        "title": "Rastrea tu Progreso",
+        "description": "Observa cómo tu familia se fortalece con logros, niveles y competencia amistosa."
+      }
+    },
+    "buttons": {
+      "getStarted": "Comenzar",
+      "next": "Siguiente",
+      "skip": "Saltar"
+    }
+  },
+  "welcome": {
+    "title": "¡Bienvenido a NestQuest!",
+    "subtitle": "Tu Aventura Familiar Comienza",
+    "description": "NestQuest ayuda a las familias a mantenerse organizadas, comunicarse mejor y divertirse juntas a través de tareas gamificadas y experiencias compartidas.",
+    "features": {
+      "missions": "Misiones Familiares",
+      "budget": "Seguimiento de Presupuesto",
+      "calendar": "Calendario Familiar",
+      "chat": "Chat Familiar"
+    },
+    "buttons": {
+      "skip": "Saltar",
+      "getStarted": "Comenzar"
+    },
+    "setupTime": "Toma alrededor de 10 minutos configurar"
+  },
+  "familySetup": {
+    "steps": {
+      "familyName": "Nombre de Familia",
+      "addMembers": "Agregar Miembros",
+      "review": "Revisar e Invitar"
+    },
+    "validation": {
+      "incompleteTitle": "Información Incompleta",
+      "incompleteMessage": "Por favor, complete todos los campos requeridos antes de continuar."
+    },
+    "progress": {
+      "step": "Paso {{current}} de {{total}}"
+    },
+    "familyName": {
+      "title": "¿Cuál es el nombre de tu familia?",
+      "description": "Esto se mostrará en toda la aplicación y ayudará a identificar a tu familia.",
+      "placeholder": "Ingresa el nombre de tu familia",
+      "examplesLabel": "Ejemplos:",
+      "examplesText": "La Familia Rodríguez • Hogar García • Equipo López"
+    },
+    "addMembers": {
+      "title": "Agregar Miembros de la Familia",
+      "description": "Agrega miembros de la familia que usarán NestQuest. Siempre puedes agregar más después.",
+      "memberNumber": "Miembro {{number}}",
+      "namePlaceholder": "Nombre completo",
+      "emailPlaceholder": "Correo electrónico",
+      "roleLabel": "Rol:",
+      "roles": {
+        "parent": "Padre/Madre",
+        "guardian": "Tutor",
+        "child": "Hijo/Hija"
+      },
+      "addButton": "Agregar Otro Miembro"
+    },
+    "review": {
+      "title": "Revisar y Enviar Invitaciones",
+      "description": "Revisa la configuración de tu familia y envía invitaciones a los miembros.",
+      "familyNameLabel": "Nombre de Familia",
+      "membersLabel": "Miembros de la Familia ({{count}})",
+      "invitationNote": "Se enviarán correos de invitación a todos los miembros de la familia. Pueden unirse usando el enlace de invitación."
+    },
+    "buttons": {
+      "next": "Siguiente",
+      "complete": "Completar Configuración"
+    }
+  },
+  "featureTour": {
+    "title": "Descubre Funciones Clave",
+    "subtitle": "Elige qué funciones te gustaría explorar con recorridos guiados",
+    "tourDuration": "Recorrido de {{minutes}} min",
+    "features": {
+      "missions": {
+        "title": "Misiones Familiares",
+        "description": "Convierte las tareas cotidianas en aventuras atractivas que motivan a tu familia",
+        "benefits": {
+          "0": "Gamifica tareas y responsabilidades",
+          "1": "Gana XP y recompensas por completar",
+          "2": "Construye buenos hábitos juntos",
+          "3": "Rastrea el progreso y celebra el éxito"
+        }
+      },
+      "budget": {
+        "title": "Gestión Inteligente de Presupuesto",
+        "description": "Rastrea gastos, establece objetivos y enseña responsabilidad financiera",
+        "benefits": {
+          "0": "Rastrea gastos familiares fácilmente",
+          "1": "Establece y alcanza objetivos de ahorro",
+          "2": "Perspectivas de gasto con IA",
+          "3": "Enseña a los niños sobre dinero"
+        }
+      },
+      "calendar": {
+        "title": "Calendario Familiar",
+        "description": "Mantén a todos sincronizados con horarios y eventos compartidos",
+        "benefits": {
+          "0": "Programación familiar compartida",
+          "1": "Recordatorios y notificaciones de eventos",
+          "2": "Integración con Google Calendar",
+          "3": "Nunca pierdas fechas importantes"
+        }
+      },
+      "chat": {
+        "title": "Comunicación Familiar",
+        "description": "Mantente conectado con mensajería en tiempo real y compartir archivos",
+        "benefits": {
+          "0": "Mensajería familiar en tiempo real",
+          "1": "Canales de chat por temas",
+          "2": "Comparte fotos y archivos",
+          "3": "Coordina actividades fácilmente"
+        }
+      }
+    },
+    "summary": {
+      "title": "Resumen del Recorrido",
+      "description": "Has seleccionado {{count}} función para explorar. Tiempo estimado: {{minutes}} minutos.",
+      "description_other": "Has seleccionado {{count}} funciones para explorar. Tiempo estimado: {{minutes}} minutos."
+    },
+    "buttons": {
+      "skipAll": "Saltar Todo",
+      "continueWithoutTours": "Continuar Sin Recorridos",
+      "startTours": "Iniciar {{count}} Recorrido",
+      "startTours_other": "Iniciar {{count}} Recorridos",
+      "exploreOwn": "Exploraré por mi cuenta"
+    }
+  },
+  "setupWizard": {
+    "title": "Configuración de NestQuest",
+    "progress": "{{current}} de {{total}}",
+    "steps": {
+      "welcome": "Bienvenida",
+      "language": "Idioma",
+      "theme": "Tema",
+      "notifications": "Notificaciones",
+      "complete": "Completar"
+    },
+    "welcome": {
+      "title": "¡Comencemos!",
+      "description": "Configuraremos tu perfil en solo unos pocos pasos rápidos. Esto debería tomar menos de 2 minutos.",
+      "benefits": {
+        "0": "Elige tu idioma preferido",
+        "1": "Selecciona tu tema (Profesional o Divertido)",
+        "2": "Configura las notificaciones"
+      }
+    },
+    "language": {
+      "title": "🌍 Elige Tu Idioma",
+      "description": "Selecciona el idioma que te gustaría usar"
+    },
+    "theme": {
+      "title": "🎨 Elige Tu Tema",
+      "description": "Elige un tema que coincida con tu estilo",
+      "modeLabel": "Modo {{mode}}",
+      "professional": "Profesional",
+      "playful": "Divertido"
+    },
+    "notifications": {
+      "title": "🔔 Notificaciones",
+      "enableLabel": "Habilitar Notificaciones",
+      "enableDescription": "Recibe alertas para tareas, eventos y más",
+      "timezoneLabel": "Seleccionar Zona Horaria",
+      "timezoneHelp": "Nos ayuda a enviar notificaciones en el momento adecuado"
+    },
+    "complete": {
+      "title": "¡Todo Listo!",
+      "description": "Tu perfil está listo. ¡Exploremos NestQuest juntos!",
+      "languageLabel": "Idioma:",
+      "themeLabel": "Tema:",
+      "notificationsLabel": "Notificaciones:",
+      "enabled": "Habilitadas",
+      "disabled": "Deshabilitadas",
+      "welcomeMessage": "¡Bienvenido a NestQuest!",
+      "errorMessage": "Error al completar la configuración"
+    },
+    "buttons": {
+      "back": "Atrás",
+      "continue": "Continuar",
+      "startUsing": "Comenzar a Usar NestQuest"
+    }
+  },
+  "renewals": {
+    "welcome": {
+      "title": "Bienvenido a Renovaciones",
+      "subtitle": "Gestione todos sus pagos recurrentes en un solo lugar",
+      "description": "El módulo de Renovaciones le ayuda a gestionar todos sus pagos recurrentes",
+      "getStarted": "Comenzar"
+    }
+  },
+  "steps": {
+    "welcome": {
+      "title": "Bienvenido a Renovaciones",
+      "description": "Gestione todos sus pagos recurrentes en un solo lugar",
+      "content": [
+        "El módulo de Renovaciones le ayuda a gestionar todos sus pagos recurrentes",
+        "Desde seguros y suscripciones hasta mantenimiento y educación",
+        "¡Nunca más pierda una fecha de pago!"
+      ],
+      "tips": [
+        "Organice todas sus suscripciones y pagos recurrentes",
+        "Configure recordatorios automáticos antes de cada pago",
+        "Analice su gasto en diferentes categorías",
+        "Obtenga recomendaciones para ahorrar dinero"
+      ]
+    },
+    "createRenewal": {
+      "title": "Cree su Primera Renovación",
+      "description": "Agregue una renovación para comenzar",
+      "content": [
+        "Haga clic en el botón 'Agregar' para crear su primera renovación",
+        "Necesitará proporcionar:",
+        "• Título (ej: 'Netflix Premium')",
+        "• Proveedor (ej: 'Netflix')",
+        "• Tipo (Seguro, Suscripción, Pago, etc)",
+        "• Cantidad y moneda",
+        "• Fecha de vencimiento",
+        "• Patrón de recurrencia"
+      ],
+      "tips": [
+        "Comience con sus pagos más importantes",
+        "Sea exacto con los montos y fechas",
+        "Establezca la frecuencia correcta de recurrencia",
+        "Siempre puede editar renovaciones después"
+      ]
+    },
+    "alerts": {
+      "title": "Configure Alertas Inteligentes",
+      "description": "Nunca pierda un plazo de pago",
+      "content": [
+        "Personalice cuándo desea recordatorios sobre renovaciones",
+        "Puede establecer alertas para:",
+        "• 7 días antes (para planificar)",
+        "• 3 días antes (segundo recordatorio)",
+        "• 1 día antes (aviso final)",
+        "El sistema le notificará en el momento correcto para preparar pagos"
+      ],
+      "tips": [
+        "Establezca múltiples alertas para elementos costosos",
+        "Use alertas de 7 días para suscripciones anuales",
+        "Silencie alertas temporalmente si es necesario",
+        "Ajuste los tiempos según sus preferencias"
+      ]
+    },
+    "calendar": {
+      "title": "Sincronizar con su Calendario",
+      "description": "Vea todas sus renovaciones en vista de calendario",
+      "content": [
+        "Todas sus renovaciones aparecen automáticamente en la vista de Calendario",
+        "Están codificadas por color según el tipo:",
+        "• Rojo: Seguros",
+        "• Púrpura: Suscripciones",
+        "• Cian: Pagos",
+        "• Y más...",
+        "Toque cualquier fecha para ver detalles y tomar medidas inmediatas"
+      ],
+      "tips": [
+        "Revise el calendario mensualmente para gastos próximos",
+        "La codificación de colores ayuda a identificar tipos rápidamente",
+        "Use filtros para enfocarse en categorías específicas",
+        "Exporte renovaciones a su calendario personal"
+      ]
+    },
+    "budget": {
+      "title": "Monitorear su Presupuesto",
+      "description": "Controle sus gastos en todas las categorías",
+      "content": [
+        "La sección de Presupuesto muestra:",
+        "• Costos totales mensuales y anuales",
+        "• Desglose por categoría",
+        "• Proyecciones financieras de 6 meses",
+        "• Recomendaciones de optimización de costos",
+        "Use estos datos para tomar decisiones inteligentes sobre suscripciones"
+      ],
+      "tips": [
+        "Revise los totales mensuales vs. anuales",
+        "Identifique categorías con gasto alto",
+        "Busque proveedores duplicados",
+        "Siga las recomendaciones de IA para ahorrar"
+      ]
+    },
+    "offline": {
+      "title": "Trabajar Sin Conexión",
+      "description": "Acceda a renovaciones en cualquier momento",
+      "content": [
+        "Habilite el Modo Independiente para:",
+        "• Trabajar con renovaciones sin internet",
+        "• Acceder a sus datos sin conexión",
+        "• Sincronizar cambios automáticamente",
+        "• Exportar/importar copias de seguridad",
+        "• Nunca perder datos de renovación"
+      ],
+      "tips": [
+        "Habilite el modo independiente para acceso sin conexión",
+        "Exporte sus datos regularmente como copia de seguridad",
+        "Los cambios se sincronizan automáticamente cuando está en línea",
+        "Importe desde archivos CSV o JSON"
+      ]
+    },
+    "bestPractices": {
+      "title": "Mejores Prácticas",
+      "description": "Aproveche al máximo Renovaciones",
+      "content": [
+        "Para obtener el máximo valor:",
+        "1. Agregue todos los pagos recurrentes (no solo suscripciones)",
+        "2. Revise sus renovaciones mensualmente",
+        "3. Marque los pagos como realizados",
+        "4. Vigile proveedores duplicados",
+        "5. Actualice los montos cuando cambien los precios",
+        "6. Use etiquetas para organizar renovaciones",
+        "7. Revise las recomendaciones de presupuesto regularmente",
+        "Cuanto más agregue, mejores perspectivas obtendrá"
+      ],
+      "tips": [
+        "Incluya seguros, mantenimiento y costos educativos",
+        "Mantenga descripciones y notas actualizadas",
+        "Revise y ajuste los tiempos de alerta trimestralmente",
+        "Use datos de presupuesto para planificación financiera"
+      ]
+    }
+  },
+  "navigation": {
+    "next": "Siguiente",
+    "back": "Atrás",
+    "skip": "Saltar Tutorial",
+    "finish": "Completar",
+    "previous": "Anterior"
+  },
+  "progress": {
+    "step": "Paso {{current}} de {{total}}",
+    "loading": "Cargando..."
+  },
+  "tips": {
+    "title": "Consejos Rápidos"
+  }
+}

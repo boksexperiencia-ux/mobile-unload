@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, ViewStyle, TextStyle } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 import { Button } from '../ui/Button';
 
 export interface EmptyStateProps {
@@ -13,6 +14,10 @@ export interface EmptyStateProps {
   style?: ViewStyle;
   titleStyle?: TextStyle;
   descriptionStyle?: TextStyle;
+  // i18n support
+  titleKey?: string;
+  descriptionKey?: string;
+  actionTextKey?: string;
 }
 
 export function EmptyState({
@@ -24,8 +29,17 @@ export function EmptyState({
   style,
   titleStyle,
   descriptionStyle,
+  titleKey,
+  descriptionKey,
+  actionTextKey,
 }: EmptyStateProps) {
   const { colors } = useTheme();
+  const { t } = useI18n();
+
+  // Use translation keys if provided, otherwise use the direct strings
+  const displayTitle = titleKey ? t(titleKey, title || '') : title;
+  const displayDescription = descriptionKey && description ? t(descriptionKey, description) : description;
+  const displayActionText = actionTextKey && actionText ? t(actionTextKey, actionText) : actionText;
 
   const containerStyle: ViewStyle = {
     flex: 1,
@@ -57,15 +71,15 @@ export function EmptyState({
         size={64}
         color={colors.mutedForeground}
       />
-      <Text style={[titleTextStyle, titleStyle]}>{title}</Text>
-      {description && (
+      <Text style={[titleTextStyle, titleStyle]}>{displayTitle}</Text>
+      {displayDescription && (
         <Text style={[descriptionTextStyle, descriptionStyle]}>
-          {description}
+          {displayDescription}
         </Text>
       )}
-      {actionText && onAction && (
+      {displayActionText && onAction && (
         <Button
-          title={actionText}
+          title={displayActionText}
           onPress={onAction}
           style={{ marginTop: 24 }}
         />

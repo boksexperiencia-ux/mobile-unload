@@ -17,6 +17,7 @@ import {
   deleteMealPlan,
 } from '../store/mealsSlice';
 import { MealPlan } from '../types/meals';
+import { useI18n } from '@/i18n/hooks';
 
 interface MealPlannerScreenProps {
   familyId: string;
@@ -36,6 +37,7 @@ const MealPlanCard: React.FC<MealPlanCardProps> = ({
   onDelete,
   onEdit,
 }) => {
+  const { t } = useI18n();
   const completedMeals = mealPlan.meals.filter(meal => meal.isCompleted).length;
   const totalMeals = mealPlan.meals.length;
   const progressPercentage = totalMeals > 0 ? (completedMeals / totalMeals) * 100 : 0;
@@ -51,20 +53,20 @@ const MealPlanCard: React.FC<MealPlanCardProps> = ({
     const endDate = new Date(mealPlan.endDate);
     const diffTime = endDate.getTime() - today.getTime();
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    
-    if (diffDays < 0) return 'Expired';
-    if (diffDays === 0) return 'Ends today';
-    if (diffDays === 1) return '1 day left';
-    return `${diffDays} days left`;
+
+    if (diffDays < 0) return t('meals:plan.expired');
+    if (diffDays === 0) return t('meals:plan.daysLeft_zero');
+    if (diffDays === 1) return t('meals:plan.daysLeft_one');
+    return t('meals:plan.daysLeft', { count: diffDays });
   };
 
   const handleDelete = () => {
     Alert.alert(
-      'Delete Meal Plan',
-      `Are you sure you want to delete "${mealPlan.title}"?`,
+      t('meals:plan.delete'),
+      t('meals:plan.confirmDelete', { planTitle: mealPlan.title }),
       [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Delete', style: 'destructive', onPress: onDelete },
+        { text: t('common:buttons.cancel'), style: 'cancel' },
+        { text: t('meals:plan.delete'), style: 'destructive', onPress: onDelete },
       ]
     );
   };
@@ -78,7 +80,7 @@ const MealPlanCard: React.FC<MealPlanCardProps> = ({
           </Text>
           {mealPlan.isActive && (
             <View style={styles.activeBadge}>
-              <Text style={styles.activeBadgeText}>Active</Text>
+              <Text style={styles.activeBadgeText}>{t('meals:plan.active')}</Text>
             </View>
           )}
         </View>
@@ -106,7 +108,7 @@ const MealPlanCard: React.FC<MealPlanCardProps> = ({
           />
         </View>
         <Text style={styles.progressText}>
-          {completedMeals}/{totalMeals} meals completed
+          {t('meals:plan.progress', { completed: completedMeals, total: totalMeals })}
         </Text>
       </View>
 
@@ -128,7 +130,7 @@ const MealPlanCard: React.FC<MealPlanCardProps> = ({
       <View style={styles.shoppingListContainer}>
         <Ionicons name="basket" size={14} color="#666" />
         <Text style={styles.shoppingListText}>
-          {mealPlan.shoppingList.length} items in shopping list
+          {t('meals:plan.shoppingListItems', { count: mealPlan.shoppingList.length })}
         </Text>
       </View>
     </TouchableOpacity>
@@ -140,6 +142,7 @@ export const MealPlannerScreen: React.FC<MealPlannerScreenProps> = ({
   onNavigate,
 }) => {
   const dispatch = useDispatch<AppDispatch>();
+  const { t } = useI18n();
   const [refreshing, setRefreshing] = useState(false);
   const [viewMode, setViewMode] = useState<'active' | 'all'>('active');
 
@@ -180,7 +183,7 @@ export const MealPlannerScreen: React.FC<MealPlannerScreenProps> = ({
       await dispatch(deleteMealPlan(mealPlanId));
     } catch (error) {
       console.error('Error deleting meal plan:', error);
-      Alert.alert('Error', 'Failed to delete meal plan');
+      Alert.alert(t('common:error'), t('meals:errors.deleteFailed'));
     }
   };
 
@@ -200,7 +203,7 @@ export const MealPlannerScreen: React.FC<MealPlannerScreenProps> = ({
   if (loading.mealPlans && mealPlans.length === 0) {
     return (
       <View style={styles.loadingContainer}>
-        <Text style={styles.loadingText}>Loading meal plans...</Text>
+        <Text style={styles.loadingText}>{t('meals:planner.loading')}</Text>
       </View>
     );
   }
@@ -225,7 +228,7 @@ export const MealPlannerScreen: React.FC<MealPlannerScreenProps> = ({
                   viewMode === mode && styles.toggleButtonTextActive,
                 ]}
               >
-                {mode === 'active' ? 'Active Plans' : 'All Plans'}
+                {mode === 'active' ? t('meals:planner.activePlans') : t('meals:planner.allPlans')}
               </Text>
             </TouchableOpacity>
           ))}
@@ -239,23 +242,23 @@ export const MealPlannerScreen: React.FC<MealPlannerScreenProps> = ({
           onPress={handleCreateMealPlan}
         >
           <Ionicons name="add-circle" size={20} color="#2196F3" />
-          <Text style={styles.quickActionText}>Create Plan</Text>
+          <Text style={styles.quickActionText}>{t('meals:planner.createPlan')}</Text>
         </TouchableOpacity>
-        
+
         <TouchableOpacity
           style={styles.quickActionButton}
           onPress={handleGenerateMealPlan}
         >
           <Ionicons name="sparkles" size={20} color="#FF9800" />
-          <Text style={styles.quickActionText}>Generate Plan</Text>
+          <Text style={styles.quickActionText}>{t('meals:planner.generatePlan')}</Text>
         </TouchableOpacity>
-        
+
         <TouchableOpacity
           style={styles.quickActionButton}
           onPress={() => onNavigate('RecipeFinder')}
         >
           <Ionicons name="search" size={20} color="#4CAF50" />
-          <Text style={styles.quickActionText}>Find Recipes</Text>
+          <Text style={styles.quickActionText}>{t('meals:planner.findRecipes')}</Text>
         </TouchableOpacity>
       </View>
 
@@ -271,16 +274,16 @@ export const MealPlannerScreen: React.FC<MealPlannerScreenProps> = ({
           <View style={styles.emptyState}>
             <Ionicons name="calendar" size={64} color="#E0E0E0" />
             <Text style={styles.emptyText}>
-              {viewMode === 'active' ? 'No active meal plans' : 'No meal plans'}
+              {viewMode === 'active' ? t('meals:planner.noActivePlans') : t('meals:planner.noPlans')}
             </Text>
             <Text style={styles.emptySubtext}>
-              Create your first meal plan to get started with organized meal planning
+              {t('meals:planner.emptyStateDescription')}
             </Text>
             <TouchableOpacity
               style={styles.createButton}
               onPress={handleCreateMealPlan}
             >
-              <Text style={styles.createButtonText}>Create Meal Plan</Text>
+              <Text style={styles.createButtonText}>{t('meals:planner.createMealPlan')}</Text>
             </TouchableOpacity>
           </View>
         ) : (

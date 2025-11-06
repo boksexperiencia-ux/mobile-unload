@@ -1,16 +1,18 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, Switch, TouchableOpacity, ScrollView } from 'react-native';
 import { useTheme } from '../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 interface NotificationPreferencesProps {
   onPreferencesChange?: (preferences: any) => void;
 }
 
-export const NotificationPreferences: React.FC<NotificationPreferencesProps> = ({ 
-  onPreferencesChange 
+export const NotificationPreferences: React.FC<NotificationPreferencesProps> = ({
+  onPreferencesChange
 }) => {
   const { colors } = useTheme();
-  
+  const { t } = useI18n();
+
   const [preferences, setPreferences] = useState({
     pushNotifications: true,
     emailNotifications: false,
@@ -65,32 +67,23 @@ export const NotificationPreferences: React.FC<NotificationPreferencesProps> = (
   };
 
   const getCategoryDescription = (category: string) => {
-    const descriptions: { [key: string]: string } = {
-      urgent: 'Critical alerts and emergencies',
-      family: 'Family member updates and activities',
-      tasks: 'Task reminders and completions',
-      events: 'Calendar events and appointments',
-      budget: 'Budget alerts and spending notifications',
-      games: 'Game achievements and challenges',
-      social: 'Social interactions and messages',
-      marketing: 'Promotional content and offers'
-    };
-    return descriptions[category] || 'General notifications';
+    const descriptionKey = `settings:notificationPreferences.categories.${category}`;
+    return t(descriptionKey, 'General notifications');
   };
 
   return (
     <ScrollView style={[styles.container, { backgroundColor: colors.card }]}>
-      <Text style={[styles.title, { color: colors.text }]}>Notification Preferences</Text>
-      
+      <Text style={[styles.title, { color: colors.text }]}>{t('settings:notificationPreferences.title', 'Notification Preferences')}</Text>
+
       {/* Delivery Methods */}
       <View style={styles.section}>
-        <Text style={[styles.sectionTitle, { color: colors.text }]}>Delivery Methods</Text>
+        <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('settings:notificationPreferences.deliveryMethods.title', 'Delivery Methods')}</Text>
         
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>📱 Push Notifications</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>📱 {t('settings:notificationPreferences.deliveryMethods.pushNotifications', 'Push Notifications')}</Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              Receive notifications on your device
+              {t('settings:notificationPreferences.deliveryMethods.pushDescription', 'Receive notifications on your device')}
             </Text>
           </View>
           <Switch
@@ -103,9 +96,9 @@ export const NotificationPreferences: React.FC<NotificationPreferencesProps> = (
 
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>📧 Email Notifications</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>📧 {t('settings:notificationPreferences.deliveryMethods.emailNotifications', 'Email Notifications')}</Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              Receive notifications via email
+              {t('settings:notificationPreferences.deliveryMethods.emailDescription', 'Receive notifications via email')}
             </Text>
           </View>
           <Switch
@@ -118,9 +111,9 @@ export const NotificationPreferences: React.FC<NotificationPreferencesProps> = (
 
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>💬 SMS Notifications</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>💬 {t('settings:notificationPreferences.deliveryMethods.smsNotifications', 'SMS Notifications')}</Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              Receive important alerts via text message
+              {t('settings:notificationPreferences.deliveryMethods.smsDescription', 'Receive important alerts via text message')}
             </Text>
           </View>
           <Switch
@@ -134,10 +127,10 @@ export const NotificationPreferences: React.FC<NotificationPreferencesProps> = (
 
       {/* Quick Settings */}
       <View style={styles.section}>
-        <Text style={[styles.sectionTitle, { color: colors.text }]}>Quick Settings</Text>
+        <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('settings:notificationPreferences.quickSettings.title', 'Quick Settings')}</Text>
         
         <View style={styles.settingItem}>
-          <Text style={[styles.settingLabel, { color: colors.text }]}>Task Reminders</Text>
+          <Text style={[styles.settingLabel, { color: colors.text }]}>{t('settings:notificationPreferences.quickSettings.taskReminders', 'Task Reminders')}</Text>
           <Switch
             value={preferences.taskReminders}
             onValueChange={(value) => updatePreference('taskReminders', value)}
@@ -147,7 +140,7 @@ export const NotificationPreferences: React.FC<NotificationPreferencesProps> = (
         </View>
 
         <View style={styles.settingItem}>
-          <Text style={[styles.settingLabel, { color: colors.text }]}>Event Reminders</Text>
+          <Text style={[styles.settingLabel, { color: colors.text }]}>{t('settings:notificationPreferences.quickSettings.eventReminders', 'Event Reminders')}</Text>
           <Switch
             value={preferences.eventReminders}
             onValueChange={(value) => updatePreference('eventReminders', value)}
@@ -157,7 +150,7 @@ export const NotificationPreferences: React.FC<NotificationPreferencesProps> = (
         </View>
 
         <View style={styles.settingItem}>
-          <Text style={[styles.settingLabel, { color: colors.text }]}>Budget Alerts</Text>
+          <Text style={[styles.settingLabel, { color: colors.text }]}>{t('settings:notificationPreferences.quickSettings.budgetAlerts', 'Budget Alerts')}</Text>
           <Switch
             value={preferences.budgetAlerts}
             onValueChange={(value) => updatePreference('budgetAlerts', value)}
@@ -167,7 +160,7 @@ export const NotificationPreferences: React.FC<NotificationPreferencesProps> = (
         </View>
 
         <View style={styles.settingItem}>
-          <Text style={[styles.settingLabel, { color: colors.text }]}>Family Updates</Text>
+          <Text style={[styles.settingLabel, { color: colors.text }]}>{t('settings:notificationPreferences.quickSettings.familyUpdates', 'Family Updates')}</Text>
           <Switch
             value={preferences.familyUpdates}
             onValueChange={(value) => updatePreference('familyUpdates', value)}
@@ -179,13 +172,13 @@ export const NotificationPreferences: React.FC<NotificationPreferencesProps> = (
 
       {/* Quiet Hours */}
       <View style={styles.section}>
-        <Text style={[styles.sectionTitle, { color: colors.text }]}>Quiet Hours</Text>
+        <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('settings:notificationPreferences.quietHours.title', 'Quiet Hours')}</Text>
         
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>🌙 Enable Quiet Hours</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>🌙 {t('settings:notificationPreferences.quietHours.enable', 'Enable Quiet Hours')}</Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              Silence non-urgent notifications during specified hours
+              {t('settings:notificationPreferences.quietHours.description', 'Silence non-urgent notifications during specified hours')}
             </Text>
           </View>
           <Switch
@@ -199,9 +192,12 @@ export const NotificationPreferences: React.FC<NotificationPreferencesProps> = (
         {preferences.quietHours.enabled && (
           <View style={styles.timeContainer}>
             <Text style={[styles.timeLabel, { color: colors.text }]}>
-              Quiet from {preferences.quietHours.start} to {preferences.quietHours.end}
+              {t('settings:notificationPreferences.quietHours.timeRange', 'Quiet from {{start}} to {{end}}', {
+                start: preferences.quietHours.start,
+                end: preferences.quietHours.end
+              })}
             </Text>
-            <TouchableOpacity 
+            <TouchableOpacity
               style={[styles.timeButton, { borderColor: colors.border }]}
               onPress={() => {
                 // In a real app, this would open a time picker
@@ -209,7 +205,7 @@ export const NotificationPreferences: React.FC<NotificationPreferencesProps> = (
               }}
             >
               <Text style={[styles.timeButtonText, { color: colors.text }]}>
-                Change Times
+                {t('settings:notificationPreferences.quietHours.changeTimes', 'Change Times')}
               </Text>
             </TouchableOpacity>
           </View>
@@ -218,9 +214,9 @@ export const NotificationPreferences: React.FC<NotificationPreferencesProps> = (
 
       {/* Categories */}
       <View style={styles.section}>
-        <Text style={[styles.sectionTitle, { color: colors.text }]}>Notification Categories</Text>
+        <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('settings:notificationPreferences.categories.title', 'Notification Categories')}</Text>
         <Text style={[styles.sectionDescription, { color: colors.text }]}>
-          Choose which types of notifications you want to receive
+          {t('settings:notificationPreferences.categories.description', 'Choose which types of notifications you want to receive')}
         </Text>
         
         {Object.entries(preferences.categories).map(([category, enabled]) => (
@@ -251,18 +247,21 @@ export const NotificationPreferences: React.FC<NotificationPreferencesProps> = (
       {/* Summary */}
       <View style={styles.section}>
         <View style={[styles.summaryContainer, { backgroundColor: colors.background }]}>
-          <Text style={[styles.summaryTitle, { color: colors.text }]}>Summary</Text>
+          <Text style={[styles.summaryTitle, { color: colors.text }]}>{t('settings:notificationPreferences.summary.title', 'Summary')}</Text>
           <Text style={[styles.summaryText, { color: colors.text }]}>
-            You'll receive notifications via{' '}
-            {[
-              preferences.pushNotifications && 'push',
-              preferences.emailNotifications && 'email',
-              preferences.smsNotifications && 'SMS'
-            ].filter(Boolean).join(', ') || 'none'}.
+            {t('settings:notificationPreferences.summary.deliveryMethods', "You'll receive notifications via {{methods}}.", {
+              methods: [
+                preferences.pushNotifications && t('settings:notificationPreferences.summary.push', 'push'),
+                preferences.emailNotifications && t('settings:notificationPreferences.summary.email', 'email'),
+                preferences.smsNotifications && t('settings:notificationPreferences.summary.sms', 'SMS')
+              ].filter(Boolean).join(', ') || t('settings:notificationPreferences.summary.noMethods', 'none')
+            })}
           </Text>
           <Text style={[styles.summaryText, { color: colors.text }]}>
-            {Object.values(preferences.categories).filter(Boolean).length} of{' '}
-            {Object.keys(preferences.categories).length} categories enabled.
+            {t('settings:notificationPreferences.summary.categoriesEnabled', '{{count}} of {{total}} categories enabled.', {
+              count: Object.values(preferences.categories).filter(Boolean).length,
+              total: Object.keys(preferences.categories).length
+            })}
           </Text>
         </View>
       </View>

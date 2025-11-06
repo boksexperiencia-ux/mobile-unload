@@ -7,14 +7,32 @@
     "create": "Create",
     "back": "Back",
     "next": "Next",
-    "close": "Close"
+    "close": "Close",
+    "finish": "Finish",
+    "confirm": "Confirm",
+    "retry": "Retry",
+    "refresh": "Refresh",
+    "add": "Add",
+    "remove": "Remove",
+    "upload": "Upload",
+    "download": "Download",
+    "share": "Share"
   },
   "labels": {
     "name": "Name",
     "email": "Email",
     "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "description": "Description",
     "title": "Title",
+    "date": "Date",
+    "time": "Time",
+    "status": "Status",
+    "priority": "Priority",
+    "category": "Category",
     "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
     "language": "Language",
     "settings": "Settings"
   },
@@ -22,7 +40,45 @@
     "loading": "Loading...",
     "success": "Success",
     "error": "Error",
+    "pending": "Pending",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
     "active": "Active",
     "inactive": "Inactive"
+  },
+  "time": {
+    "now": "Now",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "tomorrow": "Tomorrow",
+    "thisWeek": "This Week",
+    "lastWeek": "Last Week",
+    "nextWeek": "Next Week",
+    "thisMonth": "This Month",
+    "lastMonth": "Last Month",
+    "nextMonth": "Next Month"
+  },
+  "emptyState": {
+    "noData": "No data available",
+    "noResults": "No results found",
+    "noEvents": "No events today",
+    "noActivity": "No recent activity",
+    "noMembers": "No members found"
+  },
+  "welcome": "Your family's adventure awaits!",
+  "validation": {
+    "required": "This field is required",
+    "invalidEmail": "Invalid email address",
+    "passwordMismatch": "Passwords do not match"
+  },
+  "plurals": {
+    "member": "member",
+    "member_plural": "members",
+    "task": "task",
+    "task_plural": "tasks",
+    "ticket": "ticket",
+    "ticket_plural": "tickets",
+    "event": "event",
+    "event_plural": "events"
   }
 }

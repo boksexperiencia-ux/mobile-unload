@@ -1,24 +1,30 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { useTheme } from '../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 export default function HealthDashboardScreen() {
   const { colors } = useTheme();
+  const { t } = useI18n();
 
   return (
     <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={styles.header}>
-        <Text style={[styles.title, { color: colors.text }]}>Health Dashboard</Text>
+        <Text style={[styles.title, { color: colors.text }]}>
+          {t('health:dashboard.title')}
+        </Text>
         <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
-          Monitor your family's health and wellness
+          {t('health:dashboard.subtitle')}
         </Text>
       </View>
 
       <View style={styles.content}>
         <View style={[styles.card, { backgroundColor: colors.surface }]}>
-          <Text style={[styles.cardTitle, { color: colors.text }]}>Health Overview</Text>
+          <Text style={[styles.cardTitle, { color: colors.text }]}>
+            {t('health:dashboard.overview')}
+          </Text>
           <Text style={[styles.cardContent, { color: colors.textSecondary }]}>
-            Health metrics and wellness tracking will be displayed here.
+            {t('health:dashboard.description')}
           </Text>
         </View>
       </View>

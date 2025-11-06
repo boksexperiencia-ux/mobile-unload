@@ -16,6 +16,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@/utils/navigation';
+import { useI18n } from '@/i18n/hooks';
 import {
   getParentalControls,
   applyAgeTemplate,
@@ -27,37 +28,44 @@ const FAMILY_MEMBERS = [
   { id: 'member_3', name: 'Lucas', age: 12, icon: '🧒' },
 ];
 
-const AGE_TEMPLATES = [
-  {
-    id: 'toddler',
-    name: 'Toddler',
-    desc: '0-5 years',
-    icon: '👶',
-    color: 'red',
-  },
-  {
-    id: 'child',
-    name: 'Child',
-    desc: '6-10 years',
-    icon: '👧',
-    color: 'orange',
-  },
-  {
-    id: 'preteen',
-    name: 'Preteen',
-    desc: '11-13 years',
-    icon: '🧒',
-    color: 'yellow',
-  },
-  { id: 'teen', name: 'Teen', desc: '14+ years', icon: '👦', color: 'green' },
-];
-
 export default function ParentalControlsScreen() {
   const navigation = useNavigation();
   const toast = useToast();
+  const { t } = useI18n();
   const [selectedMember, setSelectedMember] = useState(FAMILY_MEMBERS[0].id);
   const [controls, setControls] = useState<ParentalControlsType | null>(null);
   const [loading, setLoading] = useState(true);
+
+  const AGE_TEMPLATES = [
+    {
+      id: 'toddler',
+      name: t('settings:parental.ageTemplates.toddler.name', 'Toddler'),
+      desc: t('settings:parental.ageTemplates.toddler.desc', '0-5 years'),
+      icon: '👶',
+      color: 'red',
+    },
+    {
+      id: 'child',
+      name: t('settings:parental.ageTemplates.child.name', 'Child'),
+      desc: t('settings:parental.ageTemplates.child.desc', '6-10 years'),
+      icon: '👧',
+      color: 'orange',
+    },
+    {
+      id: 'preteen',
+      name: t('settings:parental.ageTemplates.preteen.name', 'Preteen'),
+      desc: t('settings:parental.ageTemplates.preteen.desc', '11-13 years'),
+      icon: '🧒',
+      color: 'yellow',
+    },
+    {
+      id: 'teen',
+      name: t('settings:parental.ageTemplates.teen.name', 'Teen'),
+      desc: t('settings:parental.ageTemplates.teen.desc', '14+ years'),
+      icon: '👦',
+      color: 'green'
+    },
+  ];
 
   const loadControls = useCallback(async () => {
     try {
@@ -68,11 +76,11 @@ export default function ParentalControlsScreen() {
         setControls(controlData || null);
       }
     } catch {
-      toast.show({ description: 'Failed to load settings' });
+      toast.show({ description: t('settings:parental.errors.loadFailed', 'Failed to load settings') });
     } finally {
       setLoading(false);
     }
-  }, [selectedMember, toast]);
+  }, [selectedMember, toast, t]);
 
   useEffect(() => {
     loadControls();
@@ -83,10 +91,10 @@ export default function ParentalControlsScreen() {
       const result = await applyAgeTemplate(selectedMember, templateId as any);
       if (result.success && result.data) {
         setControls(result.data);
-        toast.show({ description: `Template applied`, duration: 2000 });
+        toast.show({ description: t('settings:parental.ageTemplates.applied', 'Template applied'), duration: 2000 });
       }
     } catch {
-      toast.show({ description: 'Failed to apply template' });
+      toast.show({ description: t('settings:parental.errors.applyTemplateFailed', 'Failed to apply template') });
     }
   };
 
@@ -94,7 +102,7 @@ export default function ParentalControlsScreen() {
     return (
       <SafeAreaView style={{ flex: 1, backgroundColor: '#F8FAFC' }}>
         <VStack flex={1} alignItems="center" justifyContent="center">
-          <Text color="gray.600">Loading...</Text>
+          <Text color="gray.600">{t('settings:parental.loading', 'Loading...')}</Text>
         </VStack>
       </SafeAreaView>
     );
@@ -115,7 +123,7 @@ export default function ParentalControlsScreen() {
             onPress={() => navigation.goBack()}
             leftIcon={<Ionicons name="arrow-back" size={20} color="#8B5CF6" />}
           />
-          <Heading size="lg">Parental Controls</Heading>
+          <Heading size="lg">{t('settings:parental.title', 'Parental Controls')}</Heading>
         </HStack>
       </VStack>
 
@@ -124,7 +132,7 @@ export default function ParentalControlsScreen() {
           {/* Member Selection */}
           <Box>
             <Heading size="sm" mb={3} color="slate.900">
-              👨‍👩‍👧‍👦 Select Child
+              {'👨‍👩‍👧‍👦'} {t('settings:parental.selectChild', 'Select Child')}
             </Heading>
             <HStack space={2}>
               {FAMILY_MEMBERS.map(member => (
@@ -150,7 +158,7 @@ export default function ParentalControlsScreen() {
                         {member.name}
                       </Text>
                       <Text fontSize="xs" color="gray.600">
-                        {member.age} years
+                        {t('settings:parental.years', { age: member.age })}
                       </Text>
                     </Box>
                   )}
@@ -162,7 +170,7 @@ export default function ParentalControlsScreen() {
           {/* Age Templates */}
           <Box>
             <Heading size="sm" mb={3} color="slate.900">
-              📋 Age Templates
+              {'📋'} {t('settings:parental.ageTemplates.title', 'Age Templates')}
             </Heading>
             <VStack space={2}>
               {AGE_TEMPLATES.map(template => (
@@ -193,7 +201,7 @@ export default function ParentalControlsScreen() {
                         {controls.ageTemplate === template.id && (
                           <Badge bg="green.500" rounded="full">
                             <Text color="white" fontSize="xs" fontWeight="bold">
-                              ✓
+                              {'✓'}
                             </Text>
                           </Badge>
                         )}
@@ -208,16 +216,16 @@ export default function ParentalControlsScreen() {
           {/* Permissions */}
           <Box>
             <Heading size="sm" mb={3} color="slate.900">
-              🔐 Permissions
+              {'🔐'} {t('settings:parental.permissions.title', 'Permissions')}
             </Heading>
             <VStack space={2} bg="white" rounded="xl" p={3} shadow={1}>
               {[
-                { key: 'canAccessChat', label: 'Chat', icon: '💬' },
-                { key: 'canAccessStore', label: 'Store', icon: '🛍️' },
-                { key: 'canAccessAI', label: 'AI', icon: '🤖' },
+                { key: 'canAccessChat', label: t('settings:parental.permissions.chat', 'Chat'), icon: '💬' },
+                { key: 'canAccessStore', label: t('settings:parental.permissions.store', 'Store'), icon: '🛍️' },
+                { key: 'canAccessAI', label: t('settings:parental.permissions.ai', 'AI'), icon: '🤖' },
                 {
                   key: 'canMakeInAppPurchases',
-                  label: 'In-app Purchases',
+                  label: t('settings:parental.permissions.inAppPurchases', 'In-app Purchases'),
                   icon: '💳',
                 },
               ].map(perm => (
@@ -244,24 +252,24 @@ export default function ParentalControlsScreen() {
           {/* Screen Time */}
           <Box bg="white" rounded="xl" p={4} shadow={1}>
             <Heading size="sm" mb={3} color="slate.900">
-              ⏰ Screen Time
+              {'⏰'} {t('settings:parental.screenTime.title', 'Screen Time')}
             </Heading>
             <VStack space={2}>
               <HStack justifyContent="space-between">
                 <Text fontWeight="600" color="slate.900">
-                  Daily Limit
+                  {t('settings:parental.screenTime.dailyLimit', 'Daily Limit')}
                 </Text>
                 <Text fontWeight="bold" color="purple.500">
-                  120 mins
+                  {t('settings:parental.screenTime.minutes', { count: 120 })}
                 </Text>
               </HStack>
               <Divider />
               <HStack justifyContent="space-between" alignItems="center">
                 <Text fontWeight="600" color="slate.900">
-                  Bedtime
+                  {t('settings:parental.screenTime.bedtime', 'Bedtime')}
                 </Text>
                 <Text fontWeight="bold" color="slate.900">
-                  22:00 - 08:00
+                  {'22:00 - 08:00'}
                 </Text>
               </HStack>
             </VStack>

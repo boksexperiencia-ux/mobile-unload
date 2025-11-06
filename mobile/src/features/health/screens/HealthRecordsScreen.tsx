@@ -16,6 +16,7 @@ import {
   deleteHealthRecord,
 } from '../store/healthSlice';
 import { HealthRecord } from '../types/health';
+import { useI18n } from '@/i18n/hooks';
 
 interface HealthRecordsScreenProps {
   familyMemberId: string;
@@ -29,6 +30,8 @@ interface RecordItemProps {
 }
 
 const RecordItem: React.FC<RecordItemProps> = ({ record, onPress, onDelete }) => {
+  const { t } = useI18n();
+
   const getTypeIcon = (type: string) => {
     switch (type) {
       case 'medical':
@@ -65,11 +68,11 @@ const RecordItem: React.FC<RecordItemProps> = ({ record, onPress, onDelete }) =>
 
   const handleDelete = () => {
     Alert.alert(
-      'Delete Health Record',
-      'Are you sure you want to delete this health record?',
+      t('health:records.deleteRecord'),
+      t('health:records.deleteRecordConfirm'),
       [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Delete', style: 'destructive', onPress: onDelete },
+        { text: t('common:buttons.cancel'), style: 'cancel' },
+        { text: t('common:buttons.delete'), style: 'destructive', onPress: onDelete },
       ]
     );
   };
@@ -131,7 +134,7 @@ const RecordItem: React.FC<RecordItemProps> = ({ record, onPress, onDelete }) =>
       {record.isPrivate && (
         <View style={styles.privateIndicator}>
           <Ionicons name="lock-closed" size={12} color="#666" />
-          <Text style={styles.privateText}>Private</Text>
+          <Text style={styles.privateText}>{t('health:records.private')}</Text>
         </View>
       )}
     </TouchableOpacity>
@@ -142,6 +145,7 @@ export const HealthRecordsScreen: React.FC<HealthRecordsScreenProps> = ({
   familyMemberId,
   onNavigate,
 }) => {
+  const { t } = useI18n();
   const dispatch = useDispatch<AppDispatch>();
   const [refreshing, setRefreshing] = useState(false);
   const [selectedType, setSelectedType] = useState<string | null>(null);
@@ -154,12 +158,12 @@ export const HealthRecordsScreen: React.FC<HealthRecordsScreenProps> = ({
     : memberRecords;
 
   const recordTypes = [
-    { key: null, label: 'All', icon: 'list' },
-    { key: 'medical', label: 'Medical', icon: 'medical' },
-    { key: 'dental', label: 'Dental', icon: 'happy' },
-    { key: 'vision', label: 'Vision', icon: 'eye' },
-    { key: 'mental_health', label: 'Mental Health', icon: 'heart' },
-    { key: 'emergency', label: 'Emergency', icon: 'warning' },
+    { key: null, label: t('health:records.filterAll'), icon: 'list' },
+    { key: 'medical', label: t('health:records.filterMedical'), icon: 'medical' },
+    { key: 'dental', label: t('health:records.filterDental'), icon: 'happy' },
+    { key: 'vision', label: t('health:records.filterVision'), icon: 'eye' },
+    { key: 'mental_health', label: t('health:records.filterMentalHealth'), icon: 'heart' },
+    { key: 'emergency', label: t('health:records.filterEmergency'), icon: 'warning' },
   ];
 
   useEffect(() => {
@@ -185,7 +189,7 @@ export const HealthRecordsScreen: React.FC<HealthRecordsScreenProps> = ({
       await dispatch(deleteHealthRecord(recordId));
     } catch (error) {
       console.error('Error deleting health record:', error);
-      Alert.alert('Error', 'Failed to delete health record');
+      Alert.alert(t('health:errors.error'), t('health:errors.deleteFailed'));
     }
   };
 
@@ -246,15 +250,15 @@ export const HealthRecordsScreen: React.FC<HealthRecordsScreenProps> = ({
         ListEmptyComponent={
           <View style={styles.emptyState}>
             <Ionicons name="document-text" size={64} color="#E0E0E0" />
-            <Text style={styles.emptyText}>No health records</Text>
+            <Text style={styles.emptyText}>{t('health:records.noRecords')}</Text>
             <Text style={styles.emptySubtext}>
-              Add health records to keep track of medical information
+              {t('health:records.noRecordsDescription')}
             </Text>
             <TouchableOpacity
               style={styles.addButton}
               onPress={() => onNavigate('AddHealthRecord')}
             >
-              <Text style={styles.addButtonText}>Add First Record</Text>
+              <Text style={styles.addButtonText}>{t('health:records.addRecord')}</Text>
             </TouchableOpacity>
           </View>
         }

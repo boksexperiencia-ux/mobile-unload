@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Switch, ScrollView } from 'react-native';
 import { useTheme } from '../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 interface ThemeCustomizerProps {
   onThemeChange?: (theme: any) => void;
@@ -8,24 +9,25 @@ interface ThemeCustomizerProps {
 
 export const ThemeCustomizer: React.FC<ThemeCustomizerProps> = ({ onThemeChange }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [selectedAccent, setSelectedAccent] = useState('#8B5CF6');
   const [fontSize, setFontSize] = useState('medium');
 
   const accentColors = [
-    { name: 'Purple', color: '#8B5CF6' },
-    { name: 'Blue', color: '#3B82F6' },
-    { name: 'Green', color: '#10B981' },
-    { name: 'Orange', color: '#F59E0B' },
-    { name: 'Pink', color: '#EC4899' },
-    { name: 'Red', color: '#EF4444' },
+    { name: t('settings:themeCustomizer.accentColor.colors.purple', 'Purple'), color: '#8B5CF6' },
+    { name: t('settings:themeCustomizer.accentColor.colors.blue', 'Blue'), color: '#3B82F6' },
+    { name: t('settings:themeCustomizer.accentColor.colors.green', 'Green'), color: '#10B981' },
+    { name: t('settings:themeCustomizer.accentColor.colors.orange', 'Orange'), color: '#F59E0B' },
+    { name: t('settings:themeCustomizer.accentColor.colors.pink', 'Pink'), color: '#EC4899' },
+    { name: t('settings:themeCustomizer.accentColor.colors.red', 'Red'), color: '#EF4444' },
   ];
 
   const fontSizes = [
-    { name: 'Small', value: 'small' },
-    { name: 'Medium', value: 'medium' },
-    { name: 'Large', value: 'large' },
-    { name: 'Extra Large', value: 'xl' },
+    { name: t('settings:themeCustomizer.fontSize.sizes.small', 'Small'), value: 'small' },
+    { name: t('settings:themeCustomizer.fontSize.sizes.medium', 'Medium'), value: 'medium' },
+    { name: t('settings:themeCustomizer.fontSize.sizes.large', 'Large'), value: 'large' },
+    { name: t('settings:themeCustomizer.fontSize.sizes.extraLarge', 'Extra Large'), value: 'xl' },
   ];
 
   const handleAccentChange = (color: string) => {
@@ -45,17 +47,23 @@ export const ThemeCustomizer: React.FC<ThemeCustomizerProps> = ({ onThemeChange 
 
   return (
     <ScrollView style={[styles.container, { backgroundColor: colors.card }]}>
-      <Text style={[styles.title, { color: colors.text }]}>Theme Customizer</Text>
-      
+      <Text style={[styles.title, { color: colors.text }]}>
+        {t('settings:themeCustomizer.title', 'Theme Customizer')}
+      </Text>
+
       {/* Dark Mode Toggle */}
       <View style={styles.section}>
-        <Text style={[styles.sectionTitle, { color: colors.text }]}>Appearance</Text>
-        
+        <Text style={[styles.sectionTitle, { color: colors.text }]}>
+          {t('settings:themeCustomizer.appearance.title', 'Appearance')}
+        </Text>
+
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>Dark Mode</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>
+              {t('settings:themeCustomizer.appearance.darkMode', 'Dark Mode')}
+            </Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              Switch between light and dark themes
+              {t('settings:themeCustomizer.appearance.darkModeDescription', 'Switch between light and dark themes')}
             </Text>
           </View>
           <Switch
@@ -69,11 +77,13 @@ export const ThemeCustomizer: React.FC<ThemeCustomizerProps> = ({ onThemeChange 
 
       {/* Accent Color */}
       <View style={styles.section}>
-        <Text style={[styles.sectionTitle, { color: colors.text }]}>Accent Color</Text>
-        <Text style={[styles.sectionDescription, { color: colors.text }]}>
-          Choose your preferred accent color for buttons and highlights
+        <Text style={[styles.sectionTitle, { color: colors.text }]}>
+          {t('settings:themeCustomizer.accentColor.title', 'Accent Color')}
         </Text>
-        
+        <Text style={[styles.sectionDescription, { color: colors.text }]}>
+          {t('settings:themeCustomizer.accentColor.description', 'Choose your preferred accent color for buttons and highlights')}
+        </Text>
+
         <View style={styles.colorGrid}>
           {accentColors.map((accent) => (
             <TouchableOpacity
@@ -86,24 +96,28 @@ export const ThemeCustomizer: React.FC<ThemeCustomizerProps> = ({ onThemeChange 
               onPress={() => handleAccentChange(accent.color)}
             >
               {selectedAccent === accent.color && (
-                <Text style={styles.checkmark}>✓</Text>
+                <Text style={styles.checkmark}>{/* eslint-disable-line i18next/no-literal-string */}✓</Text>
               )}
             </TouchableOpacity>
           ))}
         </View>
-        
+
         <Text style={[styles.selectedColorName, { color: colors.text }]}>
-          Selected: {accentColors.find(c => c.color === selectedAccent)?.name}
+          {t('settings:themeCustomizer.accentColor.selected', 'Selected: {{color}}', {
+            color: accentColors.find(c => c.color === selectedAccent)?.name
+          })}
         </Text>
       </View>
 
       {/* Font Size */}
       <View style={styles.section}>
-        <Text style={[styles.sectionTitle, { color: colors.text }]}>Font Size</Text>
-        <Text style={[styles.sectionDescription, { color: colors.text }]}>
-          Adjust text size for better readability
+        <Text style={[styles.sectionTitle, { color: colors.text }]}>
+          {t('settings:themeCustomizer.fontSize.title', 'Font Size')}
         </Text>
-        
+        <Text style={[styles.sectionDescription, { color: colors.text }]}>
+          {t('settings:themeCustomizer.fontSize.description', 'Adjust text size for better readability')}
+        </Text>
+
         <View style={styles.fontSizeOptions}>
           {fontSizes.map((size) => (
             <TouchableOpacity
@@ -121,7 +135,7 @@ export const ThemeCustomizer: React.FC<ThemeCustomizerProps> = ({ onThemeChange 
                 styles.fontSizeText,
                 {
                   color: fontSize === size.value ? 'white' : colors.text,
-                  fontSize: size.value === 'small' ? 12 : 
+                  fontSize: size.value === 'small' ? 12 :
                            size.value === 'medium' ? 14 :
                            size.value === 'large' ? 16 : 18
                 }
@@ -135,50 +149,54 @@ export const ThemeCustomizer: React.FC<ThemeCustomizerProps> = ({ onThemeChange 
 
       {/* Preview */}
       <View style={styles.section}>
-        <Text style={[styles.sectionTitle, { color: colors.text }]}>Preview</Text>
-        
+        <Text style={[styles.sectionTitle, { color: colors.text }]}>
+          {t('settings:themeCustomizer.preview.title', 'Preview')}
+        </Text>
+
         <View style={[
           styles.previewContainer,
-          { 
+          {
             backgroundColor: isDarkMode ? '#1F2937' : '#F9FAFB',
             borderColor: colors.border
           }
         ]}>
           <Text style={[
             styles.previewTitle,
-            { 
+            {
               color: isDarkMode ? '#F9FAFB' : '#1F2937',
-              fontSize: fontSize === 'small' ? 16 : 
+              fontSize: fontSize === 'small' ? 16 :
                        fontSize === 'medium' ? 18 :
                        fontSize === 'large' ? 20 : 22
             }
           ]}>
-            Sample Title
+            {t('settings:themeCustomizer.preview.sampleTitle', 'Sample Title')}
           </Text>
-          
+
           <Text style={[
             styles.previewText,
-            { 
+            {
               color: isDarkMode ? '#D1D5DB' : '#6B7280',
-              fontSize: fontSize === 'small' ? 12 : 
+              fontSize: fontSize === 'small' ? 12 :
                        fontSize === 'medium' ? 14 :
                        fontSize === 'large' ? 16 : 18
             }
           ]}>
-            This is how your text will look with the current settings.
+            {t('settings:themeCustomizer.preview.sampleText', 'This is how your text will look with the current settings.')}
           </Text>
-          
-          <TouchableOpacity 
+
+          <TouchableOpacity
             style={[styles.previewButton, { backgroundColor: selectedAccent }]}
           >
-            <Text style={styles.previewButtonText}>Sample Button</Text>
+            <Text style={styles.previewButtonText}>
+              {t('settings:themeCustomizer.preview.sampleButton', 'Sample Button')}
+            </Text>
           </TouchableOpacity>
         </View>
       </View>
 
       {/* Reset */}
       <View style={styles.section}>
-        <TouchableOpacity 
+        <TouchableOpacity
           style={[styles.resetButton, { borderColor: colors.border }]}
           onPress={() => {
             setIsDarkMode(false);
@@ -188,7 +206,7 @@ export const ThemeCustomizer: React.FC<ThemeCustomizerProps> = ({ onThemeChange 
           }}
         >
           <Text style={[styles.resetButtonText, { color: colors.text }]}>
-            Reset to Default
+            {t('settings:themeCustomizer.reset', 'Reset to Default')}
           </Text>
         </TouchableOpacity>
       </View>

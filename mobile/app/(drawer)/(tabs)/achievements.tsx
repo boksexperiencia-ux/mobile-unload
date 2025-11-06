@@ -1,13 +1,16 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useI18n } from '@/i18n/hooks';
 
 export default function AchievementsScreen() {
+  const { t } = useI18n();
+
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.content}>
         <Text style={styles.placeholder}>
-          Achievements interface will be implemented here.
+          {t('achievements:placeholder')}
         </Text>
       </View>
     </SafeAreaView>

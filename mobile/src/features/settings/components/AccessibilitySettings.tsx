@@ -3,16 +3,18 @@ import { View, Text, StyleSheet, Switch, TouchableOpacity, ScrollView } from 're
 // Note: @react-native-community/slider is not installed. Using Switch for now.
 // import { Slider } from '@react-native-community/slider';
 import { useTheme } from '../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 interface AccessibilitySettingsProps {
   onSettingsChange?: (settings: any) => void;
 }
 
-export const AccessibilitySettings: React.FC<AccessibilitySettingsProps> = ({ 
-  onSettingsChange 
+export const AccessibilitySettings: React.FC<AccessibilitySettingsProps> = ({
+  onSettingsChange
 }) => {
   const { colors } = useTheme();
-  
+  const { t } = useI18n();
+
   const [settings, setSettings] = useState({
     // Visual
     highContrast: false,
@@ -58,17 +60,17 @@ export const AccessibilitySettings: React.FC<AccessibilitySettingsProps> = ({
 
   return (
     <ScrollView style={[styles.container, { backgroundColor: colors.card }]}>
-      <Text style={[styles.title, { color: colors.text }]}>Accessibility Settings</Text>
-      
+      <Text style={[styles.title, { color: colors.text }]}>{t('settings:accessibilityComponent.title', 'Accessibility Settings')}</Text>
+
       {/* Visual Accessibility */}
       <View style={styles.section}>
-        <Text style={[styles.sectionTitle, { color: colors.text }]}>👁️ Visual Accessibility</Text>
+        <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('settings:accessibilityComponent.visual.title', 'Visual Accessibility')}</Text>
         
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>High Contrast Mode</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>{t('settings:accessibilityComponent.visual.highContrast.label', 'High Contrast Mode')}</Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              Increase contrast for better visibility
+              {t('settings:accessibilityComponent.visual.highContrast.description', 'Increase contrast for better visibility')}
             </Text>
           </View>
           <Switch
@@ -81,9 +83,9 @@ export const AccessibilitySettings: React.FC<AccessibilitySettingsProps> = ({
 
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>Large Text</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>{t('settings:accessibilityComponent.visual.largeText.label', 'Large Text')}</Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              Use larger text throughout the app
+              {t('settings:accessibilityComponent.visual.largeText.description', 'Use larger text throughout the app')}
             </Text>
           </View>
           <Switch
@@ -96,9 +98,9 @@ export const AccessibilitySettings: React.FC<AccessibilitySettingsProps> = ({
 
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>Bold Text</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>{t('settings:accessibilityComponent.visual.boldText.label', 'Bold Text')}</Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              Make text bolder for improved readability
+              {t('settings:accessibilityComponent.visual.boldText.description', 'Make text bolder for improved readability')}
             </Text>
           </View>
           <Switch
@@ -123,9 +125,9 @@ export const AccessibilitySettings: React.FC<AccessibilitySettingsProps> = ({
 
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>Reduce Motion</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>{t('settings:accessibilityComponent.visual.reduceMotion.label', 'Reduce Motion')}</Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              Minimize animations and transitions
+              {t('settings:accessibilityComponent.visual.reduceMotion.description', 'Minimize animations and transitions')}
             </Text>
           </View>
           <Switch
@@ -138,9 +140,9 @@ export const AccessibilitySettings: React.FC<AccessibilitySettingsProps> = ({
 
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>Color Blind Support</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>{t('settings:accessibilityComponent.visual.colorBlindSupport.label', 'Color Blind Support')}</Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              Adjust colors for color vision differences
+              {t('settings:accessibilityComponent.visual.colorBlindSupport.description', 'Adjust colors for color vision differences')}
             </Text>
           </View>
           <Switch
@@ -154,13 +156,13 @@ export const AccessibilitySettings: React.FC<AccessibilitySettingsProps> = ({
 
       {/* Audio Accessibility */}
       <View style={styles.section}>
-        <Text style={[styles.sectionTitle, { color: colors.text }]}>🔊 Audio Accessibility</Text>
+        <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('settings:accessibilityComponent.audio.title', 'Audio Accessibility')}</Text>
         
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>Voice Over</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>{t('settings:accessibilityComponent.audio.voiceOver.label', 'Voice Over')}</Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              Screen reader for navigation and content
+              {t('settings:accessibilityComponent.audio.voiceOver.description', 'Screen reader for navigation and content')}
             </Text>
           </View>
           <Switch
@@ -173,9 +175,9 @@ export const AccessibilitySettings: React.FC<AccessibilitySettingsProps> = ({
 
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>Audio Descriptions</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>{t('settings:accessibilityComponent.audio.audioDescriptions.label', 'Audio Descriptions')}</Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              Describe visual content in audio format
+              {t('settings:accessibilityComponent.audio.audioDescriptions.description', 'Describe visual content in audio format')}
             </Text>
           </View>
           <Switch
@@ -188,9 +190,9 @@ export const AccessibilitySettings: React.FC<AccessibilitySettingsProps> = ({
 
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>Sound Effects</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>{t('settings:accessibilityComponent.audio.soundEffects.label', 'Sound Effects')}</Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              Audio feedback for interactions
+              {t('settings:accessibilityComponent.audio.soundEffects.description', 'Audio feedback for interactions')}
             </Text>
           </View>
           <Switch
@@ -203,9 +205,9 @@ export const AccessibilitySettings: React.FC<AccessibilitySettingsProps> = ({
 
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>Haptic Feedback</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>{t('settings:accessibilityComponent.audio.hapticFeedback.label', 'Haptic Feedback')}</Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              Vibration feedback for touch interactions
+              {t('settings:accessibilityComponent.audio.hapticFeedback.description', 'Vibration feedback for touch interactions')}
             </Text>
           </View>
           <Switch
@@ -219,13 +221,13 @@ export const AccessibilitySettings: React.FC<AccessibilitySettingsProps> = ({
 
       {/* Motor Accessibility */}
       <View style={styles.section}>
-        <Text style={[styles.sectionTitle, { color: colors.text }]}>✋ Motor Accessibility</Text>
+        <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('settings:accessibilityComponent.motor.title', 'Motor Accessibility')}</Text>
         
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>Assistive Touch</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>{t('settings:accessibilityComponent.motor.assistiveTouch.label', 'Assistive Touch')}</Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              On-screen touch assistance for navigation
+              {t('settings:accessibilityComponent.motor.assistiveTouch.description', 'On-screen touch assistance for navigation')}
             </Text>
           </View>
           <Switch
@@ -238,9 +240,9 @@ export const AccessibilitySettings: React.FC<AccessibilitySettingsProps> = ({
 
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>Button Shapes</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>{t('settings:accessibilityComponent.motor.buttonShapes.label', 'Button Shapes')}</Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              Add shapes to buttons for easier identification
+              {t('settings:accessibilityComponent.motor.buttonShapes.description', 'Add shapes to buttons for easier identification')}
             </Text>
           </View>
           <Switch
@@ -253,9 +255,9 @@ export const AccessibilitySettings: React.FC<AccessibilitySettingsProps> = ({
 
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>Increase Touch Targets</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>{t('settings:accessibilityComponent.motor.increaseTouchTargets.label', 'Increase Touch Targets')}</Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              Make buttons and links larger and easier to tap
+              {t('settings:accessibilityComponent.motor.increaseTouchTargets.description', 'Make buttons and links larger and easier to tap')}
             </Text>
           </View>
           <Switch
@@ -268,9 +270,9 @@ export const AccessibilitySettings: React.FC<AccessibilitySettingsProps> = ({
 
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>Dwell Control</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>{t('settings:accessibilityComponent.motor.dwellControl.label', 'Dwell Control')}</Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              Select items by hovering over them
+              {t('settings:accessibilityComponent.motor.dwellControl.description', 'Select items by hovering over them')}
             </Text>
           </View>
           <Switch
@@ -284,13 +286,13 @@ export const AccessibilitySettings: React.FC<AccessibilitySettingsProps> = ({
 
       {/* Cognitive Accessibility */}
       <View style={styles.section}>
-        <Text style={[styles.sectionTitle, { color: colors.text }]}>🧠 Cognitive Accessibility</Text>
+        <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('settings:accessibilityComponent.cognitive.title', 'Cognitive Accessibility')}</Text>
         
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>Simplified Interface</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>{t('settings:accessibilityComponent.cognitive.simplifiedInterface.label', 'Simplified Interface')}</Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              Use a cleaner, less cluttered interface
+              {t('settings:accessibilityComponent.cognitive.simplifiedInterface.description', 'Use a cleaner, less cluttered interface')}
             </Text>
           </View>
           <Switch
@@ -303,9 +305,9 @@ export const AccessibilitySettings: React.FC<AccessibilitySettingsProps> = ({
 
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>Reduced Complexity</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>{t('settings:accessibilityComponent.cognitive.reducedComplexity.label', 'Reduced Complexity')}</Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              Hide advanced features and options
+              {t('settings:accessibilityComponent.cognitive.reducedComplexity.description', 'Hide advanced features and options')}
             </Text>
           </View>
           <Switch
@@ -318,9 +320,9 @@ export const AccessibilitySettings: React.FC<AccessibilitySettingsProps> = ({
 
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>Focus Indicators</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>{t('settings:accessibilityComponent.cognitive.focusIndicators.label', 'Focus Indicators')}</Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              Highlight the currently focused element
+              {t('settings:accessibilityComponent.cognitive.focusIndicators.description', 'Highlight the currently focused element')}
             </Text>
           </View>
           <Switch
@@ -333,9 +335,9 @@ export const AccessibilitySettings: React.FC<AccessibilitySettingsProps> = ({
 
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>Autoplay Media</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>{t('settings:accessibilityComponent.cognitive.autoplayMedia.label', 'Autoplay Media')}</Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              Automatically play videos and animations
+              {t('settings:accessibilityComponent.cognitive.autoplayMedia.description', 'Automatically play videos and animations')}
             </Text>
           </View>
           <Switch
@@ -349,7 +351,7 @@ export const AccessibilitySettings: React.FC<AccessibilitySettingsProps> = ({
 
       {/* Preview */}
       <View style={styles.section}>
-        <Text style={[styles.sectionTitle, { color: colors.text }]}>👀 Preview</Text>
+        <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('settings:accessibilityComponent.preview.title', 'Preview')}</Text>
         
         <View style={[
           styles.previewContainer,
@@ -366,10 +368,10 @@ export const AccessibilitySettings: React.FC<AccessibilitySettingsProps> = ({
               fontWeight: settings.boldText ? 'bold' : 'normal'
             }
           ]}>
-            This is how text will appear with your current accessibility settings.
+            {t('settings:accessibilityComponent.preview.text', 'This is how text will appear with your current accessibility settings.')}
           </Text>
-          
-          <TouchableOpacity 
+
+          <TouchableOpacity
             style={[
               styles.previewButton,
               {
@@ -384,7 +386,7 @@ export const AccessibilitySettings: React.FC<AccessibilitySettingsProps> = ({
               styles.previewButtonText,
               { fontSize: settings.largeText ? 16 : 14 }
             ]}>
-              Sample Button
+              {t('settings:accessibilityComponent.preview.button', 'Sample Button')}
             </Text>
           </TouchableOpacity>
         </View>

@@ -14,34 +14,36 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useNavigation } from '@/utils/navigation';
 import { useAppSelector } from '@/store/hooks';
 import { TouchableOpacity, Alert } from 'react-native';
+import { useI18n } from '@/i18n/hooks';
 
 type ExportFormat = 'ics' | 'csv' | 'json';
-
-const EXPORT_FORMATS = [
-  {
-    id: 'ics' as ExportFormat,
-    title: 'iCalendar (.ics)',
-    icon: '📅',
-    description: 'Google Calendar, Outlook, Apple Calendar',
-  },
-  {
-    id: 'csv' as ExportFormat,
-    title: 'Excel/CSV',
-    icon: '📊',
-    description: 'Spreadsheets and data analysis',
-  },
-  {
-    id: 'json' as ExportFormat,
-    title: 'JSON',
-    icon: '💾',
-    description: 'Structured data format',
-  },
-];
 
 export default function ExportCalendarScreen() {
   const navigation = useNavigation();
   const toast = useToast();
   const events = useAppSelector((state: any) => state.calendar?.events || []);
+  const { t } = useI18n();
+
+  const EXPORT_FORMATS = [
+    {
+      id: 'ics' as ExportFormat,
+      title: t('calendar:export.formats.ics'),
+      icon: '📅',
+      description: t('calendar:export.formats.icsDescription'),
+    },
+    {
+      id: 'csv' as ExportFormat,
+      title: t('calendar:export.formats.csv'),
+      icon: '📊',
+      description: t('calendar:export.formats.csvDescription'),
+    },
+    {
+      id: 'json' as ExportFormat,
+      title: t('calendar:export.formats.json'),
+      icon: '💾',
+      description: t('calendar:export.formats.jsonDescription'),
+    },
+  ];
 
   const [selectedFormat, setSelectedFormat] = useState<ExportFormat>('ics');
   const currentDate = new Date();
@@ -67,8 +69,8 @@ export default function ExportCalendarScreen() {
     setIsExporting(false);
 
     toast.show({
-      title: 'Export Successful! 📥',
-      description: `Calendar exported as ${selectedFormat.toUpperCase()}`,
+      title: t('calendar:export.success'),
+      description: t('calendar:export.successDescription', { format: selectedFormat.toUpperCase() }),
       bg: 'success.500',
     });
 
@@ -93,10 +95,10 @@ export default function ExportCalendarScreen() {
           leftIcon={<Ionicons name="arrow-back" size={20} color="#8B5CF6" />}
           borderRadius="xl"
         >
-          Back
+          {t('calendar:export.back')}
         </Button>
         <Heading size="lg" color="magical.purple">
-          Export Calendar
+          {t('calendar:export.title')}
         </Heading>
         <Box w={16} />
       </HStack>
@@ -106,7 +108,7 @@ export default function ExportCalendarScreen() {
           {/* Format Selection */}
           <VStack space={3}>
             <Text fontSize="md" fontWeight="semibold" color="gray.700">
-              Export Format
+              {t('calendar:export.format')}
             </Text>
             <VStack space={3}>
               {EXPORT_FORMATS.map(format => (
@@ -166,12 +168,12 @@ export default function ExportCalendarScreen() {
           {/* Date Range */}
           <VStack space={3}>
             <Text fontSize="md" fontWeight="semibold" color="gray.700">
-              Date Range
+              {t('calendar:export.dateRange')}
             </Text>
             <Box bg="white" borderRadius="2xl" p={4} borderWidth={1} borderColor="gray.200">
               <VStack space={3}>
                 <HStack justifyContent="space-between">
-                  <Text color="gray.600">From:</Text>
+                  <Text color="gray.600">{t('calendar:export.from')}</Text>
                   <Text fontWeight="medium" color="gray.800">
                     {startDate.toLocaleDateString('en-US', {
                       month: 'short',
@@ -181,7 +183,7 @@ export default function ExportCalendarScreen() {
                   </Text>
                 </HStack>
                 <HStack justifyContent="space-between">
-                  <Text color="gray.600">To:</Text>
+                  <Text color="gray.600">{t('calendar:export.to')}</Text>
                   <Text fontWeight="medium" color="gray.800">
                     {endDate.toLocaleDateString('en-US', {
                       month: 'short',
@@ -204,12 +206,12 @@ export default function ExportCalendarScreen() {
           >
             <VStack space={2}>
               <Text fontWeight="bold" color="magical.purple" fontSize="md">
-                📊 Export Summary
+                {t('calendar:export.summary')}
               </Text>
               <VStack space={1}>
                 <HStack justifyContent="space-between">
                   <Text fontSize="sm" color="gray.600">
-                    Events to export:
+                    {t('calendar:export.eventsToExport')}
                   </Text>
                   <Text fontSize="sm" fontWeight="medium" color="gray.800">
                     {filteredEventCount}
@@ -217,7 +219,7 @@ export default function ExportCalendarScreen() {
                 </HStack>
                 <HStack justifyContent="space-between">
                   <Text fontSize="sm" color="gray.600">
-                    Format:
+                    {t('calendar:export.formatLabel')}
                   </Text>
                   <Text fontSize="sm" fontWeight="medium" color="gray.800">
                     {EXPORT_FORMATS.find(f => f.id === selectedFormat)?.title}
@@ -225,11 +227,11 @@ export default function ExportCalendarScreen() {
                 </HStack>
                 <HStack justifyContent="space-between">
                   <Text fontSize="sm" color="gray.600">
-                    Period:
+                    {t('calendar:export.period')}
                   </Text>
                   <Text fontSize="sm" fontWeight="medium" color="gray.800">
                     {Math.ceil((endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24))}{' '}
-                    days
+                    {t('calendar:export.days')}
                   </Text>
                 </HStack>
               </VStack>
@@ -248,15 +250,10 @@ export default function ExportCalendarScreen() {
               <Ionicons name="information-circle" size={24} color="#3B82F6" />
               <VStack flex={1}>
                 <Text fontWeight="bold" color="blue.700" mb={1}>
-                  About {EXPORT_FORMATS.find(f => f.id === selectedFormat)?.title}
+                  {t('calendar:export.aboutFormat', { format: EXPORT_FORMATS.find(f => f.id === selectedFormat)?.title })}
                 </Text>
                 <Text color="blue.600" fontSize="sm">
-                  {selectedFormat === 'ics' &&
-                    'The iCalendar format (.ics) is compatible with most calendar applications including Google Calendar, Outlook, and Apple Calendar.'}
-                  {selectedFormat === 'csv' &&
-                    'CSV format can be opened in Excel, Google Sheets, or any spreadsheet application for further analysis and manipulation.'}
-                  {selectedFormat === 'json' &&
-                    'JSON format provides a structured data representation perfect for integration with other applications and services.'}
+                  {EXPORT_FORMATS.find(f => f.id === selectedFormat)?.description}
                 </Text>
               </VStack>
             </HStack>
@@ -276,12 +273,12 @@ export default function ExportCalendarScreen() {
             py={4}
             shadow={6}
           >
-            {isExporting ? 'Exporting...' : `Export ${filteredEventCount} Events`}
+            {isExporting ? t('calendar:export.exporting') : `${t('calendar:export.exportButton')} (${filteredEventCount})`}
           </Button>
 
           {filteredEventCount === 0 && (
             <Text textAlign="center" color="gray.500" fontSize="sm">
-              No events found in the selected date range
+              {t('calendar:export.noEvents')}
             </Text>
           )}
 

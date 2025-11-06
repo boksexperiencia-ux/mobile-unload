@@ -4,10 +4,12 @@ import { useNavigation } from '@/utils/navigation';
 import { Card, CardHeader, CardContent } from '../ui/Card';
 import { useTheme } from '../../../app/contexts/ThemeContext';
 import { useAppSelector } from '../../store/hooks';
+import { useI18n } from '@/i18n/hooks';
 
 export function RewardsWidget() {
   const navigation = useNavigation();
   const { colors } = useTheme();
+  const { t } = useI18n();
   const { members } = useAppSelector(state => state.family);
   const { achievements } = useAppSelector(state => state.missions);
   
@@ -36,40 +38,51 @@ export function RewardsWidget() {
       <Card style={styles.container}>
         <CardHeader>
           <View style={styles.header}>
-            <Text style={[styles.title, { color: colors.foreground }]}>Rewards</Text>
+            <Text style={[styles.title, { color: colors.foreground }]}>
+              {t('dashboard:rewards.title', 'Rewards')}
+            </Text>
             <View style={[styles.badge, { backgroundColor: '#F59E0B' }]}>
               <Text style={styles.badgeText}>{tickets}</Text>
             </View>
           </View>
         </CardHeader>
-        
+
         <CardContent>
           <View style={styles.levelSection}>
             <View style={styles.levelInfo}>
-              <Text style={[styles.levelText, { color: colors.foreground }]}>Level {level}</Text>
-              <Text style={[styles.xpText, { color: colors.mutedForeground }]}>{xp} XP</Text>
+              <Text style={[styles.levelText, { color: colors.foreground }]}>
+                {t('dashboard:rewards.level', { level, defaultValue: `Level ${level}` })}
+              </Text>
+              <Text style={[styles.xpText, { color: colors.mutedForeground }]}>
+                {t('dashboard:rewards.xp', { xp, defaultValue: `${xp} XP` })}
+              </Text>
             </View>
             <View style={styles.progressBarContainer}>
               <View style={[styles.progressBar, { backgroundColor: colors.border }]}>
-                <View 
+                <View
                   style={[
-                    styles.progressFill, 
-                    { 
+                    styles.progressFill,
+                    {
                       backgroundColor: '#F59E0B',
                       width: `${xpProgress * 100}%`
                     }
-                  ]} 
+                  ]}
                 />
               </View>
               <Text style={[styles.progressText, { color: colors.mutedForeground }]}>
-                {Math.round((1 - xpProgress) * 100)} XP to next level
+                {t('dashboard:rewards.xpToNextLevel', {
+                  xp: Math.round((1 - xpProgress) * 100),
+                  defaultValue: `${Math.round((1 - xpProgress) * 100)} XP to next level`
+                })}
               </Text>
             </View>
           </View>
-          
+
           {recentAchievements.length > 0 && (
             <View style={styles.achievementsSection}>
-              <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Recent Achievements</Text>
+              <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+                {t('dashboard:rewards.recentAchievements', 'Recent Achievements')}
+              </Text>
               <View style={styles.achievementsList}>
                 {recentAchievements.map((achievement) => (
                   <View key={achievement.id} style={styles.achievementItem}>
@@ -82,10 +95,13 @@ export function RewardsWidget() {
               </View>
             </View>
           )}
-          
+
           <View style={styles.ticketsSection}>
             <Text style={[styles.ticketsText, { color: colors.mutedForeground }]}>
-              {tickets} ticket{tickets !== 1 ? 's' : ''} available
+              {t('dashboard:rewards.ticketsAvailable', {
+                count: tickets,
+                defaultValue: `${tickets} ticket${tickets !== 1 ? 's' : ''} available`
+              })}
             </Text>
           </View>
         </CardContent>

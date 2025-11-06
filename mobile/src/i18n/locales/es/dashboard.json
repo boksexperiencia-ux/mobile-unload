@@ -1,0 +1,57 @@
+{
+  "title": "Panel de Control",
+  "subtitle": "¡La aventura de tu familia te espera!",
+  "recentActivity": "Actividad Reciente",
+  "recentActivityPlaceholder": "El feed de actividad reciente se implementará aquí.",
+  "stats": {
+    "activeMissions": "Misiones Activas",
+    "inProgress": "En progreso",
+    "familyXP": "XP Familiar",
+    "totalEarned": "Total ganado",
+    "achievements": "Logros",
+    "thisMonth": "Este mes"
+  },
+  "budget": {
+    "title": "Resumen del Presupuesto",
+    "monthlyBudget": "Presupuesto Mensual",
+    "spentThisMonth": "Gastado Este Mes",
+    "remaining": "Restante"
+  },
+  "tasks": {
+    "title": "Tareas",
+    "completedToday": "Completadas Hoy",
+    "xpEarned": "XP Ganado",
+    "inProgress": "{{count}} tarea en progreso",
+    "inProgress_plural": "{{count}} tareas en progreso"
+  },
+  "calendar": {
+    "title": "Calendario",
+    "today": "Hoy",
+    "upcoming": "Próximos",
+    "noEventsToday": "No hay eventos hoy",
+    "moreEvents": "+{{count}} más"
+  },
+  "family": {
+    "title": "Familia",
+    "myFamily": "Mi Familia",
+    "membersOnline": "{{online}} de {{total}} miembro en línea",
+    "membersOnline_plural": "{{online}} de {{total}} miembros en línea",
+    "recentActivity": "Actividad Reciente",
+    "completedMission": "completó una misión",
+    "earnedXP": "ganó {{xp}} XP",
+    "timeAgo": {
+      "hoursAgo": "hace {{hours}}h",
+      "minutesAgo": "hace {{minutes}}m"
+    },
+    "moremembers": "+{{count}}"
+  },
+  "rewards": {
+    "title": "Recompensas",
+    "level": "Nivel {{level}}",
+    "xp": "{{xp}} XP",
+    "xpToNextLevel": "{{xp}} XP para el siguiente nivel",
+    "recentAchievements": "Logros Recientes",
+    "ticketsAvailable": "{{count}} boleto disponible",
+    "ticketsAvailable_plural": "{{count}} boletos disponibles"
+  }
+}

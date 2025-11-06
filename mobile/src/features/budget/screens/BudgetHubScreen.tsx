@@ -1,38 +1,48 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { useTheme } from '../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 function BudgetHubScreen() {
   const { colors } = useTheme();
+  const { t } = useI18n();
 
   return (
     <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={styles.header}>
-        <Text style={[styles.title, { color: colors.foreground }]}>Budget Hub</Text>
+        <Text style={[styles.title, { color: colors.foreground }]}>
+          {t('budget:hub.title')}
+        </Text>
         <Text style={[styles.subtitle, { color: colors.mutedForeground }]}>
-          Manage your family finances
+          {t('budget:hub.subtitle')}
         </Text>
       </View>
 
       <View style={styles.content}>
         <View style={[styles.card, { backgroundColor: colors.card }]}>
-          <Text style={[styles.cardTitle, { color: colors.cardForeground }]}>Monthly Overview</Text>
+          <Text style={[styles.cardTitle, { color: colors.cardForeground }]}>
+            {t('budget:overview.title')}
+          </Text>
           <Text style={[styles.cardContent, { color: colors.mutedForeground }]}>
-            Track your spending and savings goals
+            {t('budget:overview.description')}
           </Text>
         </View>
 
         <View style={[styles.card, { backgroundColor: colors.card }]}>
-          <Text style={[styles.cardTitle, { color: colors.cardForeground }]}>Recent Transactions</Text>
+          <Text style={[styles.cardTitle, { color: colors.cardForeground }]}>
+            {t('budget:transactions.recentTransactions')}
+          </Text>
           <Text style={[styles.cardContent, { color: colors.mutedForeground }]}>
-            View your latest financial activity
+            {t('budget:transactions.description')}
           </Text>
         </View>
 
         <View style={[styles.card, { backgroundColor: colors.card }]}>
-          <Text style={[styles.cardTitle, { color: colors.cardForeground }]}>Budget Goals</Text>
+          <Text style={[styles.cardTitle, { color: colors.cardForeground }]}>
+            {t('budget:goals.title')}
+          </Text>
           <Text style={[styles.cardContent, { color: colors.mutedForeground }]}>
-            Set and track your financial objectives
+            {t('budget:goals.description')}
           </Text>
         </View>
       </View>

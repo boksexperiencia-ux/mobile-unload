@@ -1,0 +1,181 @@
+{
+  "dashboard": {
+    "title": "Chat Dashboard",
+    "subtitle": "Family communication hub",
+    "unreadMessages": "Unread Messages",
+    "activeChannels": "Active Channels",
+    "recentActivity": "Recent Activity"
+  },
+  "channels": {
+    "title": "Channels",
+    "allChannels": "All Channels",
+    "createChannel": "Create Channel",
+    "editChannel": "Edit Channel",
+    "deleteChannel": "Delete Channel",
+    "leaveChannel": "Leave Channel",
+    "channelSettings": "Channel Settings",
+    "noChannels": "No channels yet",
+    "noChannelsDescription": "Create your first channel to start chatting with your family",
+    "channelName": "Channel Name",
+    "channelDescription": "Description",
+    "channelType": "Channel Type",
+    "members": "Members",
+    "addMembers": "Add Members",
+    "removeMembers": "Remove Members",
+    "general": "General",
+    "private": "Private",
+    "announcement": "Announcement"
+  },
+  "messages": {
+    "title": "Messages",
+    "sendMessage": "Send message",
+    "typeMessage": "Type a message...",
+    "editMessage": "Edit Message",
+    "deleteMessage": "Delete Message",
+    "copyMessage": "Copy",
+    "replyToMessage": "Reply",
+    "forwardMessage": "Forward",
+    "pinMessage": "Pin Message",
+    "unpinMessage": "Unpin Message",
+    "deleteConfirm": "Are you sure you want to delete this message?",
+    "deleteSuccess": "Message deleted",
+    "deleteError": "Failed to delete message",
+    "edited": "Edited",
+    "pinned": "Pinned",
+    "noMessages": "No messages yet",
+    "loadingMessages": "Loading messages...",
+    "loadMore": "Load more messages"
+  },
+  "messageOptions": {
+    "copy": "Copy",
+    "react": "React",
+    "reply": "Reply",
+    "edit": "Edit",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "messageOptions": "Message Options"
+  },
+  "reactions": {
+    "addReaction": "Add Reaction",
+    "removeReaction": "Remove Reaction"
+  },
+  "attachments": {
+    "addAttachment": "Add Attachment",
+    "photo": "Photo",
+    "file": "File",
+    "camera": "Camera",
+    "gallery": "Gallery",
+    "uploadError": "Failed to upload. Please try again.",
+    "uploadSuccess": "Uploaded successfully"
+  },
+  "typing": {
+    "isTyping": "{{user}} is typing...",
+    "areTyping": "{{users}} are typing...",
+    "someoneTyping": "Someone is typing..."
+  },
+  "search": {
+    "title": "Search",
+    "searchMessages": "Search messages",
+    "searchChannels": "Search channels",
+    "noResults": "No results found",
+    "searchPlaceholder": "Search...",
+    "recentSearches": "Recent Searches",
+    "clearHistory": "Clear History"
+  },
+  "messageHistory": {
+    "title": "Message History",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "lastWeek": "Last Week",
+    "lastMonth": "Last Month",
+    "older": "Older",
+    "filter": "Filter",
+    "dateRange": "Date Range"
+  },
+  "settings": {
+    "title": "Chat Settings",
+    "notifications": "Notifications",
+    "muteNotifications": "Mute Notifications",
+    "messagePreview": "Message Preview",
+    "soundEffects": "Sound Effects",
+    "vibration": "Vibration",
+    "chatWallpaper": "Chat Wallpaper",
+    "fontSize": "Font Size",
+    "theme": "Theme",
+    "privacy": "Privacy",
+    "blockedUsers": "Blocked Users",
+    "dataUsage": "Data Usage",
+    "autoDownload": "Auto-download Media",
+    "wifiOnly": "WiFi Only",
+    "clearChatHistory": "Clear Chat History"
+  },
+  "parentalControls": {
+    "title": "Parental Controls",
+    "description": "Manage chat safety for children",
+    "enableControls": "Enable Parental Controls",
+    "messageApproval": "Message Approval",
+    "contentFilter": "Content Filter",
+    "timeRestrictions": "Time Restrictions",
+    "allowedContacts": "Allowed Contacts",
+    "blockedWords": "Blocked Words",
+    "activityLog": "Activity Log",
+    "notificationSettings": "Parent Notifications"
+  },
+  "presence": {
+    "online": "Online",
+    "offline": "Offline",
+    "away": "Away",
+    "busy": "Busy",
+    "lastSeen": "Last seen {{time}}",
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "quickActions": {
+    "newMessage": "New Message",
+    "createChannel": "Create Channel",
+    "searchMessages": "Search",
+    "viewHistory": "History"
+  },
+  "notifications": {
+    "newMessage": "New message from {{sender}}",
+    "newMention": "{{sender}} mentioned you",
+    "newChannel": "Added to {{channel}}",
+    "channelUpdated": "{{channel}} was updated"
+  },
+  "errors": {
+    "sendFailed": "Failed to send message",
+    "loadFailed": "Failed to load messages",
+    "deleteFailed": "Failed to delete message",
+    "uploadFailed": "Failed to upload file",
+    "networkError": "Network error. Please try again.",
+    "unauthorized": "You don't have permission to do that",
+    "channelNotFound": "Channel not found",
+    "messageNotFound": "Message not found"
+  },
+  "success": {
+    "messageSent": "Message sent",
+    "messageDeleted": "Message deleted",
+    "channelCreated": "Channel created",
+    "channelUpdated": "Channel updated",
+    "memberAdded": "Member added",
+    "memberRemoved": "Member removed"
+  },
+  "messageTypes": {
+    "text": "Text",
+    "image": "Image",
+    "file": "File",
+    "video": "Video",
+    "audio": "Audio",
+    "location": "Location",
+    "system": "System"
+  },
+  "mediaViewer": {
+    "title": "Media Viewer",
+    "download": "Download",
+    "share": "Share",
+    "close": "Close",
+    "zoom": "Zoom",
+    "next": "Next",
+    "previous": "Previous"
+  }
+}

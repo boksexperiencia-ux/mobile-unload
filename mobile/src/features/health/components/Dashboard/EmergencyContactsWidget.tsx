@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useDispatch, useSelector } from 'react-redux';
+import { useI18n } from '@/i18n/hooks';
 import { RootState, AppDispatch } from '../../../../store';
 import { fetchEmergencyContacts } from '../../store/healthSlice';
 import { EmergencyContact } from '../../types/health';
@@ -57,6 +58,7 @@ export const EmergencyContactsWidget: React.FC<EmergencyContactsWidgetProps> = (
   onViewAll,
   onCall,
 }) => {
+  const { t } = useI18n();
   const dispatch = useDispatch<AppDispatch>();
   const { emergencyContacts, loading } = useSelector((state: RootState) => state.health);
 
@@ -68,18 +70,18 @@ export const EmergencyContactsWidget: React.FC<EmergencyContactsWidgetProps> = (
     .filter((contact: any) => contact.isPrimary)
     .slice(0, 2);
 
-  const displayContacts = primaryContacts.length > 0 
-    ? primaryContacts 
+  const displayContacts = primaryContacts.length > 0
+    ? primaryContacts
     : emergencyContacts.slice(0, 2);
 
   if (loading.emergencyContacts) {
     return (
       <View style={styles.container}>
         <View style={styles.header}>
-          <Text style={styles.title}>Emergency Contacts</Text>
+          <Text style={styles.title}>{t('health:widgets.emergencyContacts.title', 'Emergency Contacts')}</Text>
         </View>
         <View style={styles.loadingContainer}>
-          <Text style={styles.loadingText}>Loading contacts...</Text>
+          <Text style={styles.loadingText}>{t('health:widgets.emergencyContacts.loadingContacts', 'Loading contacts...')}</Text>
         </View>
       </View>
     );
@@ -89,17 +91,17 @@ export const EmergencyContactsWidget: React.FC<EmergencyContactsWidgetProps> = (
     return (
       <View style={styles.container}>
         <View style={styles.header}>
-          <Text style={styles.title}>Emergency Contacts</Text>
+          <Text style={styles.title}>{t('health:widgets.emergencyContacts.title', 'Emergency Contacts')}</Text>
           <TouchableOpacity onPress={onViewAll}>
-            <Text style={styles.viewAllText}>Add Contacts</Text>
+            <Text style={styles.viewAllText}>{t('health:widgets.emergencyContacts.addContacts', 'Add Contacts')}</Text>
           </TouchableOpacity>
         </View>
-        
+
         <View style={styles.emptyState}>
           <Ionicons name="call" size={48} color="#E0E0E0" />
-          <Text style={styles.emptyText}>No emergency contacts</Text>
+          <Text style={styles.emptyText}>{t('health:widgets.emergencyContacts.noContacts', 'No emergency contacts')}</Text>
           <Text style={styles.emptySubtext}>
-            Add contacts for quick access in emergencies
+            {t('health:widgets.emergencyContacts.noContactsDescription', 'Add contacts for quick access in emergencies')}
           </Text>
         </View>
       </View>
@@ -110,13 +112,13 @@ export const EmergencyContactsWidget: React.FC<EmergencyContactsWidgetProps> = (
     <View style={styles.container}>
       <View style={styles.header}>
         <View style={styles.titleContainer}>
-          <Text style={styles.title}>Emergency Contacts</Text>
+          <Text style={styles.title}>{t('health:widgets.emergencyContacts.title', 'Emergency Contacts')}</Text>
           <View style={styles.emergencyBadge}>
             <Ionicons name="warning" size={12} color="#fff" />
           </View>
         </View>
         <TouchableOpacity onPress={onViewAll}>
-          <Text style={styles.viewAllText}>View All</Text>
+          <Text style={styles.viewAllText}>{t('health:widgets.emergencyContacts.viewAll', 'View All')}</Text>
         </TouchableOpacity>
       </View>
 
@@ -133,7 +135,7 @@ export const EmergencyContactsWidget: React.FC<EmergencyContactsWidgetProps> = (
       <View style={styles.footer}>
         <TouchableOpacity style={styles.emergencyButton}>
           <Ionicons name="medical" size={16} color="#fff" />
-          <Text style={styles.emergencyButtonText}>Emergency Services</Text>
+          <Text style={styles.emergencyButtonText}>{t('health:widgets.emergencyContacts.emergencyServices', 'Emergency Services')}</Text>
         </TouchableOpacity>
       </View>
     </View>

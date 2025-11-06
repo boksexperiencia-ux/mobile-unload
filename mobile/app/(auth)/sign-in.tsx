@@ -1,15 +1,18 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useI18n } from '@/i18n/hooks';
 
 export default function SignInScreen() {
+  const { t } = useI18n();
+
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.content}>
-        <Text style={styles.title}>Welcome to NestQuest</Text>
-        <Text style={styles.subtitle}>Sign in to continue</Text>
+        <Text style={styles.title}>{t('auth:welcome', 'Welcome to NestQuest')}</Text>
+        <Text style={styles.subtitle}>{t('auth:signIn.subtitle', 'Sign in to continue')}</Text>
         <Text style={styles.placeholder}>
-          Authentication interface will be implemented here.
+          {t('auth:signIn.placeholder', 'Authentication interface will be implemented here.')}
         </Text>
       </View>
     </SafeAreaView>

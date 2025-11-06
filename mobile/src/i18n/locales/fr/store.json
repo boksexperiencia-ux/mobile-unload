@@ -1,0 +1,90 @@
+{
+  "title": "Boutique au Trésor",
+  "subtitle": "Dépensez vos tickets pour des récompenses magiques !",
+  "header": {
+    "yourTickets": "Vos Tickets",
+    "balance": "Solde"
+  },
+  "categories": {
+    "allItems": "Tous les Articles",
+    "physical": "Physiques",
+    "digital": "Numériques",
+    "experience": "Expériences",
+    "privilege": "Privilèges"
+  },
+  "rarity": {
+    "common": "COMMUN",
+    "rare": "RARE",
+    "epic": "ÉPIQUE",
+    "legendary": "LÉGENDAIRE"
+  },
+  "types": {
+    "physical": "Physique",
+    "digital": "Numérique",
+    "experience": "Expérience",
+    "privilege": "Privilège"
+  },
+  "rewards": {
+    "cost": "Coût",
+    "tickets": "Tickets",
+    "purchaseNow": "Acheter Maintenant",
+    "purchasing": "Achat en cours...",
+    "needMore": "Besoin de {{amount}} Tickets de Plus",
+    "unavailable": "Indisponible"
+  },
+  "purchase": {
+    "confirmTitle": "Confirmer l'Achat",
+    "confirmMessage": "Êtes-vous sûr de vouloir acheter",
+    "ticketsLabel": "{{amount}} Tickets",
+    "remaining": "Il vous restera {{amount}} tickets",
+    "success": "Achat Réussi ! 🎉",
+    "successMessage": "Vous avez acheté {{name}} !",
+    "failed": "Échec de l'Achat",
+    "failedMessage": "Échec de l'achat de la récompense. Veuillez réessayer.",
+    "cancel": "Annuler",
+    "confirm": "Acheter !"
+  },
+  "loading": {
+    "message": "Chargement des récompenses magiques...",
+    "error": "Erreur",
+    "errorMessage": "Échec du chargement des récompenses. Veuillez réessayer."
+  },
+  "empty": {
+    "title": "Aucune récompense disponible",
+    "description": "Accomplissez plus de quêtes pour débloquer des récompenses incroyables !"
+  },
+  "cta": {
+    "title": "Besoin de Plus de Tickets ?",
+    "description": "Accomplissez des quêtes et des tâches pour gagner plus de tickets et obtenir des récompenses incroyables !",
+    "button": "Commencer de Nouvelles Quêtes"
+  },
+  "details": {
+    "title": "Détails de la Récompense",
+    "description": "Description",
+    "type": "Type",
+    "rarity": "Rareté",
+    "cost": "Coût",
+    "availability": "Disponibilité",
+    "limited": "Limité",
+    "unlimited": "Illimité",
+    "requirements": "Exigences",
+    "levelRequired": "Niveau {{level}} Requis",
+    "ticketsRequired": "{{amount}} Tickets Requis"
+  },
+  "filters": {
+    "sortBy": "Trier Par",
+    "sortByCost": "Coût",
+    "sortByRarity": "Rareté",
+    "sortByName": "Nom",
+    "sortByNew": "Plus Récents",
+    "filterBy": "Filtrer Par",
+    "showAll": "Afficher Tout",
+    "showAffordable": "Abordables",
+    "showExpensive": "Premium"
+  },
+  "navigation": {
+    "rewardDetail": "Détail de la Récompense",
+    "purchaseHistory": "Historique des Achats",
+    "earnTickets": "Gagner des Tickets"
+  }
+}

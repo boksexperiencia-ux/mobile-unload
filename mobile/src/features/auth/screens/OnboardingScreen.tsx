@@ -4,40 +4,41 @@ import { useNavigation } from '@/utils/navigation';
 import { ScreenContainer } from '../../../components/layout';
 import { Button } from '../../../components/ui';
 import { useTheme } from '../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 const { width } = Dimensions.get('window');
 
 interface OnboardingSlide {
   id: string;
-  title: string;
-  description: string;
+  titleKey: string;
+  descriptionKey: string;
   image?: string;
   icon: string;
 }
 
-const onboardingSlides: OnboardingSlide[] = [
+const getOnboardingSlides = (): OnboardingSlide[] => [
   {
     id: '1',
-    title: 'Welcome to NestQuest',
-    description: 'Transform your family life with gamified tasks, rewards, and collaboration.',
+    titleKey: 'onboarding:app.slides.welcome.title',
+    descriptionKey: 'onboarding:app.slides.welcome.description',
     icon: '🏠',
   },
   {
     id: '2',
-    title: 'Complete Missions Together',
-    description: 'Turn household chores and goals into exciting family missions with XP and rewards.',
+    titleKey: 'onboarding:app.slides.missions.title',
+    descriptionKey: 'onboarding:app.slides.missions.description',
     icon: '🎯',
   },
   {
     id: '3',
-    title: 'Stay Connected',
-    description: 'Keep your family organized with shared calendars, chat, and budget management.',
+    titleKey: 'onboarding:app.slides.connected.title',
+    descriptionKey: 'onboarding:app.slides.connected.description',
     icon: '💬',
   },
   {
     id: '4',
-    title: 'Track Your Progress',
-    description: 'Watch your family grow stronger with achievements, levels, and friendly competition.',
+    titleKey: 'onboarding:app.slides.progress.title',
+    descriptionKey: 'onboarding:app.slides.progress.description',
     icon: '📈',
   },
 ];
@@ -45,7 +46,10 @@ const onboardingSlides: OnboardingSlide[] = [
 export default function OnboardingScreen() {
   const navigation = useNavigation();
   const { colors } = useTheme();
+  const { t } = useI18n();
   const [currentSlide, setCurrentSlide] = useState(0);
+
+  const onboardingSlides = getOnboardingSlides();
 
   const handleNext = () => {
     if (currentSlide < onboardingSlides.length - 1) {
@@ -90,7 +94,7 @@ export default function OnboardingScreen() {
           textAlign: 'center',
           marginBottom: 16,
         }}>
-          {slide.title}
+          {t(slide.titleKey)}
         </Text>
 
         {/* Description */}
@@ -101,7 +105,7 @@ export default function OnboardingScreen() {
           lineHeight: 24,
           maxWidth: 300,
         }}>
-          {slide.description}
+          {t(slide.descriptionKey)}
         </Text>
       </View>
 
@@ -129,14 +133,14 @@ export default function OnboardingScreen() {
       {/* Navigation Buttons */}
       <View style={{ paddingHorizontal: 32, paddingBottom: 16 }}>
         <Button
-          title={isLastSlide ? 'Get Started' : 'Next'}
+          title={isLastSlide ? t('onboarding:app.buttons.getStarted') : t('onboarding:app.buttons.next')}
           onPress={handleNext}
           style={{ marginBottom: 16 }}
         />
-        
+
         {!isLastSlide && (
           <Button
-            title="Skip"
+            title={t('onboarding:app.buttons.skip')}
             onPress={handleSkip}
             variant="ghost"
           />

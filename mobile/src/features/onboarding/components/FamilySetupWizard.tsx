@@ -13,6 +13,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../../../app/contexts/ThemeContext';
 import { FamilySetupData, FamilyMemberSetup } from '../types/onboarding';
+import { useI18n } from '@/i18n/hooks';
 
 interface FamilySetupWizardProps {
   onComplete: (data: FamilySetupData) => void;
@@ -24,6 +25,7 @@ export const FamilySetupWizard: React.FC<FamilySetupWizardProps> = ({
   onBack,
 }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
   const [currentStep, setCurrentStep] = useState(0);
   const [familyName, setFamilyName] = useState('');
   const [members, setMembers] = useState<FamilyMemberSetup[]>([
@@ -35,9 +37,9 @@ export const FamilySetupWizard: React.FC<FamilySetupWizardProps> = ({
   ]);
 
   const steps = [
-    'Family Name',
-    'Add Members',
-    'Review & Invite',
+    t('onboarding:familySetup.steps.familyName'),
+    t('onboarding:familySetup.steps.addMembers'),
+    t('onboarding:familySetup.steps.review'),
   ];
 
   const handleAddMember = () => {
@@ -82,7 +84,10 @@ export const FamilySetupWizard: React.FC<FamilySetupWizardProps> = ({
 
   const handleNext = () => {
     if (!validateCurrentStep()) {
-      Alert.alert('Incomplete Information', 'Please fill in all required fields before continuing.');
+      Alert.alert(
+        t('onboarding:familySetup.validation.incompleteTitle'),
+        t('onboarding:familySetup.validation.incompleteMessage')
+      );
       return;
     }
 
@@ -139,7 +144,7 @@ export const FamilySetupWizard: React.FC<FamilySetupWizardProps> = ({
         ))}
       </View>
       <Text style={[styles.progressText, { color: colors.textSecondary }]}>
-        Step {currentStep + 1} of {steps.length}
+        {t('onboarding:familySetup.progress.step', { current: currentStep + 1, total: steps.length })}
       </Text>
     </View>
   );
@@ -147,28 +152,28 @@ export const FamilySetupWizard: React.FC<FamilySetupWizardProps> = ({
   const renderFamilyNameStep = () => (
     <View style={styles.stepContent}>
       <Text style={[styles.stepTitle, { color: colors.text }]}>
-        What's your family name?
+        {t('onboarding:familySetup.familyName.title')}
       </Text>
       <Text style={[styles.stepDescription, { color: colors.textSecondary }]}>
-        This will be displayed throughout the app and help identify your family.
+        {t('onboarding:familySetup.familyName.description')}
       </Text>
-      
+
       <TextInput
         style={[styles.input, { backgroundColor: colors.surface, borderColor: colors.border, color: colors.text }]}
-        placeholder="Enter your family name"
+        placeholder={t('onboarding:familySetup.familyName.placeholder')}
         placeholderTextColor={colors.textSecondary}
         value={familyName}
         onChangeText={setFamilyName}
         autoCapitalize="words"
         autoFocus
       />
-      
+
       <View style={styles.exampleContainer}>
         <Text style={[styles.exampleLabel, { color: colors.textSecondary }]}>
-          Examples:
+          {t('onboarding:familySetup.familyName.examplesLabel')}
         </Text>
         <Text style={[styles.exampleText, { color: colors.textSecondary }]}>
-          The Smith Family • Johnson Household • Team Rodriguez
+          {t('onboarding:familySetup.familyName.examplesText')}
         </Text>
       </View>
     </View>
@@ -177,10 +182,10 @@ export const FamilySetupWizard: React.FC<FamilySetupWizardProps> = ({
   const renderAddMembersStep = () => (
     <View style={styles.stepContent}>
       <Text style={[styles.stepTitle, { color: colors.text }]}>
-        Add Family Members
+        {t('onboarding:familySetup.addMembers.title')}
       </Text>
       <Text style={[styles.stepDescription, { color: colors.textSecondary }]}>
-        Add family members who will use NestQuest. You can always add more later.
+        {t('onboarding:familySetup.addMembers.description')}
       </Text>
 
       <ScrollView style={styles.membersContainer} showsVerticalScrollIndicator={false}>
@@ -188,7 +193,7 @@ export const FamilySetupWizard: React.FC<FamilySetupWizardProps> = ({
           <View key={index} style={[styles.memberCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
             <View style={styles.memberHeader}>
               <Text style={[styles.memberTitle, { color: colors.text }]}>
-                Member {index + 1}
+                {t('onboarding:familySetup.addMembers.memberNumber', { number: index + 1 })}
               </Text>
               {members.length > 1 && (
                 <TouchableOpacity
@@ -202,7 +207,7 @@ export const FamilySetupWizard: React.FC<FamilySetupWizardProps> = ({
 
             <TextInput
               style={[styles.input, { backgroundColor: colors.background, borderColor: colors.border, color: colors.text }]}
-              placeholder="Full name"
+              placeholder={t('onboarding:familySetup.addMembers.namePlaceholder')}
               placeholderTextColor={colors.textSecondary}
               value={member.name}
               onChangeText={(value) => handleMemberChange(index, 'name', value)}
@@ -211,7 +216,7 @@ export const FamilySetupWizard: React.FC<FamilySetupWizardProps> = ({
 
             <TextInput
               style={[styles.input, { backgroundColor: colors.background, borderColor: colors.border, color: colors.text }]}
-              placeholder="Email address"
+              placeholder={t('onboarding:familySetup.addMembers.emailPlaceholder')}
               placeholderTextColor={colors.textSecondary}
               value={member.email}
               onChangeText={(value) => handleMemberChange(index, 'email', value)}
@@ -220,7 +225,7 @@ export const FamilySetupWizard: React.FC<FamilySetupWizardProps> = ({
             />
 
             <View style={styles.roleContainer}>
-              <Text style={[styles.roleLabel, { color: colors.text }]}>Role:</Text>
+              <Text style={[styles.roleLabel, { color: colors.text }]}>{t('onboarding:familySetup.addMembers.roleLabel')}</Text>
               <View style={styles.roleButtons}>
                 {(['parent', 'guardian', 'child'] as const).map((role) => (
                   <TouchableOpacity
@@ -240,7 +245,7 @@ export const FamilySetupWizard: React.FC<FamilySetupWizardProps> = ({
                         { color: member.role === role ? 'white' : colors.text },
                       ]}
                     >
-                      {role.charAt(0).toUpperCase() + role.slice(1)}
+                      {t(`onboarding:familySetup.addMembers.roles.${role}`)}
                     </Text>
                   </TouchableOpacity>
                 ))}
@@ -255,7 +260,7 @@ export const FamilySetupWizard: React.FC<FamilySetupWizardProps> = ({
         >
           <Ionicons name="add-circle-outline" size={24} color={colors.primary} />
           <Text style={[styles.addMemberText, { color: colors.primary }]}>
-            Add Another Member
+            {t('onboarding:familySetup.addMembers.addButton')}
           </Text>
         </TouchableOpacity>
       </ScrollView>
@@ -265,15 +270,15 @@ export const FamilySetupWizard: React.FC<FamilySetupWizardProps> = ({
   const renderReviewStep = () => (
     <View style={styles.stepContent}>
       <Text style={[styles.stepTitle, { color: colors.text }]}>
-        Review & Send Invitations
+        {t('onboarding:familySetup.review.title')}
       </Text>
       <Text style={[styles.stepDescription, { color: colors.textSecondary }]}>
-        Review your family setup and send invitations to family members.
+        {t('onboarding:familySetup.review.description')}
       </Text>
 
       <View style={[styles.reviewCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
         <Text style={[styles.reviewLabel, { color: colors.textSecondary }]}>
-          Family Name
+          {t('onboarding:familySetup.review.familyNameLabel')}
         </Text>
         <Text style={[styles.reviewValue, { color: colors.text }]}>
           {familyName}
@@ -282,7 +287,7 @@ export const FamilySetupWizard: React.FC<FamilySetupWizardProps> = ({
 
       <View style={[styles.reviewCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
         <Text style={[styles.reviewLabel, { color: colors.textSecondary }]}>
-          Family Members ({members.length})
+          {t('onboarding:familySetup.review.membersLabel', { count: members.length })}
         </Text>
         {members.map((member, index) => (
           <View key={index} style={styles.reviewMember}>
@@ -306,7 +311,7 @@ export const FamilySetupWizard: React.FC<FamilySetupWizardProps> = ({
       <View style={[styles.invitationNote, { backgroundColor: colors.primary + '10', borderColor: colors.primary + '30' }]}>
         <Ionicons name="information-circle-outline" size={20} color={colors.primary} />
         <Text style={[styles.invitationNoteText, { color: colors.text }]}>
-          Invitation emails will be sent to all family members. They can join using the invitation link.
+          {t('onboarding:familySetup.review.invitationNote')}
         </Text>
       </View>
     </View>
@@ -355,7 +360,9 @@ export const FamilySetupWizard: React.FC<FamilySetupWizardProps> = ({
               { color: validateCurrentStep() ? 'white' : colors.textSecondary },
             ]}
           >
-            {currentStep === steps.length - 1 ? 'Complete Setup' : 'Next'}
+            {currentStep === steps.length - 1
+              ? t('onboarding:familySetup.buttons.complete')
+              : t('onboarding:familySetup.buttons.next')}
           </Text>
           <Ionicons
             name={currentStep === steps.length - 1 ? 'checkmark' : 'arrow-forward'}

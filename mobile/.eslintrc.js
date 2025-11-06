@@ -16,6 +16,7 @@ module.exports = {
     'react-hooks',
     'react-native',
     '@typescript-eslint',
+    'i18next',
   ],
   rules: {
     // React rules - relaxed
@@ -51,6 +52,29 @@ module.exports = {
     
     // Import rules - disabled for now
     // 'import/order': 'off',
+
+    // i18next rules - enforce translation usage
+    'i18next/no-literal-string': [
+      'warn',
+      {
+        markupOnly: false,
+        onlyAttribute: [],
+        ignoreAttribute: ['style', 'className', 'testID', 'accessibilityLabel', 'type', 'name', 'id', 'key', 'source', 'uri'],
+        ignoreCallee: ['console.log', 'console.error', 'console.warn', 'console.info', 'require', 'Alert.alert'],
+        ignoreProperty: ['children', 'style', 'className'],
+        ignore: [
+          // Common non-translatable patterns
+          /^[A-Z_]+$/, // Constants like 'MONTHLY', 'WEEKLY'
+          /^[0-9]+$/, // Numbers
+          /^[a-z-]+$/, // IDs, keys like 'user-id', 'button-primary'
+          /^\$/, // Variable interpolation starting with $
+          /^@/, // Paths starting with @
+          /^\./, // File extensions
+          /^\//,  // Paths starting with /
+        ],
+        validateTemplate: true,
+      },
+    ],
   },
   settings: {
     react: {

@@ -8,6 +8,7 @@ import {
   TextStyle,
 } from 'react-native';
 import { useTheme } from '../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 export interface ButtonProps {
   title: string;
@@ -18,6 +19,8 @@ export interface ButtonProps {
   loading?: boolean;
   style?: ViewStyle;
   textStyle?: TextStyle;
+  // i18n support
+  titleKey?: string;
 }
 
 export function Button({
@@ -29,8 +32,13 @@ export function Button({
   loading = false,
   style,
   textStyle,
+  titleKey,
 }: ButtonProps) {
   const { colors } = useTheme();
+  const { t } = useI18n();
+
+  // Use translation key if provided, otherwise use the direct string
+  const displayTitle = titleKey ? t(titleKey, title) : title;
 
   const getButtonStyle = (): ViewStyle => {
     const baseStyle: ViewStyle = {
@@ -123,7 +131,7 @@ export function Button({
           style={{ marginRight: 8 }}
         />
       )}
-      <Text style={[getTextStyle(), textStyle]}>{title}</Text>
+      <Text style={[getTextStyle(), textStyle]}>{displayTitle}</Text>
     </TouchableOpacity>
   );
 }

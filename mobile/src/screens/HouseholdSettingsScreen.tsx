@@ -21,8 +21,10 @@ import {
   getAvailableTimezones,
 } from '../features/settings/services/settingsService';
 import type { HouseholdSettings } from '../types/settings';
+import { useI18n } from '@/i18n/hooks';
 
 export default function HouseholdSettingsScreen() {
+  const { t } = useI18n();
   const navigation = useNavigation();
   const toast = useToast();
   const [settings, setSettings] = useState<HouseholdSettings | null>(null);
@@ -37,11 +39,11 @@ export default function HouseholdSettingsScreen() {
         setSettings(result.data);
       }
     } catch {
-      toast.show({ description: 'Failed to load settings' });
+      toast.show({ description: t('settings:household.loadFailed', 'Failed to load settings') });
     } finally {
       setLoading(false);
     }
-  }, [toast]);
+  }, [toast, t]);
 
   useEffect(() => {
     loadSettings();
@@ -51,7 +53,7 @@ export default function HouseholdSettingsScreen() {
     return (
       <SafeAreaView style={{ flex: 1, backgroundColor: '#F8FAFC' }}>
         <VStack flex={1} alignItems="center" justifyContent="center">
-          <Text color="gray.600">Loading...</Text>
+          <Text color="gray.600">{t('settings:household.loading', 'Loading...')}</Text>
         </VStack>
       </SafeAreaView>
     );
@@ -70,7 +72,7 @@ export default function HouseholdSettingsScreen() {
             onPress={() => navigation.goBack()}
             leftIcon={<Ionicons name="arrow-back" size={20} color="#8B5CF6" />}
           />
-          <Heading size="lg">Household Settings</Heading>
+          <Heading size="lg">{t('settings:household.title', 'Household Settings')}</Heading>
         </HStack>
       </VStack>
 
@@ -79,12 +81,12 @@ export default function HouseholdSettingsScreen() {
           {/* Household Info */}
           <Box bg="white" rounded="xl" p={4} shadow={1}>
             <Heading size="md" mb={3} color="slate.900">
-              🏠 Household Info
+              {t('settings:household.info.title', '🏠 Household Info')}
             </Heading>
             <VStack space={3}>
               <Box>
                 <Text fontSize="xs" color="gray.600" mb={1} fontWeight="600">
-                  HOUSEHOLD NAME
+                  {t('settings:household.info.householdName', 'HOUSEHOLD NAME')}
                 </Text>
                 <Text fontSize="md" color="slate.900" fontWeight="bold">
                   {settings.name}
@@ -93,7 +95,7 @@ export default function HouseholdSettingsScreen() {
               {settings.adminId && (
                 <Box>
                   <Text fontSize="xs" color="gray.600" mb={1} fontWeight="600">
-                    ADMIN
+                    {t('settings:household.info.admin', 'ADMIN')}
                   </Text>
                   <Text fontSize="md" color="slate.900" fontWeight="bold">
                     {settings.adminId}
@@ -106,12 +108,12 @@ export default function HouseholdSettingsScreen() {
           {/* Language & Region */}
           <Box bg="white" rounded="xl" p={4} shadow={1}>
             <Heading size="md" mb={3} color="slate.900">
-              🌍 Language & Region
+              {t('settings:household.languageRegion.title', '🌍 Language & Region')}
             </Heading>
             <VStack space={3}>
               <Box>
                 <Text fontSize="xs" color="gray.600" mb={2} fontWeight="600">
-                  LANGUAGE
+                  {t('settings:household.languageRegion.language', 'LANGUAGE')}
                 </Text>
                 <HStack space={2} flexWrap="wrap">
                   {languages.map((lang: any) => (
@@ -126,7 +128,7 @@ export default function HouseholdSettingsScreen() {
                           : 'gray.100'
                       }
                       onPress={() =>
-                        toast.show({ description: `Language: ${lang.name}` })
+                        toast.show({ description: t('settings:household.languageRegion.languageChanged', 'Language: {{name}}', { name: lang.name }) })
                       }
                     >
                       <Text
@@ -149,7 +151,7 @@ export default function HouseholdSettingsScreen() {
 
               <Box>
                 <Text fontSize="xs" color="gray.600" mb={2} fontWeight="600">
-                  TIMEZONE
+                  {t('settings:household.languageRegion.timezone', 'TIMEZONE')}
                 </Text>
                 <Box bg="gray.50" rounded="lg" p={3}>
                   <Text fontSize="sm" color="slate.900" fontWeight="600">
@@ -160,7 +162,7 @@ export default function HouseholdSettingsScreen() {
 
               <Box>
                 <Text fontSize="xs" color="gray.600" mb={2} fontWeight="600">
-                  CURRENCY
+                  {t('settings:household.languageRegion.currency', 'CURRENCY')}
                 </Text>
                 <Box bg="gray.50" rounded="lg" p={3}>
                   <Text fontSize="sm" color="slate.900" fontWeight="600">
@@ -174,22 +176,22 @@ export default function HouseholdSettingsScreen() {
           {/* Privacy Settings */}
           <Box bg="white" rounded="xl" p={4} shadow={1}>
             <Heading size="md" mb={4} color="slate.900">
-              🔒 Privacy & Data
+              {t('settings:household.privacy.title', '🔒 Privacy & Data')}
             </Heading>
             <VStack space={4}>
               <HStack justifyContent="space-between" alignItems="center">
                 <VStack flex={1}>
                   <Text fontWeight="600" color="slate.900">
-                    Allow Analytics
+                    {t('settings:household.privacy.allowAnalytics', 'Allow Analytics')}
                   </Text>
                   <Text fontSize="sm" color="gray.600">
-                    Help improve NestQuest
+                    {t('settings:household.privacy.allowAnalyticsDescription', 'Help improve NestQuest')}
                   </Text>
                 </VStack>
                 <Switch
                   isChecked={settings.generalPrivacy?.allowAnalytics ?? true}
                   onToggle={() =>
-                    toast.show({ description: 'Analytics toggled' })
+                    toast.show({ description: t('settings:household.privacy.analyticsToggled', 'Analytics toggled') })
                   }
                   colorScheme="purple"
                 />
@@ -200,16 +202,16 @@ export default function HouseholdSettingsScreen() {
               <HStack justifyContent="space-between" alignItems="center">
                 <VStack flex={1}>
                   <Text fontWeight="600" color="slate.900">
-                    Third-party Sharing
+                    {t('settings:household.privacy.thirdPartySharing', 'Third-party Sharing')}
                   </Text>
                   <Text fontSize="sm" color="gray.600">
-                    Share with trusted partners
+                    {t('settings:household.privacy.thirdPartySharingDescription', 'Share with trusted partners')}
                   </Text>
                 </VStack>
                 <Switch
                   isChecked={settings.generalPrivacy?.allowThirdPartySharing ?? false}
                   onToggle={() =>
-                    toast.show({ description: 'Sharing toggled' })
+                    toast.show({ description: t('settings:household.privacy.sharingToggled', 'Sharing toggled') })
                   }
                   colorScheme="purple"
                 />
@@ -220,12 +222,12 @@ export default function HouseholdSettingsScreen() {
           {/* AI Settings */}
           <Box bg="white" rounded="xl" p={4} shadow={1}>
             <Heading size="md" mb={4} color="slate.900">
-              🤖 AI Settings
+              {t('settings:household.ai.title', '🤖 AI Settings')}
             </Heading>
             <VStack space={3}>
               <HStack justifyContent="space-between">
                 <Text fontWeight="600" color="slate.900">
-                  Intensity
+                  {t('settings:household.ai.intensity', 'Intensity')}
                 </Text>
                 <Box bg="purple.100" rounded="full" px={3} py={1}>
                   <Text fontSize="xs" fontWeight="bold" color="purple.700">
@@ -236,7 +238,7 @@ export default function HouseholdSettingsScreen() {
 
               <HStack justifyContent="space-between">
                 <Text fontWeight="600" color="slate.900">
-                  Tone
+                  {t('settings:household.ai.tone', 'Tone')}
                 </Text>
                 <Box bg="blue.100" rounded="full" px={3} py={1}>
                   <Text fontSize="xs" fontWeight="bold" color="blue.700">
@@ -249,7 +251,7 @@ export default function HouseholdSettingsScreen() {
 
               <HStack justifyContent="space-between" alignItems="center">
                 <Text fontWeight="600" color="slate.900">
-                  Require Confirmation
+                  {t('settings:household.ai.requireConfirmation', 'Require Confirmation')}
                 </Text>
                 <Switch
                   isChecked={settings.ai?.requireConfirmationForSensitive ?? true}
@@ -260,7 +262,7 @@ export default function HouseholdSettingsScreen() {
 
               <HStack justifyContent="space-between" alignItems="center">
                 <Text fontWeight="600" color="slate.900">
-                  Privacy Mode
+                  {t('settings:household.ai.privacyMode', 'Privacy Mode')}
                 </Text>
                 <Switch
                   isChecked={settings.ai?.privacyMode ?? false}

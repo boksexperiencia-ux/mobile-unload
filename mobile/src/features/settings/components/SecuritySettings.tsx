@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, Switch, TouchableOpacity, ScrollView, Alert } from 'react-native';
 import { useTheme } from '../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 interface SecuritySettingsProps {
   onSecurityChange?: (settings: any) => void;
@@ -8,7 +9,8 @@ interface SecuritySettingsProps {
 
 export const SecuritySettings: React.FC<SecuritySettingsProps> = ({ onSecurityChange }) => {
   const { colors } = useTheme();
-  
+  const { t } = useI18n();
+
   const [settings, setSettings] = useState({
     biometricAuth: false,
     twoFactorAuth: false,
@@ -48,84 +50,90 @@ export const SecuritySettings: React.FC<SecuritySettingsProps> = ({ onSecurityCh
 
   const handleChangePassword = () => {
     Alert.alert(
-      'Change Password',
-      'You will be redirected to change your password securely.',
+      t('settings:securityComponent.authentication.changePasswordAlert.title', 'Change Password'),
+      t('settings:securityComponent.authentication.changePasswordAlert.message', 'You will be redirected to change your password securely.'),
       [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Continue', onPress: () => console.log('Navigate to password change') }
+        { text: t('settings:securityComponent.authentication.changePasswordAlert.cancel', 'Cancel'), style: 'cancel' },
+        { text: t('settings:securityComponent.authentication.changePasswordAlert.continue', 'Continue'), onPress: () => console.log('Navigate to password change') }
       ]
     );
   };
 
   const handleSetupBiometric = () => {
     Alert.alert(
-      'Biometric Authentication',
-      'Enable fingerprint or face recognition for quick and secure access.',
+      t('settings:securityComponent.authentication.biometricSetup.title', 'Biometric Authentication'),
+      t('settings:securityComponent.authentication.biometricSetup.message', 'Enable fingerprint or face recognition for quick and secure access.'),
       [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Setup', onPress: () => updateSetting('biometricAuth', true) }
+        { text: t('settings:securityComponent.authentication.biometricSetup.cancel', 'Cancel'), style: 'cancel' },
+        { text: t('settings:securityComponent.authentication.biometricSetup.setup', 'Setup'), onPress: () => updateSetting('biometricAuth', true) }
       ]
     );
   };
 
   const handleSetup2FA = () => {
     Alert.alert(
-      'Two-Factor Authentication',
-      'Add an extra layer of security with SMS or authenticator app verification.',
+      t('settings:securityComponent.authentication.twoFactorSetup.title', 'Two-Factor Authentication'),
+      t('settings:securityComponent.authentication.twoFactorSetup.message', 'Add an extra layer of security with SMS or authenticator app verification.'),
       [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Setup', onPress: () => updateSetting('twoFactorAuth', true) }
+        { text: t('settings:securityComponent.authentication.twoFactorSetup.cancel', 'Cancel'), style: 'cancel' },
+        { text: t('settings:securityComponent.authentication.twoFactorSetup.setup', 'Setup'), onPress: () => updateSetting('twoFactorAuth', true) }
       ]
     );
   };
 
   const handleViewLoginHistory = () => {
     Alert.alert(
-      'Login History',
-      'Recent logins:\n• Today 2:30 PM - iPhone\n• Yesterday 8:15 AM - iPhone\n• Oct 25 6:45 PM - iPad',
-      [{ text: 'OK' }]
+      t('settings:securityComponent.dataProtection.loginHistoryAlert.title', 'Login History'),
+      t('settings:securityComponent.dataProtection.loginHistoryAlert.message', 'Recent logins:\n• Today 2:30 PM - iPhone\n• Yesterday 8:15 AM - iPhone\n• Oct 25 6:45 PM - iPad'),
+      [{ text: t('settings:securityComponent.dataProtection.loginHistoryAlert.ok', 'OK') }]
     );
   };
 
   const handleDataExport = () => {
     Alert.alert(
-      'Export Data',
-      'Download a copy of your personal data. This may take a few minutes.',
+      t('settings:securityComponent.privacy.exportDataAlert.title', 'Export Data'),
+      t('settings:securityComponent.privacy.exportDataAlert.message', 'Download a copy of your personal data. This may take a few minutes.'),
       [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Export', onPress: () => console.log('Start data export') }
+        { text: t('settings:securityComponent.privacy.exportDataAlert.cancel', 'Cancel'), style: 'cancel' },
+        { text: t('settings:securityComponent.privacy.exportDataAlert.export', 'Export'), onPress: () => console.log('Start data export') }
       ]
     );
   };
 
   const autoLockOptions = [
-    { label: 'Immediately', value: 0 },
-    { label: '1 minute', value: 1 },
-    { label: '5 minutes', value: 5 },
-    { label: '15 minutes', value: 15 },
-    { label: '30 minutes', value: 30 },
-    { label: 'Never', value: -1 },
+    { label: t('settings:securityComponent.appSecurity.timeOptions.immediately', 'Immediately'), value: 0 },
+    { label: t('settings:securityComponent.appSecurity.timeOptions.oneMinute', '1 minute'), value: 1 },
+    { label: t('settings:securityComponent.appSecurity.timeOptions.fiveMinutes', '5 minutes'), value: 5 },
+    { label: t('settings:securityComponent.appSecurity.timeOptions.fifteenMinutes', '15 minutes'), value: 15 },
+    { label: t('settings:securityComponent.appSecurity.timeOptions.thirtyMinutes', '30 minutes'), value: 30 },
+    { label: t('settings:securityComponent.appSecurity.timeOptions.never', 'Never'), value: -1 },
   ];
 
   return (
     <ScrollView style={[styles.container, { backgroundColor: colors.card }]}>
-      <Text style={[styles.title, { color: colors.text }]}>Security Settings</Text>
-      
+      <Text style={[styles.title, { color: colors.text }]}>
+        {t('settings:securityComponent.title', 'Security Settings')}
+      </Text>
+
       {/* Authentication */}
       <View style={styles.section}>
-        <Text style={[styles.sectionTitle, { color: colors.text }]}>🔐 Authentication</Text>
-        
+        <Text style={[styles.sectionTitle, { color: colors.text }]}>
+          {t('settings:securityComponent.authentication.title', '🔐 Authentication')}
+        </Text>
+
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>Biometric Authentication</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>
+              {t('settings:securityComponent.authentication.biometricAuth', 'Biometric Authentication')}
+            </Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              Use fingerprint or face recognition to unlock
+              {t('settings:securityComponent.authentication.biometricAuthDescription', 'Use fingerprint or face recognition to unlock')}
             </Text>
           </View>
           <Switch
             value={settings.biometricAuth}
-            onValueChange={settings.biometricAuth ? 
-              (value) => updateSetting('biometricAuth', value) : 
+            onValueChange={settings.biometricAuth ?
+              (value) => updateSetting('biometricAuth', value) :
               handleSetupBiometric
             }
             trackColor={{ false: '#767577', true: '#10B981' }}
@@ -135,15 +143,17 @@ export const SecuritySettings: React.FC<SecuritySettingsProps> = ({ onSecurityCh
 
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>Two-Factor Authentication</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>
+              {t('settings:securityComponent.authentication.twoFactorAuth', 'Two-Factor Authentication')}
+            </Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              Add extra security with SMS or authenticator app
+              {t('settings:securityComponent.authentication.twoFactorAuthDescription', 'Add extra security with SMS or authenticator app')}
             </Text>
           </View>
           <Switch
             value={settings.twoFactorAuth}
-            onValueChange={settings.twoFactorAuth ? 
-              (value) => updateSetting('twoFactorAuth', value) : 
+            onValueChange={settings.twoFactorAuth ?
+              (value) => updateSetting('twoFactorAuth', value) :
               handleSetup2FA
             }
             trackColor={{ false: '#767577', true: '#10B981' }}
@@ -153,7 +163,7 @@ export const SecuritySettings: React.FC<SecuritySettingsProps> = ({ onSecurityCh
 
         <TouchableOpacity style={styles.actionButton} onPress={handleChangePassword}>
           <Text style={[styles.actionButtonText, { color: colors.text }]}>
-            🔑 Change Password
+            {t('settings:securityComponent.authentication.changePassword', '🔑 Change Password')}
           </Text>
           <Text style={styles.actionButtonArrow}>›</Text>
         </TouchableOpacity>
@@ -161,13 +171,17 @@ export const SecuritySettings: React.FC<SecuritySettingsProps> = ({ onSecurityCh
 
       {/* App Security */}
       <View style={styles.section}>
-        <Text style={[styles.sectionTitle, { color: colors.text }]}>📱 App Security</Text>
-        
+        <Text style={[styles.sectionTitle, { color: colors.text }]}>
+          {t('settings:securityComponent.appSecurity.title', '📱 App Security')}
+        </Text>
+
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>Auto-Lock</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>
+              {t('settings:securityComponent.appSecurity.autoLock', 'Auto-Lock')}
+            </Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              Automatically lock the app when inactive
+              {t('settings:securityComponent.appSecurity.autoLockDescription', 'Automatically lock the app when inactive')}
             </Text>
           </View>
           <Switch
@@ -180,7 +194,9 @@ export const SecuritySettings: React.FC<SecuritySettingsProps> = ({ onSecurityCh
 
         {settings.autoLock && (
           <View style={styles.subSetting}>
-            <Text style={[styles.subSettingLabel, { color: colors.text }]}>Auto-lock after:</Text>
+            <Text style={[styles.subSettingLabel, { color: colors.text }]}>
+              {t('settings:securityComponent.appSecurity.autoLockLabel', 'Auto-lock after:')}
+            </Text>
             <View style={styles.optionsContainer}>
               {autoLockOptions.map((option) => (
                 <TouchableOpacity
@@ -208,9 +224,11 @@ export const SecuritySettings: React.FC<SecuritySettingsProps> = ({ onSecurityCh
 
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>Require Password for Sensitive Data</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>
+              {t('settings:securityComponent.appSecurity.requirePassword', 'Require Password for Sensitive Data')}
+            </Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              Ask for password when viewing financial or personal info
+              {t('settings:securityComponent.appSecurity.requirePasswordDescription', 'Ask for password when viewing financial or personal info')}
             </Text>
           </View>
           <Switch
@@ -223,9 +241,11 @@ export const SecuritySettings: React.FC<SecuritySettingsProps> = ({ onSecurityCh
 
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>Allow Screenshots</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>
+              {t('settings:securityComponent.appSecurity.allowScreenshots', 'Allow Screenshots')}
+            </Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              Prevent screenshots of sensitive information
+              {t('settings:securityComponent.appSecurity.allowScreenshotsDescription', 'Prevent screenshots of sensitive information')}
             </Text>
           </View>
           <Switch
@@ -239,13 +259,17 @@ export const SecuritySettings: React.FC<SecuritySettingsProps> = ({ onSecurityCh
 
       {/* Data Protection */}
       <View style={styles.section}>
-        <Text style={[styles.sectionTitle, { color: colors.text }]}>🛡️ Data Protection</Text>
-        
+        <Text style={[styles.sectionTitle, { color: colors.text }]}>
+          {t('settings:securityComponent.dataProtection.title', '🛡️ Data Protection')}
+        </Text>
+
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>Encrypt Local Data</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>
+              {t('settings:securityComponent.dataProtection.encryptLocalData', 'Encrypt Local Data')}
+            </Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              Encrypt data stored on your device
+              {t('settings:securityComponent.dataProtection.encryptLocalDataDescription', 'Encrypt data stored on your device')}
             </Text>
           </View>
           <Switch
@@ -258,9 +282,11 @@ export const SecuritySettings: React.FC<SecuritySettingsProps> = ({ onSecurityCh
 
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>Login Notifications</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>
+              {t('settings:securityComponent.dataProtection.loginNotifications', 'Login Notifications')}
+            </Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              Get notified of new login attempts
+              {t('settings:securityComponent.dataProtection.loginNotificationsDescription', 'Get notified of new login attempts')}
             </Text>
           </View>
           <Switch
@@ -273,7 +299,7 @@ export const SecuritySettings: React.FC<SecuritySettingsProps> = ({ onSecurityCh
 
         <TouchableOpacity style={styles.actionButton} onPress={handleViewLoginHistory}>
           <Text style={[styles.actionButtonText, { color: colors.text }]}>
-            📊 View Login History
+            {t('settings:securityComponent.dataProtection.viewLoginHistory', '📊 View Login History')}
           </Text>
           <Text style={styles.actionButtonArrow}>›</Text>
         </TouchableOpacity>
@@ -281,13 +307,17 @@ export const SecuritySettings: React.FC<SecuritySettingsProps> = ({ onSecurityCh
 
       {/* Privacy */}
       <View style={styles.section}>
-        <Text style={[styles.sectionTitle, { color: colors.text }]}>🔒 Privacy</Text>
-        
+        <Text style={[styles.sectionTitle, { color: colors.text }]}>
+          {t('settings:securityComponent.privacy.title', '🔒 Privacy')}
+        </Text>
+
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>Share Analytics</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>
+              {t('settings:securityComponent.privacy.shareAnalytics', 'Share Analytics')}
+            </Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              Help improve the app by sharing anonymous usage data
+              {t('settings:securityComponent.privacy.shareAnalyticsDescription', 'Help improve the app by sharing anonymous usage data')}
             </Text>
           </View>
           <Switch
@@ -300,9 +330,11 @@ export const SecuritySettings: React.FC<SecuritySettingsProps> = ({ onSecurityCh
 
         <View style={styles.settingItem}>
           <View style={styles.settingInfo}>
-            <Text style={[styles.settingLabel, { color: colors.text }]}>Personalization</Text>
+            <Text style={[styles.settingLabel, { color: colors.text }]}>
+              {t('settings:securityComponent.privacy.personalization', 'Personalization')}
+            </Text>
             <Text style={[styles.settingDescription, { color: colors.text }]}>
-              Allow personalized recommendations and content
+              {t('settings:securityComponent.privacy.personalizationDescription', 'Allow personalized recommendations and content')}
             </Text>
           </View>
           <Switch
@@ -315,7 +347,7 @@ export const SecuritySettings: React.FC<SecuritySettingsProps> = ({ onSecurityCh
 
         <TouchableOpacity style={styles.actionButton} onPress={handleDataExport}>
           <Text style={[styles.actionButtonText, { color: colors.text }]}>
-            📥 Export My Data
+            {t('settings:securityComponent.privacy.exportData', '📥 Export My Data')}
           </Text>
           <Text style={styles.actionButtonArrow}>›</Text>
         </TouchableOpacity>
@@ -324,14 +356,16 @@ export const SecuritySettings: React.FC<SecuritySettingsProps> = ({ onSecurityCh
       {/* Security Status */}
       <View style={styles.section}>
         <View style={[styles.statusContainer, { backgroundColor: colors.background }]}>
-          <Text style={[styles.statusTitle, { color: colors.text }]}>🛡️ Security Status</Text>
+          <Text style={[styles.statusTitle, { color: colors.text }]}>
+            {t('settings:securityComponent.status.title', '🛡️ Security Status')}
+          </Text>
           <View style={styles.statusGrid}>
             <View style={styles.statusItem}>
               <Text style={styles.statusIcon}>
                 {settings.biometricAuth ? '✅' : '⚠️'}
               </Text>
               <Text style={[styles.statusText, { color: colors.text }]}>
-                Biometric Auth
+                {t('settings:securityComponent.status.biometricAuth', 'Biometric Auth')}
               </Text>
             </View>
             <View style={styles.statusItem}>
@@ -339,7 +373,7 @@ export const SecuritySettings: React.FC<SecuritySettingsProps> = ({ onSecurityCh
                 {settings.twoFactorAuth ? '✅' : '⚠️'}
               </Text>
               <Text style={[styles.statusText, { color: colors.text }]}>
-                Two-Factor Auth
+                {t('settings:securityComponent.status.twoFactorAuth', 'Two-Factor Auth')}
               </Text>
             </View>
             <View style={styles.statusItem}>
@@ -347,7 +381,7 @@ export const SecuritySettings: React.FC<SecuritySettingsProps> = ({ onSecurityCh
                 {settings.encryptLocalData ? '✅' : '⚠️'}
               </Text>
               <Text style={[styles.statusText, { color: colors.text }]}>
-                Data Encryption
+                {t('settings:securityComponent.status.dataEncryption', 'Data Encryption')}
               </Text>
             </View>
             <View style={styles.statusItem}>
@@ -355,7 +389,7 @@ export const SecuritySettings: React.FC<SecuritySettingsProps> = ({ onSecurityCh
                 {settings.autoLock ? '✅' : '⚠️'}
               </Text>
               <Text style={[styles.statusText, { color: colors.text }]}>
-                Auto-Lock
+                {t('settings:securityComponent.status.autoLock', 'Auto-Lock')}
               </Text>
             </View>
           </View>

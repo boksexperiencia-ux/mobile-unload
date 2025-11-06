@@ -1,24 +1,26 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { useTheme } from '../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 export default function CreateEventScreen() {
   const { colors } = useTheme();
+  const { t } = useI18n();
 
   return (
     <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={styles.header}>
-        <Text style={[styles.title, { color: colors.text }]}>Create Event</Text>
+        <Text style={[styles.title, { color: colors.text }]}>{t('calendar:event.newEvent')}</Text>
         <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
-          Add a new event to your calendar
+          {t('calendar:subtitle')}
         </Text>
       </View>
 
       <View style={styles.content}>
         <View style={[styles.card, { backgroundColor: colors.surface }]}>
-          <Text style={[styles.cardTitle, { color: colors.text }]}>Event Form</Text>
+          <Text style={[styles.cardTitle, { color: colors.text }]}>{t('calendar:event.eventDetails')}</Text>
           <Text style={[styles.cardContent, { color: colors.textSecondary }]}>
-            Event creation form will be implemented here.
+            {t('calendar:empty.createFirst')}
           </Text>
         </View>
       </View>

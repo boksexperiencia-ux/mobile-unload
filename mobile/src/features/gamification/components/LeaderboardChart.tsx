@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { useTheme } from '../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 interface LeaderboardEntry {
   id: string;
@@ -15,7 +16,7 @@ interface LeaderboardChartProps {
   title?: string;
 }
 
-export const LeaderboardChart: React.FC<LeaderboardChartProps> = ({ 
+export const LeaderboardChart: React.FC<LeaderboardChartProps> = ({
   data = [
     { id: '1', name: 'Alice Johnson', score: 2450, rank: 1 },
     { id: '2', name: 'Bob Smith', score: 2380, rank: 2 },
@@ -23,9 +24,12 @@ export const LeaderboardChart: React.FC<LeaderboardChartProps> = ({
     { id: '4', name: 'David Wilson', score: 2150, rank: 4 },
     { id: '5', name: 'Emma Brown', score: 2050, rank: 5 },
   ],
-  title = 'Family Leaderboard'
+  title
 }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
+
+  const displayTitle = title || t('arcade:leaderboard.familyLeaderboard');
 
   const getRankColor = (rank: number) => {
     switch (rank) {
@@ -64,7 +68,7 @@ export const LeaderboardChart: React.FC<LeaderboardChartProps> = ({
               {entry.name}
             </Text>
             <Text style={[styles.playerScore, { color: colors.text }]}>
-              {entry.score.toLocaleString()} pts
+              {entry.score.toLocaleString()} {t('arcade:leaderboard.points')}
             </Text>
           </View>
         </View>
@@ -86,7 +90,7 @@ export const LeaderboardChart: React.FC<LeaderboardChartProps> = ({
 
   return (
     <View style={[styles.container, { backgroundColor: colors.card }]}>
-      <Text style={[styles.title, { color: colors.text }]}>{title}</Text>
+      <Text style={[styles.title, { color: colors.text }]}>{displayTitle}</Text>
       
       <ScrollView style={styles.leaderboardContainer} showsVerticalScrollIndicator={false}>
         {data.map((entry, index) => renderLeaderboardEntry(entry, index))}
@@ -94,7 +98,7 @@ export const LeaderboardChart: React.FC<LeaderboardChartProps> = ({
       
       <View style={styles.footer}>
         <Text style={[styles.footerText, { color: colors.text }]}>
-          🏆 Keep earning points to climb the leaderboard!
+          {t('arcade:leaderboard.climbMessage')}
         </Text>
       </View>
     </View>

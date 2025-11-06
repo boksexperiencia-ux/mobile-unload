@@ -3,10 +3,12 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@/utils/navigation';
 import { Card, CardHeader, CardContent } from '../ui/Card';
 import { useTheme } from '../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 export function ArcadeWidget() {
   const navigation = useNavigation();
   const { colors } = useTheme();
+  const { t } = useI18n();
   
   // Mock data for arcade games
   const games = [
@@ -29,7 +31,7 @@ export function ArcadeWidget() {
       <Card style={styles.container}>
         <CardHeader>
           <View style={styles.header}>
-            <Text style={[styles.title, { color: colors.foreground }]}>Arcade</Text>
+            <Text style={[styles.title, { color: colors.foreground }]}>{t('arcade:title')}</Text>
             <View style={[styles.badge, { backgroundColor: '#EF4444' }]}>
               <Text style={styles.badgeText}>{totalGames}</Text>
             </View>
@@ -40,23 +42,23 @@ export function ArcadeWidget() {
           <View style={styles.statsSection}>
             <View style={styles.stat}>
               <Text style={[styles.statValue, { color: '#EF4444' }]}>{totalGames}</Text>
-              <Text style={[styles.statLabel, { color: colors.mutedForeground }]}>Games</Text>
+              <Text style={[styles.statLabel, { color: colors.mutedForeground }]}>{t('arcade:widget.games')}</Text>
             </View>
             <View style={styles.stat}>
               <Text style={[styles.statValue, { color: '#10B981' }]}>{bestScore}</Text>
-              <Text style={[styles.statLabel, { color: colors.mutedForeground }]}>Best Score</Text>
+              <Text style={[styles.statLabel, { color: colors.mutedForeground }]}>{t('arcade:widget.bestScore')}</Text>
             </View>
           </View>
           
           {bestGame && (
             <View style={styles.bestGameSection}>
-              <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Top Performance</Text>
+              <Text style={[styles.sectionTitle, { color: colors.foreground }]}>{t('arcade:widget.topPerformance')}</Text>
               <View style={styles.bestGameItem}>
                 <Text style={styles.gameIcon}>{bestGame.icon}</Text>
                 <View style={styles.gameInfo}>
                   <Text style={[styles.gameName, { color: colors.foreground }]}>{bestGame.name}</Text>
                   <Text style={[styles.gameScore, { color: colors.mutedForeground }]}>
-                    High Score: {bestGame.highScore}
+                    {t('arcade:widget.highScore', { score: bestGame.highScore })}
                   </Text>
                 </View>
               </View>

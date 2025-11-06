@@ -1,0 +1,172 @@
+{
+  "title": "Arcade",
+  "subtitle": "Juegos familiares y actividades divertidas",
+  "widget": {
+    "games": "Juegos",
+    "bestScore": "Mejor Puntuación",
+    "topPerformance": "Mejor Rendimiento",
+    "highScore": "Puntuación Alta: {{score}}"
+  },
+  "dashboard": {
+    "title": "Sala de Arcade",
+    "subtitle": "Juega y gana recompensas en familia",
+    "gamesAvailable": "Juegos Disponibles",
+    "playNow": "Jugar Ahora",
+    "leaderboard": "Tabla de Clasificación",
+    "myStats": "Mis Estadísticas",
+    "featuredGame": "Juego Destacado",
+    "allGames": "Todos los Juegos",
+    "gamesPlayed": "Juegos Jugados",
+    "achievements": "Logros",
+    "hoursPlayed": "Horas Jugadas",
+    "statistics": "Estadísticas",
+    "categoryGames": "Juegos de {{category}}"
+  },
+  "games": {
+    "trivia": "Desafío de Trivia",
+    "triviaDescription": "Pon a prueba tus conocimientos con preguntas de trivia familiar",
+    "memory": "Juego de Memoria",
+    "memoryDescription": "Encuentra pares y mejora tu memoria",
+    "quiz": "Quiz Familiar",
+    "quizDescription": "Responde preguntas y compite con tu familia",
+    "puzzle": "Juego de Rompecabezas",
+    "puzzleDescription": "Resuelve rompecabezas juntos",
+    "wordGame": "Juego de Palabras",
+    "wordGameDescription": "Encuentra palabras y gana puntos"
+  },
+  "trivia": {
+    "title": "Desafío de Trivia",
+    "question": "Pregunta",
+    "answer": "Respuesta",
+    "submit": "Enviar Respuesta",
+    "correct": "¡Correcto!",
+    "incorrect": "Incorrecto",
+    "score": "Puntuación",
+    "round": "Ronda {{current}}/{{total}}",
+    "timeLeft": "Tiempo Restante: {{seconds}}s",
+    "categories": {
+      "general": "Conocimiento General",
+      "science": "Ciencia",
+      "history": "Historia",
+      "sports": "Deportes",
+      "entertainment": "Entretenimiento"
+    }
+  },
+  "memory": {
+    "title": "Juego de Memoria",
+    "pairs": "Pares",
+    "pairsFound": "{{found}}/{{total}} pares encontrados",
+    "moves": "Movimientos",
+    "movesCount": "{{count}} movimientos",
+    "time": "Tiempo",
+    "bestTime": "Mejor Tiempo",
+    "newGame": "Nuevo Juego",
+    "difficulty": {
+      "easy": "Fácil (4x4)",
+      "medium": "Medio (6x6)",
+      "hard": "Difícil (8x8)"
+    }
+  },
+  "quiz": {
+    "title": "Quiz Familiar",
+    "questions": "Preguntas",
+    "progress": "Progreso",
+    "questionNumber": "Pregunta {{current}} de {{total}}",
+    "results": "Resultados",
+    "correctAnswers": "Respuestas Correctas",
+    "score": "Puntuación: {{score}}%",
+    "retry": "Intentar de Nuevo",
+    "nextQuestion": "Siguiente Pregunta",
+    "finish": "Finalizar Quiz"
+  },
+  "leaderboard": {
+    "title": "Tabla de Clasificación",
+    "subtitle": "Mira quién lidera en los desafíos familiares",
+    "familyRankings": "Clasificación Familiar",
+    "familyLeaderboard": "Tabla de Clasificación Familiar",
+    "emptyDescription": "Las clasificaciones se mostrarán aquí.",
+    "allTime": "Histórico",
+    "thisWeek": "Esta Semana",
+    "thisMonth": "Este Mes",
+    "rank": "Posición",
+    "player": "Jugador",
+    "score": "Puntuación",
+    "gamesPlayed": "Juegos Jugados",
+    "wins": "Victorias",
+    "topPlayer": "Mejor Jugador",
+    "yourRank": "Tu Posición: #{{rank}}",
+    "you": "(Tú)",
+    "level": "Nivel {{level}}",
+    "points": "pts",
+    "weeklyXP": "XP Semanal",
+    "totalXP": "XP Total",
+    "climbMessage": "🏆 ¡Sigue ganando puntos para subir en la clasificación!"
+  },
+  "stats": {
+    "title": "Estadísticas",
+    "gamesPlayed": "Juegos Jugados",
+    "gamesPlayed_count": "{{count}} juegos",
+    "gamesPlayed_one": "1 juego",
+    "gamesPlayed_zero": "Sin juegos",
+    "highScore": "Puntuación Máxima",
+    "averageScore": "Puntuación Promedio",
+    "totalPoints": "Puntos Totales",
+    "winRate": "Tasa de Victoria",
+    "winRate_value": "{{rate}}%",
+    "favorite": "Juego Favorito",
+    "recentGames": "Juegos Recientes",
+    "achievements": "Logros Desbloqueados",
+    "achievements_count": "{{count}} logros",
+    "achievements_one": "1 logro",
+    "achievements_zero": "Sin logros"
+  },
+  "actions": {
+    "play": "Jugar",
+    "pause": "Pausar",
+    "resume": "Reanudar",
+    "restart": "Reiniciar",
+    "quit": "Salir",
+    "quitConfirm": "¿Estás seguro de que quieres salir?",
+    "yes": "Sí",
+    "no": "No",
+    "save": "Guardar",
+    "share": "Compartir Puntuación",
+    "challenge": "Desafiar Amigo",
+    "played": "Jugado"
+  },
+  "rewards": {
+    "title": "Recompensas del Juego",
+    "pointsEarned": "Puntos Ganados",
+    "pointsEarned_count": "+{{count}} puntos",
+    "newAchievement": "¡Nuevo Logro!",
+    "levelUp": "¡Subida de Nivel!",
+    "bonusRound": "¡Ronda de Bonificación!",
+    "perfectScore": "¡Puntuación Perfecta!"
+  },
+  "messages": {
+    "loading": "Cargando juego...",
+    "starting": "Iniciando juego...",
+    "gameOver": "¡Juego Terminado!",
+    "winner": "¡Ganaste!",
+    "loser": "¡Inténtalo de Nuevo!",
+    "tie": "¡Es un Empate!",
+    "wellDone": "¡Bien Hecho!",
+    "greatJob": "¡Gran Trabajo!",
+    "excellent": "¡Excelente!",
+    "amazing": "¡Increíble!",
+    "keepTrying": "¡Sigue Intentándolo!"
+  },
+  "errors": {
+    "loadFailed": "Error al cargar el juego",
+    "saveFailed": "Error al guardar el progreso",
+    "connectionLost": "Conexión perdida",
+    "tryAgain": "Por favor intenta de nuevo",
+    "networkError": "Error de red. Por favor verifica tu conexión."
+  },
+  "empty": {
+    "noGames": "No hay juegos disponibles",
+    "noStats": "Aún no hay estadísticas",
+    "noLeaderboard": "La tabla de clasificación está vacía",
+    "playFirst": "¡Juega tu primer juego para ver estadísticas!"
+  }
+}

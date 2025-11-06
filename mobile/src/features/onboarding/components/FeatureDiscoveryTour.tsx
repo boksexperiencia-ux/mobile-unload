@@ -9,73 +9,74 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 const { width: screenWidth } = Dimensions.get('window');
 
 interface FeatureCard {
   id: string;
-  title: string;
-  description: string;
+  titleKey: string;
+  descriptionKey: string;
   icon: string;
   color: string;
-  benefits: string[];
+  benefitsKeys: string[];
   estimatedTime: number;
 }
 
-const features: FeatureCard[] = [
+const getFeatures = (t: (key: string) => string): FeatureCard[] => [
   {
     id: 'missions',
-    title: 'Family Missions',
-    description: 'Turn everyday tasks into engaging adventures that motivate your family',
+    titleKey: 'onboarding:featureTour.features.missions.title',
+    descriptionKey: 'onboarding:featureTour.features.missions.description',
     icon: 'checkmark-circle-outline',
     color: '#10B981',
-    benefits: [
-      'Gamify chores and responsibilities',
-      'Earn XP and rewards for completion',
-      'Build good habits together',
-      'Track progress and celebrate success',
+    benefitsKeys: [
+      'onboarding:featureTour.features.missions.benefits.0',
+      'onboarding:featureTour.features.missions.benefits.1',
+      'onboarding:featureTour.features.missions.benefits.2',
+      'onboarding:featureTour.features.missions.benefits.3',
     ],
     estimatedTime: 3,
   },
   {
     id: 'budget',
-    title: 'Smart Budget Management',
-    description: 'Track expenses, set goals, and teach financial responsibility',
+    titleKey: 'onboarding:featureTour.features.budget.title',
+    descriptionKey: 'onboarding:featureTour.features.budget.description',
     icon: 'wallet-outline',
     color: '#3B82F6',
-    benefits: [
-      'Track family expenses easily',
-      'Set and achieve savings goals',
-      'AI-powered spending insights',
-      'Teach kids about money',
+    benefitsKeys: [
+      'onboarding:featureTour.features.budget.benefits.0',
+      'onboarding:featureTour.features.budget.benefits.1',
+      'onboarding:featureTour.features.budget.benefits.2',
+      'onboarding:featureTour.features.budget.benefits.3',
     ],
     estimatedTime: 4,
   },
   {
     id: 'calendar',
-    title: 'Family Calendar',
-    description: 'Keep everyone synchronized with shared schedules and events',
+    titleKey: 'onboarding:featureTour.features.calendar.title',
+    descriptionKey: 'onboarding:featureTour.features.calendar.description',
     icon: 'calendar-outline',
     color: '#8B5CF6',
-    benefits: [
-      'Shared family scheduling',
-      'Event reminders and notifications',
-      'Google Calendar integration',
-      'Never miss important dates',
+    benefitsKeys: [
+      'onboarding:featureTour.features.calendar.benefits.0',
+      'onboarding:featureTour.features.calendar.benefits.1',
+      'onboarding:featureTour.features.calendar.benefits.2',
+      'onboarding:featureTour.features.calendar.benefits.3',
     ],
     estimatedTime: 3,
   },
   {
     id: 'chat',
-    title: 'Family Communication',
-    description: 'Stay connected with real-time messaging and file sharing',
+    titleKey: 'onboarding:featureTour.features.chat.title',
+    descriptionKey: 'onboarding:featureTour.features.chat.description',
     icon: 'chatbubbles-outline',
     color: '#F59E0B',
-    benefits: [
-      'Real-time family messaging',
-      'Topic-based chat channels',
-      'Share photos and files',
-      'Coordinate activities easily',
+    benefitsKeys: [
+      'onboarding:featureTour.features.chat.benefits.0',
+      'onboarding:featureTour.features.chat.benefits.1',
+      'onboarding:featureTour.features.chat.benefits.2',
+      'onboarding:featureTour.features.chat.benefits.3',
     ],
     estimatedTime: 2,
   },
@@ -93,7 +94,10 @@ export const FeatureDiscoveryTour: React.FC<FeatureDiscoveryTourProps> = ({
   onComplete,
 }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
   const [selectedFeatures, setSelectedFeatures] = useState<Set<string>>(new Set());
+
+  const features = getFeatures(t);
 
   const handleFeatureToggle = (featureId: string) => {
     const newSelected = new Set(selectedFeatures);
@@ -127,7 +131,7 @@ export const FeatureDiscoveryTour: React.FC<FeatureDiscoveryTourProps> = ({
       <View style={styles.header}>
         <TouchableOpacity onPress={onSkipAll} style={styles.skipButton}>
           <Text style={[styles.skipText, { color: colors.textSecondary }]}>
-            Skip All
+            {t('onboarding:featureTour.buttons.skipAll')}
           </Text>
         </TouchableOpacity>
       </View>
@@ -136,10 +140,10 @@ export const FeatureDiscoveryTour: React.FC<FeatureDiscoveryTourProps> = ({
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.titleContainer}>
           <Text style={[styles.title, { color: colors.text }]}>
-            Discover Key Features
+            {t('onboarding:featureTour.title')}
           </Text>
           <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
-            Choose which features you'd like to explore with guided tours
+            {t('onboarding:featureTour.subtitle')}
           </Text>
         </View>
 
@@ -167,10 +171,10 @@ export const FeatureDiscoveryTour: React.FC<FeatureDiscoveryTourProps> = ({
                   
                   <View style={styles.featureInfo}>
                     <Text style={[styles.featureTitle, { color: colors.text }]}>
-                      {feature.title}
+                      {t(feature.titleKey)}
                     </Text>
                     <Text style={[styles.featureTime, { color: colors.textSecondary }]}>
-                      {feature.estimatedTime} min tour
+                      {t('onboarding:featureTour.tourDuration', { minutes: feature.estimatedTime })}
                     </Text>
                   </View>
 
@@ -188,15 +192,15 @@ export const FeatureDiscoveryTour: React.FC<FeatureDiscoveryTourProps> = ({
                 </View>
 
                 <Text style={[styles.featureDescription, { color: colors.textSecondary }]}>
-                  {feature.description}
+                  {t(feature.descriptionKey)}
                 </Text>
 
                 <View style={styles.benefitsList}>
-                  {feature.benefits.map((benefit, index) => (
+                  {feature.benefitsKeys.map((benefitKey, index) => (
                     <View key={index} style={styles.benefitItem}>
                       <Ionicons name="checkmark-circle" size={16} color={feature.color} />
                       <Text style={[styles.benefitText, { color: colors.text }]}>
-                        {benefit}
+                        {t(benefitKey)}
                       </Text>
                     </View>
                   ))}
@@ -212,12 +216,14 @@ export const FeatureDiscoveryTour: React.FC<FeatureDiscoveryTourProps> = ({
             <View style={styles.summaryHeader}>
               <Ionicons name="information-circle-outline" size={20} color={colors.primary} />
               <Text style={[styles.summaryTitle, { color: colors.text }]}>
-                Tour Summary
+                {t('onboarding:featureTour.summary.title')}
               </Text>
             </View>
             <Text style={[styles.summaryText, { color: colors.textSecondary }]}>
-              You've selected {selectedFeatures.size} feature{selectedFeatures.size !== 1 ? 's' : ''} to explore.
-              Estimated time: {totalEstimatedTime} minutes.
+              {t('onboarding:featureTour.summary.description', {
+                count: selectedFeatures.size,
+                minutes: totalEstimatedTime
+              })}
             </Text>
           </View>
         )}
@@ -230,14 +236,16 @@ export const FeatureDiscoveryTour: React.FC<FeatureDiscoveryTourProps> = ({
           onPress={handleStartTours}
         >
           <Text style={styles.startButtonText}>
-            {selectedFeatures.size === 0 ? 'Continue Without Tours' : `Start ${selectedFeatures.size} Tour${selectedFeatures.size !== 1 ? 's' : ''}`}
+            {selectedFeatures.size === 0
+              ? t('onboarding:featureTour.buttons.continueWithoutTours')
+              : t('onboarding:featureTour.buttons.startTours', { count: selectedFeatures.size })}
           </Text>
           <Ionicons name="arrow-forward" size={20} color="white" />
         </TouchableOpacity>
 
         <TouchableOpacity onPress={onComplete} style={styles.skipAllButton}>
           <Text style={[styles.skipAllText, { color: colors.textSecondary }]}>
-            I'll explore on my own
+            {t('onboarding:featureTour.buttons.exploreOwn')}
           </Text>
         </TouchableOpacity>
       </View>

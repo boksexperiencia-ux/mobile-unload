@@ -11,9 +11,11 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@/utils/navigation';
+import { useI18n } from '@/i18n/hooks';
 
 export default function NotificationsScreen() {
   const navigation = useNavigation();
+  const { t } = useI18n();
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: '#F8FAFC' }}>
@@ -32,10 +34,10 @@ export default function NotificationsScreen() {
           leftIcon={<Ionicons name="arrow-back" size={20} color="#8B5CF6" />}
           borderRadius="xl"
         >
-          Back
+          {t('settings:notificationsPlaceholder.back', 'Back')}
         </Button>
         <Heading size="lg" color="magical.purple">
-          Notifications
+          {t('settings:notificationsPlaceholder.title', 'Notifications')}
         </Heading>
         <Box w={16} />
       </HStack>
@@ -60,16 +62,15 @@ export default function NotificationsScreen() {
           </Box>
           <VStack space={4} alignItems="center">
             <Heading size="2xl" color="magical.purple">
-              Notifications
+              {t('settings:notificationsPlaceholder.title', 'Notifications')}
             </Heading>
             <Text textAlign="center" color="gray.600" lineHeight="md">
-              Tabs (All/Pending/Redeemed), swipe actions, and real-time family
-              updates!
+              {t('settings:notificationsPlaceholder.description', 'Tabs (All/Pending/Redeemed), swipe actions, and real-time family updates!')}
             </Text>
             <VStack space={2} alignItems="center">
               <Ionicons name="sparkles" size={24} color="#8B5CF6" />
               <Text fontSize="sm" fontWeight="medium" color="magical.purple">
-                Coming Soon
+                {t('settings:notificationsPlaceholder.comingSoon', 'Coming Soon')}
               </Text>
               <Ionicons name="sparkles" size={24} color="#8B5CF6" />
             </VStack>
@@ -79,7 +80,7 @@ export default function NotificationsScreen() {
               onPress={() => navigation.goBack()}
               leftIcon={<Ionicons name="sparkles" size={16} color="white" />}
             >
-              Go Back to Adventure
+              {t('settings:notificationsPlaceholder.goBackButton', 'Go Back to Adventure')}
             </Button>
           </VStack>
         </VStack>
@@ -90,6 +91,7 @@ export default function NotificationsScreen() {
 
 export function AnalyticsScreen() {
   const navigation = useNavigation();
+  const { t } = useI18n();
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: '#F8FAFC' }}>
       <HStack
@@ -107,10 +109,10 @@ export function AnalyticsScreen() {
           leftIcon={<Ionicons name="arrow-back" size={20} color="#8B5CF6" />}
           borderRadius="xl"
         >
-          Back
+          {t('settings:notificationsPlaceholder.back', 'Back')}
         </Button>
         <Heading size="lg" color="magical.blue">
-          Analytics
+          {t('settings:notificationsPlaceholder.analyticsTitle', 'Family Analytics')}
         </Heading>
         <Box w={16} />
       </HStack>
@@ -135,16 +137,15 @@ export function AnalyticsScreen() {
           </Box>
           <VStack space={4} alignItems="center">
             <Heading size="2xl" color="magical.blue">
-              Family Analytics
+              {t('settings:notificationsPlaceholder.analyticsTitle', 'Family Analytics')}
             </Heading>
             <Text textAlign="center" color="gray.600" lineHeight="md">
-              Cards with metrics (quests done, tickets earned, streaks) and
-              beautiful progress visualization!
+              {t('settings:notificationsPlaceholder.analyticsDescription', 'Cards with metrics (quests done, tickets earned, streaks) and beautiful progress visualization!')}
             </Text>
             <VStack space={2} alignItems="center">
               <Ionicons name="sparkles" size={24} color="#3B82F6" />
               <Text fontSize="sm" fontWeight="medium" color="magical.blue">
-                Coming Soon
+                {t('settings:notificationsPlaceholder.comingSoon', 'Coming Soon')}
               </Text>
               <Ionicons name="sparkles" size={24} color="#3B82F6" />
             </VStack>
@@ -154,7 +155,7 @@ export function AnalyticsScreen() {
               onPress={() => navigation.goBack()}
               leftIcon={<Ionicons name="sparkles" size={16} color="white" />}
             >
-              Go Back to Adventure
+              {t('settings:notificationsPlaceholder.goBackButton', 'Go Back to Adventure')}
             </Button>
           </VStack>
         </VStack>

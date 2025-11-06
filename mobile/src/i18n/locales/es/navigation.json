@@ -57,5 +57,12 @@
     "travel": "Viajes",
     "moving": "Mudanza",
     "pets": "Mascotas"
+  },
+  "drawer": {
+    "budgetManagement": "Gestión de Presupuesto",
+    "mealPlanning": "Planificación de Comidas",
+    "healthManagement": "Gestión de Salud",
+    "familyManagement": "Gestión Familiar",
+    "entertainment": "Entretenimiento"
   }
 }

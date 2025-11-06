@@ -1,7 +1,13 @@
 {
   "title": "Missions",
+  "subtitle": "Accomplissez des quêtes et gagnez des récompenses",
+  "placeholder": "L'interface du tableau des quêtes sera implémentée ici.",
+  "questBoard": "Tableau des Quêtes",
+  "myQuests": "Mes Quêtes",
+  "availableQuests": "Quêtes Disponibles",
   "create": {
     "title": "Créer une Mission",
+    "newMission": "Nouvelle Mission",
     "form": {
       "title": "Titre de la Mission",
       "description": "Description",
@@ -21,20 +27,79 @@
   "status": {
     "draft": "Brouillon",
     "active": "Active",
+    "inProgress": "En Cours",
     "completed": "Terminée",
     "cancelled": "Annulée",
-    "overdue": "En retard"
+    "overdue": "En retard",
+    "pending": "En Attente"
   },
   "actions": {
+    "start": "Commencer la Quête",
     "complete": "Terminer",
     "assign": "Assigner",
     "edit": "Modifier",
     "delete": "Supprimer",
-    "duplicate": "Dupliquer"
+    "duplicate": "Dupliquer",
+    "viewDetails": "Voir les Détails",
+    "claim": "Réclamer la Récompense"
   },
   "rewards": {
     "xp": "XP",
     "tickets": "Tickets",
-    "bonus": "Bonus"
+    "bonus": "Bonus",
+    "earned": "Gagné {{amount}} {{type}}",
+    "claimRewards": "Réclamer les Récompenses"
+  },
+  "filters": {
+    "all": "Toutes",
+    "active": "Actives",
+    "completed": "Terminées",
+    "available": "Disponibles",
+    "assigned": "Assignées à Moi",
+    "difficulty": "Difficulté",
+    "dueDate": "Date d'Échéance",
+    "sortBy": "Trier Par"
+  },
+  "categories": {
+    "daily": "Quotidiennes",
+    "weekly": "Hebdomadaires",
+    "special": "Spéciales",
+    "family": "Familiales",
+    "personal": "Personnelles"
+  },
+  "empty": {
+    "title": "Aucune Quête Disponible",
+    "description": "Revenez plus tard pour de nouvelles quêtes !",
+    "noActive": "Aucune quête active",
+    "noCompleted": "Aucune quête terminée pour le moment",
+    "startFirst": "Commencez votre première quête"
+  },
+  "notifications": {
+    "created": "Quête créée avec succès",
+    "started": "Quête commencée !",
+    "completed": "Quête terminée ! 🎉",
+    "failed": "Quête échouée",
+    "assigned": "Nouvelle quête qui vous est assignée",
+    "dueToday": "Quête due aujourd'hui",
+    "dueTomorrow": "Quête due demain",
+    "overdue": "Quête en retard"
+  },
+  "details": {
+    "title": "Détails de la Quête",
+    "description": "Description",
+    "objectives": "Objectifs",
+    "requirements": "Exigences",
+    "timeRemaining": "Temps Restant",
+    "assignedTo": "Assigné à",
+    "createdBy": "Créé par",
+    "startedOn": "Commencé le {{date}}",
+    "completedOn": "Terminé le {{date}}",
+    "dueOn": "Dû le {{date}}"
+  },
+  "stats": {
+    "total": "Total des Quêtes",
+    "completed": "Terminées",
+    "active": "Actives",
+    "completionRate": "Taux de Complétion"
   }
 }

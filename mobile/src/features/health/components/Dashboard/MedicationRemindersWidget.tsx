@@ -7,6 +7,7 @@ import {
   FlatList,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useI18n } from '@/i18n/hooks';
 import { Medication } from '../../types/health';
 
 interface MedicationRemindersWidgetProps {
@@ -61,6 +62,8 @@ export const MedicationRemindersWidget: React.FC<MedicationRemindersWidgetProps>
   onViewAll,
   onMarkTaken,
 }) => {
+  const { t } = useI18n();
+
   const allReminders = [
     ...overdueReminders.map(r => ({ ...r, isOverdue: true })),
     ...upcomingReminders.slice(0, 3).map(r => ({ ...r, isOverdue: false })),
@@ -74,17 +77,17 @@ export const MedicationRemindersWidget: React.FC<MedicationRemindersWidgetProps>
     return (
       <View style={styles.container}>
         <View style={styles.header}>
-          <Text style={styles.title}>Medication Reminders</Text>
+          <Text style={styles.title}>{t('health:widgets.medicationReminders.title', 'Medication Reminders')}</Text>
           <TouchableOpacity onPress={onViewAll}>
-            <Text style={styles.viewAllText}>View All</Text>
+            <Text style={styles.viewAllText}>{t('health:widgets.medicationReminders.viewAll', 'View All')}</Text>
           </TouchableOpacity>
         </View>
-        
+
         <View style={styles.emptyState}>
           <Ionicons name="medical" size={48} color="#E0E0E0" />
-          <Text style={styles.emptyText}>No upcoming reminders</Text>
+          <Text style={styles.emptyText}>{t('health:widgets.medicationReminders.noReminders', 'No upcoming reminders')}</Text>
           <Text style={styles.emptySubtext}>
-            All medications are up to date
+            {t('health:widgets.medicationReminders.allUpToDate', 'All medications are up to date')}
           </Text>
         </View>
       </View>
@@ -95,7 +98,7 @@ export const MedicationRemindersWidget: React.FC<MedicationRemindersWidgetProps>
     <View style={styles.container}>
       <View style={styles.header}>
         <View style={styles.titleContainer}>
-          <Text style={styles.title}>Medication Reminders</Text>
+          <Text style={styles.title}>{t('health:widgets.medicationReminders.title', 'Medication Reminders')}</Text>
           {overdueReminders.length > 0 && (
             <View style={styles.badge}>
               <Text style={styles.badgeText}>{overdueReminders.length}</Text>
@@ -103,7 +106,7 @@ export const MedicationRemindersWidget: React.FC<MedicationRemindersWidgetProps>
           )}
         </View>
         <TouchableOpacity onPress={onViewAll}>
-          <Text style={styles.viewAllText}>View All</Text>
+          <Text style={styles.viewAllText}>{t('health:widgets.medicationReminders.viewAll', 'View All')}</Text>
         </TouchableOpacity>
       </View>
 

@@ -1,0 +1,809 @@
+{
+  "title": "Paramètres",
+  "familyTitle": "Paramètres Familiaux",
+  "subtitle": "Configurez vos préférences d'application",
+  "familySubtitle": "Personnalisez votre expérience magique NestQuest",
+  "sections": {
+    "parentalControls": "Contrôle Parental",
+    "appearance": "Apparence",
+    "notifications": "Notifications",
+    "privacy": "Confidentialité et Sécurité",
+    "accessibility": "Accessibilité",
+    "about": "À Propos"
+  },
+  "parentalControls": {
+    "title": "Mode Parental",
+    "description": "Nécessite l'approbation des parents pour les récompenses et les paramètres",
+    "active": "Mode Parental Actif",
+    "timeLimit": "Limite de Temps Quotidienne (minutes)",
+    "screenTimeTracking": "Suivi du Temps d'Écran",
+    "screenTimeDescription": "Surveillez l'utilisation quotidienne de l'application",
+    "controls": "Contrôle Parental",
+    "controlsDescription": "Gérez les paramètres de sécurité familiale"
+  },
+  "parental": {
+    "title": "Contrôle Parental",
+    "loading": "Chargement...",
+    "loadFailed": "Échec du chargement des paramètres",
+    "selectChild": "Sélectionner un Enfant",
+    "years": "{{age}} ans",
+    "ageTemplates": {
+      "title": "Modèles par Âge",
+      "toddler": {
+        "name": "Tout-petit",
+        "desc": "0-5 ans"
+      },
+      "child": {
+        "name": "Enfant",
+        "desc": "6-10 ans"
+      },
+      "preteen": {
+        "name": "Préadolescent",
+        "desc": "11-13 ans"
+      },
+      "teen": {
+        "name": "Adolescent",
+        "desc": "14+ ans"
+      },
+      "applied": "Modèle appliqué"
+    },
+    "permissions": {
+      "title": "Permissions",
+      "chat": "Chat",
+      "store": "Boutique",
+      "ai": "IA",
+      "inAppPurchases": "Achats intégrés"
+    },
+    "screenTime": {
+      "title": "Temps d'Écran",
+      "dailyLimit": "Limite Quotidienne",
+      "bedtime": "Heure du Coucher",
+      "minutes": "{{count}} mins"
+    },
+    "errors": {
+      "loadFailed": "Échec du chargement des paramètres",
+      "applyTemplateFailed": "Échec de l'application du modèle"
+    }
+  },
+  "appearance": {
+    "title": "Apparence",
+    "theme": "Thème",
+    "themeDescription": "Utilisation actuelle du thème {{theme}}",
+    "themes": {
+      "light": "Clair",
+      "dark": "Sombre",
+      "system": "Système"
+    },
+    "questDifficulty": "Difficulté des Quêtes",
+    "questDifficultyDescription": "Ajustement automatique selon les performances",
+    "difficulties": {
+      "easy": "Facile",
+      "medium": "Moyen",
+      "hard": "Difficile",
+      "adaptive": "Adaptatif"
+    }
+  },
+  "language": {
+    "title": "Langue",
+    "description": "Choisissez votre langue préférée",
+    "current": "Français",
+    "changeAlert": "La sélection de la langue sera disponible dans une mise à jour future."
+  },
+  "notifications": {
+    "title": "Notifications",
+    "soundEffects": "Effets Sonores",
+    "soundEffectsDescription": "Jouer des sons pour les actions et les réalisations",
+    "notifications": "Notifications",
+    "notificationsDescription": "Recevoir des notifications de l'application",
+    "pushNotifications": "Notifications Push",
+    "pushDescription": "Recevoir des notifications pour les missions et mises à jour",
+    "sound": "Son",
+    "soundDescription": "Jouer des sons pour les notifications",
+    "vibration": "Vibration",
+    "vibrationDescription": "Vibrer pour les notifications"
+  },
+  "privacy": {
+    "title": "Confidentialité et Données",
+    "profileVisibility": "Visibilité du Profil",
+    "profileVisibilityDescription": "Qui peut voir vos réalisations",
+    "options": {
+      "private": "Privé",
+      "family": "Famille",
+      "public": "Public"
+    },
+    "privacySettings": "Paramètres de Confidentialité",
+    "privacyDescription": "Contrôlez vos données et votre confidentialité"
+  },
+  "security": {
+    "title": "Sécurité",
+    "description": "Paramètres de mot de passe et d'authentification",
+    "loading": "Chargement...",
+    "twoFactor": {
+      "title": "Authentification à Deux Facteurs",
+      "description": "Ajoutez une couche de sécurité supplémentaire",
+      "enabled": "Activé",
+      "disabled": "Désactivé",
+      "enable": "Activer 2FA",
+      "disable": "Désactiver 2FA"
+    },
+    "sessions": {
+      "title": "Sessions Actives",
+      "current": "Actuelle",
+      "closeAll": "Fermer Toutes les Autres Sessions"
+    },
+    "trustedDevices": {
+      "title": "Appareils de Confiance",
+      "empty": "Aucun appareil de confiance pour le moment",
+      "added": "Ajouté {{date}}"
+    },
+    "alerts": {
+      "title": "Alertes de Sécurité",
+      "loginAlerts": "Alertes de Connexion",
+      "loginAlertsDescription": "Notifier des nouvelles connexions",
+      "unusualActivity": "Activité Inhabituelle",
+      "unusualActivityDescription": "Alerter en cas d'activité suspecte"
+    },
+    "messages": {
+      "loadFailed": "Échec du chargement des paramètres de sécurité",
+      "sessionClosed": "Session fermée",
+      "sessionCloseFailed": "Échec de la fermeture de la session",
+      "deviceRemoved": "Appareil supprimé",
+      "deviceRemoveFailed": "Échec de la suppression de l'appareil"
+    }
+  },
+  "accessibility": {
+    "title": "Paramètres d'Accessibilité",
+    "description": "Lecteur d'écran et options d'accessibilité",
+    "screenTitle": "Accessibilité",
+    "loading": "Chargement...",
+    "textSize": {
+      "title": "Taille du Texte",
+      "small": "Petit",
+      "medium": "Moyen",
+      "large": "Grand",
+      "xLarge": "Très Grand",
+      "sampleText": "Texte d'Exemple"
+    },
+    "colorContrast": {
+      "title": "Contraste des Couleurs",
+      "normal": "Normal",
+      "normalDescription": "Contraste par défaut",
+      "high": "Élevé",
+      "highDescription": "Contraste augmenté",
+      "max": "Maximum",
+      "maxDescription": "Contraste maximum (WCAG AAA)"
+    },
+    "motionAnimation": {
+      "title": "Mouvement et Animation",
+      "reduceMotion": "Réduire le Mouvement",
+      "reduceMotionDescription": "Minimiser les animations"
+    },
+    "visualEnhancements": {
+      "title": "Améliorations Visuelles",
+      "highContrastMode": "Mode à Contraste Élevé",
+      "highContrastModeDescription": "Séparation améliorée",
+      "largeButtons": "Grands Boutons",
+      "largeButtonsDescription": "Cibles cliquables plus grandes",
+      "simplifiedLayout": "Disposition Simplifiée",
+      "simplifiedLayoutDescription": "Moins d'encombrement"
+    },
+    "screenReaderKeyboard": {
+      "title": "Lecteur d'Écran et Clavier",
+      "screenReader": "Lecteur d'Écran",
+      "screenReaderDescription": "Support ARIA complet",
+      "keyboardNavigation": "Navigation au Clavier",
+      "keyboardNavigationDescription": "Support complet du clavier",
+      "captions": "Sous-titres",
+      "captionsDescription": "Afficher les sous-titres pour les médias"
+    },
+    "wcag": {
+      "title": "Conformité WCAG 2.1",
+      "description": "NestQuest respecte les normes AA et dépasse AAA dans de nombreux domaines"
+    },
+    "save": "Enregistrer les Paramètres d'Accessibilité",
+    "messages": {
+      "loadFailed": "Échec du chargement des paramètres",
+      "saved": "Paramètres enregistrés",
+      "saveFailed": "Échec de l'enregistrement des paramètres"
+    }
+  },
+  "about": {
+    "title": "À Propos de NestQuest",
+    "description": "Version et informations sur l'application",
+    "version": "Version 1.0.0",
+    "info": "Plateforme de gamification familiale",
+    "copyright": "© 2024 NestQuest",
+    "support": "Support",
+    "supportDescription": "Obtenez de l'aide et contactez le support",
+    "supportMessage": "Le contact support sera bientôt disponible."
+  },
+  "household": {
+    "title": "Paramètres du Foyer",
+    "loading": "Chargement...",
+    "loadFailed": "Échec du chargement des paramètres",
+    "info": {
+      "title": "Informations sur le Foyer",
+      "householdName": "NOM DU FOYER",
+      "admin": "ADMINISTRATEUR"
+    },
+    "languageRegion": {
+      "title": "Langue et Région",
+      "language": "LANGUE",
+      "timezone": "FUSEAU HORAIRE",
+      "currency": "DEVISE",
+      "languageChanged": "Langue : {{name}}"
+    },
+    "privacy": {
+      "title": "Confidentialité et Données",
+      "allowAnalytics": "Autoriser les Analyses",
+      "allowAnalyticsDescription": "Aidez à améliorer NestQuest",
+      "analyticsToggled": "Analyses modifiées",
+      "thirdPartySharing": "Partage avec des Tiers",
+      "thirdPartySharingDescription": "Partager avec des partenaires de confiance",
+      "sharingToggled": "Partage modifié"
+    },
+    "ai": {
+      "title": "Paramètres IA",
+      "intensity": "Intensité",
+      "tone": "Ton",
+      "requireConfirmation": "Exiger une Confirmation",
+      "privacyMode": "Mode Confidentialité"
+    }
+  },
+  "renewal": {
+    "title": "Configuration",
+    "subtitle": "Confidentialité et stockage",
+    "connection": {
+      "title": "État de Connexion",
+      "online": "Connecté à Internet",
+      "offline": "Pas de connexion",
+      "statusOnline": "En ligne",
+      "statusOffline": "Hors ligne"
+    },
+    "standalone": {
+      "title": "Mode Autonome",
+      "description": "Accéder sans connexion Internet",
+      "enabled": "Le mode autonome est actif. Les modifications seront synchronisées automatiquement.",
+      "disabledTitle": "Mode Autonome Désactivé",
+      "disabledMessage": "Les renouvellements se synchroniseront normalement avec le cloud",
+      "enabledTitle": "Mode Autonome Activé",
+      "enabledMessage": "Les renouvellements fonctionneront hors ligne"
+    },
+    "storage": {
+      "title": "Stockage Local",
+      "used": "Utilisé",
+      "available": "disponible",
+      "percentOf": "{{percent}}% de {{total}} Mo"
+    },
+    "importExport": {
+      "title": "Importer/Exporter",
+      "exportJson": "Exporter JSON",
+      "exportCsv": "Exporter CSV",
+      "importJson": "Importer JSON",
+      "importCsv": "Importer CSV",
+      "description": "Exportez vos renouvellements pour la sauvegarde ou l'utilisation dans d'autres applications. Importez des fichiers pour restaurer ou combiner des données.",
+      "success": "Succès",
+      "exportedAs": "Renouvellements exportés sous {{fileName}}",
+      "imported": "{{count}} renouvellements importés",
+      "error": "Erreur",
+      "exportFailed": "Échec de l'exportation des renouvellements",
+      "importFailed": "Échec de l'importation des renouvellements"
+    },
+    "cache": {
+      "title": "Gestion du Cache",
+      "description": "Effacez le cache local pour libérer de l'espace de stockage. N'affectera pas vos données cloud.",
+      "clearButton": "Effacer le Cache Local",
+      "confirmTitle": "Effacer le cache",
+      "confirmMessage": "Êtes-vous sûr ? Cette action ne peut pas être annulée.",
+      "cancel": "Annuler",
+      "clear": "Effacer",
+      "success": "Cache local effacé"
+    },
+    "about": {
+      "title": "À Propos",
+      "totalRenewals": "Total de renouvellements",
+      "lastSync": "Dernière synchronisation",
+      "now": "Maintenant"
+    }
+  },
+  "logout": {
+    "title": "Se Déconnecter",
+    "description": "Se déconnecter de votre compte",
+    "confirm": "Êtes-vous sûr de vouloir vous déconnecter ?",
+    "cancel": "Annuler",
+    "confirmButton": "Se Déconnecter",
+    "message": "La fonctionnalité de déconnexion sera implémentée."
+  },
+  "notificationAnalytics": {
+    "title": "Analyses des Notifications",
+    "loading": "Chargement des analyses...",
+    "timeRange": {
+      "last24Hours": "Dernières 24 Heures",
+      "last7Days": "Derniers 7 Jours",
+      "last30Days": "Derniers 30 Jours",
+      "24h": "24H",
+      "7d": "7J",
+      "30d": "30J"
+    },
+    "overview": {
+      "title": "Aperçu",
+      "totalSent": "Total Envoyées",
+      "delivered": "Livrées",
+      "opened": "Ouvertes",
+      "deliveryRate": "Taux de Livraison"
+    },
+    "categories": {
+      "title": "Notifications par Catégorie"
+    },
+    "hourly": {
+      "title": "Distribution Horaire"
+    },
+    "userActions": {
+      "title": "Actions de l'Utilisateur"
+    },
+    "recent": {
+      "title": "Notifications Récentes",
+      "sent": "Envoyée",
+      "delivered": "Livrée",
+      "opened": "Ouverte"
+    }
+  },
+  "alerts": {
+    "languageTitle": "Paramètres de Langue",
+    "aboutTitle": "À Propos de NestQuest"
+  },
+  "notificationsPlaceholder": {
+    "title": "Notifications",
+    "description": "Onglets (Toutes/En attente/Échangées), actions par glissement et mises à jour familiales en temps réel!",
+    "comingSoon": "Bientôt Disponible",
+    "back": "Retour",
+    "goBackButton": "Retour à l'Aventure",
+    "analyticsTitle": "Analytiques Familiales",
+    "analyticsDescription": "Cartes avec métriques (quêtes terminées, tickets gagnés, séries) et belle visualisation des progrès!"
+  },
+  "notificationTest": {
+    "title": "Test de Notifications",
+    "subtitle": "Tester le système de notifications push",
+    "customNotification": {
+      "title": "Notification Personnalisée",
+      "titlePlaceholder": "Titre de la Notification",
+      "bodyPlaceholder": "Corps de la Notification",
+      "categoryLabel": "Catégorie:",
+      "sendButton": "Envoyer une Notification de Test"
+    },
+    "templates": {
+      "title": "Modèles de Notifications",
+      "missionReminder": "Rappel de Mission",
+      "budgetAlert": "Alerte Budgétaire",
+      "eventReminder": "Rappel d'Événement",
+      "chatMessage": "Message de Chat",
+      "medication": "Médicament",
+      "achievement": "Réalisation"
+    },
+    "advanced": {
+      "title": "Tests Avancés",
+      "scheduleButton": "Programmer une Notification (10s)",
+      "batchButton": "Envoyer des Notifications par Lot",
+      "quietHoursButton": "Tester les Heures Silencieuses"
+    },
+    "analytics": {
+      "title": "Analytiques",
+      "totalSent": "Total Envoyé",
+      "delivered": "Livré",
+      "opened": "Ouvert",
+      "deliveryRate": "Taux de Livraison",
+      "clearButton": "Effacer les Analytiques"
+    },
+    "categories": {
+      "mission": "Mission",
+      "budget": "Budget",
+      "calendar": "Calendrier",
+      "chat": "Chat",
+      "health": "Santé",
+      "family": "Famille",
+      "system": "Système"
+    },
+    "alerts": {
+      "success": "Succès",
+      "testSent": "Notification de test envoyée avec succès!",
+      "blocked": "Bloqué",
+      "blockedByPreferences": "Notification bloquée par les préférences",
+      "error": "Erreur",
+      "sendFailed": "Échec de l'envoi de la notification de test",
+      "templateSent": "Notification {{type}} envoyée!",
+      "templateFailed": "Échec de l'envoi de la notification de modèle",
+      "scheduled": "Programmé",
+      "scheduledMessage": "Notification programmée pour dans 10 secondes",
+      "scheduleFailed": "Échec de la programmation de la notification",
+      "batchSent": "Lot Envoyé",
+      "batchSentMessage": "{{count}} notification(s) envoyée(s)",
+      "batchFailed": "Échec de l'envoi des notifications par lot",
+      "cleared": "Effacé",
+      "clearedMessage": "Toutes les données analytiques ont été effacées",
+      "clearFailed": "Échec de l'effacement des analytiques",
+      "quietHoursUnexpected": "Inattendu",
+      "quietHoursUnexpectedMessage": "La notification a été envoyée malgré les heures silencieuses",
+      "quietHoursSuccess": "Succès",
+      "quietHoursSuccessMessage": "La notification a été correctement bloquée par les heures silencieuses",
+      "quietHoursFailed": "Échec du test des heures silencieuses"
+    }
+  },
+  "accessibilityComponent": {
+    "title": "Paramètres d'Accessibilité",
+    "visual": {
+      "title": "Accessibilité Visuelle",
+      "highContrast": {
+        "label": "Mode à Contraste Élevé",
+        "description": "Augmenter le contraste pour une meilleure visibilité"
+      },
+      "largeText": {
+        "label": "Texte Large",
+        "description": "Utiliser un texte plus grand dans toute l'application"
+      },
+      "boldText": {
+        "label": "Texte Gras",
+        "description": "Rendre le texte plus gras pour une meilleure lisibilité"
+      },
+      "reduceMotion": {
+        "label": "Réduire le Mouvement",
+        "description": "Minimiser les animations et transitions"
+      },
+      "colorBlindSupport": {
+        "label": "Support Daltonisme",
+        "description": "Ajuster les couleurs pour les différences de vision des couleurs"
+      }
+    },
+    "audio": {
+      "title": "Accessibilité Auditive",
+      "voiceOver": {
+        "label": "Voice Over",
+        "description": "Lecteur d'écran pour la navigation et le contenu"
+      },
+      "audioDescriptions": {
+        "label": "Descriptions Audio",
+        "description": "Décrire le contenu visuel en format audio"
+      },
+      "soundEffects": {
+        "label": "Effets Sonores",
+        "description": "Retour audio pour les interactions"
+      },
+      "hapticFeedback": {
+        "label": "Retour Haptique",
+        "description": "Vibration pour le retour tactile"
+      }
+    },
+    "motor": {
+      "title": "Accessibilité Motrice",
+      "assistiveTouch": {
+        "label": "Toucher Assisté",
+        "description": "Assistance tactile à l'écran pour la navigation"
+      },
+      "buttonShapes": {
+        "label": "Formes de Boutons",
+        "description": "Ajouter des formes aux boutons pour une identification plus facile"
+      },
+      "increaseTouchTargets": {
+        "label": "Augmenter les Cibles Tactiles",
+        "description": "Rendre les boutons et liens plus grands et plus faciles à toucher"
+      },
+      "dwellControl": {
+        "label": "Contrôle par Séjour",
+        "description": "Sélectionner des éléments en passant dessus"
+      }
+    },
+    "cognitive": {
+      "title": "Accessibilité Cognitive",
+      "simplifiedInterface": {
+        "label": "Interface Simplifiée",
+        "description": "Utiliser une interface plus propre et moins encombrée"
+      },
+      "reducedComplexity": {
+        "label": "Complexité Réduite",
+        "description": "Masquer les fonctionnalités et options avancées"
+      },
+      "focusIndicators": {
+        "label": "Indicateurs de Focus",
+        "description": "Mettre en surbrillance l'élément actuellement focalisé"
+      },
+      "autoplayMedia": {
+        "label": "Lecture Automatique des Médias",
+        "description": "Lire automatiquement les vidéos et animations"
+      }
+    },
+    "preview": {
+      "title": "Aperçu",
+      "text": "Voici comment le texte apparaîtra avec vos paramètres d'accessibilité actuels.",
+      "button": "Bouton Exemple"
+    }
+  },
+  "notificationPreferences": {
+    "title": "Préférences de Notification",
+    "deliveryMethods": {
+      "title": "Méthodes de Livraison",
+      "pushNotifications": "Notifications Push",
+      "pushDescription": "Recevoir des notifications sur votre appareil",
+      "emailNotifications": "Notifications par E-mail",
+      "emailDescription": "Recevoir des notifications par e-mail",
+      "smsNotifications": "Notifications par SMS",
+      "smsDescription": "Recevoir des alertes importantes par message texte"
+    },
+    "quickSettings": {
+      "title": "Paramètres Rapides",
+      "taskReminders": "Rappels de Tâches",
+      "eventReminders": "Rappels d'Événements",
+      "budgetAlerts": "Alertes Budgétaires",
+      "familyUpdates": "Mises à Jour Familiales"
+    },
+    "quietHours": {
+      "title": "Heures Silencieuses",
+      "enable": "Activer les Heures Silencieuses",
+      "description": "Silencier les notifications non urgentes pendant les heures spécifiées",
+      "timeRange": "Silencieux de {{start}} à {{end}}",
+      "changeTimes": "Modifier les Horaires"
+    },
+    "categories": {
+      "title": "Catégories de Notifications",
+      "description": "Choisissez les types de notifications que vous souhaitez recevoir",
+      "urgent": "Alertes critiques et urgences",
+      "family": "Mises à jour et activités des membres de la famille",
+      "tasks": "Rappels et achèvements de tâches",
+      "events": "Événements de calendrier et rendez-vous",
+      "budget": "Alertes budgétaires et notifications de dépenses",
+      "games": "Réalisations et défis de jeux",
+      "social": "Interactions sociales et messages",
+      "marketing": "Contenu promotionnel et offres"
+    },
+    "summary": {
+      "title": "Résumé",
+      "deliveryMethods": "Vous recevrez des notifications via {{methods}}.",
+      "noMethods": "aucun",
+      "push": "push",
+      "email": "e-mail",
+      "sms": "SMS",
+      "categoriesEnabled": "{{count}} sur {{total}} catégories activées."
+    }
+  },
+  "securityComponent": {
+    "title": "Paramètres de Sécurité",
+    "authentication": {
+      "title": "Authentification",
+      "biometricAuth": "Authentification Biométrique",
+      "biometricAuthDescription": "Utilisez l'empreinte digitale ou la reconnaissance faciale pour déverrouiller",
+      "twoFactorAuth": "Authentification à Deux Facteurs",
+      "twoFactorAuthDescription": "Ajoutez une sécurité supplémentaire avec SMS ou application d'authentification",
+      "changePassword": "Changer le Mot de Passe",
+      "changePasswordAlert": {
+        "title": "Changer le Mot de Passe",
+        "message": "Vous serez redirigé pour changer votre mot de passe en toute sécurité.",
+        "cancel": "Annuler",
+        "continue": "Continuer"
+      },
+      "biometricSetup": {
+        "title": "Authentification Biométrique",
+        "message": "Activez l'empreinte digitale ou la reconnaissance faciale pour un accès rapide et sécurisé.",
+        "cancel": "Annuler",
+        "setup": "Configurer"
+      },
+      "twoFactorSetup": {
+        "title": "Authentification à Deux Facteurs",
+        "message": "Ajoutez une couche de sécurité supplémentaire avec vérification par SMS ou application d'authentification.",
+        "cancel": "Annuler",
+        "setup": "Configurer"
+      }
+    },
+    "appSecurity": {
+      "title": "Sécurité de l'Application",
+      "autoLock": "Verrouillage Automatique",
+      "autoLockDescription": "Verrouiller automatiquement l'application en cas d'inactivité",
+      "autoLockLabel": "Verrouillage automatique après :",
+      "requirePassword": "Mot de Passe Requis pour Données Sensibles",
+      "requirePasswordDescription": "Demander le mot de passe lors de la consultation d'informations financières ou personnelles",
+      "allowScreenshots": "Autoriser les Captures d'Écran",
+      "allowScreenshotsDescription": "Empêcher les captures d'informations sensibles",
+      "timeOptions": {
+        "immediately": "Immédiatement",
+        "oneMinute": "1 minute",
+        "fiveMinutes": "5 minutes",
+        "fifteenMinutes": "15 minutes",
+        "thirtyMinutes": "30 minutes",
+        "never": "Jamais"
+      }
+    },
+    "dataProtection": {
+      "title": "Protection des Données",
+      "encryptLocalData": "Chiffrer les Données Locales",
+      "encryptLocalDataDescription": "Chiffrer les données stockées sur votre appareil",
+      "loginNotifications": "Notifications de Connexion",
+      "loginNotificationsDescription": "Recevoir des notifications pour les nouvelles tentatives de connexion",
+      "viewLoginHistory": "Voir l'Historique de Connexion",
+      "loginHistoryAlert": {
+        "title": "Historique de Connexion",
+        "message": "Connexions récentes :\n• Aujourd'hui 14:30 - iPhone\n• Hier 08:15 - iPhone\n• 25 oct 18:45 - iPad",
+        "ok": "OK"
+      }
+    },
+    "privacy": {
+      "title": "Confidentialité",
+      "shareAnalytics": "Partager les Analyses",
+      "shareAnalyticsDescription": "Aidez à améliorer l'application en partageant des données d'utilisation anonymes",
+      "personalization": "Personnalisation",
+      "personalizationDescription": "Autoriser les recommandations et le contenu personnalisés",
+      "exportData": "Exporter Mes Données",
+      "exportDataAlert": {
+        "title": "Exporter les Données",
+        "message": "Téléchargez une copie de vos données personnelles. Cela peut prendre quelques minutes.",
+        "cancel": "Annuler",
+        "export": "Exporter"
+      }
+    },
+    "status": {
+      "title": "État de Sécurité",
+      "biometricAuth": "Auth. Biométrique",
+      "twoFactorAuth": "Auth. Deux Facteurs",
+      "dataEncryption": "Chiffrement des Données",
+      "autoLock": "Verrouillage Auto"
+    }
+  },
+  "themeCustomizer": {
+    "title": "Personnalisateur de Thème",
+    "appearance": {
+      "title": "Apparence",
+      "darkMode": "Mode Sombre",
+      "darkModeDescription": "Basculer entre les thèmes clair et sombre"
+    },
+    "accentColor": {
+      "title": "Couleur d'Accentuation",
+      "description": "Choisissez votre couleur d'accentuation préférée pour les boutons et les surlignages",
+      "selected": "Sélectionné : {{color}}",
+      "colors": {
+        "purple": "Violet",
+        "blue": "Bleu",
+        "green": "Vert",
+        "orange": "Orange",
+        "pink": "Rose",
+        "red": "Rouge"
+      }
+    },
+    "fontSize": {
+      "title": "Taille de Police",
+      "description": "Ajustez la taille du texte pour une meilleure lisibilité",
+      "sizes": {
+        "small": "Petit",
+        "medium": "Moyen",
+        "large": "Grand",
+        "extraLarge": "Très Grand"
+      }
+    },
+    "preview": {
+      "title": "Aperçu",
+      "sampleTitle": "Titre Exemple",
+      "sampleText": "Voici comment votre texte apparaîtra avec les paramètres actuels.",
+      "sampleButton": "Bouton Exemple"
+    },
+    "reset": "Réinitialiser aux Valeurs par Défaut"
+  },
+  "advanced": {
+    "loading": "Chargement des paramètres...",
+    "loadingError": "Échec du chargement des paramètres",
+    "appearancePersonalization": {
+      "title": "Apparence et Personnalisation",
+      "themeDisplay": {
+        "title": "Thème et Affichage",
+        "description": "Personnalisez les couleurs, les polices et l'apparence visuelle"
+      },
+      "familyTheme": {
+        "title": "Thème Familial",
+        "description": "Utilisez le thème familial partagé et les personnalisations"
+      },
+      "corporateTheme": {
+        "title": "Thème d'Entreprise",
+        "description": "Appliquer la marque et le thème d'entreprise"
+      }
+    },
+    "notificationsAlerts": {
+      "title": "Notifications et Alertes",
+      "notificationPreferences": {
+        "title": "Préférences de Notification",
+        "description": "Gérez les notifications push, les sons et le timing"
+      },
+      "quietHours": {
+        "title": "Heures Silencieuses",
+        "description": "Définir l'horaire de ne pas déranger",
+        "badgeOn": "Activé",
+        "badgeOff": "Désactivé"
+      }
+    },
+    "privacySecurity": {
+      "title": "Confidentialité et Sécurité",
+      "privacyControls": {
+        "title": "Contrôles de Confidentialité",
+        "description": "Gérez le partage de données et les paramètres de visibilité"
+      },
+      "securitySettings": {
+        "title": "Paramètres de Sécurité",
+        "description": "Auth. deux facteurs, biométrie et sécurité de l'appareil"
+      },
+      "parentalControls": {
+        "title": "Contrôle Parental",
+        "description": "Fonctionnalités de sécurité enfants et filtrage de contenu",
+        "badgeActive": "Actif",
+        "badgeOff": "Désactivé"
+      }
+    },
+    "accessibility": {
+      "title": "Accessibilité",
+      "accessibilityFeatures": {
+        "title": "Fonctionnalités d'Accessibilité",
+        "description": "Lecteur d'écran, contraste élevé et fonctionnalités d'assistance"
+      },
+      "textDisplay": {
+        "title": "Texte et Affichage",
+        "description": "Taille de police, contraste et ajustements visuels",
+        "badgeLarge": "Grand",
+        "badgeNormal": "Normal"
+      }
+    },
+    "languageRegion": {
+      "title": "Langue et Région",
+      "languageSettings": {
+        "title": "Paramètres de Langue",
+        "description": "Langue de l'application, région et localisation"
+      },
+      "dateTimeFormat": {
+        "title": "Format de Date et Heure",
+        "description": "Format de date, fuseau horaire et format numérique"
+      }
+    },
+    "dataSync": {
+      "title": "Données et Synchronisation",
+      "syncSettings": {
+        "title": "Paramètres de Synchronisation",
+        "description": "Synchronisation des données et accès hors ligne"
+      },
+      "storageBackup": {
+        "title": "Stockage et Sauvegarde",
+        "description": "Stockage local, sauvegarde et gestion des données",
+        "storageBadge": "{{limit}}Mo"
+      },
+      "dataExport": {
+        "title": "Exporter les Données",
+        "description": "Exportez vos données et paramètres"
+      }
+    },
+    "advancedSection": {
+      "title": "Avancé",
+      "featureFlags": {
+        "title": "Indicateurs de Fonctionnalités",
+        "description": "Activer les fonctionnalités expérimentales et bêta"
+      },
+      "developerOptions": {
+        "title": "Options Développeur",
+        "description": "Mode de débogage et outils de développement"
+      },
+      "resetSettings": {
+        "title": "Réinitialiser les Paramètres",
+        "description": "Réinitialiser l'application aux paramètres par défaut",
+        "alert": {
+          "title": "Réinitialiser les Paramètres",
+          "message": "Êtes-vous sûr de vouloir réinitialiser tous les paramètres aux valeurs par défaut ? Cette action ne peut pas être annulée.",
+          "cancel": "Annuler",
+          "reset": "Réinitialiser"
+        }
+      }
+    },
+    "settingsManagement": {
+      "title": "Gestion des Paramètres",
+      "importExport": {
+        "title": "Importer/Exporter les Paramètres",
+        "description": "Sauvegardez et restaurez vos paramètres"
+      },
+      "templates": {
+        "title": "Modèles de Paramètres",
+        "description": "Appliquez des configurations de paramètres prédéfinies"
+      }
+    },
+    "messages": {
+      "updateError": "Échec de la mise à jour du paramètre"
+    }
+  }
+}

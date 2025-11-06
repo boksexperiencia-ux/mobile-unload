@@ -1,0 +1,92 @@
+{
+  "title": "Logros",
+  "subtitle": "Rastrea el progreso y los hitos de tu familia",
+  "placeholder": "La interfaz de logros se implementará aquí.",
+  "categories": {
+    "all": "Todos los Logros",
+    "locked": "Bloqueados",
+    "unlocked": "Desbloqueados",
+    "inProgress": "En Progreso",
+    "completed": "Completados"
+  },
+  "rarity": {
+    "common": "Común",
+    "rare": "Raro",
+    "epic": "Épico",
+    "legendary": "Legendario"
+  },
+  "types": {
+    "task": "Maestro de Tareas",
+    "streak": "Consistencia",
+    "family": "Familia",
+    "milestone": "Hito",
+    "special": "Especial"
+  },
+  "status": {
+    "locked": "Bloqueado",
+    "unlocked": "Desbloqueado",
+    "inProgress": "En Progreso",
+    "completed": "Completado",
+    "new": "¡Nuevo!"
+  },
+  "progress": {
+    "label": "Progreso",
+    "current": "{{current}} de {{total}}",
+    "percentage": "{{percentage}}% completo",
+    "almostThere": "¡Casi llegamos!",
+    "keepGoing": "¡Sigue así!"
+  },
+  "rewards": {
+    "title": "Recompensas",
+    "xp": "{{amount}} XP",
+    "tickets": "{{amount}} Boletos",
+    "badge": "Insignia",
+    "title_badge": "Insignia de {{title}}"
+  },
+  "details": {
+    "title": "Detalles del Logro",
+    "description": "Descripción",
+    "requirements": "Requisitos",
+    "howToUnlock": "Cómo Desbloquear",
+    "unlockedOn": "Desbloqueado el {{date}}",
+    "earnedBy": "Obtenido por {{name}}"
+  },
+  "stats": {
+    "total": "Logros Totales",
+    "completed": "Completados",
+    "inProgress": "En Progreso",
+    "locked": "Bloqueados",
+    "completionRate": "Tasa de Finalización"
+  },
+  "actions": {
+    "viewDetails": "Ver Detalles",
+    "trackProgress": "Rastrear Progreso",
+    "share": "Compartir Logro",
+    "claimReward": "Reclamar Recompensa"
+  },
+  "empty": {
+    "title": "Sin Logros Todavía",
+    "description": "¡Comienza a completar tareas y misiones para desbloquear logros!",
+    "cta": "Ver Misiones Disponibles"
+  },
+  "notifications": {
+    "unlocked": "¡Logro Desbloqueado! 🎉",
+    "unlockedDescription": "¡Has desbloqueado {{name}}!",
+    "progressUpdate": "Progreso del Logro",
+    "progressDescription": "{{name}} está {{percentage}}% completo",
+    "rewardClaimed": "¡Recompensa Reclamada!",
+    "rewardClaimedDescription": "Has reclamado {{reward}} de {{achievement}}"
+  },
+  "filters": {
+    "sortBy": "Ordenar Por",
+    "sortByName": "Nombre",
+    "sortByProgress": "Progreso",
+    "sortByRarity": "Rareza",
+    "sortByDate": "Fecha de Desbloqueo",
+    "filterBy": "Filtrar Por",
+    "showAll": "Mostrar Todos",
+    "showCompleted": "Mostrar Completados",
+    "showInProgress": "Mostrar En Progreso",
+    "showLocked": "Mostrar Bloqueados"
+  }
+}

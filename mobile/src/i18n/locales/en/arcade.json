@@ -1,0 +1,172 @@
+{
+  "title": "Arcade",
+  "subtitle": "Family games and fun activities",
+  "widget": {
+    "games": "Games",
+    "bestScore": "Best Score",
+    "topPerformance": "Top Performance",
+    "highScore": "High Score: {{score}}"
+  },
+  "dashboard": {
+    "title": "Arcade Room",
+    "subtitle": "Play games and earn rewards together",
+    "gamesAvailable": "Games Available",
+    "playNow": "Play Now",
+    "leaderboard": "Leaderboard",
+    "myStats": "My Stats",
+    "featuredGame": "Featured Game",
+    "allGames": "All Games",
+    "gamesPlayed": "Games Played",
+    "achievements": "Achievements",
+    "hoursPlayed": "Hours Played",
+    "statistics": "Statistics",
+    "categoryGames": "{{category}} Games"
+  },
+  "games": {
+    "trivia": "Trivia Challenge",
+    "triviaDescription": "Test your knowledge with family trivia questions",
+    "memory": "Memory Match",
+    "memoryDescription": "Match pairs and improve your memory",
+    "quiz": "Family Quiz",
+    "quizDescription": "Answer questions and compete with family",
+    "puzzle": "Puzzle Game",
+    "puzzleDescription": "Solve puzzles together",
+    "wordGame": "Word Game",
+    "wordGameDescription": "Find words and earn points"
+  },
+  "trivia": {
+    "title": "Trivia Challenge",
+    "question": "Question",
+    "answer": "Answer",
+    "submit": "Submit Answer",
+    "correct": "Correct!",
+    "incorrect": "Incorrect",
+    "score": "Score",
+    "round": "Round {{current}}/{{total}}",
+    "timeLeft": "Time Left: {{seconds}}s",
+    "categories": {
+      "general": "General Knowledge",
+      "science": "Science",
+      "history": "History",
+      "sports": "Sports",
+      "entertainment": "Entertainment"
+    }
+  },
+  "memory": {
+    "title": "Memory Match",
+    "pairs": "Pairs",
+    "pairsFound": "{{found}}/{{total}} pairs found",
+    "moves": "Moves",
+    "movesCount": "{{count}} moves",
+    "time": "Time",
+    "bestTime": "Best Time",
+    "newGame": "New Game",
+    "difficulty": {
+      "easy": "Easy (4x4)",
+      "medium": "Medium (6x6)",
+      "hard": "Hard (8x8)"
+    }
+  },
+  "quiz": {
+    "title": "Family Quiz",
+    "questions": "Questions",
+    "progress": "Progress",
+    "questionNumber": "Question {{current}} of {{total}}",
+    "results": "Results",
+    "correctAnswers": "Correct Answers",
+    "score": "Score: {{score}}%",
+    "retry": "Try Again",
+    "nextQuestion": "Next Question",
+    "finish": "Finish Quiz"
+  },
+  "leaderboard": {
+    "title": "Leaderboard",
+    "subtitle": "See who's leading in family challenges",
+    "familyRankings": "Family Rankings",
+    "familyLeaderboard": "Family Leaderboard",
+    "emptyDescription": "Leaderboard rankings will be displayed here.",
+    "allTime": "All Time",
+    "thisWeek": "This Week",
+    "thisMonth": "This Month",
+    "rank": "Rank",
+    "player": "Player",
+    "score": "Score",
+    "gamesPlayed": "Games Played",
+    "wins": "Wins",
+    "topPlayer": "Top Player",
+    "yourRank": "Your Rank: #{{rank}}",
+    "you": "(You)",
+    "level": "Level {{level}}",
+    "points": "pts",
+    "weeklyXP": "Weekly XP",
+    "totalXP": "Total XP",
+    "climbMessage": "🏆 Keep earning points to climb the leaderboard!"
+  },
+  "stats": {
+    "title": "Statistics",
+    "gamesPlayed": "Games Played",
+    "gamesPlayed_count": "{{count}} games",
+    "gamesPlayed_one": "1 game",
+    "gamesPlayed_zero": "No games",
+    "highScore": "High Score",
+    "averageScore": "Average Score",
+    "totalPoints": "Total Points",
+    "winRate": "Win Rate",
+    "winRate_value": "{{rate}}%",
+    "favorite": "Favorite Game",
+    "recentGames": "Recent Games",
+    "achievements": "Achievements Unlocked",
+    "achievements_count": "{{count}} achievements",
+    "achievements_one": "1 achievement",
+    "achievements_zero": "No achievements"
+  },
+  "actions": {
+    "play": "Play",
+    "pause": "Pause",
+    "resume": "Resume",
+    "restart": "Restart",
+    "quit": "Quit",
+    "quitConfirm": "Are you sure you want to quit?",
+    "yes": "Yes",
+    "no": "No",
+    "save": "Save",
+    "share": "Share Score",
+    "challenge": "Challenge Friend",
+    "played": "Played"
+  },
+  "rewards": {
+    "title": "Game Rewards",
+    "pointsEarned": "Points Earned",
+    "pointsEarned_count": "+{{count}} points",
+    "newAchievement": "New Achievement!",
+    "levelUp": "Level Up!",
+    "bonusRound": "Bonus Round!",
+    "perfectScore": "Perfect Score!"
+  },
+  "messages": {
+    "loading": "Loading game...",
+    "starting": "Game starting...",
+    "gameOver": "Game Over!",
+    "winner": "You Win!",
+    "loser": "Try Again!",
+    "tie": "It's a Tie!",
+    "wellDone": "Well Done!",
+    "greatJob": "Great Job!",
+    "excellent": "Excellent!",
+    "amazing": "Amazing!",
+    "keepTrying": "Keep Trying!"
+  },
+  "errors": {
+    "loadFailed": "Failed to load game",
+    "saveFailed": "Failed to save progress",
+    "connectionLost": "Connection lost",
+    "tryAgain": "Please try again",
+    "networkError": "Network error. Please check your connection."
+  },
+  "empty": {
+    "noGames": "No games available",
+    "noStats": "No statistics yet",
+    "noLeaderboard": "Leaderboard is empty",
+    "playFirst": "Play your first game to see stats!"
+  }
+}

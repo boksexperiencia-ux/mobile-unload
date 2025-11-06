@@ -5,6 +5,7 @@ import { useTheme } from '../../../../app/contexts/ThemeContext';
 import { useAuth } from '../../../../app/contexts/AuthContext';
 import { Button, Input } from '../../../components/ui';
 import { FormField } from '../../../components/forms';
+import { useI18n } from '@/i18n/hooks';
 
 export interface SignUpFormProps {
   onSignInPress: () => void;
@@ -13,7 +14,8 @@ export interface SignUpFormProps {
 export function SignUpForm({ onSignInPress }: SignUpFormProps) {
   const { colors } = useTheme();
   const { signUp } = useAuth();
-  
+  const { t } = useI18n();
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -34,29 +36,29 @@ export function SignUpForm({ onSignInPress }: SignUpFormProps) {
     const newErrors: typeof errors = {};
 
     if (!formData.name.trim()) {
-      newErrors.name = 'Name is required';
+      newErrors.name = t('auth:validation.nameRequired', 'Name is required');
     } else if (formData.name.trim().length < 2) {
-      newErrors.name = 'Name must be at least 2 characters';
+      newErrors.name = t('auth:validation.nameMinLength', 'Name must be at least 2 characters');
     }
 
     if (!formData.email.trim()) {
-      newErrors.email = 'Email is required';
+      newErrors.email = t('auth:validation.emailRequired', 'Email is required');
     } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      newErrors.email = 'Please enter a valid email';
+      newErrors.email = t('auth:validation.emailInvalid', 'Please enter a valid email');
     }
 
     if (!formData.password.trim()) {
-      newErrors.password = 'Password is required';
+      newErrors.password = t('auth:validation.passwordRequired', 'Password is required');
     } else if (formData.password.length < 8) {
-      newErrors.password = 'Password must be at least 8 characters';
+      newErrors.password = t('auth:validation.passwordMinLength', 'Password must be at least 8 characters');
     } else if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/.test(formData.password)) {
-      newErrors.password = 'Password must contain uppercase, lowercase, and number';
+      newErrors.password = t('auth:validation.passwordComplexity', 'Password must contain uppercase, lowercase, and number');
     }
 
     if (!formData.confirmPassword.trim()) {
-      newErrors.confirmPassword = 'Please confirm your password';
+      newErrors.confirmPassword = t('auth:validation.confirmPasswordRequired', 'Please confirm your password');
     } else if (formData.password !== formData.confirmPassword) {
-      newErrors.confirmPassword = 'Passwords do not match';
+      newErrors.confirmPassword = t('auth:validation.passwordsNoMatch', 'Passwords do not match');
     }
 
     setErrors(newErrors);
@@ -75,8 +77,8 @@ export function SignUpForm({ onSignInPress }: SignUpFormProps) {
       );
     } catch (error) {
       Alert.alert(
-        'Sign Up Failed',
-        error instanceof Error ? error.message : 'An unexpected error occurred'
+        t('auth:errors.signUpFailed', 'Sign Up Failed'),
+        error instanceof Error ? error.message : t('auth:errors.unexpectedError', 'An unexpected error occurred')
       );
     } finally {
       setIsLoading(false);
@@ -100,44 +102,44 @@ export function SignUpForm({ onSignInPress }: SignUpFormProps) {
           color: colors.foreground,
           marginBottom: 8,
         }}>
-          Create Account
+          {t('auth:signUp.title', 'Create Account')}
         </Text>
         <Text style={{
           fontSize: 16,
           color: colors.mutedForeground,
           textAlign: 'center',
         }}>
-          Join NestQuest and start your family journey
+          {t('auth:signUp.subtitle', 'Join NestQuest and start your family journey')}
         </Text>
       </View>
 
-      <FormField label="Full Name" error={errors.name} required>
+      <FormField label={t('auth:signUp.name', 'Full Name')} error={errors.name} required>
         <Input
           value={formData.name}
           onChangeText={(value) => updateFormData('name', value)}
-          placeholder="Enter your full name"
+          placeholder={t('auth:signUp.namePlaceholder', 'Enter your full name')}
           autoCapitalize="words"
           autoCorrect={false}
         />
       </FormField>
 
-      <FormField label="Email" error={errors.email} required>
+      <FormField label={t('auth:signUp.email', 'Email')} error={errors.email} required>
         <Input
           value={formData.email}
           onChangeText={(value) => updateFormData('email', value)}
-          placeholder="Enter your email"
+          placeholder={t('auth:signUp.emailPlaceholder', 'Enter your email')}
           keyboardType="email-address"
           autoCapitalize="none"
           autoCorrect={false}
         />
       </FormField>
 
-      <FormField label="Password" error={errors.password} required>
+      <FormField label={t('auth:signUp.password', 'Password')} error={errors.password} required>
         <View style={{ position: 'relative' }}>
           <Input
             value={formData.password}
             onChangeText={(value) => updateFormData('password', value)}
-            placeholder="Create a password"
+            placeholder={t('auth:signUp.passwordPlaceholder', 'Create a password')}
             secureTextEntry={!showPassword}
             autoCapitalize="none"
             autoCorrect={false}
@@ -160,12 +162,12 @@ export function SignUpForm({ onSignInPress }: SignUpFormProps) {
         </View>
       </FormField>
 
-      <FormField label="Confirm Password" error={errors.confirmPassword} required>
+      <FormField label={t('auth:signUp.confirmPassword', 'Confirm Password')} error={errors.confirmPassword} required>
         <View style={{ position: 'relative' }}>
           <Input
             value={formData.confirmPassword}
             onChangeText={(value) => updateFormData('confirmPassword', value)}
-            placeholder="Confirm your password"
+            placeholder={t('auth:signUp.confirmPasswordPlaceholder', 'Confirm your password')}
             secureTextEntry={!showConfirmPassword}
             autoCapitalize="none"
             autoCorrect={false}
@@ -189,7 +191,7 @@ export function SignUpForm({ onSignInPress }: SignUpFormProps) {
       </FormField>
 
       <Button
-        title="Create Account"
+        title={t('auth:signUp.submit', 'Create Account')}
         onPress={handleSignUp}
         loading={isLoading}
         style={{ marginBottom: 24 }}
@@ -204,7 +206,7 @@ export function SignUpForm({ onSignInPress }: SignUpFormProps) {
           color: colors.mutedForeground,
           fontSize: 14,
         }}>
-          Already have an account?{' '}
+          {t('auth:signUp.haveAccount', 'Already have an account?')}{' '}
         </Text>
         <TouchableOpacity onPress={onSignInPress}>
           <Text style={{
@@ -212,7 +214,7 @@ export function SignUpForm({ onSignInPress }: SignUpFormProps) {
             fontSize: 14,
             fontWeight: '600',
           }}>
-            Sign In
+            {t('auth:signUp.signIn', 'Sign In')}
           </Text>
         </TouchableOpacity>
       </View>

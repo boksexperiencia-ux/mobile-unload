@@ -25,8 +25,10 @@ import {
   getBudgetProjections,
 } from '../client/services/budgetService';
 import { calculateFinancialHealthScore } from '../services/aiRecommendationsService';
+import { useI18n } from '@/i18n/hooks';
 
 const BudgetOverviewScreen = ({ navigation }: any) => {
+  const { t } = useI18n();
   const [stats, setStats] = useState<BudgetStats | null>(null);
   const [goals, setGoals] = useState<FinancialGoal[]>([]);
   const [projections, setProjections] = useState<BudgetProjection[]>([]);
@@ -76,8 +78,8 @@ const BudgetOverviewScreen = ({ navigation }: any) => {
       setHealthScore(score.score);
     } catch (error) {
       toast.show({
-        title: 'Error',
-        description: 'No se pudieron cargar los datos',
+        title: t('common:errors.title', 'Error'),
+        description: t('budget:errors.loadFailed', 'Failed to load budget data'),
         bg: 'error.500',
         duration: 3000,
       });
@@ -94,17 +96,17 @@ const BudgetOverviewScreen = ({ navigation }: any) => {
   };
 
   const getHealthMessage = (score: number) => {
-    if (score >= 80) return '¡Excelente gestión financiera!';
-    if (score >= 60) return 'Buen trabajo, hay espacio para mejorar';
-    if (score >= 40) return 'Necesitas ajustes en tu presupuesto';
-    return 'Enfócate en reducir gastos';
+    if (score >= 80) return t('budget:health.excellent', 'Excellent financial management!');
+    if (score >= 60) return t('budget:health.good', 'Good work, room for improvement');
+    if (score >= 40) return t('budget:health.needsAdjustment', 'You need budget adjustments');
+    return t('budget:health.critical', 'Focus on reducing expenses');
   };
 
   if (loading) {
     return (
       <VStack flex={1} justifyContent="center" alignItems="center" bg="white">
         <MaterialCommunityIcons name="loading" size={40} color="#8B5CF6" />
-        <Text mt="4">Cargando presupuesto...</Text>
+        <Text mt="4">{t('budget:stats.loading', 'Loading budget...')}</Text>
       </VStack>
     );
   }
@@ -125,10 +127,10 @@ const BudgetOverviewScreen = ({ navigation }: any) => {
         {/* Header */}
         <Box>
           <Heading size="lg" color="purple.700">
-            Presupuesto Familiar
+            {t('budget:stats.familyBudget', 'Family Budget')}
           </Heading>
           <Text fontSize="sm" color="gray.500">
-            Gestiona tus ingresos y gastos
+            {t('budget:stats.manageIncomeExpenses', 'Manage your income and expenses')}
           </Text>
         </Box>
 
@@ -138,7 +140,7 @@ const BudgetOverviewScreen = ({ navigation }: any) => {
             <HStack justifyContent="space-between" alignItems="center">
               <VStack flex={1}>
                 <Text fontSize="sm" fontWeight="500" color="gray.700">
-                  Salud Financiera
+                  {t('budget:health.title', 'Financial Health')}
                 </Text>
                 <Text fontSize="xs" color="gray.600" mt={1}>
                   {getHealthMessage(healthScore)}
@@ -168,7 +170,7 @@ const BudgetOverviewScreen = ({ navigation }: any) => {
             <HStack justifyContent="space-between" alignItems="center">
               <VStack flex={1}>
                 <Text fontSize="sm" color="gray.600">
-                  Ingresos
+                  {t('budget:stats.income', 'Income')}
                 </Text>
                 <Text fontSize="2xl" fontWeight="bold" color="green.700" mt={1}>
                   ${stats?.totalIncome.toFixed(0)}
@@ -187,7 +189,7 @@ const BudgetOverviewScreen = ({ navigation }: any) => {
             <HStack justifyContent="space-between" alignItems="center">
               <VStack flex={1}>
                 <Text fontSize="sm" color="gray.600">
-                  Gastos
+                  {t('budget:stats.expenses', 'Expenses')}
                 </Text>
                 <Text fontSize="2xl" fontWeight="bold" color="red.700" mt={1}>
                   ${stats?.totalExpense.toFixed(0)}
@@ -212,7 +214,7 @@ const BudgetOverviewScreen = ({ navigation }: any) => {
             <HStack justifyContent="space-between" alignItems="center">
               <VStack flex={1}>
                 <Text fontSize="sm" color="gray.600">
-                  Balance
+                  {t('budget:stats.balance', 'Balance')}
                 </Text>
                 <Text
                   fontSize="2xl"
@@ -236,7 +238,7 @@ const BudgetOverviewScreen = ({ navigation }: any) => {
             <HStack justifyContent="space-between" alignItems="center">
               <VStack flex={1}>
                 <Text fontSize="sm" color="gray.600">
-                  Tasa de Ahorro
+                  {t('budget:stats.savingsRate', 'Savings Rate')}
                 </Text>
                 <Text fontSize="2xl" fontWeight="bold" color="blue.700" mt={1}>
                   {savingsRate.toFixed(1)}%
@@ -252,10 +254,10 @@ const BudgetOverviewScreen = ({ navigation }: any) => {
         {/* Expense Distribution */}
         <VStack space={2}>
           <Heading size="md" color="gray.900">
-            Distribución de Gastos
+            {t('budget:stats.expenseDistribution', 'Expense Distribution')}
           </Heading>
           <Text fontSize="sm" color="gray.600">
-            {expensePercentage.toFixed(1)}% de los ingresos
+            {t('budget:stats.ofIncome', '{{percentage}}% of income', { percentage: expensePercentage.toFixed(1) })}
           </Text>
           <Progress
             value={Math.min(expensePercentage, 100)}
@@ -295,7 +297,7 @@ const BudgetOverviewScreen = ({ navigation }: any) => {
         <VStack space={2}>
           <HStack justifyContent="space-between" alignItems="center">
             <Heading size="md" color="gray.900">
-              Metas Financieras
+              {t('budget:stats.financialGoals', 'Financial Goals')}
             </Heading>
             <Button
               size="sm"
@@ -305,16 +307,16 @@ const BudgetOverviewScreen = ({ navigation }: any) => {
               }
               onPress={() => navigation?.navigate('BudgetGoals')}
             >
-              Nueva
+              {t('budget:stats.new', 'New')}
             </Button>
           </HStack>
 
           <HStack space={2}>
             <Badge colorScheme="success" p={2}>
-              {activeGoals} activa{activeGoals !== 1 ? 's' : ''}
+              {activeGoals} {t(activeGoals !== 1 ? 'budget:stats.active_plural' : 'budget:stats.active', 'active')}
             </Badge>
             <Badge colorScheme="info" p={2}>
-              {completedGoals} completada{completedGoals !== 1 ? 's' : ''}
+              {completedGoals} {t(completedGoals !== 1 ? 'budget:stats.completed_plural' : 'budget:stats.completed', 'completed')}
             </Badge>
           </HStack>
 
@@ -331,8 +333,7 @@ const BudgetOverviewScreen = ({ navigation }: any) => {
                   </HStack>
                   <Progress value={progress} size="sm" />
                   <Text fontSize="xs" color="gray.600">
-                    ${goal.currentAmount.toFixed(0)} / $
-                    {goal.targetAmount.toFixed(0)}
+                    {`$${goal.currentAmount.toFixed(0)} / $${goal.targetAmount.toFixed(0)}`}
                   </Text>
                 </VStack>
               </Card>
@@ -350,7 +351,7 @@ const BudgetOverviewScreen = ({ navigation }: any) => {
             }
             onPress={() => navigation?.navigate('BudgetTransactions')}
           >
-            Registrar Gasto/Ingreso
+            {t('budget:stats.registerTransaction', 'Register Expense/Income')}
           </Button>
           <Button
             size="lg"
@@ -366,7 +367,7 @@ const BudgetOverviewScreen = ({ navigation }: any) => {
             }
             onPress={() => navigation?.navigate('BudgetRecommendations')}
           >
-            Ver Recomendaciones
+            {t('budget:stats.viewRecommendations', 'View Recommendations')}
           </Button>
         </VStack>
       </VStack>

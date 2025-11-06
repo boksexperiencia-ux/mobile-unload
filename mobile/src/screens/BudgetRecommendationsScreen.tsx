@@ -19,8 +19,10 @@ import {
   getTransactions,
 } from '../client/services/budgetService';
 import { createRecommendationEngine } from '../services/aiRecommendationsService';
+import { useI18n } from '@/i18n/hooks';
 
 const BudgetRecommendationsScreen = () => {
+  const { t } = useI18n();
   const [recommendations, setRecommendations] = useState<AIRecommendation[]>(
     []
   );
@@ -54,8 +56,8 @@ const BudgetRecommendationsScreen = () => {
       setRecommendations(recs);
     } catch (error) {
       toast.show({
-        title: 'Error',
-        description: 'No se pudieron cargar las recomendaciones',
+        title: t('common:errors.title', 'Error'),
+        description: t('budget:errors.loadFailed', 'Failed to load budget data'),
         bg: 'error.500',
       });
     } finally {
@@ -97,9 +99,9 @@ const BudgetRecommendationsScreen = () => {
         <VStack space={4} p={4}>
           {/* Header */}
           <VStack space={2}>
-            <Heading size="lg">Recomendaciones IA</Heading>
+            <Heading size="lg">{t('budget:ai.title', 'AI Recommendations')}</Heading>
             <Text fontSize="sm" color="gray.600">
-              {filtered.length} sugerencias personalizadas para ti
+              {t('budget:ai.personalizedSuggestions', '{{count}} personalized suggestions for you', { count: filtered.length })}
             </Text>
           </VStack>
 
@@ -109,10 +111,10 @@ const BudgetRecommendationsScreen = () => {
               <Text fontSize="4xl">🤖</Text>
               <VStack flex={1}>
                 <Text fontSize="sm" fontWeight="600" color="purple.900">
-                  Asistente Financiero IA
+                  {t('budget:ai.assistant', 'AI Financial Assistant')}
                 </Text>
                 <Text fontSize="xs" color="purple.700">
-                  Aquí para ayudarte a mejorar tus finanzas
+                  {t('budget:ai.assistantMessage', 'Here to help you improve your finances')}
                 </Text>
               </VStack>
             </HStack>
@@ -128,10 +130,10 @@ const BudgetRecommendationsScreen = () => {
                   color="#10B981"
                 />
                 <Text fontWeight="600" color="green.900">
-                  ¡Todo en orden!
+                  {t('budget:ai.allGood', 'All good!')}
                 </Text>
                 <Text fontSize="sm" color="green.700" textAlign="center">
-                  No hay recomendaciones en este momento. ¡Sigue así!
+                  {t('budget:ai.noRecommendationsMessage', 'No recommendations at this time. Keep it up!')}
                 </Text>
               </VStack>
             </Card>
@@ -168,9 +170,9 @@ const BudgetRecommendationsScreen = () => {
                           colorScheme={getColorScheme(rec.severity)}
                           w="fit-content"
                         >
-                          {rec.severity === 'warning' && 'Atención'}
-                          {rec.severity === 'success' && 'Excelente'}
-                          {rec.severity === 'info' && 'Información'}
+                          {rec.severity === 'warning' && t('budget:ai.attention', 'Attention')}
+                          {rec.severity === 'success' && t('budget:ai.excellent', 'Excellent')}
+                          {rec.severity === 'info' && t('budget:ai.information', 'Information')}
                         </Badge>
                       </VStack>
                       <Button
@@ -202,14 +204,14 @@ const BudgetRecommendationsScreen = () => {
                           alignItems="center"
                         >
                           <Text fontSize="xs" color="gray.600">
-                            Ahorro potencial
+                            {t('budget:ai.savingsPotential', 'Savings potential')}
                           </Text>
                           <Text
                             fontSize="sm"
                             fontWeight="bold"
                             color="green.700"
                           >
-                            ${rec.estimatedSavings.toFixed(2)}/mes
+                            {`$${rec.estimatedSavings.toFixed(2)}${t('budget:ai.perMonth', '/month')}`}
                           </Text>
                         </HStack>
                       </Card>
@@ -234,20 +236,20 @@ const BudgetRecommendationsScreen = () => {
           <Card p={4} bg="blue.50" borderRadius="lg">
             <VStack space={2}>
               <Text fontSize="sm" fontWeight="600" color="blue.900">
-                💡 Consejos Financieros
+                {`💡 ${t('budget:ai.financialTips', 'Financial Tips')}`}
               </Text>
               <VStack space={1}>
                 <Text fontSize="xs" color="blue.800">
-                  ✓ Establece un fondo de emergencia de 3-6 meses
+                  {`✓ ${t('budget:ai.tip1', 'Establish an emergency fund of 3-6 months')}`}
                 </Text>
                 <Text fontSize="xs" color="blue.800">
-                  ✓ Destina 20% de tus ingresos al ahorro
+                  {`✓ ${t('budget:ai.tip2', 'Allocate 20% of your income to savings')}`}
                 </Text>
                 <Text fontSize="xs" color="blue.800">
-                  ✓ Revisa tus suscripciones mensuales
+                  {`✓ ${t('budget:ai.tip3', 'Review your monthly subscriptions')}`}
                 </Text>
                 <Text fontSize="xs" color="blue.800">
-                  ✓ Limita gastos discrecionales a 15%
+                  {`✓ ${t('budget:ai.tip4', 'Limit discretionary expenses to 15%')}`}
                 </Text>
               </VStack>
             </VStack>
@@ -258,7 +260,7 @@ const BudgetRecommendationsScreen = () => {
             <Card flex={1} p={3} bg="yellow.50" borderRadius="lg">
               <VStack alignItems="center">
                 <Text fontSize="xs" color="gray.700">
-                  Oportunidades
+                  {t('budget:ai.opportunities', 'Opportunities')}
                 </Text>
                 <Text fontSize="2xl" fontWeight="bold" color="yellow.700">
                   {
@@ -272,7 +274,7 @@ const BudgetRecommendationsScreen = () => {
             <Card flex={1} p={3} bg="red.50" borderRadius="lg">
               <VStack alignItems="center">
                 <Text fontSize="xs" color="gray.700">
-                  Alertas
+                  {t('budget:ai.alerts', 'Alerts')}
                 </Text>
                 <Text fontSize="2xl" fontWeight="bold" color="red.700">
                   {filtered.filter(r => r.severity === 'warning').length}
@@ -283,7 +285,7 @@ const BudgetRecommendationsScreen = () => {
             <Card flex={1} p={3} bg="green.50" borderRadius="lg">
               <VStack alignItems="center">
                 <Text fontSize="xs" color="gray.700">
-                  Éxitos
+                  {t('budget:ai.successes', 'Successes')}
                 </Text>
                 <Text fontSize="2xl" fontWeight="bold" color="green.700">
                   {filtered.filter(r => r.severity === 'success').length}

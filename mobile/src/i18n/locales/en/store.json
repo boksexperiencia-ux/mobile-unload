@@ -1,0 +1,90 @@
+{
+  "title": "Treasure Shop",
+  "subtitle": "Spend your tickets on magical rewards!",
+  "header": {
+    "yourTickets": "Your Tickets",
+    "balance": "Balance"
+  },
+  "categories": {
+    "allItems": "All Items",
+    "physical": "Physical",
+    "digital": "Digital",
+    "experience": "Experience",
+    "privilege": "Privilege"
+  },
+  "rarity": {
+    "common": "COMMON",
+    "rare": "RARE",
+    "epic": "EPIC",
+    "legendary": "LEGENDARY"
+  },
+  "types": {
+    "physical": "Physical",
+    "digital": "Digital",
+    "experience": "Experience",
+    "privilege": "Privilege"
+  },
+  "rewards": {
+    "cost": "Cost",
+    "tickets": "Tickets",
+    "purchaseNow": "Purchase Now",
+    "purchasing": "Purchasing...",
+    "needMore": "Need {{amount}} More Tickets",
+    "unavailable": "Unavailable"
+  },
+  "purchase": {
+    "confirmTitle": "Confirm Purchase",
+    "confirmMessage": "Are you sure you want to purchase",
+    "ticketsLabel": "{{amount}} Tickets",
+    "remaining": "You'll have {{amount}} tickets remaining",
+    "success": "Purchase Successful! 🎉",
+    "successMessage": "You purchased {{name}}!",
+    "failed": "Purchase Failed",
+    "failedMessage": "Failed to purchase reward. Please try again.",
+    "cancel": "Cancel",
+    "confirm": "Purchase!"
+  },
+  "loading": {
+    "message": "Loading magical rewards...",
+    "error": "Error",
+    "errorMessage": "Failed to load rewards. Please try again."
+  },
+  "empty": {
+    "title": "No rewards available",
+    "description": "Complete more quests to unlock amazing rewards!"
+  },
+  "cta": {
+    "title": "Need More Tickets?",
+    "description": "Complete quests and tasks to earn more tickets for amazing rewards!",
+    "button": "Start New Quests"
+  },
+  "details": {
+    "title": "Reward Details",
+    "description": "Description",
+    "type": "Type",
+    "rarity": "Rarity",
+    "cost": "Cost",
+    "availability": "Availability",
+    "limited": "Limited",
+    "unlimited": "Unlimited",
+    "requirements": "Requirements",
+    "levelRequired": "Level {{level}} Required",
+    "ticketsRequired": "{{amount}} Tickets Required"
+  },
+  "filters": {
+    "sortBy": "Sort By",
+    "sortByCost": "Cost",
+    "sortByRarity": "Rarity",
+    "sortByName": "Name",
+    "sortByNew": "Newest",
+    "filterBy": "Filter By",
+    "showAll": "Show All",
+    "showAffordable": "Affordable",
+    "showExpensive": "Premium"
+  },
+  "navigation": {
+    "rewardDetail": "Reward Detail",
+    "purchaseHistory": "Purchase History",
+    "earnTickets": "Earn Tickets"
+  }
+}

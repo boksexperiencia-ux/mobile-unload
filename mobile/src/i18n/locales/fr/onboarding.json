@@ -1,0 +1,153 @@
+{
+  "welcome": {
+    "title": "Bienvenue dans Renouvellements",
+    "subtitle": "Gérez tous vos paiements récurrents en un seul endroit",
+    "description": "Le module Renouvellements vous aide à gérer tous vos paiements récurrents",
+    "getStarted": "Commencer"
+  },
+  "steps": {
+    "welcome": {
+      "title": "Bienvenue dans Renouvellements",
+      "description": "Gérez tous vos paiements récurrents en un seul endroit",
+      "content": [
+        "Le module Renouvellements vous aide à gérer tous vos paiements récurrents",
+        "Des assurances et abonnements à la maintenance et à l'éducation",
+        "Ne manquez plus jamais une date de paiement !"
+      ],
+      "tips": [
+        "Organisez tous vos abonnements et paiements récurrents",
+        "Configurez des rappels automatiques avant chaque paiement",
+        "Analysez vos dépenses dans différentes catégories",
+        "Obtenez des recommandations pour économiser de l'argent"
+      ]
+    },
+    "createRenewal": {
+      "title": "Créez Votre Premier Renouvellement",
+      "description": "Ajoutez un renouvellement pour commencer",
+      "content": [
+        "Cliquez sur le bouton 'Ajouter' pour créer votre premier renouvellement",
+        "Vous devrez fournir :",
+        "• Titre (ex : 'Netflix Premium')",
+        "• Fournisseur (ex : 'Netflix')",
+        "• Type (Assurance, Abonnement, Paiement, etc)",
+        "• Montant et devise",
+        "• Date d'échéance",
+        "• Modèle de récurrence"
+      ],
+      "tips": [
+        "Commencez par vos paiements les plus importants",
+        "Soyez précis avec les montants et les dates",
+        "Définissez la fréquence de récurrence correcte",
+        "Vous pouvez toujours modifier les renouvellements plus tard"
+      ]
+    },
+    "alerts": {
+      "title": "Configurez des Alertes Intelligentes",
+      "description": "Ne manquez jamais une échéance de paiement",
+      "content": [
+        "Personnalisez quand vous souhaitez des rappels sur les renouvellements",
+        "Vous pouvez définir des alertes pour :",
+        "• 7 jours avant (pour planifier)",
+        "• 3 jours avant (deuxième rappel)",
+        "• 1 jour avant (avis final)",
+        "Le système vous notifiera au bon moment pour préparer les paiements"
+      ],
+      "tips": [
+        "Définissez plusieurs alertes pour les articles coûteux",
+        "Utilisez des alertes de 7 jours pour les abonnements annuels",
+        "Mettez les alertes en sourdine temporairement si nécessaire",
+        "Ajustez les heures selon vos préférences"
+      ]
+    },
+    "calendar": {
+      "title": "Synchronisez avec Votre Calendrier",
+      "description": "Voyez tous vos renouvellements en vue calendrier",
+      "content": [
+        "Tous vos renouvellements apparaissent automatiquement dans la vue Calendrier",
+        "Ils sont codés par couleur selon le type :",
+        "• Rouge : Assurances",
+        "• Violet : Abonnements",
+        "• Cyan : Paiements",
+        "• Et plus...",
+        "Appuyez sur n'importe quelle date pour voir les détails et agir immédiatement"
+      ],
+      "tips": [
+        "Consultez le calendrier mensuellement pour les dépenses à venir",
+        "Le code couleur aide à identifier rapidement les types",
+        "Utilisez les filtres pour vous concentrer sur des catégories spécifiques",
+        "Exportez les renouvellements vers votre calendrier personnel"
+      ]
+    },
+    "budget": {
+      "title": "Suivez Votre Budget",
+      "description": "Contrôlez vos dépenses dans toutes les catégories",
+      "content": [
+        "La section Budget affiche :",
+        "• Coûts totaux mensuels et annuels",
+        "• Répartition par catégorie",
+        "• Projections financières sur 6 mois",
+        "• Recommandations d'optimisation des coûts",
+        "Utilisez ces données pour prendre des décisions intelligentes sur les abonnements"
+      ],
+      "tips": [
+        "Consultez les totaux mensuels vs. annuels",
+        "Identifiez les catégories avec des dépenses élevées",
+        "Recherchez les fournisseurs en double",
+        "Suivez les recommandations de l'IA pour économiser"
+      ]
+    },
+    "offline": {
+      "title": "Travaillez Hors Ligne",
+      "description": "Accédez aux renouvellements à tout moment",
+      "content": [
+        "Activez le Mode Autonome pour :",
+        "• Travailler avec les renouvellements sans internet",
+        "• Accéder à vos données hors ligne",
+        "• Synchroniser les modifications automatiquement",
+        "• Exporter/importer des sauvegardes",
+        "• Ne jamais perdre de données de renouvellement"
+      ],
+      "tips": [
+        "Activez le mode autonome pour l'accès hors ligne",
+        "Exportez vos données régulièrement en tant que sauvegarde",
+        "Les modifications se synchronisent automatiquement lorsque vous êtes en ligne",
+        "Importez depuis des fichiers CSV ou JSON"
+      ]
+    },
+    "bestPractices": {
+      "title": "Meilleures Pratiques",
+      "description": "Tirez le meilleur parti des Renouvellements",
+      "content": [
+        "Pour obtenir une valeur maximale :",
+        "1. Ajoutez tous les paiements récurrents (pas seulement les abonnements)",
+        "2. Consultez vos renouvellements mensuellement",
+        "3. Marquez les paiements comme effectués",
+        "4. Surveillez les fournisseurs en double",
+        "5. Mettez à jour les montants lorsque les prix changent",
+        "6. Utilisez des étiquettes pour organiser les renouvellements",
+        "7. Consultez régulièrement les recommandations budgétaires",
+        "Plus vous ajoutez, meilleures sont les informations que vous obtenez"
+      ],
+      "tips": [
+        "Incluez les assurances, la maintenance et les coûts d'éducation",
+        "Gardez les descriptions et les notes à jour",
+        "Révisez et ajustez les heures d'alerte trimestriellement",
+        "Utilisez les données budgétaires pour la planification financière"
+      ]
+    }
+  },
+  "navigation": {
+    "next": "Suivant",
+    "back": "Retour",
+    "skip": "Passer le Tutoriel",
+    "finish": "Terminer",
+    "previous": "Précédent"
+  },
+  "progress": {
+    "step": "Étape {{current}} sur {{total}}",
+    "loading": "Chargement..."
+  },
+  "tips": {
+    "title": "Conseils Rapides"
+  }
+}

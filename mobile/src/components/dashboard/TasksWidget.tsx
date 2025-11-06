@@ -4,10 +4,12 @@ import { useNavigation } from '@/utils/navigation';
 import { Card, CardHeader, CardContent } from '../ui/Card';
 import { useTheme } from '../../../app/contexts/ThemeContext';
 import { useAppSelector } from '../../store/hooks';
+import { useI18n } from '@/i18n/hooks';
 
 export function TasksWidget() {
   const navigation = useNavigation();
   const { colors } = useTheme();
+  const { t } = useI18n();
   const { missions } = useAppSelector(state => state.missions);
   
   // Calculate stats
@@ -33,29 +35,38 @@ export function TasksWidget() {
       <Card style={styles.container}>
         <CardHeader>
           <View style={styles.header}>
-            <Text style={[styles.title, { color: colors.foreground }]}>Tasks</Text>
+            <Text style={[styles.title, { color: colors.foreground }]}>
+              {t('dashboard:tasks.title', 'Tasks')}
+            </Text>
             <View style={[styles.badge, { backgroundColor: colors.primary }]}>
               <Text style={styles.badgeText}>{inProgress}</Text>
             </View>
           </View>
         </CardHeader>
-        
+
         <CardContent>
           <View style={styles.stats}>
             <View style={styles.stat}>
               <Text style={[styles.statValue, { color: colors.primary }]}>{completedToday}</Text>
-              <Text style={[styles.statLabel, { color: colors.mutedForeground }]}>Completed Today</Text>
+              <Text style={[styles.statLabel, { color: colors.mutedForeground }]}>
+                {t('dashboard:tasks.completedToday', 'Completed Today')}
+              </Text>
             </View>
             <View style={styles.stat}>
               <Text style={[styles.statValue, { color: '#10B981' }]}>{totalXPToday}</Text>
-              <Text style={[styles.statLabel, { color: colors.mutedForeground }]}>XP Earned</Text>
+              <Text style={[styles.statLabel, { color: colors.mutedForeground }]}>
+                {t('dashboard:tasks.xpEarned', 'XP Earned')}
+              </Text>
             </View>
           </View>
-          
+
           {inProgress > 0 && (
             <View style={styles.progressContainer}>
               <Text style={[styles.progressText, { color: colors.mutedForeground }]}>
-                {inProgress} task{inProgress !== 1 ? 's' : ''} in progress
+                {t('dashboard:tasks.inProgress', {
+                  count: inProgress,
+                  defaultValue: `${inProgress} task${inProgress !== 1 ? 's' : ''} in progress`
+                })}
               </Text>
             </View>
           )}

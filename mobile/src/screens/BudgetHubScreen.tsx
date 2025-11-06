@@ -7,12 +7,14 @@ import { BudgetDashboard } from '../features/budget/components/BudgetDashboard';
 import { fetchBudgetStats, fetchTransactions, fetchBudgetGoals } from '../features/budget/store/budgetSlice';
 import { useTheme } from '../../app/contexts/ThemeContext';
 import { RootState, AppDispatch } from '../store';
+import { useI18n } from '@/i18n/hooks';
 
 export function BudgetHubScreen() {
+  const { t } = useI18n();
   const { colors } = useTheme();
   const navigation = useNavigation();
   const dispatch = useDispatch<AppDispatch>();
-  
+
   const { stats, isLoadingStats, error } = useSelector((state: RootState) => state.budget);
   const { currentFamily } = useSelector((state: RootState) => state.family);
 
@@ -72,8 +74,8 @@ export function BudgetHubScreen() {
         dispatch(fetchTransactions({ familyId: currentFamily.id })),
         dispatch(fetchBudgetGoals(currentFamily.id)),
       ]);
-    } catch (error) {
-      console.error('Failed to load budget data:', error);
+    } catch (err) {
+      console.error('Failed to load budget data:', err);
     }
   };
 
@@ -112,8 +114,8 @@ export function BudgetHubScreen() {
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.header}>
-          <Text style={styles.title}>Budget Hub</Text>
-          <Text style={styles.subtitle}>Family budget management</Text>
+          <Text style={styles.title}>{t('budget:hub.title', 'Budget Hub')}</Text>
+          <Text style={styles.subtitle}>{t('budget:hub.subtitle', 'Manage your family finances')}</Text>
         </View>
         <View style={styles.errorContainer}>
           <Text style={styles.errorText}>
@@ -127,8 +129,8 @@ export function BudgetHubScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.title}>Budget Hub</Text>
-        <Text style={styles.subtitle}>Family budget management</Text>
+        <Text style={styles.title}>{t('budget:hub.title', 'Budget Hub')}</Text>
+        <Text style={styles.subtitle}>{t('budget:hub.subtitle', 'Manage your family finances')}</Text>
       </View>
 
       <BudgetDashboard

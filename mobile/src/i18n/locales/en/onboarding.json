@@ -1,0 +1,355 @@
+{
+  "app": {
+    "slides": {
+      "welcome": {
+        "title": "Welcome to NestQuest",
+        "description": "Transform your family life with gamified tasks, rewards, and collaboration."
+      },
+      "missions": {
+        "title": "Complete Missions Together",
+        "description": "Turn household chores and goals into exciting family missions with XP and rewards."
+      },
+      "connected": {
+        "title": "Stay Connected",
+        "description": "Keep your family organized with shared calendars, chat, and budget management."
+      },
+      "progress": {
+        "title": "Track Your Progress",
+        "description": "Watch your family grow stronger with achievements, levels, and friendly competition."
+      }
+    },
+    "buttons": {
+      "getStarted": "Get Started",
+      "next": "Next",
+      "skip": "Skip"
+    }
+  },
+  "welcome": {
+    "title": "Welcome to NestQuest!",
+    "subtitle": "Your Family Adventure Begins",
+    "description": "NestQuest helps families stay organized, communicate better, and have fun together through gamified tasks and shared experiences.",
+    "features": {
+      "missions": "Family Missions",
+      "budget": "Budget Tracking",
+      "calendar": "Family Calendar",
+      "chat": "Family Chat"
+    },
+    "buttons": {
+      "skip": "Skip",
+      "getStarted": "Get Started"
+    },
+    "setupTime": "Takes about 10 minutes to set up"
+  },
+  "familySetup": {
+    "steps": {
+      "familyName": "Family Name",
+      "addMembers": "Add Members",
+      "review": "Review & Invite"
+    },
+    "validation": {
+      "incompleteTitle": "Incomplete Information",
+      "incompleteMessage": "Please fill in all required fields before continuing."
+    },
+    "progress": {
+      "step": "Step {{current}} of {{total}}"
+    },
+    "familyName": {
+      "title": "What's your family name?",
+      "description": "This will be displayed throughout the app and help identify your family.",
+      "placeholder": "Enter your family name",
+      "examplesLabel": "Examples:",
+      "examplesText": "The Smith Family • Johnson Household • Team Rodriguez"
+    },
+    "addMembers": {
+      "title": "Add Family Members",
+      "description": "Add family members who will use NestQuest. You can always add more later.",
+      "memberNumber": "Member {{number}}",
+      "namePlaceholder": "Full name",
+      "emailPlaceholder": "Email address",
+      "roleLabel": "Role:",
+      "roles": {
+        "parent": "Parent",
+        "guardian": "Guardian",
+        "child": "Child"
+      },
+      "addButton": "Add Another Member"
+    },
+    "review": {
+      "title": "Review & Send Invitations",
+      "description": "Review your family setup and send invitations to family members.",
+      "familyNameLabel": "Family Name",
+      "membersLabel": "Family Members ({{count}})",
+      "invitationNote": "Invitation emails will be sent to all family members. They can join using the invitation link."
+    },
+    "buttons": {
+      "next": "Next",
+      "complete": "Complete Setup"
+    }
+  },
+  "featureTour": {
+    "title": "Discover Key Features",
+    "subtitle": "Choose which features you'd like to explore with guided tours",
+    "tourDuration": "{{minutes}} min tour",
+    "features": {
+      "missions": {
+        "title": "Family Missions",
+        "description": "Turn everyday tasks into engaging adventures that motivate your family",
+        "benefits": {
+          "0": "Gamify chores and responsibilities",
+          "1": "Earn XP and rewards for completion",
+          "2": "Build good habits together",
+          "3": "Track progress and celebrate success"
+        }
+      },
+      "budget": {
+        "title": "Smart Budget Management",
+        "description": "Track expenses, set goals, and teach financial responsibility",
+        "benefits": {
+          "0": "Track family expenses easily",
+          "1": "Set and achieve savings goals",
+          "2": "AI-powered spending insights",
+          "3": "Teach kids about money"
+        }
+      },
+      "calendar": {
+        "title": "Family Calendar",
+        "description": "Keep everyone synchronized with shared schedules and events",
+        "benefits": {
+          "0": "Shared family scheduling",
+          "1": "Event reminders and notifications",
+          "2": "Google Calendar integration",
+          "3": "Never miss important dates"
+        }
+      },
+      "chat": {
+        "title": "Family Communication",
+        "description": "Stay connected with real-time messaging and file sharing",
+        "benefits": {
+          "0": "Real-time family messaging",
+          "1": "Topic-based chat channels",
+          "2": "Share photos and files",
+          "3": "Coordinate activities easily"
+        }
+      }
+    },
+    "summary": {
+      "title": "Tour Summary",
+      "description": "You've selected {{count}} feature to explore. Estimated time: {{minutes}} minutes.",
+      "description_other": "You've selected {{count}} features to explore. Estimated time: {{minutes}} minutes."
+    },
+    "buttons": {
+      "skipAll": "Skip All",
+      "continueWithoutTours": "Continue Without Tours",
+      "startTours": "Start {{count}} Tour",
+      "startTours_other": "Start {{count}} Tours",
+      "exploreOwn": "I'll explore on my own"
+    }
+  },
+  "setupWizard": {
+    "title": "NestQuest Setup",
+    "progress": "{{current}} of {{total}}",
+    "steps": {
+      "welcome": "Welcome",
+      "language": "Language",
+      "theme": "Theme",
+      "notifications": "Notifications",
+      "complete": "Complete"
+    },
+    "welcome": {
+      "title": "Let's Get Started!",
+      "description": "We'll set up your profile in just a few quick steps. This should take less than 2 minutes.",
+      "benefits": {
+        "0": "Choose your preferred language",
+        "1": "Select your theme (Professional or Playful)",
+        "2": "Configure notifications"
+      }
+    },
+    "language": {
+      "title": "🌍 Choose Your Language",
+      "description": "Select the language you'd like to use"
+    },
+    "theme": {
+      "title": "🎨 Choose Your Theme",
+      "description": "Pick a theme that matches your style",
+      "modeLabel": "{{mode}} Mode",
+      "professional": "Professional",
+      "playful": "Playful"
+    },
+    "notifications": {
+      "title": "🔔 Notifications",
+      "enableLabel": "Enable Notifications",
+      "enableDescription": "Get alerts for tasks, events, and more",
+      "timezoneLabel": "Select Timezone",
+      "timezoneHelp": "Helps us send notifications at the right time"
+    },
+    "complete": {
+      "title": "You're All Set!",
+      "description": "Your profile is ready. Let's explore NestQuest together!",
+      "languageLabel": "Language:",
+      "themeLabel": "Theme:",
+      "notificationsLabel": "Notifications:",
+      "enabled": "Enabled",
+      "disabled": "Disabled",
+      "welcomeMessage": "Welcome to NestQuest!",
+      "errorMessage": "Failed to complete setup"
+    },
+    "buttons": {
+      "back": "Back",
+      "continue": "Continue",
+      "startUsing": "Start Using NestQuest"
+    }
+  },
+  "renewals": {
+    "welcome": {
+      "title": "Welcome to Renewals",
+      "subtitle": "Manage all your recurring payments in one place",
+      "description": "The Renewals module helps you manage all your recurring payments",
+      "getStarted": "Get Started"
+    }
+  },
+  "steps": {
+    "welcome": {
+      "title": "Welcome to Renewals",
+      "description": "Manage all your recurring payments in one place",
+      "content": [
+        "The Renewals module helps you manage all your recurring payments",
+        "From insurance and subscriptions to maintenance and education",
+        "Never miss a payment date again!"
+      ],
+      "tips": [
+        "Organize all your subscriptions and recurring payments",
+        "Set automatic reminders before each payment",
+        "Analyze your spending across different categories",
+        "Get recommendations to save money"
+      ]
+    },
+    "createRenewal": {
+      "title": "Create Your First Renewal",
+      "description": "Add a renewal to get started",
+      "content": [
+        "Click the 'Add' button to create your first renewal",
+        "You'll need to provide:",
+        "• Title (e.g., 'Netflix Premium')",
+        "• Provider (e.g., 'Netflix')",
+        "• Type (Insurance, Subscription, Payment, etc)",
+        "• Amount and currency",
+        "• Due date",
+        "• Recurrence pattern"
+      ],
+      "tips": [
+        "Start with your most important payments",
+        "Be exact with amounts and dates",
+        "Set the correct recurrence frequency",
+        "You can always edit renewals later"
+      ]
+    },
+    "alerts": {
+      "title": "Set Up Smart Alerts",
+      "description": "Never miss a payment deadline",
+      "content": [
+        "Customize when you want reminders about renewals",
+        "You can set alerts for:",
+        "• 7 days before (for planning)",
+        "• 3 days before (second reminder)",
+        "• 1 day before (final notice)",
+        "The system will notify you at the right time to prepare payments"
+      ],
+      "tips": [
+        "Set multiple alerts for expensive items",
+        "Use 7-day alerts for annual subscriptions",
+        "Silence alerts temporarily if needed",
+        "Adjust times according to your preferences"
+      ]
+    },
+    "calendar": {
+      "title": "Sync with Your Calendar",
+      "description": "See all your renewals in calendar view",
+      "content": [
+        "All your renewals appear automatically in Calendar view",
+        "They're color-coded by type:",
+        "• Red: Insurance",
+        "• Purple: Subscriptions",
+        "• Cyan: Payments",
+        "• And more...",
+        "Tap any date to see details and take immediate action"
+      ],
+      "tips": [
+        "Review calendar monthly for upcoming expenses",
+        "Color coding helps identify types quickly",
+        "Use filters to focus on specific categories",
+        "Export renewals to your personal calendar"
+      ]
+    },
+    "budget": {
+      "title": "Track Your Budget",
+      "description": "Control your spending across all categories",
+      "content": [
+        "The Budget section shows:",
+        "• Total monthly and annual costs",
+        "• Breakdown by category",
+        "• 6-month financial projections",
+        "• Cost optimization recommendations",
+        "Use this data to make smart decisions about subscriptions"
+      ],
+      "tips": [
+        "Review monthly vs. annual totals",
+        "Identify categories with high spending",
+        "Look for duplicate providers",
+        "Follow AI recommendations to save"
+      ]
+    },
+    "offline": {
+      "title": "Work Offline",
+      "description": "Access renewals anytime",
+      "content": [
+        "Enable Standalone Mode to:",
+        "• Work with renewals without internet",
+        "• Access your data offline",
+        "• Sync changes automatically",
+        "• Export/import backups",
+        "• Never lose renewal data"
+      ],
+      "tips": [
+        "Enable standalone mode for offline access",
+        "Export your data regularly as backup",
+        "Changes sync automatically when online",
+        "Import from CSV or JSON files"
+      ]
+    },
+    "bestPractices": {
+      "title": "Best Practices",
+      "description": "Get the most out of Renewals",
+      "content": [
+        "To get maximum value:",
+        "1. Add all recurring payments (not just subscriptions)",
+        "2. Review your renewals monthly",
+        "3. Mark payments as completed",
+        "4. Watch for duplicate providers",
+        "5. Update amounts when prices change",
+        "6. Use tags to organize renewals",
+        "7. Review budget recommendations regularly",
+        "The more you add, the better insights you get"
+      ],
+      "tips": [
+        "Include insurance, maintenance and education costs",
+        "Keep descriptions and notes updated",
+        "Review and adjust alert times quarterly",
+        "Use budget data for financial planning"
+      ]
+    }
+  },
+  "navigation": {
+    "next": "Next",
+    "back": "Back",
+    "skip": "Skip Tutorial",
+    "finish": "Complete",
+    "previous": "Previous"
+  },
+  "progress": {
+    "step": "Step {{current}} of {{total}}",
+    "loading": "Loading..."
+  },
+  "tips": {
+    "title": "Quick Tips"
+  }
+}

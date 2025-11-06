@@ -1,0 +1,180 @@
+{
+  "title": "Family Calendar",
+  "subtitle": "Manage family events and schedules",
+  "views": {
+    "month": "Month",
+    "week": "Week",
+    "day": "Day",
+    "agenda": "Agenda",
+    "list": "List"
+  },
+  "navigation": {
+    "today": "Today",
+    "previous": "Previous",
+    "next": "Next",
+    "goToDate": "Go to Date"
+  },
+  "event": {
+    "title": "Event",
+    "newEvent": "New Event",
+    "editEvent": "Edit Event",
+    "deleteEvent": "Delete Event",
+    "eventDetails": "Event Details",
+    "allDay": "All Day",
+    "startTime": "Start Time",
+    "endTime": "End Time",
+    "location": "Location",
+    "description": "Description",
+    "notes": "Notes",
+    "attendees": "Attendees",
+    "reminder": "Reminder",
+    "repeat": "Repeat",
+    "color": "Color",
+    "category": "Category"
+  },
+  "types": {
+    "appointment": "Appointment",
+    "meeting": "Meeting",
+    "task": "Task",
+    "reminder": "Reminder",
+    "birthday": "Birthday",
+    "holiday": "Holiday",
+    "vacation": "Vacation",
+    "other": "Other"
+  },
+  "repeat": {
+    "none": "Never",
+    "daily": "Daily",
+    "weekly": "Weekly",
+    "biweekly": "Every 2 Weeks",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "custom": "Custom",
+    "ends": "Ends",
+    "never": "Never",
+    "onDate": "On {{date}}",
+    "after": "After {{count}} occurrences"
+  },
+  "reminder": {
+    "none": "None",
+    "atTime": "At time of event",
+    "5min": "5 minutes before",
+    "15min": "15 minutes before",
+    "30min": "30 minutes before",
+    "1hour": "1 hour before",
+    "2hours": "2 hours before",
+    "1day": "1 day before",
+    "2days": "2 days before",
+    "1week": "1 week before",
+    "custom": "Custom"
+  },
+  "actions": {
+    "create": "Create Event",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "duplicate": "Duplicate",
+    "share": "Share",
+    "export": "Export",
+    "print": "Print",
+    "addToCalendar": "Add to Calendar"
+  },
+  "filters": {
+    "filter": "Filter",
+    "allEvents": "All Events",
+    "myEvents": "My Events",
+    "familyEvents": "Family Events",
+    "filterByMember": "Filter by Member",
+    "filterByType": "Filter by Type",
+    "showCompleted": "Show Completed",
+    "hideCompleted": "Hide Completed"
+  },
+  "empty": {
+    "title": "No Events",
+    "description": "No events scheduled for this day",
+    "createFirst": "Create your first event",
+    "noUpcoming": "No upcoming events",
+    "noResults": "No events found"
+  },
+  "notifications": {
+    "created": "Event created successfully",
+    "updated": "Event updated successfully",
+    "deleted": "Event deleted successfully",
+    "reminderSet": "Reminder set for {{time}}",
+    "reminderFired": "Reminder: {{title}}",
+    "conflict": "This event conflicts with {{title}}",
+    "error": "Failed to save event"
+  },
+  "sync": {
+    "syncing": "Syncing calendar...",
+    "synced": "Calendar synced",
+    "lastSync": "Last synced {{time}}",
+    "syncError": "Sync failed",
+    "syncNow": "Sync Now"
+  },
+  "stats": {
+    "eventsToday": "Events Today",
+    "eventsThisWeek": "This Week",
+    "eventsThisMonth": "This Month",
+    "upcomingEvents": "Upcoming Events"
+  },
+  "weekdays": {
+    "sunday": "Sunday",
+    "monday": "Monday",
+    "tuesday": "Tuesday",
+    "wednesday": "Wednesday",
+    "thursday": "Thursday",
+    "friday": "Friday",
+    "saturday": "Saturday",
+    "sun": "Sun",
+    "mon": "Mon",
+    "tue": "Tue",
+    "wed": "Wed",
+    "thu": "Thu",
+    "fri": "Fri",
+    "sat": "Sat"
+  },
+  "months": {
+    "january": "January",
+    "february": "February",
+    "march": "March",
+    "april": "April",
+    "may": "May",
+    "june": "June",
+    "july": "July",
+    "august": "August",
+    "september": "September",
+    "october": "October",
+    "november": "November",
+    "december": "December"
+  },
+  "export": {
+    "title": "Export Calendar",
+    "subtitle": "Export your calendar events",
+    "back": "Back",
+    "format": "Export Format",
+    "dateRange": "Date Range",
+    "from": "From:",
+    "to": "To:",
+    "summary": "📊 Export Summary",
+    "eventsToExport": "Events to export:",
+    "formatLabel": "Format:",
+    "period": "Period:",
+    "days": "days",
+    "noEvents": "No events found in the selected date range",
+    "formats": {
+      "ics": "iCalendar (.ics)",
+      "icsDescription": "Google Calendar, Outlook, Apple Calendar",
+      "csv": "Excel/CSV",
+      "csvDescription": "Spreadsheets and data analysis",
+      "json": "JSON",
+      "jsonDescription": "Structured data format"
+    },
+    "aboutFormat": "About {{format}}",
+    "exportButton": "Export Calendar",
+    "exporting": "Exporting...",
+    "success": "Export Successful! 📥",
+    "successDescription": "Calendar exported as {{format}}"
+  }
+}

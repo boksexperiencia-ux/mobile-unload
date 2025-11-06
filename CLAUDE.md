@@ -224,16 +224,216 @@ Cross-cutting services in `mobile/src/services/`:
 
 ### Internationalization (i18n)
 
-All user-facing text MUST use i18n:
+**Status**: ✅ Fully implemented across the app
+**Languages**: English (en), Spanish (es), French (fr)
+**Coverage**: 100% of user-facing strings
+
+All user-facing text MUST use i18n. The app uses i18next with React Native integration.
+
+#### Basic Usage
 
 ```typescript
-import { useTranslation } from 'react-i18next';
+import { useI18n } from '@/i18n/hooks';
 
-const { t } = useTranslation();
-return <Text>{t('key.path')}</Text>;
+const { t, currentLanguage, changeLanguage } = useI18n();
+
+// Simple translation
+return <Text>{t('common:buttons.save')}</Text>;
+
+// With fallback
+return <Text>{t('budget:overview.title', 'Budget Overview')}</Text>;
+
+// With namespace prefix (recommended for clarity)
+return <Text>{t('budget:overview.monthlyBudget')}</Text>;
 ```
 
-Translation files: `mobile/src/i18n/locales/{en,es,fr}/`
+#### Advanced Features
+
+**1. Pluralization**
+```typescript
+// Translation file (budget.json)
+{
+  "goals": {
+    "daysRemaining": "{{count}} days remaining",
+    "daysRemaining_one": "1 day remaining",
+    "daysRemaining_zero": "Due today"
+  }
+}
+
+// Component usage
+<Text>{t('budget:goals.daysRemaining', { count: remainingDays })}</Text>
+```
+
+**2. Variable Interpolation**
+```typescript
+// Translation file
+{
+  "welcome": "Welcome, {{name}}!",
+  "confirmDelete": "Are you sure you want to delete \"{{itemName}}\"?"
+}
+
+// Component usage
+<Text>{t('auth:welcome', { name: userName })}</Text>
+```
+
+**3. Nested Keys**
+```typescript
+// Organize translations hierarchically
+<Text>{t('budget:transactions.confirmDelete')}</Text>
+<Text>{t('meals:planner.emptyStateDescription')}</Text>
+<Text>{t('health:medication.doseRemaining', { count: doses })}</Text>
+```
+
+#### Available Namespaces
+
+- **common** - Shared UI elements (buttons, labels, errors)
+- **navigation** - Screen titles, tab labels
+- **dashboard** - Dashboard widgets and metrics
+- **auth** - Authentication screens
+- **onboarding** - Onboarding flow
+- **budget** - Budget management (transactions, goals, categories, reports)
+- **meals** - Meal planning (recipes, shopping lists, pantry)
+- **health** - Health tracking (records, medication, emergency contacts)
+- **chat** - Family messaging (channels, messages, attachments)
+- **missions** - Tasks and quests
+- **achievements** - Achievement system
+- **store** - Rewards store
+- **calendar** - Calendar and events
+- **family** - Family management
+- **settings** - App settings
+- **errors** - Error messages
+
+#### Best Practices
+
+**✅ DO:**
+- Use the `useI18n()` hook (not `useTranslation()` directly)
+- Always specify namespace: `t('namespace:key')`
+- Provide fallback strings: `t('key', 'Fallback text')`
+- Use variables for dynamic content: `{{ variableName }}`
+- Test with French translations (typically longest text)
+- Use pluralization for countable items
+- Keep keys descriptive: `budget:transactions.confirmDelete`
+
+**❌ DON'T:**
+- Never use hardcoded strings in JSX
+- Don't concatenate strings (use interpolation)
+- Don't use inline conditionals for text (use translation keys)
+- Don't bypass i18n for "temporary" features
+- Don't forget to add translations for all 3 languages
+
+#### Anti-Patterns to Avoid
+
+```typescript
+// ❌ BAD: Hardcoded string
+<Text>Welcome to NestQuest</Text>
+
+// ✅ GOOD: Use translation
+<Text>{t('app:welcome')}</Text>
+
+// ❌ BAD: String concatenation
+<Text>{count} task{count !== 1 ? 's' : ''} remaining</Text>
+
+// ✅ GOOD: Use pluralization
+<Text>{t('tasks:remaining', { count })}</Text>
+
+// ❌ BAD: Inline conditionals
+<Text>{isComplete ? 'Completed' : 'In Progress'}</Text>
+
+// ✅ GOOD: Use translation keys
+<Text>{t(isComplete ? 'status:completed' : 'status:inProgress')}</Text>
+
+// ❌ BAD: Hardcoded props
+<Button title="Save Changes" />
+
+// ✅ GOOD: Pass translation
+<Button title={t('common:buttons.save')} />
+```
+
+#### ESLint Integration
+
+The project uses `eslint-plugin-i18next` to automatically catch hardcoded strings:
+
+```bash
+npm run lint        # Check for hardcoded strings
+npm run lint:fix    # Auto-fix where possible
+```
+
+The ESLint rule `i18next/no-literal-string` will warn about:
+- Hardcoded text in JSX elements
+- String literals in component props
+- Text that should be translated
+
+#### Adding New Translations
+
+1. **Add translation keys** to namespace files:
+   ```
+   mobile/src/i18n/locales/en/[namespace].json
+   mobile/src/i18n/locales/es/[namespace].json
+   mobile/src/i18n/locales/fr/[namespace].json
+   ```
+
+2. **Register namespace** in `src/i18n/config.ts` (if new namespace)
+
+3. **Use in components**:
+   ```typescript
+   const { t } = useI18n();
+   <Text>{t('namespace:key')}</Text>
+   ```
+
+4. **Test** in all 3 languages using Settings → Language
+
+#### Translation File Structure
+
+```json
+{
+  "section": {
+    "title": "Title Text",
+    "description": "Description Text",
+    "action": "Action Button",
+    "pluralItem": "{{count}} items",
+    "pluralItem_one": "1 item",
+    "pluralItem_zero": "No items",
+    "withVariable": "Hello {{name}}!"
+  },
+  "errors": {
+    "network": "Network error. Please try again.",
+    "validation": "Please enter a valid {{fieldName}}"
+  },
+  "success": {
+    "saved": "{{itemType}} saved successfully"
+  }
+}
+```
+
+#### Language Switching
+
+Users can change language in Settings → Language. The selection persists across app restarts using AsyncStorage.
+
+```typescript
+// Programmatically change language
+const { changeLanguage } = useI18n();
+changeLanguage('es'); // Switch to Spanish
+```
+
+#### Testing
+
+- **Testing Checklist**: See `mobile/I18N_TESTING_CHECKLIST.md`
+- **Contribution Guide**: See `mobile/I18N_CONTRIBUTION_GUIDE.md`
+- Test layout with French (longest text)
+- Verify pluralization edge cases (0, 1, many)
+- Check variable interpolation
+- Test language switching persistence
+
+#### Resources
+
+- **Implementation Plan**: `mobile/I18N_IMPLEMENTATION_PLAN.md`
+- **Testing Checklist**: `mobile/I18N_TESTING_CHECKLIST.md`
+- **Contribution Guide**: `mobile/I18N_CONTRIBUTION_GUIDE.md`
+- **Translation Files**: `mobile/src/i18n/locales/{en,es,fr}/`
+- **i18n Config**: `mobile/src/i18n/config.ts`
+- **Custom Hooks**: `mobile/src/i18n/hooks.ts`
+- **i18next Docs**: https://www.i18next.com/
+- **react-i18next Docs**: https://react.i18next.com/
 
 ### Offline-First Design
 

@@ -1,0 +1,180 @@
+{
+  "title": "Calendrier Familial",
+  "subtitle": "Gérez les événements et les horaires familiaux",
+  "views": {
+    "month": "Mois",
+    "week": "Semaine",
+    "day": "Jour",
+    "agenda": "Agenda",
+    "list": "Liste"
+  },
+  "navigation": {
+    "today": "Aujourd'hui",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "goToDate": "Aller à la Date"
+  },
+  "event": {
+    "title": "Événement",
+    "newEvent": "Nouvel Événement",
+    "editEvent": "Modifier l'Événement",
+    "deleteEvent": "Supprimer l'Événement",
+    "eventDetails": "Détails de l'Événement",
+    "allDay": "Toute la Journée",
+    "startTime": "Heure de Début",
+    "endTime": "Heure de Fin",
+    "location": "Lieu",
+    "description": "Description",
+    "notes": "Notes",
+    "attendees": "Participants",
+    "reminder": "Rappel",
+    "repeat": "Répéter",
+    "color": "Couleur",
+    "category": "Catégorie"
+  },
+  "types": {
+    "appointment": "Rendez-vous",
+    "meeting": "Réunion",
+    "task": "Tâche",
+    "reminder": "Rappel",
+    "birthday": "Anniversaire",
+    "holiday": "Jour Férié",
+    "vacation": "Vacances",
+    "other": "Autre"
+  },
+  "repeat": {
+    "none": "Jamais",
+    "daily": "Quotidien",
+    "weekly": "Hebdomadaire",
+    "biweekly": "Toutes les 2 Semaines",
+    "monthly": "Mensuel",
+    "yearly": "Annuel",
+    "custom": "Personnalisé",
+    "ends": "Se termine",
+    "never": "Jamais",
+    "onDate": "Le {{date}}",
+    "after": "Après {{count}} occurrences"
+  },
+  "reminder": {
+    "none": "Aucun",
+    "atTime": "À l'heure de l'événement",
+    "5min": "5 minutes avant",
+    "15min": "15 minutes avant",
+    "30min": "30 minutes avant",
+    "1hour": "1 heure avant",
+    "2hours": "2 heures avant",
+    "1day": "1 jour avant",
+    "2days": "2 jours avant",
+    "1week": "1 semaine avant",
+    "custom": "Personnalisé"
+  },
+  "actions": {
+    "create": "Créer un Événement",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "duplicate": "Dupliquer",
+    "share": "Partager",
+    "export": "Exporter",
+    "print": "Imprimer",
+    "addToCalendar": "Ajouter au Calendrier"
+  },
+  "filters": {
+    "filter": "Filtrer",
+    "allEvents": "Tous les Événements",
+    "myEvents": "Mes Événements",
+    "familyEvents": "Événements Familiaux",
+    "filterByMember": "Filtrer par Membre",
+    "filterByType": "Filtrer par Type",
+    "showCompleted": "Afficher Terminés",
+    "hideCompleted": "Masquer Terminés"
+  },
+  "empty": {
+    "title": "Aucun Événement",
+    "description": "Aucun événement prévu pour ce jour",
+    "createFirst": "Créez votre premier événement",
+    "noUpcoming": "Aucun événement à venir",
+    "noResults": "Aucun événement trouvé"
+  },
+  "notifications": {
+    "created": "Événement créé avec succès",
+    "updated": "Événement mis à jour avec succès",
+    "deleted": "Événement supprimé avec succès",
+    "reminderSet": "Rappel défini pour {{time}}",
+    "reminderFired": "Rappel : {{title}}",
+    "conflict": "Cet événement est en conflit avec {{title}}",
+    "error": "Échec de l'enregistrement de l'événement"
+  },
+  "sync": {
+    "syncing": "Synchronisation du calendrier...",
+    "synced": "Calendrier synchronisé",
+    "lastSync": "Dernière synchronisation {{time}}",
+    "syncError": "Échec de la synchronisation",
+    "syncNow": "Synchroniser Maintenant"
+  },
+  "stats": {
+    "eventsToday": "Événements Aujourd'hui",
+    "eventsThisWeek": "Cette Semaine",
+    "eventsThisMonth": "Ce Mois",
+    "upcomingEvents": "Événements à Venir"
+  },
+  "weekdays": {
+    "sunday": "Dimanche",
+    "monday": "Lundi",
+    "tuesday": "Mardi",
+    "wednesday": "Mercredi",
+    "thursday": "Jeudi",
+    "friday": "Vendredi",
+    "saturday": "Samedi",
+    "sun": "Dim",
+    "mon": "Lun",
+    "tue": "Mar",
+    "wed": "Mer",
+    "thu": "Jeu",
+    "fri": "Ven",
+    "sat": "Sam"
+  },
+  "months": {
+    "january": "Janvier",
+    "february": "Février",
+    "march": "Mars",
+    "april": "Avril",
+    "may": "Mai",
+    "june": "Juin",
+    "july": "Juillet",
+    "august": "Août",
+    "september": "Septembre",
+    "october": "Octobre",
+    "november": "Novembre",
+    "december": "Décembre"
+  },
+  "export": {
+    "title": "Exporter le Calendrier",
+    "subtitle": "Exportez vos événements du calendrier",
+    "back": "Retour",
+    "format": "Format d'Exportation",
+    "dateRange": "Plage de Dates",
+    "from": "De :",
+    "to": "À :",
+    "summary": "📊 Résumé d'Exportation",
+    "eventsToExport": "Événements à exporter :",
+    "formatLabel": "Format :",
+    "period": "Période :",
+    "days": "jours",
+    "noEvents": "Aucun événement trouvé dans la plage de dates sélectionnée",
+    "formats": {
+      "ics": "iCalendar (.ics)",
+      "icsDescription": "Google Calendar, Outlook, Apple Calendar",
+      "csv": "Excel/CSV",
+      "csvDescription": "Feuilles de calcul et analyse de données",
+      "json": "JSON",
+      "jsonDescription": "Format de données structuré"
+    },
+    "aboutFormat": "À propos de {{format}}",
+    "exportButton": "Exporter le Calendrier",
+    "exporting": "Exportation en cours...",
+    "success": "Exportation Réussie ! 📥",
+    "successDescription": "Calendrier exporté en {{format}}"
+  }
+}

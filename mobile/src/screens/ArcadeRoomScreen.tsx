@@ -1,20 +1,22 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useI18n } from '@/i18n/hooks';
 
 export function ArcadeRoomScreen() {
+  const { t } = useI18n();
+
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView style={styles.scrollView}>
         <View style={styles.header}>
-          <Text style={styles.title}>Arcade Room</Text>
-          <Text style={styles.subtitle}>Family games and activities</Text>
+          <Text style={styles.title}>{t('arcade:dashboard.title')}</Text>
+          <Text style={styles.subtitle}>{t('arcade:subtitle')}</Text>
         </View>
 
         <View style={styles.content}>
           <Text style={styles.placeholder}>
-            Arcade room interface will be implemented here. This will include
-            family games, challenges, and interactive activities.
+            {t('arcade:empty.noGames')}
           </Text>
         </View>
       </ScrollView>

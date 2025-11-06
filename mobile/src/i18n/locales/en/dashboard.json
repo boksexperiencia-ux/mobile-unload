@@ -1,0 +1,57 @@
+{
+  "title": "Dashboard",
+  "subtitle": "Your family's adventure awaits!",
+  "recentActivity": "Recent Activity",
+  "recentActivityPlaceholder": "Recent activity feed will be implemented here.",
+  "stats": {
+    "activeMissions": "Active Missions",
+    "inProgress": "In progress",
+    "familyXP": "Family XP",
+    "totalEarned": "Total earned",
+    "achievements": "Achievements",
+    "thisMonth": "This month"
+  },
+  "budget": {
+    "title": "Budget Overview",
+    "monthlyBudget": "Monthly Budget",
+    "spentThisMonth": "Spent This Month",
+    "remaining": "Remaining"
+  },
+  "tasks": {
+    "title": "Tasks",
+    "completedToday": "Completed Today",
+    "xpEarned": "XP Earned",
+    "inProgress": "{{count}} task in progress",
+    "inProgress_plural": "{{count}} tasks in progress"
+  },
+  "calendar": {
+    "title": "Calendar",
+    "today": "Today",
+    "upcoming": "Upcoming",
+    "noEventsToday": "No events today",
+    "moreEvents": "+{{count}} more"
+  },
+  "family": {
+    "title": "Family",
+    "myFamily": "My Family",
+    "membersOnline": "{{online}} of {{total}} member online",
+    "membersOnline_plural": "{{online}} of {{total}} members online",
+    "recentActivity": "Recent Activity",
+    "completedMission": "completed a mission",
+    "earnedXP": "earned {{xp}} XP",
+    "timeAgo": {
+      "hoursAgo": "{{hours}}h ago",
+      "minutesAgo": "{{minutes}}m ago"
+    },
+    "moremembers": "+{{count}}"
+  },
+  "rewards": {
+    "title": "Rewards",
+    "level": "Level {{level}}",
+    "xp": "{{xp}} XP",
+    "xpToNextLevel": "{{xp}} XP to next level",
+    "recentAchievements": "Recent Achievements",
+    "ticketsAvailable": "{{count}} ticket available",
+    "ticketsAvailable_plural": "{{count}} tickets available"
+  }
+}

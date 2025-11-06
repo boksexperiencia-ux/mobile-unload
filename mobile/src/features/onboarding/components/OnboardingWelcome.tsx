@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 const { width: screenWidth } = Dimensions.get('window');
 
@@ -21,6 +22,7 @@ export const OnboardingWelcome: React.FC<OnboardingWelcomeProps> = ({
   onSkip,
 }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
@@ -28,7 +30,7 @@ export const OnboardingWelcome: React.FC<OnboardingWelcomeProps> = ({
       <View style={styles.header}>
         <TouchableOpacity onPress={onSkip} style={styles.skipButton}>
           <Text style={[styles.skipText, { color: colors.textSecondary }]}>
-            Skip
+            {t('onboarding:welcome.buttons.skip')}
           </Text>
         </TouchableOpacity>
       </View>
@@ -42,15 +44,15 @@ export const OnboardingWelcome: React.FC<OnboardingWelcomeProps> = ({
 
         {/* Welcome Text */}
         <Text style={[styles.title, { color: colors.text }]}>
-          Welcome to NestQuest!
+          {t('onboarding:welcome.title')}
         </Text>
-        
+
         <Text style={[styles.subtitle, { color: colors.primary }]}>
-          Your Family Adventure Begins
+          {t('onboarding:welcome.subtitle')}
         </Text>
 
         <Text style={[styles.description, { color: colors.textSecondary }]}>
-          NestQuest helps families stay organized, communicate better, and have fun together through gamified tasks and shared experiences.
+          {t('onboarding:welcome.description')}
         </Text>
 
         {/* Features Preview */}
@@ -59,28 +61,28 @@ export const OnboardingWelcome: React.FC<OnboardingWelcomeProps> = ({
             <View style={styles.feature}>
               <Ionicons name="checkmark-circle-outline" size={24} color={colors.primary} />
               <Text style={[styles.featureText, { color: colors.text }]}>
-                Family Missions
+                {t('onboarding:welcome.features.missions')}
               </Text>
             </View>
             <View style={styles.feature}>
               <Ionicons name="wallet-outline" size={24} color={colors.primary} />
               <Text style={[styles.featureText, { color: colors.text }]}>
-                Budget Tracking
+                {t('onboarding:welcome.features.budget')}
               </Text>
             </View>
           </View>
-          
+
           <View style={styles.featureRow}>
             <View style={styles.feature}>
               <Ionicons name="calendar-outline" size={24} color={colors.primary} />
               <Text style={[styles.featureText, { color: colors.text }]}>
-                Family Calendar
+                {t('onboarding:welcome.features.calendar')}
               </Text>
             </View>
             <View style={styles.feature}>
               <Ionicons name="chatbubbles-outline" size={24} color={colors.primary} />
               <Text style={[styles.featureText, { color: colors.text }]}>
-                Family Chat
+                {t('onboarding:welcome.features.chat')}
               </Text>
             </View>
           </View>
@@ -93,12 +95,12 @@ export const OnboardingWelcome: React.FC<OnboardingWelcomeProps> = ({
           style={[styles.getStartedButton, { backgroundColor: colors.primary }]}
           onPress={onGetStarted}
         >
-          <Text style={styles.getStartedText}>Get Started</Text>
+          <Text style={styles.getStartedText}>{t('onboarding:welcome.buttons.getStarted')}</Text>
           <Ionicons name="arrow-forward" size={20} color="white" />
         </TouchableOpacity>
 
         <Text style={[styles.footerText, { color: colors.textSecondary }]}>
-          Takes about 10 minutes to set up
+          {t('onboarding:welcome.setupTime')}
         </Text>
       </View>
     </View>

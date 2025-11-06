@@ -1,19 +1,29 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
+import { useI18n } from '@/i18n/hooks';
 
 interface StatsCardProps {
   title: string;
   value: string;
   subtitle: string;
   color: string;
+  // i18n support
+  titleKey?: string;
+  subtitleKey?: string;
 }
 
-export function StatsCard({ title, value, subtitle, color }: StatsCardProps) {
+export function StatsCard({ title, value, subtitle, color, titleKey, subtitleKey }: StatsCardProps) {
+  const { t } = useI18n();
+
+  // Use translation keys if provided, otherwise use the direct strings
+  const displayTitle = titleKey ? t(titleKey, title) : title;
+  const displaySubtitle = subtitleKey ? t(subtitleKey, subtitle) : subtitle;
+
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>{title}</Text>
+      <Text style={styles.title}>{displayTitle}</Text>
       <Text style={[styles.value, { color }]}>{value}</Text>
-      <Text style={styles.subtitle}>{subtitle}</Text>
+      <Text style={styles.subtitle}>{displaySubtitle}</Text>
     </View>
   );
 }

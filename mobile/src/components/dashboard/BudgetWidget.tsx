@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useTheme } from '../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 interface BudgetWidgetProps {
   onPress?: () => void;
@@ -8,30 +9,39 @@ interface BudgetWidgetProps {
 
 export const BudgetWidget: React.FC<BudgetWidgetProps> = ({ onPress }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
 
   return (
-    <TouchableOpacity 
-      style={[styles.container, { backgroundColor: colors.card }]} 
+    <TouchableOpacity
+      style={[styles.container, { backgroundColor: colors.card }]}
       onPress={onPress}
       activeOpacity={0.7}
     >
       <View style={styles.header}>
-        <Text style={[styles.title, { color: colors.text }]}>Budget Overview</Text>
+        <Text style={[styles.title, { color: colors.text }]}>
+          {t('budget:overview.title', 'Budget Overview')}
+        </Text>
       </View>
-      
+
       <View style={styles.content}>
         <View style={styles.budgetItem}>
-          <Text style={[styles.label, { color: colors.text }]}>Monthly Budget</Text>
+          <Text style={[styles.label, { color: colors.text }]}>
+            {t('budget:overview.monthlyBudget', 'Monthly Budget')}
+          </Text>
           <Text style={[styles.amount, { color: '#10B981' }]}>$2,500</Text>
         </View>
-        
+
         <View style={styles.budgetItem}>
-          <Text style={[styles.label, { color: colors.text }]}>Spent This Month</Text>
+          <Text style={[styles.label, { color: colors.text }]}>
+            {t('budget:overview.spentThisMonth', 'Spent This Month')}
+          </Text>
           <Text style={[styles.amount, { color: '#EF4444' }]}>$1,850</Text>
         </View>
-        
+
         <View style={styles.budgetItem}>
-          <Text style={[styles.label, { color: colors.text }]}>Remaining</Text>
+          <Text style={[styles.label, { color: colors.text }]}>
+            {t('budget:overview.remaining', 'Remaining')}
+          </Text>
           <Text style={[styles.amount, { color: '#8B5CF6' }]}>$650</Text>
         </View>
       </View>

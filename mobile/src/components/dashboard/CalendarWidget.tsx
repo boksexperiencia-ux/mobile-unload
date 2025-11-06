@@ -4,10 +4,12 @@ import { useNavigation } from '@/utils/navigation';
 import { Card, CardHeader, CardContent } from '../ui/Card';
 import { useTheme } from '../../../app/contexts/ThemeContext';
 import { useAppSelector } from '../../store/hooks';
+import { useI18n } from '@/i18n/hooks';
 
 export function CalendarWidget() {
   const navigation = useNavigation();
   const { colors } = useTheme();
+  const { t } = useI18n();
   const { events } = useAppSelector(state => state.calendar);
   
   // Get today's events and upcoming events
@@ -34,16 +36,20 @@ export function CalendarWidget() {
       <Card style={styles.container}>
         <CardHeader>
           <View style={styles.header}>
-            <Text style={[styles.title, { color: colors.foreground }]}>Calendar</Text>
+            <Text style={[styles.title, { color: colors.foreground }]}>
+              {t('dashboard:calendar.title', 'Calendar')}
+            </Text>
             <View style={[styles.badge, { backgroundColor: '#3B82F6' }]}>
               <Text style={styles.badgeText}>{todayEvents.length}</Text>
             </View>
           </View>
         </CardHeader>
-        
+
         <CardContent>
           <View style={styles.todaySection}>
-            <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Today</Text>
+            <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+              {t('dashboard:calendar.today', 'Today')}
+            </Text>
             {todayEvents.length > 0 ? (
               <View style={styles.eventsList}>
                 {todayEvents.slice(0, 2).map((event: any, index: number) => (
@@ -56,20 +62,22 @@ export function CalendarWidget() {
                 ))}
                 {todayEvents.length > 2 && (
                   <Text style={[styles.moreText, { color: colors.mutedForeground }]}>
-                    +{todayEvents.length - 2} more
+                    {t('dashboard:calendar.moreEvents', { count: todayEvents.length - 2, defaultValue: `+${todayEvents.length - 2} more` })}
                   </Text>
                 )}
               </View>
             ) : (
               <Text style={[styles.noEventsText, { color: colors.mutedForeground }]}>
-                No events today
+                {t('dashboard:calendar.noEventsToday', 'No events today')}
               </Text>
             )}
           </View>
-          
+
           {upcomingEvents.length > 0 && (
             <View style={styles.upcomingSection}>
-              <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Upcoming</Text>
+              <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+                {t('dashboard:calendar.upcoming', 'Upcoming')}
+              </Text>
               <View style={styles.eventsList}>
                 {upcomingEvents.map((event: any) => (
                   <View key={event.id} style={styles.eventItem}>

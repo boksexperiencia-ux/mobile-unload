@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, FlatList, TouchableOpacity } from 'react-native
 import { Card, CardContent } from '../../../components/ui/Card';
 import { useTheme } from '../../../../app/contexts/ThemeContext';
 import { LeaderboardEntry } from '../store/gamificationSlice';
+import { useI18n } from '@/i18n/hooks';
 
 interface LeaderboardListProps {
   entries: LeaderboardEntry[];
@@ -11,13 +12,14 @@ interface LeaderboardListProps {
   showWeekly?: boolean;
 }
 
-export function LeaderboardList({ 
-  entries, 
-  currentUserId, 
+export function LeaderboardList({
+  entries,
+  currentUserId,
   onUserPress,
-  showWeekly = false 
+  showWeekly = false
 }: LeaderboardListProps) {
   const { colors } = useTheme();
+  const { t } = useI18n();
 
   const getRankIcon = (rank: number) => {
     switch (rank) {
@@ -68,17 +70,17 @@ export function LeaderboardList({
             
             <View style={styles.userInfo}>
               <Text style={[
-                styles.userName, 
-                { 
+                styles.userName,
+                {
                   color: colors.foreground,
                   fontWeight: isCurrentUser ? 'bold' : '600'
                 }
               ]}>
                 {item.userName}
-                {isCurrentUser && ' (You)'}
+                {isCurrentUser && ` ${t('arcade:leaderboard.you')}`}
               </Text>
               <Text style={[styles.userLevel, { color: colors.mutedForeground }]}>
-                Level {item.level}
+                {t('arcade:leaderboard.level', { level: item.level })}
               </Text>
             </View>
             
@@ -87,7 +89,7 @@ export function LeaderboardList({
                 {xpToShow.toLocaleString()}
               </Text>
               <Text style={[styles.xpLabel, { color: colors.mutedForeground }]}>
-                {showWeekly ? 'Weekly XP' : 'Total XP'}
+                {showWeekly ? t('arcade:leaderboard.weeklyXP') : t('arcade:leaderboard.totalXP')}
               </Text>
             </View>
           </CardContent>

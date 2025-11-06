@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { HealthGoal } from '../../types/health';
+import { useI18n } from '@/i18n/hooks';
 
 interface HealthGoalsWidgetProps {
   goals: HealthGoal[];
@@ -125,23 +126,24 @@ export const HealthGoalsWidget: React.FC<HealthGoalsWidgetProps> = ({
   onViewAll,
   onUpdateProgress,
 }) => {
+  const { t } = useI18n();
   const activeGoals = goals.filter(goal => goal.isActive).slice(0, 3);
 
   if (activeGoals.length === 0) {
     return (
       <View style={styles.container}>
         <View style={styles.header}>
-          <Text style={styles.title}>Health Goals</Text>
+          <Text style={styles.title}>{t('health:goals.title')}</Text>
           <TouchableOpacity onPress={onViewAll}>
-            <Text style={styles.viewAllText}>View All</Text>
+            <Text style={styles.viewAllText}>{t('common:actions.viewAll')}</Text>
           </TouchableOpacity>
         </View>
-        
+
         <View style={styles.emptyState}>
           <Ionicons name="flag" size={48} color="#E0E0E0" />
-          <Text style={styles.emptyText}>No active health goals</Text>
+          <Text style={styles.emptyText}>{t('health:goals.noGoals')}</Text>
           <Text style={styles.emptySubtext}>
-            Set goals to track your health progress
+            {t('health:goals.noGoalsDescription')}
           </Text>
         </View>
       </View>
@@ -151,9 +153,9 @@ export const HealthGoalsWidget: React.FC<HealthGoalsWidgetProps> = ({
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.title}>Health Goals</Text>
+        <Text style={styles.title}>{t('health:goals.title')}</Text>
         <TouchableOpacity onPress={onViewAll}>
-          <Text style={styles.viewAllText}>View All</Text>
+          <Text style={styles.viewAllText}>{t('common:actions.viewAll')}</Text>
         </TouchableOpacity>
       </View>
 

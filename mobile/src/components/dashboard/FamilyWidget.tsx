@@ -4,10 +4,12 @@ import { useNavigation } from '@/utils/navigation';
 import { Card, CardHeader, CardContent } from '../ui/Card';
 import { useTheme } from '../../../app/contexts/ThemeContext';
 import { useAppSelector } from '../../store/hooks';
+import { useI18n } from '@/i18n/hooks';
 
 export function FamilyWidget() {
   const navigation = useNavigation();
   const { colors } = useTheme();
+  const { t } = useI18n();
   const { family, members } = useAppSelector(state => state.family);
   
   const onlineMembers = members.filter((m: any) => m.isOnline).length;
@@ -28,20 +30,27 @@ export function FamilyWidget() {
       <Card style={styles.container}>
         <CardHeader>
           <View style={styles.header}>
-            <Text style={[styles.title, { color: colors.foreground }]}>Family</Text>
+            <Text style={[styles.title, { color: colors.foreground }]}>
+              {t('dashboard:family.title', 'Family')}
+            </Text>
             <View style={[styles.badge, { backgroundColor: '#8B5CF6' }]}>
               <Text style={styles.badgeText}>{onlineMembers}/{totalMembers}</Text>
             </View>
           </View>
         </CardHeader>
-        
+
         <CardContent>
           <View style={styles.familyInfo}>
             <Text style={[styles.familyName, { color: colors.foreground }]}>
-              {family?.name || 'My Family'}
+              {family?.name || t('dashboard:family.myFamily', 'My Family')}
             </Text>
             <Text style={[styles.membersText, { color: colors.mutedForeground }]}>
-              {onlineMembers} of {totalMembers} member{totalMembers !== 1 ? 's' : ''} online
+              {t('dashboard:family.membersOnline', {
+                online: onlineMembers,
+                total: totalMembers,
+                count: totalMembers,
+                defaultValue: `${onlineMembers} of ${totalMembers} member${totalMembers !== 1 ? 's' : ''} online`
+              })}
             </Text>
           </View>
           
@@ -75,7 +84,9 @@ export function FamilyWidget() {
           
           {recentActivities.length > 0 && (
             <View style={styles.activitySection}>
-              <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Recent Activity</Text>
+              <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+                {t('dashboard:family.recentActivity', 'Recent Activity')}
+              </Text>
               <View style={styles.activitiesList}>
                 {recentActivities.slice(0, 2).map((activity, index) => (
                   <View key={index} style={styles.activityItem}>

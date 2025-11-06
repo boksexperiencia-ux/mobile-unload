@@ -9,6 +9,7 @@ import { MonthView, WeekView, DayView } from '../features/calendar/components/Ca
 import { EventFilters } from '../features/calendar/components/EventFilters';
 import { CalendarViewMode, EventFilters as EventFiltersType, CalendarEvent } from '../features/calendar/types/calendar';
 import Animated, { FadeIn, FadeOut, SlideInRight, SlideOutLeft } from 'react-native-reanimated';
+import { useI18n } from '@/i18n/hooks';
 // import * as Haptics from 'expo-haptics';
 
 const CalendarScreen: React.FC = () => {
@@ -16,6 +17,7 @@ const CalendarScreen: React.FC = () => {
   const { colors } = useTheme();
   const dispatch = useAppDispatch();
   const { events, viewMode, selectedDate } = useAppSelector(state => state.calendar);
+  const { t } = useI18n();
   
   const [showFilters, setShowFilters] = useState(false);
   const [filters, setFilters] = useState<EventFiltersType>({
@@ -88,7 +90,7 @@ const CalendarScreen: React.FC = () => {
               },
             ]}
           >
-            {mode.charAt(0).toUpperCase() + mode.slice(1)}
+            {t(`calendar:views.${mode}`)}
           </Text>
         </TouchableOpacity>
       ))}
@@ -156,13 +158,13 @@ const CalendarScreen: React.FC = () => {
     <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
       {/* Header */}
       <View style={styles.header}>
-        <Text style={[styles.title, { color: colors.foreground }]}>Calendar</Text>
+        <Text style={[styles.title, { color: colors.foreground }]}>{t('calendar:title')}</Text>
         <TouchableOpacity
           style={[styles.filterButton, { backgroundColor: colors.muted }]}
           onPress={() => setShowFilters(true)}
         >
           <Text style={[styles.filterButtonText, { color: colors.foreground }]}>
-            Filter
+            {t('calendar:filters.filter')}
           </Text>
           {(filters.categories.length > 0 || filters.familyMembers.length > 0) && (
             <View style={[styles.filterBadge, { backgroundColor: colors.primary }]}>

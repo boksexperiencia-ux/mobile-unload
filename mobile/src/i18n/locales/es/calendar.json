@@ -1,0 +1,180 @@
+{
+  "title": "Calendario Familiar",
+  "subtitle": "Administra eventos y horarios familiares",
+  "views": {
+    "month": "Mes",
+    "week": "Semana",
+    "day": "Día",
+    "agenda": "Agenda",
+    "list": "Lista"
+  },
+  "navigation": {
+    "today": "Hoy",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "goToDate": "Ir a Fecha"
+  },
+  "event": {
+    "title": "Evento",
+    "newEvent": "Nuevo Evento",
+    "editEvent": "Editar Evento",
+    "deleteEvent": "Eliminar Evento",
+    "eventDetails": "Detalles del Evento",
+    "allDay": "Todo el Día",
+    "startTime": "Hora de Inicio",
+    "endTime": "Hora de Finalización",
+    "location": "Ubicación",
+    "description": "Descripción",
+    "notes": "Notas",
+    "attendees": "Asistentes",
+    "reminder": "Recordatorio",
+    "repeat": "Repetir",
+    "color": "Color",
+    "category": "Categoría"
+  },
+  "types": {
+    "appointment": "Cita",
+    "meeting": "Reunión",
+    "task": "Tarea",
+    "reminder": "Recordatorio",
+    "birthday": "Cumpleaños",
+    "holiday": "Festivo",
+    "vacation": "Vacaciones",
+    "other": "Otro"
+  },
+  "repeat": {
+    "none": "Nunca",
+    "daily": "Diariamente",
+    "weekly": "Semanalmente",
+    "biweekly": "Cada 2 Semanas",
+    "monthly": "Mensualmente",
+    "yearly": "Anualmente",
+    "custom": "Personalizado",
+    "ends": "Termina",
+    "never": "Nunca",
+    "onDate": "El {{date}}",
+    "after": "Después de {{count}} ocurrencias"
+  },
+  "reminder": {
+    "none": "Ninguno",
+    "atTime": "A la hora del evento",
+    "5min": "5 minutos antes",
+    "15min": "15 minutos antes",
+    "30min": "30 minutos antes",
+    "1hour": "1 hora antes",
+    "2hours": "2 horas antes",
+    "1day": "1 día antes",
+    "2days": "2 días antes",
+    "1week": "1 semana antes",
+    "custom": "Personalizado"
+  },
+  "actions": {
+    "create": "Crear Evento",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "duplicate": "Duplicar",
+    "share": "Compartir",
+    "export": "Exportar",
+    "print": "Imprimir",
+    "addToCalendar": "Agregar al Calendario"
+  },
+  "filters": {
+    "filter": "Filtrar",
+    "allEvents": "Todos los Eventos",
+    "myEvents": "Mis Eventos",
+    "familyEvents": "Eventos Familiares",
+    "filterByMember": "Filtrar por Miembro",
+    "filterByType": "Filtrar por Tipo",
+    "showCompleted": "Mostrar Completados",
+    "hideCompleted": "Ocultar Completados"
+  },
+  "empty": {
+    "title": "Sin Eventos",
+    "description": "No hay eventos programados para este día",
+    "createFirst": "Crea tu primer evento",
+    "noUpcoming": "Sin eventos próximos",
+    "noResults": "No se encontraron eventos"
+  },
+  "notifications": {
+    "created": "Evento creado exitosamente",
+    "updated": "Evento actualizado exitosamente",
+    "deleted": "Evento eliminado exitosamente",
+    "reminderSet": "Recordatorio configurado para {{time}}",
+    "reminderFired": "Recordatorio: {{title}}",
+    "conflict": "Este evento entra en conflicto con {{title}}",
+    "error": "Error al guardar evento"
+  },
+  "sync": {
+    "syncing": "Sincronizando calendario...",
+    "synced": "Calendario sincronizado",
+    "lastSync": "Última sincronización {{time}}",
+    "syncError": "Error de sincronización",
+    "syncNow": "Sincronizar Ahora"
+  },
+  "stats": {
+    "eventsToday": "Eventos Hoy",
+    "eventsThisWeek": "Esta Semana",
+    "eventsThisMonth": "Este Mes",
+    "upcomingEvents": "Próximos Eventos"
+  },
+  "weekdays": {
+    "sunday": "Domingo",
+    "monday": "Lunes",
+    "tuesday": "Martes",
+    "wednesday": "Miércoles",
+    "thursday": "Jueves",
+    "friday": "Viernes",
+    "saturday": "Sábado",
+    "sun": "Dom",
+    "mon": "Lun",
+    "tue": "Mar",
+    "wed": "Mié",
+    "thu": "Jue",
+    "fri": "Vie",
+    "sat": "Sáb"
+  },
+  "months": {
+    "january": "Enero",
+    "february": "Febrero",
+    "march": "Marzo",
+    "april": "Abril",
+    "may": "Mayo",
+    "june": "Junio",
+    "july": "Julio",
+    "august": "Agosto",
+    "september": "Septiembre",
+    "october": "Octubre",
+    "november": "Noviembre",
+    "december": "Diciembre"
+  },
+  "export": {
+    "title": "Exportar Calendario",
+    "subtitle": "Exporta tus eventos del calendario",
+    "back": "Atrás",
+    "format": "Formato de Exportación",
+    "dateRange": "Rango de Fechas",
+    "from": "Desde:",
+    "to": "Hasta:",
+    "summary": "📊 Resumen de Exportación",
+    "eventsToExport": "Eventos a exportar:",
+    "formatLabel": "Formato:",
+    "period": "Período:",
+    "days": "días",
+    "noEvents": "No se encontraron eventos en el rango de fechas seleccionado",
+    "formats": {
+      "ics": "iCalendar (.ics)",
+      "icsDescription": "Google Calendar, Outlook, Apple Calendar",
+      "csv": "Excel/CSV",
+      "csvDescription": "Hojas de cálculo y análisis de datos",
+      "json": "JSON",
+      "jsonDescription": "Formato de datos estructurado"
+    },
+    "aboutFormat": "Acerca de {{format}}",
+    "exportButton": "Exportar Calendario",
+    "exporting": "Exportando...",
+    "success": "¡Exportación Exitosa! 📥",
+    "successDescription": "Calendario exportado como {{format}}"
+  }
+}

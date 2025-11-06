@@ -12,10 +12,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { pushNotificationService } from '../services/notifications/pushNotificationService';
 import { NotificationCategories } from '../services/notifications/notificationService';
+import { useI18n } from '@/i18n/hooks';
 
 const NotificationTestScreen: React.FC = () => {
-  const [testTitle, setTestTitle] = useState('Test Notification');
-  const [testBody, setTestBody] = useState('This is a test notification');
+  const { t } = useI18n();
+  const [testTitle, setTestTitle] = useState(t('settings:notificationTest.customNotification.titlePlaceholder', 'Test Notification'));
+  const [testBody, setTestBody] = useState(t('settings:notificationTest.customNotification.bodyPlaceholder', 'This is a test notification'));
   const [selectedCategory, setSelectedCategory] = useState(NotificationCategories.MISSION);
   const [analytics, setAnalytics] = useState<any>(null);
   const [metrics, setMetrics] = useState<any>(null);
@@ -46,14 +48,23 @@ const NotificationTestScreen: React.FC = () => {
       });
 
       if (notificationId) {
-        Alert.alert('Success', 'Test notification sent successfully!');
+        Alert.alert(
+          t('settings:notificationTest.alerts.success', 'Success'),
+          t('settings:notificationTest.alerts.testSent', 'Test notification sent successfully!')
+        );
         loadAnalytics();
       } else {
-        Alert.alert('Blocked', 'Notification was blocked by preferences');
+        Alert.alert(
+          t('settings:notificationTest.alerts.blocked', 'Blocked'),
+          t('settings:notificationTest.alerts.blockedByPreferences', 'Notification was blocked by preferences')
+        );
       }
     } catch (error) {
       console.error('Failed to send test notification:', error);
-      Alert.alert('Error', 'Failed to send test notification');
+      Alert.alert(
+        t('settings:notificationTest.alerts.error', 'Error'),
+        t('settings:notificationTest.alerts.sendFailed', 'Failed to send test notification')
+      );
     }
   };
 
@@ -86,16 +97,25 @@ const NotificationTestScreen: React.FC = () => {
       }
 
       const notificationId = await pushNotificationService.sendPushNotification(notification);
-      
+
       if (notificationId) {
-        Alert.alert('Success', `${type} notification sent!`);
+        Alert.alert(
+          t('settings:notificationTest.alerts.success', 'Success'),
+          t('settings:notificationTest.alerts.templateSent', '{{type}} notification sent!', { type })
+        );
         loadAnalytics();
       } else {
-        Alert.alert('Blocked', 'Notification was blocked by preferences');
+        Alert.alert(
+          t('settings:notificationTest.alerts.blocked', 'Blocked'),
+          t('settings:notificationTest.alerts.blockedByPreferences', 'Notification was blocked by preferences')
+        );
       }
     } catch (error) {
       console.error('Failed to send template notification:', error);
-      Alert.alert('Error', 'Failed to send template notification');
+      Alert.alert(
+        t('settings:notificationTest.alerts.error', 'Error'),
+        t('settings:notificationTest.alerts.templateFailed', 'Failed to send template notification')
+      );
     }
   };
 
@@ -113,11 +133,17 @@ const NotificationTestScreen: React.FC = () => {
         date: scheduleTime,
       } as any);
 
-      Alert.alert('Scheduled', 'Notification scheduled for 10 seconds from now');
+      Alert.alert(
+        t('settings:notificationTest.alerts.scheduled', 'Scheduled'),
+        t('settings:notificationTest.alerts.scheduledMessage', 'Notification scheduled for 10 seconds from now')
+      );
       loadAnalytics();
     } catch (error) {
       console.error('Failed to schedule notification:', error);
-      Alert.alert('Error', 'Failed to schedule notification');
+      Alert.alert(
+        t('settings:notificationTest.alerts.error', 'Error'),
+        t('settings:notificationTest.alerts.scheduleFailed', 'Failed to schedule notification')
+      );
     }
   };
 
@@ -145,22 +171,34 @@ const NotificationTestScreen: React.FC = () => {
       ];
 
       const results = await pushNotificationService.sendBatchNotifications(notifications);
-      Alert.alert('Batch Sent', `Sent ${results.length} notification(s)`);
+      Alert.alert(
+        t('settings:notificationTest.alerts.batchSent', 'Batch Sent'),
+        t('settings:notificationTest.alerts.batchSentMessage', 'Sent {{count}} notification(s)', { count: results.length })
+      );
       loadAnalytics();
     } catch (error) {
       console.error('Failed to send batch notifications:', error);
-      Alert.alert('Error', 'Failed to send batch notifications');
+      Alert.alert(
+        t('settings:notificationTest.alerts.error', 'Error'),
+        t('settings:notificationTest.alerts.batchFailed', 'Failed to send batch notifications')
+      );
     }
   };
 
   const clearAnalytics = async () => {
     try {
       await pushNotificationService.clearOldAnalytics(0); // Clear all
-      Alert.alert('Cleared', 'All analytics data cleared');
+      Alert.alert(
+        t('settings:notificationTest.alerts.cleared', 'Cleared'),
+        t('settings:notificationTest.alerts.clearedMessage', 'All analytics data cleared')
+      );
       loadAnalytics();
     } catch (error) {
       console.error('Failed to clear analytics:', error);
-      Alert.alert('Error', 'Failed to clear analytics');
+      Alert.alert(
+        t('settings:notificationTest.alerts.error', 'Error'),
+        t('settings:notificationTest.alerts.clearFailed', 'Failed to clear analytics')
+      );
     }
   };
 
@@ -188,9 +226,15 @@ const NotificationTestScreen: React.FC = () => {
       });
 
       if (result) {
-        Alert.alert('Unexpected', 'Notification was sent despite quiet hours');
+        Alert.alert(
+          t('settings:notificationTest.alerts.quietHoursUnexpected', 'Unexpected'),
+          t('settings:notificationTest.alerts.quietHoursUnexpectedMessage', 'Notification was sent despite quiet hours')
+        );
       } else {
-        Alert.alert('Success', 'Notification was correctly blocked by quiet hours');
+        Alert.alert(
+          t('settings:notificationTest.alerts.quietHoursSuccess', 'Success'),
+          t('settings:notificationTest.alerts.quietHoursSuccessMessage', 'Notification was correctly blocked by quiet hours')
+        );
       }
 
       // Reset quiet hours
@@ -204,18 +248,21 @@ const NotificationTestScreen: React.FC = () => {
       });
     } catch (error) {
       console.error('Failed to test quiet hours:', error);
-      Alert.alert('Error', 'Failed to test quiet hours');
+      Alert.alert(
+        t('settings:notificationTest.alerts.error', 'Error'),
+        t('settings:notificationTest.alerts.quietHoursFailed', 'Failed to test quiet hours')
+      );
     }
   };
 
   const categories: Array<{ key: string; label: string }> = [
-    { key: NotificationCategories.MISSION as string, label: 'Mission' },
-    { key: NotificationCategories.BUDGET as string, label: 'Budget' },
-    { key: NotificationCategories.CALENDAR as string, label: 'Calendar' },
-    { key: NotificationCategories.CHAT as string, label: 'Chat' },
-    { key: NotificationCategories.HEALTH as string, label: 'Health' },
-    { key: NotificationCategories.FAMILY as string, label: 'Family' },
-    { key: NotificationCategories.SYSTEM as string, label: 'System' },
+    { key: NotificationCategories.MISSION as string, label: t('settings:notificationTest.categories.mission', 'Mission') },
+    { key: NotificationCategories.BUDGET as string, label: t('settings:notificationTest.categories.budget', 'Budget') },
+    { key: NotificationCategories.CALENDAR as string, label: t('settings:notificationTest.categories.calendar', 'Calendar') },
+    { key: NotificationCategories.CHAT as string, label: t('settings:notificationTest.categories.chat', 'Chat') },
+    { key: NotificationCategories.HEALTH as string, label: t('settings:notificationTest.categories.health', 'Health') },
+    { key: NotificationCategories.FAMILY as string, label: t('settings:notificationTest.categories.family', 'Family') },
+    { key: NotificationCategories.SYSTEM as string, label: t('settings:notificationTest.categories.system', 'System') },
   ];
 
   return (
@@ -223,31 +270,31 @@ const NotificationTestScreen: React.FC = () => {
       <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
         {/* Header */}
         <View style={styles.header}>
-          <Text style={styles.title}>Notification Testing</Text>
-          <Text style={styles.subtitle}>Test push notification system</Text>
+          <Text style={styles.title}>{t('settings:notificationTest.title', 'Notification Testing')}</Text>
+          <Text style={styles.subtitle}>{t('settings:notificationTest.subtitle', 'Test push notification system')}</Text>
         </View>
 
         {/* Custom Notification */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Custom Notification</Text>
-          
+          <Text style={styles.sectionTitle}>{t('settings:notificationTest.customNotification.title', 'Custom Notification')}</Text>
+
           <TextInput
             style={styles.input}
-            placeholder="Notification Title"
+            placeholder={t('settings:notificationTest.customNotification.titlePlaceholder', 'Notification Title')}
             value={testTitle}
             onChangeText={setTestTitle}
           />
-          
+
           <TextInput
             style={[styles.input, styles.textArea]}
-            placeholder="Notification Body"
+            placeholder={t('settings:notificationTest.customNotification.bodyPlaceholder', 'Notification Body')}
             value={testBody}
             onChangeText={setTestBody}
             multiline
             numberOfLines={3}
           />
 
-          <Text style={styles.label}>Category:</Text>
+          <Text style={styles.label}>{t('settings:notificationTest.customNotification.categoryLabel', 'Category:')}</Text>
           <View style={styles.categoryContainer}>
             {categories.map((category) => (
               <TouchableOpacity
@@ -272,21 +319,21 @@ const NotificationTestScreen: React.FC = () => {
 
           <TouchableOpacity style={styles.button} onPress={sendTestNotification}>
             <Ionicons name="send" size={20} color="#FFFFFF" />
-            <Text style={styles.buttonText}>Send Test Notification</Text>
+            <Text style={styles.buttonText}>{t('settings:notificationTest.customNotification.sendButton', 'Send Test Notification')}</Text>
           </TouchableOpacity>
         </View>
 
         {/* Template Notifications */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Template Notifications</Text>
-          
+          <Text style={styles.sectionTitle}>{t('settings:notificationTest.templates.title', 'Template Notifications')}</Text>
+
           <View style={styles.templateGrid}>
             <TouchableOpacity
               style={styles.templateButton}
               onPress={() => sendTemplateNotification('mission_reminder')}
             >
               <Ionicons name="checkmark-circle" size={24} color="#8B5CF6" />
-              <Text style={styles.templateButtonText}>Mission Reminder</Text>
+              <Text style={styles.templateButtonText}>{t('settings:notificationTest.templates.missionReminder', 'Mission Reminder')}</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -294,7 +341,7 @@ const NotificationTestScreen: React.FC = () => {
               onPress={() => sendTemplateNotification('budget_alert')}
             >
               <Ionicons name="wallet" size={24} color="#10B981" />
-              <Text style={styles.templateButtonText}>Budget Alert</Text>
+              <Text style={styles.templateButtonText}>{t('settings:notificationTest.templates.budgetAlert', 'Budget Alert')}</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -302,7 +349,7 @@ const NotificationTestScreen: React.FC = () => {
               onPress={() => sendTemplateNotification('calendar_reminder')}
             >
               <Ionicons name="calendar" size={24} color="#F59E0B" />
-              <Text style={styles.templateButtonText}>Event Reminder</Text>
+              <Text style={styles.templateButtonText}>{t('settings:notificationTest.templates.eventReminder', 'Event Reminder')}</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -310,7 +357,7 @@ const NotificationTestScreen: React.FC = () => {
               onPress={() => sendTemplateNotification('chat_message')}
             >
               <Ionicons name="chatbubble" size={24} color="#3B82F6" />
-              <Text style={styles.templateButtonText}>Chat Message</Text>
+              <Text style={styles.templateButtonText}>{t('settings:notificationTest.templates.chatMessage', 'Chat Message')}</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -318,7 +365,7 @@ const NotificationTestScreen: React.FC = () => {
               onPress={() => sendTemplateNotification('health_medication')}
             >
               <Ionicons name="medical" size={24} color="#EF4444" />
-              <Text style={styles.templateButtonText}>Medication</Text>
+              <Text style={styles.templateButtonText}>{t('settings:notificationTest.templates.medication', 'Medication')}</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -326,35 +373,35 @@ const NotificationTestScreen: React.FC = () => {
               onPress={() => sendTemplateNotification('family_achievement')}
             >
               <Ionicons name="trophy" size={24} color="#8B5A2B" />
-              <Text style={styles.templateButtonText}>Achievement</Text>
+              <Text style={styles.templateButtonText}>{t('settings:notificationTest.templates.achievement', 'Achievement')}</Text>
             </TouchableOpacity>
           </View>
         </View>
 
         {/* Advanced Testing */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Advanced Testing</Text>
-          
+          <Text style={styles.sectionTitle}>{t('settings:notificationTest.advanced.title', 'Advanced Testing')}</Text>
+
           <TouchableOpacity style={styles.button} onPress={scheduleTestNotification}>
             <Ionicons name="time" size={20} color="#FFFFFF" />
-            <Text style={styles.buttonText}>Schedule Notification (10s)</Text>
+            <Text style={styles.buttonText}>{t('settings:notificationTest.advanced.scheduleButton', 'Schedule Notification (10s)')}</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.button} onPress={sendBatchNotifications}>
             <Ionicons name="layers" size={20} color="#FFFFFF" />
-            <Text style={styles.buttonText}>Send Batch Notifications</Text>
+            <Text style={styles.buttonText}>{t('settings:notificationTest.advanced.batchButton', 'Send Batch Notifications')}</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.button} onPress={testQuietHours}>
             <Ionicons name="moon" size={20} color="#FFFFFF" />
-            <Text style={styles.buttonText}>Test Quiet Hours</Text>
+            <Text style={styles.buttonText}>{t('settings:notificationTest.advanced.quietHoursButton', 'Test Quiet Hours')}</Text>
           </TouchableOpacity>
         </View>
 
         {/* Analytics */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>Analytics</Text>
+            <Text style={styles.sectionTitle}>{t('settings:notificationTest.analytics.title', 'Analytics')}</Text>
             <TouchableOpacity onPress={loadAnalytics}>
               <Ionicons name="refresh" size={20} color="#8B5CF6" />
             </TouchableOpacity>
@@ -363,19 +410,19 @@ const NotificationTestScreen: React.FC = () => {
           {metrics && (
             <View style={styles.metricsContainer}>
               <View style={styles.metricItem}>
-                <Text style={styles.metricLabel}>Total Sent</Text>
+                <Text style={styles.metricLabel}>{t('settings:notificationTest.analytics.totalSent', 'Total Sent')}</Text>
                 <Text style={styles.metricValue}>{metrics.totalSent}</Text>
               </View>
               <View style={styles.metricItem}>
-                <Text style={styles.metricLabel}>Delivered</Text>
+                <Text style={styles.metricLabel}>{t('settings:notificationTest.analytics.delivered', 'Delivered')}</Text>
                 <Text style={styles.metricValue}>{metrics.totalDelivered}</Text>
               </View>
               <View style={styles.metricItem}>
-                <Text style={styles.metricLabel}>Opened</Text>
+                <Text style={styles.metricLabel}>{t('settings:notificationTest.analytics.opened', 'Opened')}</Text>
                 <Text style={styles.metricValue}>{metrics.totalOpened}</Text>
               </View>
               <View style={styles.metricItem}>
-                <Text style={styles.metricLabel}>Delivery Rate</Text>
+                <Text style={styles.metricLabel}>{t('settings:notificationTest.analytics.deliveryRate', 'Delivery Rate')}</Text>
                 <Text style={styles.metricValue}>{metrics.deliveryRate.toFixed(1)}%</Text>
               </View>
             </View>
@@ -383,7 +430,7 @@ const NotificationTestScreen: React.FC = () => {
 
           <TouchableOpacity style={[styles.button, styles.dangerButton]} onPress={clearAnalytics}>
             <Ionicons name="trash" size={20} color="#FFFFFF" />
-            <Text style={styles.buttonText}>Clear Analytics</Text>
+            <Text style={styles.buttonText}>{t('settings:notificationTest.analytics.clearButton', 'Clear Analytics')}</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>

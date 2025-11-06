@@ -1,0 +1,90 @@
+{
+  "title": "Tienda del Tesoro",
+  "subtitle": "¡Gasta tus boletos en recompensas mágicas!",
+  "header": {
+    "yourTickets": "Tus Boletos",
+    "balance": "Saldo"
+  },
+  "categories": {
+    "allItems": "Todos los Artículos",
+    "physical": "Físicos",
+    "digital": "Digitales",
+    "experience": "Experiencias",
+    "privilege": "Privilegios"
+  },
+  "rarity": {
+    "common": "COMÚN",
+    "rare": "RARO",
+    "epic": "ÉPICO",
+    "legendary": "LEGENDARIO"
+  },
+  "types": {
+    "physical": "Físico",
+    "digital": "Digital",
+    "experience": "Experiencia",
+    "privilege": "Privilegio"
+  },
+  "rewards": {
+    "cost": "Costo",
+    "tickets": "Boletos",
+    "purchaseNow": "Comprar Ahora",
+    "purchasing": "Comprando...",
+    "needMore": "Necesitas {{amount}} Boletos Más",
+    "unavailable": "No Disponible"
+  },
+  "purchase": {
+    "confirmTitle": "Confirmar Compra",
+    "confirmMessage": "¿Estás seguro de que quieres comprar",
+    "ticketsLabel": "{{amount}} Boletos",
+    "remaining": "Te quedarán {{amount}} boletos",
+    "success": "¡Compra Exitosa! 🎉",
+    "successMessage": "¡Has comprado {{name}}!",
+    "failed": "Compra Fallida",
+    "failedMessage": "Error al comprar la recompensa. Por favor, inténtalo de nuevo.",
+    "cancel": "Cancelar",
+    "confirm": "¡Comprar!"
+  },
+  "loading": {
+    "message": "Cargando recompensas mágicas...",
+    "error": "Error",
+    "errorMessage": "Error al cargar recompensas. Por favor, inténtalo de nuevo."
+  },
+  "empty": {
+    "title": "No hay recompensas disponibles",
+    "description": "¡Completa más misiones para desbloquear recompensas increíbles!"
+  },
+  "cta": {
+    "title": "¿Necesitas Más Boletos?",
+    "description": "¡Completa misiones y tareas para ganar más boletos y obtener recompensas increíbles!",
+    "button": "Comenzar Nuevas Misiones"
+  },
+  "details": {
+    "title": "Detalles de la Recompensa",
+    "description": "Descripción",
+    "type": "Tipo",
+    "rarity": "Rareza",
+    "cost": "Costo",
+    "availability": "Disponibilidad",
+    "limited": "Limitado",
+    "unlimited": "Ilimitado",
+    "requirements": "Requisitos",
+    "levelRequired": "Nivel {{level}} Requerido",
+    "ticketsRequired": "{{amount}} Boletos Requeridos"
+  },
+  "filters": {
+    "sortBy": "Ordenar Por",
+    "sortByCost": "Costo",
+    "sortByRarity": "Rareza",
+    "sortByName": "Nombre",
+    "sortByNew": "Más Recientes",
+    "filterBy": "Filtrar Por",
+    "showAll": "Mostrar Todos",
+    "showAffordable": "Asequibles",
+    "showExpensive": "Premium"
+  },
+  "navigation": {
+    "rewardDetail": "Detalle de Recompensa",
+    "purchaseHistory": "Historial de Compras",
+    "earnTickets": "Ganar Boletos"
+  }
+}

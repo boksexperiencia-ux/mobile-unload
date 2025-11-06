@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { AppSettings } from '../types/settings';
+import { useI18n } from '@/i18n/hooks';
 
 interface AdvancedSettingsScreenProps {
   userId: string;
@@ -40,7 +41,7 @@ const SettingsSection: React.FC<SettingsSectionProps> = ({
       <View style={styles.sectionIcon}>
         <Ionicons name={icon as any} size={24} color="#2196F3" />
       </View>
-      
+
       <View style={styles.sectionContent}>
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>{title}</Text>
@@ -52,7 +53,7 @@ const SettingsSection: React.FC<SettingsSectionProps> = ({
         </View>
         <Text style={styles.sectionDescription}>{description}</Text>
       </View>
-      
+
       <View style={styles.sectionActions}>
         {onToggle && (
           <Switch
@@ -72,6 +73,7 @@ export const AdvancedSettingsScreen: React.FC<AdvancedSettingsScreenProps> = ({
   userId,
   onNavigate,
 }) => {
+  const { t } = useI18n();
   const [settings, setSettings] = useState<AppSettings | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -245,7 +247,7 @@ export const AdvancedSettingsScreen: React.FC<AdvancedSettingsScreenProps> = ({
       setSettings(mockSettings);
     } catch (error) {
       console.error('Error loading settings:', error);
-      Alert.alert('Error', 'Failed to load settings');
+      Alert.alert(t('common:errors.title', 'Error'), t('settings:advanced.loadingError', 'Failed to load settings'));
     } finally {
       setLoading(false);
     }
@@ -270,7 +272,7 @@ export const AdvancedSettingsScreen: React.FC<AdvancedSettingsScreenProps> = ({
       // await SettingsApi.updateSettings(userId, category, { [setting]: value });
     } catch (error) {
       console.error('Error updating setting:', error);
-      Alert.alert('Error', 'Failed to update setting');
+      Alert.alert(t('common:errors.title', 'Error'), t('settings:advanced.messages.updateError', 'Failed to update setting'));
     }
   };
 
@@ -300,7 +302,9 @@ export const AdvancedSettingsScreen: React.FC<AdvancedSettingsScreenProps> = ({
   if (loading) {
     return (
       <View style={styles.loadingContainer}>
-        <Text style={styles.loadingText}>Loading settings...</Text>
+        <Text style={styles.loadingText}>
+          {t('settings:advanced.loading', 'Loading settings...')}
+        </Text>
       </View>
     );
   }
@@ -308,7 +312,9 @@ export const AdvancedSettingsScreen: React.FC<AdvancedSettingsScreenProps> = ({
   if (!settings) {
     return (
       <View style={styles.errorContainer}>
-        <Text style={styles.errorText}>Failed to load settings</Text>
+        <Text style={styles.errorText}>
+          {t('settings:advanced.loadingError', 'Failed to load settings')}
+        </Text>
       </View>
     );
   }
@@ -317,29 +323,31 @@ export const AdvancedSettingsScreen: React.FC<AdvancedSettingsScreenProps> = ({
     <ScrollView style={styles.container} contentContainerStyle={styles.scrollContent}>
       {/* Appearance & Theme */}
       <View style={styles.settingsGroup}>
-        <Text style={styles.groupTitle}>Appearance & Personalization</Text>
-        
+        <Text style={styles.groupTitle}>
+          {t('settings:advanced.appearancePersonalization.title', 'Appearance & Personalization')}
+        </Text>
+
         <SettingsSection
-          title="Theme & Display"
+          title={t('settings:advanced.appearancePersonalization.themeDisplay.title', 'Theme & Display')}
           icon="color-palette"
-          description="Customize colors, fonts, and visual appearance"
+          description={t('settings:advanced.appearancePersonalization.themeDisplay.description', 'Customize colors, fonts, and visual appearance')}
           onPress={() => onNavigate('ThemeSettings')}
           badge={settings.theme.mode}
         />
-        
+
         <SettingsSection
-          title="Family Theme"
+          title={t('settings:advanced.appearancePersonalization.familyTheme.title', 'Family Theme')}
           icon="people"
-          description="Use shared family theme and customizations"
+          description={t('settings:advanced.appearancePersonalization.familyTheme.description', 'Use shared family theme and customizations')}
           onPress={() => onNavigate('FamilyThemeSettings')}
           isEnabled={settings.theme.familyTheme}
           onToggle={(value) => handleToggleSetting('theme', 'familyTheme', value)}
         />
-        
+
         <SettingsSection
-          title="Corporate Theme"
+          title={t('settings:advanced.appearancePersonalization.corporateTheme.title', 'Corporate Theme')}
           icon="business"
-          description="Apply corporate branding and theme"
+          description={t('settings:advanced.appearancePersonalization.corporateTheme.description', 'Apply corporate branding and theme')}
           onPress={() => onNavigate('CorporateThemeSettings')}
           isEnabled={settings.theme.corporateTheme}
           onToggle={(value) => handleToggleSetting('theme', 'corporateTheme', value)}
@@ -348,53 +356,57 @@ export const AdvancedSettingsScreen: React.FC<AdvancedSettingsScreenProps> = ({
 
       {/* Notifications */}
       <View style={styles.settingsGroup}>
-        <Text style={styles.groupTitle}>Notifications & Alerts</Text>
-        
+        <Text style={styles.groupTitle}>
+          {t('settings:advanced.notificationsAlerts.title', 'Notifications & Alerts')}
+        </Text>
+
         <SettingsSection
-          title="Notification Preferences"
+          title={t('settings:advanced.notificationsAlerts.notificationPreferences.title', 'Notification Preferences')}
           icon="notifications"
-          description="Manage push notifications, sounds, and timing"
+          description={t('settings:advanced.notificationsAlerts.notificationPreferences.description', 'Manage push notifications, sounds, and timing')}
           onPress={() => onNavigate('NotificationSettings')}
           badge={getNotificationBadge()}
           isEnabled={settings.notifications.enabled}
           onToggle={(value) => handleToggleSetting('notifications', 'enabled', value)}
         />
-        
+
         <SettingsSection
-          title="Quiet Hours"
+          title={t('settings:advanced.notificationsAlerts.quietHours.title', 'Quiet Hours')}
           icon="moon"
-          description="Set do not disturb schedule"
+          description={t('settings:advanced.notificationsAlerts.quietHours.description', 'Set do not disturb schedule')}
           onPress={() => onNavigate('QuietHoursSettings')}
-          badge={settings.notifications.quietHours.enabled ? 'On' : 'Off'}
+          badge={settings.notifications.quietHours.enabled ? t('settings:advanced.notificationsAlerts.quietHours.badgeOn', 'On') : t('settings:advanced.notificationsAlerts.quietHours.badgeOff', 'Off')}
         />
       </View>
 
       {/* Privacy & Security */}
       <View style={styles.settingsGroup}>
-        <Text style={styles.groupTitle}>Privacy & Security</Text>
-        
+        <Text style={styles.groupTitle}>
+          {t('settings:advanced.privacySecurity.title', 'Privacy & Security')}
+        </Text>
+
         <SettingsSection
-          title="Privacy Controls"
+          title={t('settings:advanced.privacySecurity.privacyControls.title', 'Privacy Controls')}
           icon="shield-checkmark"
-          description="Manage data sharing and visibility settings"
+          description={t('settings:advanced.privacySecurity.privacyControls.description', 'Manage data sharing and visibility settings')}
           onPress={() => onNavigate('PrivacySettings')}
           badge={settings.privacy.profileVisibility}
         />
-        
+
         <SettingsSection
-          title="Security Settings"
+          title={t('settings:advanced.privacySecurity.securitySettings.title', 'Security Settings')}
           icon="lock-closed"
-          description="Two-factor auth, biometrics, and device security"
+          description={t('settings:advanced.privacySecurity.securitySettings.description', 'Two-factor auth, biometrics, and device security')}
           onPress={() => onNavigate('SecuritySettings')}
           badge={getSecurityBadge()}
         />
-        
+
         <SettingsSection
-          title="Parental Controls"
+          title={t('settings:advanced.privacySecurity.parentalControls.title', 'Parental Controls')}
           icon="people-circle"
-          description="Child safety features and content filtering"
+          description={t('settings:advanced.privacySecurity.parentalControls.description', 'Child safety features and content filtering')}
           onPress={() => onNavigate('ParentalControlSettings')}
-          badge={settings.parental.enabled ? 'Active' : 'Off'}
+          badge={settings.parental.enabled ? t('settings:advanced.privacySecurity.parentalControls.badgeActive', 'Active') : t('settings:advanced.privacySecurity.parentalControls.badgeOff', 'Off')}
           isEnabled={settings.parental.enabled}
           onToggle={(value) => handleToggleSetting('parental', 'enabled', value)}
         />
@@ -402,41 +414,45 @@ export const AdvancedSettingsScreen: React.FC<AdvancedSettingsScreenProps> = ({
 
       {/* Accessibility */}
       <View style={styles.settingsGroup}>
-        <Text style={styles.groupTitle}>Accessibility</Text>
-        
+        <Text style={styles.groupTitle}>
+          {t('settings:advanced.accessibility.title', 'Accessibility')}
+        </Text>
+
         <SettingsSection
-          title="Accessibility Features"
+          title={t('settings:advanced.accessibility.accessibilityFeatures.title', 'Accessibility Features')}
           icon="accessibility"
-          description="Screen reader, high contrast, and assistive features"
+          description={t('settings:advanced.accessibility.accessibilityFeatures.description', 'Screen reader, high contrast, and assistive features')}
           onPress={() => onNavigate('AccessibilitySettings')}
           badge={getAccessibilityBadge()}
         />
-        
+
         <SettingsSection
-          title="Text & Display"
+          title={t('settings:advanced.accessibility.textDisplay.title', 'Text & Display')}
           icon="text"
-          description="Font size, contrast, and visual adjustments"
+          description={t('settings:advanced.accessibility.textDisplay.description', 'Font size, contrast, and visual adjustments')}
           onPress={() => onNavigate('TextDisplaySettings')}
-          badge={settings.accessibility.largeText ? 'Large' : 'Normal'}
+          badge={settings.accessibility.largeText ? t('settings:advanced.accessibility.textDisplay.badgeLarge', 'Large') : t('settings:advanced.accessibility.textDisplay.badgeNormal', 'Normal')}
         />
       </View>
 
       {/* Language & Region */}
       <View style={styles.settingsGroup}>
-        <Text style={styles.groupTitle}>Language & Region</Text>
-        
+        <Text style={styles.groupTitle}>
+          {t('settings:advanced.languageRegion.title', 'Language & Region')}
+        </Text>
+
         <SettingsSection
-          title="Language Settings"
+          title={t('settings:advanced.languageRegion.languageSettings.title', 'Language Settings')}
           icon="language"
-          description="App language, region, and localization"
+          description={t('settings:advanced.languageRegion.languageSettings.description', 'App language, region, and localization')}
           onPress={() => onNavigate('LanguageSettings')}
           badge={settings.language.primary.toUpperCase()}
         />
-        
+
         <SettingsSection
-          title="Date & Time Format"
+          title={t('settings:advanced.languageRegion.dateTimeFormat.title', 'Date & Time Format')}
           icon="calendar"
-          description="Date format, time zone, and number formatting"
+          description={t('settings:advanced.languageRegion.dateTimeFormat.description', 'Date format, time zone, and number formatting')}
           onPress={() => onNavigate('DateTimeSettings')}
           badge={settings.language.timeFormat}
         />
@@ -444,63 +460,67 @@ export const AdvancedSettingsScreen: React.FC<AdvancedSettingsScreenProps> = ({
 
       {/* Data & Sync */}
       <View style={styles.settingsGroup}>
-        <Text style={styles.groupTitle}>Data & Synchronization</Text>
-        
+        <Text style={styles.groupTitle}>
+          {t('settings:advanced.dataSync.title', 'Data & Synchronization')}
+        </Text>
+
         <SettingsSection
-          title="Sync Settings"
+          title={t('settings:advanced.dataSync.syncSettings.title', 'Sync Settings')}
           icon="sync"
-          description="Data synchronization and offline access"
+          description={t('settings:advanced.dataSync.syncSettings.description', 'Data synchronization and offline access')}
           onPress={() => onNavigate('SyncSettings')}
           badge={settings.sync.syncFrequency}
           isEnabled={settings.sync.enabled}
           onToggle={(value) => handleToggleSetting('sync', 'enabled', value)}
         />
-        
+
         <SettingsSection
-          title="Storage & Backup"
+          title={t('settings:advanced.dataSync.storageBackup.title', 'Storage & Backup')}
           icon="cloud"
-          description="Local storage, backup, and data management"
+          description={t('settings:advanced.dataSync.storageBackup.description', 'Local storage, backup, and data management')}
           onPress={() => onNavigate('StorageSettings')}
-          badge={`${settings.sync.storageLimit}MB`}
+          badge={t('settings:advanced.dataSync.storageBackup.storageBadge', '{{limit}}MB', { limit: settings.sync.storageLimit })}
         />
-        
+
         <SettingsSection
-          title="Data Export"
+          title={t('settings:advanced.dataSync.dataExport.title', 'Data Export')}
           icon="download"
-          description="Export your data and settings"
+          description={t('settings:advanced.dataSync.dataExport.description', 'Export your data and settings')}
           onPress={() => onNavigate('DataExportSettings')}
         />
       </View>
 
       {/* Advanced */}
       <View style={styles.settingsGroup}>
-        <Text style={styles.groupTitle}>Advanced</Text>
-        
+        <Text style={styles.groupTitle}>
+          {t('settings:advanced.advancedSection.title', 'Advanced')}
+        </Text>
+
         <SettingsSection
-          title="Feature Flags"
+          title={t('settings:advanced.advancedSection.featureFlags.title', 'Feature Flags')}
           icon="flag"
-          description="Enable experimental and beta features"
+          description={t('settings:advanced.advancedSection.featureFlags.description', 'Enable experimental and beta features')}
           onPress={() => onNavigate('FeatureFlagsSettings')}
         />
-        
+
         <SettingsSection
-          title="Developer Options"
+          title={t('settings:advanced.advancedSection.developerOptions.title', 'Developer Options')}
           icon="code-slash"
-          description="Debug mode and development tools"
+          description={t('settings:advanced.advancedSection.developerOptions.description', 'Debug mode and development tools')}
           onPress={() => onNavigate('DeveloperSettings')}
         />
-        
+
         <SettingsSection
-          title="Reset Settings"
+          title={t('settings:advanced.advancedSection.resetSettings.title', 'Reset Settings')}
           icon="refresh"
-          description="Reset app to default settings"
+          description={t('settings:advanced.advancedSection.resetSettings.description', 'Reset app to default settings')}
           onPress={() => {
             Alert.alert(
-              'Reset Settings',
-              'Are you sure you want to reset all settings to default? This cannot be undone.',
+              t('settings:advanced.advancedSection.resetSettings.alert.title', 'Reset Settings'),
+              t('settings:advanced.advancedSection.resetSettings.alert.message', 'Are you sure you want to reset all settings to default? This cannot be undone.'),
               [
-                { text: 'Cancel', style: 'cancel' },
-                { text: 'Reset', style: 'destructive', onPress: () => {
+                { text: t('settings:advanced.advancedSection.resetSettings.alert.cancel', 'Cancel'), style: 'cancel' },
+                { text: t('settings:advanced.advancedSection.resetSettings.alert.reset', 'Reset'), style: 'destructive', onPress: () => {
                   // Handle reset
                 }},
               ]
@@ -511,19 +531,21 @@ export const AdvancedSettingsScreen: React.FC<AdvancedSettingsScreenProps> = ({
 
       {/* Settings Management */}
       <View style={styles.settingsGroup}>
-        <Text style={styles.groupTitle}>Settings Management</Text>
-        
+        <Text style={styles.groupTitle}>
+          {t('settings:advanced.settingsManagement.title', 'Settings Management')}
+        </Text>
+
         <SettingsSection
-          title="Import/Export Settings"
+          title={t('settings:advanced.settingsManagement.importExport.title', 'Import/Export Settings')}
           icon="swap-horizontal"
-          description="Backup and restore your settings"
+          description={t('settings:advanced.settingsManagement.importExport.description', 'Backup and restore your settings')}
           onPress={() => onNavigate('ImportExportSettings')}
         />
-        
+
         <SettingsSection
-          title="Settings Templates"
+          title={t('settings:advanced.settingsManagement.templates.title', 'Settings Templates')}
           icon="document-text"
-          description="Apply predefined settings configurations"
+          description={t('settings:advanced.settingsManagement.templates.description', 'Apply predefined settings configurations')}
           onPress={() => onNavigate('SettingsTemplates')}
         />
       </View>

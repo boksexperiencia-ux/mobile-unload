@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useI18n } from '@/i18n/hooks';
 
 interface WellnessScoreWidgetProps {
   score: number;
@@ -20,24 +21,26 @@ export const WellnessScoreWidget: React.FC<WellnessScoreWidgetProps> = ({
   onViewActivities,
   onAddActivity,
 }) => {
-  const getScoreColor = (score: number) => {
-    if (score >= 80) return '#4CAF50';
-    if (score >= 60) return '#FF9800';
-    if (score >= 40) return '#FFC107';
+  const { t } = useI18n();
+
+  const getScoreColor = (scoreValue: number) => {
+    if (scoreValue >= 80) return '#4CAF50';
+    if (scoreValue >= 60) return '#FF9800';
+    if (scoreValue >= 40) return '#FFC107';
     return '#F44336';
   };
 
-  const getScoreLabel = (score: number) => {
-    if (score >= 80) return 'Excellent';
-    if (score >= 60) return 'Good';
-    if (score >= 40) return 'Fair';
-    return 'Needs Attention';
+  const getScoreLabel = (scoreValue: number) => {
+    if (scoreValue >= 80) return t('health:widgets.wellnessScore.excellent', 'Excellent');
+    if (scoreValue >= 60) return t('health:widgets.wellnessScore.good', 'Good');
+    if (scoreValue >= 40) return t('health:widgets.wellnessScore.fair', 'Fair');
+    return t('health:widgets.wellnessScore.needsAttention', 'Needs Attention');
   };
 
-  const getScoreIcon = (score: number) => {
-    if (score >= 80) return 'happy';
-    if (score >= 60) return 'happy-outline';
-    if (score >= 40) return 'sad-outline';
+  const getScoreIcon = (scoreValue: number) => {
+    if (scoreValue >= 80) return 'happy';
+    if (scoreValue >= 60) return 'happy-outline';
+    if (scoreValue >= 40) return 'sad-outline';
     return 'sad';
   };
 
@@ -49,9 +52,9 @@ export const WellnessScoreWidget: React.FC<WellnessScoreWidgetProps> = ({
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.title}>Wellness Score</Text>
+        <Text style={styles.title}>{t('health:widgets.wellnessScore.title', 'Wellness Score')}</Text>
         <TouchableOpacity onPress={onViewActivities}>
-          <Text style={styles.viewAllText}>View Activities</Text>
+          <Text style={styles.viewAllText}>{t('health:widgets.wellnessScore.viewActivities', 'View Activities')}</Text>
         </TouchableOpacity>
       </View>
 
@@ -99,30 +102,30 @@ export const WellnessScoreWidget: React.FC<WellnessScoreWidgetProps> = ({
           <View style={styles.statsContainer}>
             <View style={styles.statItem}>
               <Text style={styles.statValue}>{activitiesCount}</Text>
-              <Text style={styles.statLabel}>Activities</Text>
-              <Text style={styles.statPeriod}>This Week</Text>
+              <Text style={styles.statLabel}>{t('health:widgets.wellnessScore.activities', 'Activities')}</Text>
+              <Text style={styles.statPeriod}>{t('health:widgets.wellnessScore.thisWeek', 'This Week')}</Text>
             </View>
-            
+
             <View style={styles.divider} />
-            
+
             <TouchableOpacity
               style={styles.addButton}
               onPress={onAddActivity}
             >
               <Ionicons name="add-circle" size={24} color="#2196F3" />
-              <Text style={styles.addButtonText}>Add Activity</Text>
+              <Text style={styles.addButtonText}>{t('health:widgets.wellnessScore.addActivity', 'Add Activity')}</Text>
             </TouchableOpacity>
           </View>
         </View>
 
         <View style={styles.tipsContainer}>
-          <Text style={styles.tipsTitle}>Wellness Tips</Text>
+          <Text style={styles.tipsTitle}>{t('health:widgets.wellnessScore.wellnessTips', 'Wellness Tips')}</Text>
           <View style={styles.tipsList}>
             {score < 60 && (
               <View style={styles.tipItem}>
                 <Ionicons name="bulb" size={16} color="#FF9800" />
                 <Text style={styles.tipText}>
-                  Try adding 30 minutes of exercise daily
+                  {t('health:widgets.wellnessScore.tipExercise', 'Try adding 30 minutes of exercise daily')}
                 </Text>
               </View>
             )}
@@ -130,14 +133,14 @@ export const WellnessScoreWidget: React.FC<WellnessScoreWidgetProps> = ({
               <View style={styles.tipItem}>
                 <Ionicons name="water" size={16} color="#2196F3" />
                 <Text style={styles.tipText}>
-                  Stay hydrated - aim for 8 glasses of water
+                  {t('health:widgets.wellnessScore.tipHydration', 'Stay hydrated - aim for 8 glasses of water')}
                 </Text>
               </View>
             )}
             <View style={styles.tipItem}>
               <Ionicons name="moon" size={16} color="#9C27B0" />
               <Text style={styles.tipText}>
-                Get 7-9 hours of quality sleep
+                {t('health:widgets.wellnessScore.tipSleep', 'Get 7-9 hours of quality sleep')}
               </Text>
             </View>
           </View>

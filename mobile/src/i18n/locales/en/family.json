@@ -1,0 +1,130 @@
+{
+  "title": "Family",
+  "subtitle": "Manage your family members and settings",
+  "members": {
+    "title": "Family Members",
+    "addMember": "Add Member",
+    "editMember": "Edit Member",
+    "removeMember": "Remove Member",
+    "viewProfile": "View Profile",
+    "online": "Online",
+    "offline": "Offline",
+    "lastSeen": "Last seen {{time}}",
+    "membersOnline": "{{online}} of {{total}} member online",
+    "membersOnline_plural": "{{online}} of {{total}} members online",
+    "totalMembers": "{{count}} Member",
+    "totalMembers_plural": "{{count}} Members",
+    "noMembers": "No family members yet",
+    "inviteMember": "Invite Member"
+  },
+  "roles": {
+    "parent": "Parent",
+    "child": "Child",
+    "teen": "Teen",
+    "guardian": "Guardian",
+    "admin": "Admin",
+    "member": "Member"
+  },
+  "profile": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "dateOfBirth": "Date of Birth",
+    "age": "Age",
+    "role": "Role",
+    "avatar": "Avatar",
+    "changeAvatar": "Change Avatar",
+    "bio": "Bio",
+    "joinedOn": "Joined on {{date}}"
+  },
+  "stats": {
+    "title": "Statistics",
+    "level": "Level",
+    "xp": "XP",
+    "tickets": "Tickets",
+    "tasksCompleted": "Tasks Completed",
+    "achievementsUnlocked": "Achievements Unlocked",
+    "streak": "Day Streak",
+    "rank": "Rank"
+  },
+  "activity": {
+    "title": "Activity",
+    "recentActivity": "Recent Activity",
+    "noActivity": "No recent activity",
+    "completedTask": "completed a mission",
+    "earnedXP": "earned {{amount}} XP",
+    "unlockedAchievement": "unlocked an achievement",
+    "purchasedReward": "purchased a reward",
+    "joinedFamily": "joined the family",
+    "timeAgo": {
+      "justNow": "Just now",
+      "minutesAgo": "{{count}} minute ago",
+      "minutesAgo_plural": "{{count}} minutes ago",
+      "hoursAgo": "{{count}} hour ago",
+      "hoursAgo_plural": "{{count}} hours ago",
+      "daysAgo": "{{count}} day ago",
+      "daysAgo_plural": "{{count}} days ago"
+    }
+  },
+  "settings": {
+    "title": "Family Settings",
+    "familyName": "Family Name",
+    "familyCode": "Family Code",
+    "copyCode": "Copy Code",
+    "codeCopied": "Family code copied!",
+    "privacy": "Privacy",
+    "notifications": "Notifications",
+    "permissions": "Permissions",
+    "manageFamily": "Manage Family"
+  },
+  "invite": {
+    "title": "Invite Family Member",
+    "description": "Share this code with family members to join",
+    "sendInvite": "Send Invite",
+    "copyLink": "Copy Link",
+    "linkCopied": "Invite link copied!",
+    "viaEmail": "Invite via Email",
+    "viaText": "Invite via Text",
+    "shareCode": "Share Family Code"
+  },
+  "actions": {
+    "viewAll": "View All Members",
+    "addMember": "Add Member",
+    "editMember": "Edit Member",
+    "removeMember": "Remove Member",
+    "viewActivity": "View Activity",
+    "manageRoles": "Manage Roles",
+    "settings": "Family Settings"
+  },
+  "permissions": {
+    "title": "Permissions",
+    "canCreateTasks": "Can create tasks",
+    "canEditTasks": "Can edit tasks",
+    "canDeleteTasks": "Can delete tasks",
+    "canManageMembers": "Can manage members",
+    "canManageBudget": "Can manage budget",
+    "canViewReports": "Can view reports",
+    "canApproveRewards": "Can approve rewards"
+  },
+  "empty": {
+    "title": "No Family Members",
+    "description": "Invite family members to start using NestQuest together",
+    "cta": "Invite Members"
+  },
+  "myFamily": "My Family",
+  "familyName": "{{name}} Family",
+  "notifications": {
+    "memberAdded": "{{name}} joined the family!",
+    "memberRemoved": "{{name}} left the family",
+    "memberUpdated": "Member profile updated",
+    "roleChanged": "{{name}}'s role changed to {{role}}",
+    "inviteSent": "Invite sent to {{email}}",
+    "error": "Failed to update family member"
+  },
+  "confirm": {
+    "removeMember": "Remove Member?",
+    "removeMemberMessage": "Are you sure you want to remove {{name}} from the family? This action cannot be undone.",
+    "leave": "Leave Family?",
+    "leaveMessage": "Are you sure you want to leave this family? You will lose access to all family data."
+  }
+}

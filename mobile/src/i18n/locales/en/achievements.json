@@ -1,0 +1,92 @@
+{
+  "title": "Achievements",
+  "subtitle": "Track your family's progress and milestones",
+  "placeholder": "Achievements interface will be implemented here.",
+  "categories": {
+    "all": "All Achievements",
+    "locked": "Locked",
+    "unlocked": "Unlocked",
+    "inProgress": "In Progress",
+    "completed": "Completed"
+  },
+  "rarity": {
+    "common": "Common",
+    "rare": "Rare",
+    "epic": "Epic",
+    "legendary": "Legendary"
+  },
+  "types": {
+    "task": "Task Master",
+    "streak": "Consistency",
+    "family": "Family",
+    "milestone": "Milestone",
+    "special": "Special"
+  },
+  "status": {
+    "locked": "Locked",
+    "unlocked": "Unlocked",
+    "inProgress": "In Progress",
+    "completed": "Completed",
+    "new": "New!"
+  },
+  "progress": {
+    "label": "Progress",
+    "current": "{{current}} of {{total}}",
+    "percentage": "{{percentage}}% complete",
+    "almostThere": "Almost there!",
+    "keepGoing": "Keep going!"
+  },
+  "rewards": {
+    "title": "Rewards",
+    "xp": "{{amount}} XP",
+    "tickets": "{{amount}} Tickets",
+    "badge": "Badge",
+    "title_badge": "{{title}} Badge"
+  },
+  "details": {
+    "title": "Achievement Details",
+    "description": "Description",
+    "requirements": "Requirements",
+    "howToUnlock": "How to Unlock",
+    "unlockedOn": "Unlocked on {{date}}",
+    "earnedBy": "Earned by {{name}}"
+  },
+  "stats": {
+    "total": "Total Achievements",
+    "completed": "Completed",
+    "inProgress": "In Progress",
+    "locked": "Locked",
+    "completionRate": "Completion Rate"
+  },
+  "actions": {
+    "viewDetails": "View Details",
+    "trackProgress": "Track Progress",
+    "share": "Share Achievement",
+    "claimReward": "Claim Reward"
+  },
+  "empty": {
+    "title": "No Achievements Yet",
+    "description": "Start completing tasks and quests to unlock achievements!",
+    "cta": "View Available Quests"
+  },
+  "notifications": {
+    "unlocked": "Achievement Unlocked! 🎉",
+    "unlockedDescription": "You unlocked {{name}}!",
+    "progressUpdate": "Achievement Progress",
+    "progressDescription": "{{name}} is {{percentage}}% complete",
+    "rewardClaimed": "Reward Claimed!",
+    "rewardClaimedDescription": "You claimed {{reward}} from {{achievement}}"
+  },
+  "filters": {
+    "sortBy": "Sort By",
+    "sortByName": "Name",
+    "sortByProgress": "Progress",
+    "sortByRarity": "Rarity",
+    "sortByDate": "Date Unlocked",
+    "filterBy": "Filter By",
+    "showAll": "Show All",
+    "showCompleted": "Show Completed",
+    "showInProgress": "Show In Progress",
+    "showLocked": "Show Locked"
+  }
+}

@@ -7,7 +7,9 @@
     "parentalControls": "Parental Controls",
     "appearance": "Appearance",
     "notifications": "Notifications",
-    "privacy": "Privacy"
+    "privacy": "Privacy & Security",
+    "accessibility": "Accessibility",
+    "about": "About"
   },
   "parentalControls": {
     "title": "Parental Mode",
@@ -15,9 +17,63 @@
     "active": "Parental Mode Active",
     "timeLimit": "Daily Time Limit (minutes)",
     "screenTimeTracking": "Screen Time Tracking",
-    "screenTimeDescription": "Monitor daily app usage"
+    "screenTimeDescription": "Monitor daily app usage",
+    "controls": "Parental Controls",
+    "controlsDescription": "Manage family safety settings"
+  },
+  "parental": {
+    "title": "Parental Controls",
+    "loading": "Loading...",
+    "loadFailed": "Failed to load settings",
+    "selectChild": "Select Child",
+    "years": "{{age}} years",
+    "ageTemplates": {
+      "title": "Age Templates",
+      "toddler": {
+        "name": "Toddler",
+        "desc": "0-5 years"
+      },
+      "child": {
+        "name": "Child",
+        "desc": "6-10 years"
+      },
+      "preteen": {
+        "name": "Preteen",
+        "desc": "11-13 years"
+      },
+      "teen": {
+        "name": "Teen",
+        "desc": "14+ years"
+      },
+      "applied": "Template applied"
+    },
+    "permissions": {
+      "title": "Permissions",
+      "chat": "Chat",
+      "store": "Store",
+      "ai": "AI",
+      "inAppPurchases": "In-app Purchases"
+    },
+    "screenTime": {
+      "title": "Screen Time",
+      "dailyLimit": "Daily Limit",
+      "bedtime": "Bedtime",
+      "minutes": "{{count}} mins"
+    },
+    "errors": {
+      "loadFailed": "Failed to load settings",
+      "applyTemplateFailed": "Failed to apply template"
+    }
   },
   "appearance": {
+    "title": "Appearance",
+    "theme": "Theme",
+    "themeDescription": "Currently using {{theme}} theme",
+    "themes": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
     "questDifficulty": "Quest Difficulty",
     "questDifficultyDescription": "Auto-adjust based on performance",
     "difficulties": {
@@ -29,13 +85,71 @@
   },
   "language": {
     "title": "Language",
-    "description": "Choose your preferred language"
+    "description": "Choose your preferred language",
+    "current": "English (US)",
+    "changeAlert": "Language selection will be available in a future update."
   },
   "notifications": {
+    "title": "Notifications",
     "soundEffects": "Sound Effects",
     "soundEffectsDescription": "Play sounds for actions and achievements",
     "notifications": "Notifications",
-    "notificationsDescription": "Receive app notifications"
+    "notificationsDescription": "Receive app notifications",
+    "pushNotifications": "Push Notifications",
+    "pushDescription": "Receive notifications for missions and updates",
+    "sound": "Sound",
+    "soundDescription": "Play sounds for notifications",
+    "vibration": "Vibration",
+    "vibrationDescription": "Vibrate for notifications",
+    "loading": "Loading notification settings...",
+    "enableAll": "Enable All Notifications",
+    "categories": {
+      "title": "Categories",
+      "mission": "Missions & Tasks",
+      "budget": "Budget & Finance",
+      "calendar": "Calendar & Events",
+      "chat": "Chat & Messages",
+      "health": "Health & Wellness",
+      "family": "Family Updates",
+      "system": "System Notifications",
+      "showPreview": "Show Preview",
+      "respectQuietHours": "Respect Quiet Hours",
+      "priority": "Priority",
+      "priorities": {
+        "low": "Low",
+        "normal": "Normal",
+        "high": "High",
+        "max": "Max"
+      }
+    },
+    "quietHours": {
+      "title": "Quiet Hours",
+      "enable": "Enable Quiet Hours",
+      "startTime": "Start Time",
+      "endTime": "End Time",
+      "allowUrgent": "Allow Urgent Notifications",
+      "setStartTime": "Set Start Time",
+      "setEndTime": "Set End Time",
+      "timePrompt": "Enter time in HH:MM format (24-hour)",
+      "invalidTime": "Invalid Time",
+      "invalidTimeMessage": "Please enter time in HH:MM format"
+    },
+    "delivery": {
+      "title": "Delivery",
+      "batchNotifications": "Batch Similar Notifications",
+      "respectDoNotDisturb": "Respect Do Not Disturb",
+      "maxPerHour": "Max Notifications per Hour"
+    },
+    "privacy": {
+      "title": "Privacy",
+      "showSenderName": "Show Sender Name",
+      "showMessagePreview": "Show Message Preview",
+      "showOnLockScreen": "Show on Lock Screen"
+    },
+    "errors": {
+      "loadFailed": "Failed to load notification settings",
+      "updateFailed": "Failed to update notification settings"
+    }
   },
   "privacy": {
     "title": "Privacy & Data",
@@ -45,6 +159,700 @@
       "private": "Private",
       "family": "Family",
       "public": "Public"
+    },
+    "privacySettings": "Privacy Settings",
+    "privacyDescription": "Control your data and privacy"
+  },
+  "security": {
+    "title": "Security",
+    "description": "Password and authentication settings",
+    "loading": "Loading...",
+    "twoFactor": {
+      "title": "Two-Factor Auth",
+      "description": "Add extra layer of security",
+      "enabled": "Enabled",
+      "disabled": "Disabled",
+      "enable": "Enable 2FA",
+      "disable": "Disable 2FA"
+    },
+    "sessions": {
+      "title": "Active Sessions",
+      "current": "Current",
+      "closeAll": "Close All Other Sessions"
+    },
+    "trustedDevices": {
+      "title": "Trusted Devices",
+      "empty": "No trusted devices yet",
+      "added": "Added {{date}}"
+    },
+    "alerts": {
+      "title": "Security Alerts",
+      "loginAlerts": "Login Alerts",
+      "loginAlertsDescription": "Notify of new logins",
+      "unusualActivity": "Unusual Activity",
+      "unusualActivityDescription": "Alert on suspicious activity"
+    },
+    "messages": {
+      "loadFailed": "Failed to load security settings",
+      "sessionClosed": "Session closed",
+      "sessionCloseFailed": "Failed to close session",
+      "deviceRemoved": "Device removed",
+      "deviceRemoveFailed": "Failed to remove device"
+    }
+  },
+  "accessibility": {
+    "title": "Accessibility Settings",
+    "description": "Screen reader and accessibility options",
+    "screenTitle": "Accessibility",
+    "loading": "Loading...",
+    "textSize": {
+      "title": "Text Size",
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large",
+      "xLarge": "Extra Large",
+      "sampleText": "Sample Text"
+    },
+    "colorContrast": {
+      "title": "Color Contrast",
+      "normal": "Normal",
+      "normalDescription": "Default contrast",
+      "high": "High",
+      "highDescription": "Increased contrast",
+      "max": "Maximum",
+      "maxDescription": "Maximum contrast (WCAG AAA)"
+    },
+    "motionAnimation": {
+      "title": "Motion & Animation",
+      "reduceMotion": "Reduce Motion",
+      "reduceMotionDescription": "Minimize animations"
+    },
+    "visualEnhancements": {
+      "title": "Visual Enhancements",
+      "highContrastMode": "High Contrast Mode",
+      "highContrastModeDescription": "Enhanced separation",
+      "largeButtons": "Large Buttons",
+      "largeButtonsDescription": "Larger clickable targets",
+      "simplifiedLayout": "Simplified Layout",
+      "simplifiedLayoutDescription": "Less clutter"
+    },
+    "screenReaderKeyboard": {
+      "title": "Screen Reader & Keyboard",
+      "screenReader": "Screen Reader",
+      "screenReaderDescription": "Full ARIA support",
+      "keyboardNavigation": "Keyboard Navigation",
+      "keyboardNavigationDescription": "Full keyboard support",
+      "captions": "Captions",
+      "captionsDescription": "Show captions for media"
+    },
+    "wcag": {
+      "title": "WCAG 2.1 Compliance",
+      "description": "NestQuest meets AA standards and exceeds AAA in many areas"
+    },
+    "save": "Save Accessibility Settings",
+    "messages": {
+      "loadFailed": "Failed to load settings",
+      "saved": "Settings saved",
+      "saveFailed": "Failed to save settings"
+    }
+  },
+  "about": {
+    "title": "About NestQuest",
+    "description": "Version and app information",
+    "version": "Version 1.0.0",
+    "info": "Family gamification platform",
+    "copyright": "© 2024 NestQuest",
+    "support": "Support",
+    "supportDescription": "Get help and contact support",
+    "supportMessage": "Support contact will be available soon."
+  },
+  "household": {
+    "title": "Household Settings",
+    "loading": "Loading...",
+    "loadFailed": "Failed to load settings",
+    "info": {
+      "title": "Household Info",
+      "householdName": "HOUSEHOLD NAME",
+      "admin": "ADMIN"
+    },
+    "languageRegion": {
+      "title": "Language & Region",
+      "language": "LANGUAGE",
+      "timezone": "TIMEZONE",
+      "currency": "CURRENCY",
+      "languageChanged": "Language: {{name}}"
+    },
+    "privacy": {
+      "title": "Privacy & Data",
+      "allowAnalytics": "Allow Analytics",
+      "allowAnalyticsDescription": "Help improve NestQuest",
+      "analyticsToggled": "Analytics toggled",
+      "thirdPartySharing": "Third-party Sharing",
+      "thirdPartySharingDescription": "Share with trusted partners",
+      "sharingToggled": "Sharing toggled"
+    },
+    "ai": {
+      "title": "AI Settings",
+      "intensity": "Intensity",
+      "tone": "Tone",
+      "requireConfirmation": "Require Confirmation",
+      "privacyMode": "Privacy Mode"
+    }
+  },
+  "renewal": {
+    "title": "Configuration",
+    "subtitle": "Privacy and storage",
+    "connection": {
+      "title": "Connection Status",
+      "online": "Connected to Internet",
+      "offline": "No connection",
+      "statusOnline": "Online",
+      "statusOffline": "Offline"
+    },
+    "standalone": {
+      "title": "Standalone Mode",
+      "description": "Access without Internet connection",
+      "enabled": "Standalone mode is active. Changes will sync automatically.",
+      "disabledTitle": "Standalone Mode Disabled",
+      "disabledMessage": "Renewals will sync normally with the cloud",
+      "enabledTitle": "Standalone Mode Enabled",
+      "enabledMessage": "Renewals will work offline"
+    },
+    "storage": {
+      "title": "Local Storage",
+      "used": "Used",
+      "available": "available",
+      "percentOf": "{{percent}}% of {{total}} MB"
+    },
+    "importExport": {
+      "title": "Import/Export",
+      "exportJson": "Export JSON",
+      "exportCsv": "Export CSV",
+      "importJson": "Import JSON",
+      "importCsv": "Import CSV",
+      "description": "Export your renewals for backup or use in other applications. Import files to restore or combine data.",
+      "success": "Success",
+      "exportedAs": "Renewals exported as {{fileName}}",
+      "imported": "{{count}} renewals imported",
+      "error": "Error",
+      "exportFailed": "Failed to export renewals",
+      "importFailed": "Failed to import renewals"
+    },
+    "cache": {
+      "title": "Cache Management",
+      "description": "Clear local cache to free up storage. Will not affect your cloud data.",
+      "clearButton": "Clear Local Cache",
+      "confirmTitle": "Clear cache",
+      "confirmMessage": "Are you sure? This action cannot be undone.",
+      "cancel": "Cancel",
+      "clear": "Clear",
+      "success": "Local cache cleared"
+    },
+    "about": {
+      "title": "About",
+      "totalRenewals": "Total renewals",
+      "lastSync": "Last sync",
+      "now": "Now"
+    }
+  },
+  "logout": {
+    "title": "Logout",
+    "description": "Sign out of your account",
+    "confirm": "Are you sure you want to logout?",
+    "cancel": "Cancel",
+    "confirmButton": "Logout",
+    "message": "Logout functionality will be implemented."
+  },
+  "notificationsPlaceholder": {
+    "title": "Notifications",
+    "description": "Tabs (All/Pending/Redeemed), swipe actions, and real-time family updates!",
+    "comingSoon": "Coming Soon",
+    "back": "Back",
+    "goBackButton": "Go Back to Adventure",
+    "analyticsTitle": "Family Analytics",
+    "analyticsDescription": "Cards with metrics (quests done, tickets earned, streaks) and beautiful progress visualization!"
+  },
+  "notificationAnalytics": {
+    "title": "Notification Analytics",
+    "loading": "Loading analytics...",
+    "timeRange": {
+      "last24Hours": "Last 24 Hours",
+      "last7Days": "Last 7 Days",
+      "last30Days": "Last 30 Days",
+      "24h": "24H",
+      "7d": "7D",
+      "30d": "30D"
+    },
+    "overview": {
+      "title": "Overview",
+      "totalSent": "Total Sent",
+      "delivered": "Delivered",
+      "opened": "Opened",
+      "deliveryRate": "Delivery Rate"
+    },
+    "categories": {
+      "title": "Notifications by Category"
+    },
+    "hourly": {
+      "title": "Hourly Distribution"
+    },
+    "userActions": {
+      "title": "User Actions"
+    },
+    "recent": {
+      "title": "Recent Notifications",
+      "sent": "Sent",
+      "delivered": "Delivered",
+      "opened": "Opened"
+    }
+  },
+  "alerts": {
+    "languageTitle": "Language Settings",
+    "aboutTitle": "About NestQuest"
+  },
+  "notificationTest": {
+    "title": "Notification Testing",
+    "subtitle": "Test push notification system",
+    "customNotification": {
+      "title": "Custom Notification",
+      "titlePlaceholder": "Notification Title",
+      "bodyPlaceholder": "Notification Body",
+      "categoryLabel": "Category:",
+      "sendButton": "Send Test Notification"
+    },
+    "templates": {
+      "title": "Template Notifications",
+      "missionReminder": "Mission Reminder",
+      "budgetAlert": "Budget Alert",
+      "eventReminder": "Event Reminder",
+      "chatMessage": "Chat Message",
+      "medication": "Medication",
+      "achievement": "Achievement"
+    },
+    "advanced": {
+      "title": "Advanced Testing",
+      "scheduleButton": "Schedule Notification (10s)",
+      "batchButton": "Send Batch Notifications",
+      "quietHoursButton": "Test Quiet Hours"
+    },
+    "analytics": {
+      "title": "Analytics",
+      "totalSent": "Total Sent",
+      "delivered": "Delivered",
+      "opened": "Opened",
+      "deliveryRate": "Delivery Rate",
+      "clearButton": "Clear Analytics"
+    },
+    "categories": {
+      "mission": "Mission",
+      "budget": "Budget",
+      "calendar": "Calendar",
+      "chat": "Chat",
+      "health": "Health",
+      "family": "Family",
+      "system": "System"
+    },
+    "alerts": {
+      "success": "Success",
+      "testSent": "Test notification sent successfully!",
+      "blocked": "Blocked",
+      "blockedByPreferences": "Notification was blocked by preferences",
+      "error": "Error",
+      "sendFailed": "Failed to send test notification",
+      "templateSent": "{{type}} notification sent!",
+      "templateFailed": "Failed to send template notification",
+      "scheduled": "Scheduled",
+      "scheduledMessage": "Notification scheduled for 10 seconds from now",
+      "scheduleFailed": "Failed to schedule notification",
+      "batchSent": "Batch Sent",
+      "batchSentMessage": "Sent {{count}} notification(s)",
+      "batchFailed": "Failed to send batch notifications",
+      "cleared": "Cleared",
+      "clearedMessage": "All analytics data cleared",
+      "clearFailed": "Failed to clear analytics",
+      "quietHoursUnexpected": "Unexpected",
+      "quietHoursUnexpectedMessage": "Notification was sent despite quiet hours",
+      "quietHoursSuccess": "Success",
+      "quietHoursSuccessMessage": "Notification was correctly blocked by quiet hours",
+      "quietHoursFailed": "Failed to test quiet hours"
+    }
+  },
+  "accessibilityComponent": {
+    "title": "Accessibility Settings",
+    "visual": {
+      "title": "Visual Accessibility",
+      "highContrast": {
+        "label": "High Contrast Mode",
+        "description": "Increase contrast for better visibility"
+      },
+      "largeText": {
+        "label": "Large Text",
+        "description": "Use larger text throughout the app"
+      },
+      "boldText": {
+        "label": "Bold Text",
+        "description": "Make text bolder for improved readability"
+      },
+      "reduceMotion": {
+        "label": "Reduce Motion",
+        "description": "Minimize animations and transitions"
+      },
+      "colorBlindSupport": {
+        "label": "Color Blind Support",
+        "description": "Adjust colors for color vision differences"
+      }
+    },
+    "audio": {
+      "title": "Audio Accessibility",
+      "voiceOver": {
+        "label": "Voice Over",
+        "description": "Screen reader for navigation and content"
+      },
+      "audioDescriptions": {
+        "label": "Audio Descriptions",
+        "description": "Describe visual content in audio format"
+      },
+      "soundEffects": {
+        "label": "Sound Effects",
+        "description": "Audio feedback for interactions"
+      },
+      "hapticFeedback": {
+        "label": "Haptic Feedback",
+        "description": "Vibration feedback for touch interactions"
+      }
+    },
+    "motor": {
+      "title": "Motor Accessibility",
+      "assistiveTouch": {
+        "label": "Assistive Touch",
+        "description": "On-screen touch assistance for navigation"
+      },
+      "buttonShapes": {
+        "label": "Button Shapes",
+        "description": "Add shapes to buttons for easier identification"
+      },
+      "increaseTouchTargets": {
+        "label": "Increase Touch Targets",
+        "description": "Make buttons and links larger and easier to tap"
+      },
+      "dwellControl": {
+        "label": "Dwell Control",
+        "description": "Select items by hovering over them"
+      }
+    },
+    "cognitive": {
+      "title": "Cognitive Accessibility",
+      "simplifiedInterface": {
+        "label": "Simplified Interface",
+        "description": "Use a cleaner, less cluttered interface"
+      },
+      "reducedComplexity": {
+        "label": "Reduced Complexity",
+        "description": "Hide advanced features and options"
+      },
+      "focusIndicators": {
+        "label": "Focus Indicators",
+        "description": "Highlight the currently focused element"
+      },
+      "autoplayMedia": {
+        "label": "Autoplay Media",
+        "description": "Automatically play videos and animations"
+      }
+    },
+    "preview": {
+      "title": "Preview",
+      "text": "This is how text will appear with your current accessibility settings.",
+      "button": "Sample Button"
+    }
+  },
+  "notificationPreferences": {
+    "title": "Notification Preferences",
+    "deliveryMethods": {
+      "title": "Delivery Methods",
+      "pushNotifications": "Push Notifications",
+      "pushDescription": "Receive notifications on your device",
+      "emailNotifications": "Email Notifications",
+      "emailDescription": "Receive notifications via email",
+      "smsNotifications": "SMS Notifications",
+      "smsDescription": "Receive important alerts via text message"
+    },
+    "quickSettings": {
+      "title": "Quick Settings",
+      "taskReminders": "Task Reminders",
+      "eventReminders": "Event Reminders",
+      "budgetAlerts": "Budget Alerts",
+      "familyUpdates": "Family Updates"
+    },
+    "quietHours": {
+      "title": "Quiet Hours",
+      "enable": "Enable Quiet Hours",
+      "description": "Silence non-urgent notifications during specified hours",
+      "timeRange": "Quiet from {{start}} to {{end}}",
+      "changeTimes": "Change Times"
+    },
+    "categories": {
+      "title": "Notification Categories",
+      "description": "Choose which types of notifications you want to receive",
+      "urgent": "Critical alerts and emergencies",
+      "family": "Family member updates and activities",
+      "tasks": "Task reminders and completions",
+      "events": "Calendar events and appointments",
+      "budget": "Budget alerts and spending notifications",
+      "games": "Game achievements and challenges",
+      "social": "Social interactions and messages",
+      "marketing": "Promotional content and offers"
+    },
+    "summary": {
+      "title": "Summary",
+      "deliveryMethods": "You'll receive notifications via {{methods}}.",
+      "noMethods": "none",
+      "push": "push",
+      "email": "email",
+      "sms": "SMS",
+      "categoriesEnabled": "{{count}} of {{total}} categories enabled."
+    }
+  },
+  "securityComponent": {
+    "title": "Security Settings",
+    "authentication": {
+      "title": "Authentication",
+      "biometricAuth": "Biometric Authentication",
+      "biometricAuthDescription": "Use fingerprint or face recognition to unlock",
+      "twoFactorAuth": "Two-Factor Authentication",
+      "twoFactorAuthDescription": "Add extra security with SMS or authenticator app",
+      "changePassword": "Change Password",
+      "changePasswordAlert": {
+        "title": "Change Password",
+        "message": "You will be redirected to change your password securely.",
+        "cancel": "Cancel",
+        "continue": "Continue"
+      },
+      "biometricSetup": {
+        "title": "Biometric Authentication",
+        "message": "Enable fingerprint or face recognition for quick and secure access.",
+        "cancel": "Cancel",
+        "setup": "Setup"
+      },
+      "twoFactorSetup": {
+        "title": "Two-Factor Authentication",
+        "message": "Add an extra layer of security with SMS or authenticator app verification.",
+        "cancel": "Cancel",
+        "setup": "Setup"
+      }
+    },
+    "appSecurity": {
+      "title": "App Security",
+      "autoLock": "Auto-Lock",
+      "autoLockDescription": "Automatically lock the app when inactive",
+      "autoLockLabel": "Auto-lock after:",
+      "requirePassword": "Require Password for Sensitive Data",
+      "requirePasswordDescription": "Ask for password when viewing financial or personal info",
+      "allowScreenshots": "Allow Screenshots",
+      "allowScreenshotsDescription": "Prevent screenshots of sensitive information",
+      "timeOptions": {
+        "immediately": "Immediately",
+        "oneMinute": "1 minute",
+        "fiveMinutes": "5 minutes",
+        "fifteenMinutes": "15 minutes",
+        "thirtyMinutes": "30 minutes",
+        "never": "Never"
+      }
+    },
+    "dataProtection": {
+      "title": "Data Protection",
+      "encryptLocalData": "Encrypt Local Data",
+      "encryptLocalDataDescription": "Encrypt data stored on your device",
+      "loginNotifications": "Login Notifications",
+      "loginNotificationsDescription": "Get notified of new login attempts",
+      "viewLoginHistory": "View Login History",
+      "loginHistoryAlert": {
+        "title": "Login History",
+        "message": "Recent logins:\n• Today 2:30 PM - iPhone\n• Yesterday 8:15 AM - iPhone\n• Oct 25 6:45 PM - iPad",
+        "ok": "OK"
+      }
+    },
+    "privacy": {
+      "title": "Privacy",
+      "shareAnalytics": "Share Analytics",
+      "shareAnalyticsDescription": "Help improve the app by sharing anonymous usage data",
+      "personalization": "Personalization",
+      "personalizationDescription": "Allow personalized recommendations and content",
+      "exportData": "Export My Data",
+      "exportDataAlert": {
+        "title": "Export Data",
+        "message": "Download a copy of your personal data. This may take a few minutes.",
+        "cancel": "Cancel",
+        "export": "Export"
+      }
+    },
+    "status": {
+      "title": "Security Status",
+      "biometricAuth": "Biometric Auth",
+      "twoFactorAuth": "Two-Factor Auth",
+      "dataEncryption": "Data Encryption",
+      "autoLock": "Auto-Lock"
+    }
+  },
+  "themeCustomizer": {
+    "title": "Theme Customizer",
+    "appearance": {
+      "title": "Appearance",
+      "darkMode": "Dark Mode",
+      "darkModeDescription": "Switch between light and dark themes"
+    },
+    "accentColor": {
+      "title": "Accent Color",
+      "description": "Choose your preferred accent color for buttons and highlights",
+      "selected": "Selected: {{color}}",
+      "colors": {
+        "purple": "Purple",
+        "blue": "Blue",
+        "green": "Green",
+        "orange": "Orange",
+        "pink": "Pink",
+        "red": "Red"
+      }
+    },
+    "fontSize": {
+      "title": "Font Size",
+      "description": "Adjust text size for better readability",
+      "sizes": {
+        "small": "Small",
+        "medium": "Medium",
+        "large": "Large",
+        "extraLarge": "Extra Large"
+      }
+    },
+    "preview": {
+      "title": "Preview",
+      "sampleTitle": "Sample Title",
+      "sampleText": "This is how your text will look with the current settings.",
+      "sampleButton": "Sample Button"
+    },
+    "reset": "Reset to Default"
+  },
+  "advanced": {
+    "loading": "Loading settings...",
+    "loadingError": "Failed to load settings",
+    "appearancePersonalization": {
+      "title": "Appearance & Personalization",
+      "themeDisplay": {
+        "title": "Theme & Display",
+        "description": "Customize colors, fonts, and visual appearance"
+      },
+      "familyTheme": {
+        "title": "Family Theme",
+        "description": "Use shared family theme and customizations"
+      },
+      "corporateTheme": {
+        "title": "Corporate Theme",
+        "description": "Apply corporate branding and theme"
+      }
+    },
+    "notificationsAlerts": {
+      "title": "Notifications & Alerts",
+      "notificationPreferences": {
+        "title": "Notification Preferences",
+        "description": "Manage push notifications, sounds, and timing"
+      },
+      "quietHours": {
+        "title": "Quiet Hours",
+        "description": "Set do not disturb schedule",
+        "badgeOn": "On",
+        "badgeOff": "Off"
+      }
+    },
+    "privacySecurity": {
+      "title": "Privacy & Security",
+      "privacyControls": {
+        "title": "Privacy Controls",
+        "description": "Manage data sharing and visibility settings"
+      },
+      "securitySettings": {
+        "title": "Security Settings",
+        "description": "Two-factor auth, biometrics, and device security"
+      },
+      "parentalControls": {
+        "title": "Parental Controls",
+        "description": "Child safety features and content filtering",
+        "badgeActive": "Active",
+        "badgeOff": "Off"
+      }
+    },
+    "accessibility": {
+      "title": "Accessibility",
+      "accessibilityFeatures": {
+        "title": "Accessibility Features",
+        "description": "Screen reader, high contrast, and assistive features"
+      },
+      "textDisplay": {
+        "title": "Text & Display",
+        "description": "Font size, contrast, and visual adjustments",
+        "badgeLarge": "Large",
+        "badgeNormal": "Normal"
+      }
+    },
+    "languageRegion": {
+      "title": "Language & Region",
+      "languageSettings": {
+        "title": "Language Settings",
+        "description": "App language, region, and localization"
+      },
+      "dateTimeFormat": {
+        "title": "Date & Time Format",
+        "description": "Date format, time zone, and number formatting"
+      }
+    },
+    "dataSync": {
+      "title": "Data & Synchronization",
+      "syncSettings": {
+        "title": "Sync Settings",
+        "description": "Data synchronization and offline access"
+      },
+      "storageBackup": {
+        "title": "Storage & Backup",
+        "description": "Local storage, backup, and data management",
+        "storageBadge": "{{limit}}MB"
+      },
+      "dataExport": {
+        "title": "Data Export",
+        "description": "Export your data and settings"
+      }
+    },
+    "advancedSection": {
+      "title": "Advanced",
+      "featureFlags": {
+        "title": "Feature Flags",
+        "description": "Enable experimental and beta features"
+      },
+      "developerOptions": {
+        "title": "Developer Options",
+        "description": "Debug mode and development tools"
+      },
+      "resetSettings": {
+        "title": "Reset Settings",
+        "description": "Reset app to default settings",
+        "alert": {
+          "title": "Reset Settings",
+          "message": "Are you sure you want to reset all settings to default? This cannot be undone.",
+          "cancel": "Cancel",
+          "reset": "Reset"
+        }
+      }
+    },
+    "settingsManagement": {
+      "title": "Settings Management",
+      "importExport": {
+        "title": "Import/Export Settings",
+        "description": "Backup and restore your settings"
+      },
+      "templates": {
+        "title": "Settings Templates",
+        "description": "Apply predefined settings configurations"
+      }
+    },
+    "messages": {
+      "updateError": "Failed to update setting"
     }
   }
 }

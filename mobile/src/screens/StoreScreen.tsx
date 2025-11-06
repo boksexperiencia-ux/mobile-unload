@@ -19,6 +19,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@/utils/navigation';
 import { LinearGradient } from 'expo-linear-gradient';
+import { useI18n } from '@/i18n/hooks';
 import {
   getAvailableRewards,
   purchaseReward,
@@ -44,14 +45,8 @@ const typeEmojis = {
   privilege: '👑',
 };
 
-const typeLabels = {
-  physical: 'Physical',
-  digital: 'Digital',
-  experience: 'Experience',
-  privilege: 'Privilege',
-};
-
 export default function StoreScreen() {
+  const { t } = useI18n();
   const [selectedType, setSelectedType] = useState<
     'all' | keyof typeof typeEmojis
   >('all');
@@ -80,24 +75,24 @@ export default function StoreScreen() {
     } catch (error) {
       console.error('Error loading rewards:', error);
       toast.show({
-        title: 'Error',
-        description: 'Failed to load rewards. Please try again.',
+        title: t('store:loading.error'),
+        description: t('store:loading.errorMessage'),
       });
     } finally {
       setLoading(false);
     }
-  }, [toast, userTickets]);
+  }, [toast, userTickets, t]);
 
   useEffect(() => {
     loadRewards();
   }, [loadRewards]);
 
   const categories = [
-    { key: 'all' as const, label: 'All Items', emoji: '🏪' },
-    { key: 'physical' as const, label: 'Physical', emoji: '🎁' },
-    { key: 'digital' as const, label: 'Digital', emoji: '💻' },
-    { key: 'experience' as const, label: 'Experience', emoji: '🎪' },
-    { key: 'privilege' as const, label: 'Privilege', emoji: '👑' },
+    { key: 'all' as const, label: t('store:categories.allItems'), emoji: '🏪' },
+    { key: 'physical' as const, label: t('store:categories.physical'), emoji: '🎁' },
+    { key: 'digital' as const, label: t('store:categories.digital'), emoji: '💻' },
+    { key: 'experience' as const, label: t('store:categories.experience'), emoji: '🎪' },
+    { key: 'privilege' as const, label: t('store:categories.privilege'), emoji: '👑' },
   ];
 
   const filteredRewards =
@@ -130,8 +125,8 @@ export default function StoreScreen() {
         setRewards(prev => prev.filter(r => r.id !== selectedReward.id));
 
         toast.show({
-          title: 'Purchase Successful! 🎉',
-          description: `You purchased ${selectedReward.name}!`,
+          title: t('store:purchase.success'),
+          description: t('store:purchase.successMessage', { name: selectedReward.name }),
         });
       } else {
         throw new Error(response.error || 'Failed to purchase reward');
@@ -139,8 +134,8 @@ export default function StoreScreen() {
     } catch (error) {
       console.error('Error purchasing reward:', error);
       toast.show({
-        title: 'Purchase Failed',
-        description: 'Failed to purchase reward. Please try again.',
+        title: t('store:purchase.failed'),
+        description: t('store:purchase.failedMessage'),
       });
     } finally {
       setPurchasing(null);
@@ -170,10 +165,10 @@ export default function StoreScreen() {
         <HStack alignItems="center" justifyContent="space-between">
           <VStack flex={1}>
             <Heading size="xl" color="white">
-              Treasure Shop 🏪
+              {t('store:title')} 🏪
             </Heading>
             <Text color="white" opacity={0.9} fontSize="sm">
-              Spend your tickets on magical rewards!
+              {t('store:subtitle')}
             </Text>
           </VStack>
 
@@ -194,7 +189,7 @@ export default function StoreScreen() {
               </HStack>
             </Box>
             <Text fontSize="xs" color="white" opacity={0.8} mt={1}>
-              Your Tickets
+              {t('store:header.yourTickets')}
             </Text>
           </VStack>
         </HStack>
@@ -228,7 +223,7 @@ export default function StoreScreen() {
               <Center py={12}>
                 <Spinner size="lg" color="magical.orange" />
                 <Text mt={4} color="gray.600">
-                  Loading magical rewards...
+                  {t('store:loading.message')}
                 </Text>
               </Center>
             ) : filteredRewards.length === 0 ? (
@@ -243,10 +238,10 @@ export default function StoreScreen() {
                   🏪
                 </Text>
                 <Heading size="md" color="gray.600" textAlign="center" mb={2}>
-                  No rewards available
+                  {t('store:empty.title')}
                 </Heading>
                 <Text color="gray.500" textAlign="center">
-                  Complete more quests to unlock amazing rewards!
+                  {t('store:empty.description')}
                 </Text>
               </Box>
             ) : (
@@ -342,7 +337,7 @@ export default function StoreScreen() {
                             px={3}
                             py={1}
                           >
-                            {typeLabels[reward.type]}
+                            {t(`store:types.${reward.type}`)}
                           </Badge>
                           <Badge
                             variant="outline"
@@ -357,7 +352,7 @@ export default function StoreScreen() {
                             py={1}
                             borderWidth={2}
                           >
-                            {reward.rarity.toUpperCase()}
+                            {t(`store:rarity.${reward.rarity}`)}
                           </Badge>
                         </HStack>
 
@@ -411,10 +406,10 @@ export default function StoreScreen() {
                             shadow={canAfford ? 6 : 0}
                           >
                             {isPurchasing
-                              ? 'Purchasing...'
+                              ? t('store:rewards.purchasing')
                               : canAfford
-                                ? 'Purchase Now'
-                                : `Need ${reward.cost - userTickets} More Tickets`}
+                                ? t('store:rewards.purchaseNow')
+                                : t('store:rewards.needMore', { amount: reward.cost - userTickets })}
                           </Button>
                         </VStack>
                       </VStack>
@@ -455,11 +450,10 @@ export default function StoreScreen() {
 
               <VStack alignItems="center" space={2}>
                 <Heading size="lg" color="magical.purple" textAlign="center">
-                  Need More Tickets?
+                  {t('store:cta.title')}
                 </Heading>
                 <Text textAlign="center" color="gray.600" fontSize="md">
-                  Complete quests and tasks to earn more tickets for amazing
-                  rewards!
+                  {t('store:cta.description')}
                 </Text>
               </VStack>
 
@@ -472,7 +466,7 @@ export default function StoreScreen() {
                 py={4}
                 shadow={6}
               >
-                Start New Quests
+                {t('store:cta.button')}
               </Button>
             </VStack>
           </Box>
@@ -497,7 +491,7 @@ export default function StoreScreen() {
                   {selectedReward ? getEmojiForReward(selectedReward) : '🎁'}
                 </Text>
                 <Heading size="lg" textAlign="center">
-                  Confirm Purchase
+                  {t('store:purchase.confirmTitle')}
                 </Heading>
               </Center>
               <TouchableOpacity onPress={onClose} style={modalStyles.closeButton}>
@@ -508,7 +502,7 @@ export default function StoreScreen() {
             <ScrollView style={modalStyles.body}>
               <VStack space={4} alignItems="center">
                 <Text textAlign="center" color="gray.600" fontSize="md">
-                  Are you sure you want to purchase{' '}
+                  {t('store:purchase.confirmMessage')}{' '}
                   <Text fontWeight="bold">{selectedReward?.name}</Text>?
                 </Text>
 
@@ -523,14 +517,13 @@ export default function StoreScreen() {
                   <HStack alignItems="center" space={2}>
                     <Ionicons name="star" size={28} color="#F59E0B" />
                     <Text fontSize="2xl" fontWeight="bold" color="magical.yellow">
-                      {selectedReward?.cost} Tickets
+                      {t('store:purchase.ticketsLabel', { amount: selectedReward?.cost })}
                     </Text>
                   </HStack>
                 </Box>
 
                 <Text fontSize="sm" color="gray.500" textAlign="center">
-                  You'll have {userTickets - (selectedReward?.cost || 0)} tickets
-                  remaining
+                  {t('store:purchase.remaining', { amount: userTickets - (selectedReward?.cost || 0) })}
                 </Text>
               </VStack>
             </ScrollView>
@@ -544,7 +537,7 @@ export default function StoreScreen() {
                   borderRadius="2xl"
                   py={4}
                 >
-                  Cancel
+                  {t('store:purchase.cancel')}
                 </Button>
                 <Button
                   variant="magical"
@@ -555,7 +548,7 @@ export default function StoreScreen() {
                   leftIcon={<Ionicons name="star" size={16} color="white" />}
                   shadow={6}
                 >
-                  Purchase!
+                  {t('store:purchase.confirm')}
                 </Button>
               </HStack>
             </RNView>

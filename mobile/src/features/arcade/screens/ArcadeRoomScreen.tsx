@@ -12,6 +12,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { ArcadeApi } from '../services/arcadeApi';
 import { GameConfig, GameStats, GameLeaderboard } from '../types/games';
+import { useI18n } from '@/i18n/hooks';
 
 interface ArcadeRoomScreenProps {
   familyId: string;
@@ -35,6 +36,8 @@ const GameCard: React.FC<GameCardProps> = ({
   onPress,
   onMultiplayer,
 }) => {
+  const { t } = useI18n();
+
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {
       case 'easy':
@@ -119,11 +122,11 @@ const GameCard: React.FC<GameCardProps> = ({
         <View style={styles.statsContainer}>
           <View style={styles.statItem}>
             <Text style={styles.statValue}>{stats.highScore}</Text>
-            <Text style={styles.gameStatLabel}>High Score</Text>
+            <Text style={styles.gameStatLabel}>{t('arcade:stats.highScore')}</Text>
           </View>
           <View style={styles.statItem}>
             <Text style={styles.statValue}>{stats.totalSessions}</Text>
-            <Text style={styles.gameStatLabel}>Played</Text>
+            <Text style={styles.gameStatLabel}>{t('arcade:actions.played')}</Text>
           </View>
         </View>
       )}
@@ -131,7 +134,7 @@ const GameCard: React.FC<GameCardProps> = ({
       <View style={styles.gameActions}>
         <TouchableOpacity style={styles.playButton} onPress={onPress}>
           <Ionicons name="play" size={16} color="#fff" />
-          <Text style={styles.playButtonText}>Play</Text>
+          <Text style={styles.playButtonText}>{t('arcade:actions.play')}</Text>
         </TouchableOpacity>
         
         {game.isMultiplayer && (
@@ -149,6 +152,7 @@ export const ArcadeRoomScreen: React.FC<ArcadeRoomScreenProps> = ({
   playerId,
   onNavigate,
 }) => {
+  const { t } = useI18n();
   const [games, setGames] = useState<GameConfig[]>([]);
   const [playerStats, setPlayerStats] = useState<{ [gameId: string]: GameStats }>({});
   const [leaderboards, setLeaderboards] = useState<{ [gameId: string]: GameLeaderboard }>({});
@@ -250,7 +254,7 @@ export const ArcadeRoomScreen: React.FC<ArcadeRoomScreenProps> = ({
         {/* Featured Game Section */}
         {featuredGame && (
           <View style={styles.featuredSection}>
-            <Text style={styles.sectionTitle}>Featured Game</Text>
+            <Text style={styles.sectionTitle}>{t('arcade:dashboard.featuredGame')}</Text>
             <TouchableOpacity
               style={styles.featuredCard}
               onPress={() => handlePlayGame(featuredGame)}
@@ -266,7 +270,7 @@ export const ArcadeRoomScreen: React.FC<ArcadeRoomScreenProps> = ({
                   </Text>
                   {playerStats[featuredGame.id] && (
                     <Text style={styles.featuredStats}>
-                      High Score: {playerStats[featuredGame.id].highScore}
+                      {t('arcade:widget.highScore', { score: playerStats[featuredGame.id].highScore })}
                     </Text>
                   )}
                 </View>
@@ -281,19 +285,19 @@ export const ArcadeRoomScreen: React.FC<ArcadeRoomScreenProps> = ({
             <Text style={styles.statNumber}>
               {Object.values(playerStats).reduce((sum, stat) => sum + stat.totalSessions, 0)}
             </Text>
-            <Text style={styles.statLabel}>Games Played</Text>
+            <Text style={styles.statLabel}>{t('arcade:dashboard.gamesPlayed')}</Text>
           </View>
           <View style={styles.statCard}>
             <Text style={styles.statNumber}>
               {Object.values(playerStats).reduce((sum, stat) => sum + stat.totalAchievements, 0)}
             </Text>
-            <Text style={styles.statLabel}>Achievements</Text>
+            <Text style={styles.statLabel}>{t('arcade:dashboard.achievements')}</Text>
           </View>
           <View style={styles.statCard}>
             <Text style={styles.statNumber}>
               {Math.round(Object.values(playerStats).reduce((sum, stat) => sum + stat.totalPlayTime, 0) / 60)}
             </Text>
-            <Text style={styles.statLabel}>Hours Played</Text>
+            <Text style={styles.statLabel}>{t('arcade:dashboard.hoursPlayed')}</Text>
           </View>
         </View>
 
@@ -312,7 +316,7 @@ export const ArcadeRoomScreen: React.FC<ArcadeRoomScreenProps> = ({
                 selectedCategory === null && styles.categoryButtonTextActive,
               ]}
             >
-              All Games
+              {t('arcade:dashboard.allGames')}
             </Text>
           </TouchableOpacity>
           
@@ -340,7 +344,9 @@ export const ArcadeRoomScreen: React.FC<ArcadeRoomScreenProps> = ({
         {/* Games Grid */}
         <View style={styles.gamesSection}>
           <Text style={styles.sectionTitle}>
-            {selectedCategory ? `${selectedCategory.charAt(0).toUpperCase() + selectedCategory.slice(1)} Games` : 'All Games'}
+            {selectedCategory
+              ? t('arcade:dashboard.categoryGames', { category: selectedCategory.charAt(0).toUpperCase() + selectedCategory.slice(1) })
+              : t('arcade:dashboard.allGames')}
           </Text>
           
           <View style={styles.gamesGrid}>
@@ -363,23 +369,23 @@ export const ArcadeRoomScreen: React.FC<ArcadeRoomScreenProps> = ({
             onPress={() => onNavigate('ArcadeLeaderboard')}
           >
             <Ionicons name="trophy" size={24} color="#FFD700" />
-            <Text style={styles.actionButtonText}>Leaderboard</Text>
+            <Text style={styles.actionButtonText}>{t('arcade:dashboard.leaderboard')}</Text>
           </TouchableOpacity>
-          
+
           <TouchableOpacity
             style={styles.actionButton}
             onPress={() => onNavigate('ArcadeAchievements')}
           >
             <Ionicons name="medal" size={24} color="#FF9800" />
-            <Text style={styles.actionButtonText}>Achievements</Text>
+            <Text style={styles.actionButtonText}>{t('arcade:dashboard.achievements')}</Text>
           </TouchableOpacity>
-          
+
           <TouchableOpacity
             style={styles.actionButton}
             onPress={() => onNavigate('ArcadeStats')}
           >
             <Ionicons name="stats-chart" size={24} color="#2196F3" />
-            <Text style={styles.actionButtonText}>Statistics</Text>
+            <Text style={styles.actionButtonText}>{t('arcade:dashboard.statistics')}</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>

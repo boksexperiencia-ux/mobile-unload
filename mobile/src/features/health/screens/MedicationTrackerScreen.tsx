@@ -17,6 +17,7 @@ import {
   deleteMedication,
 } from '../store/healthSlice';
 import { Medication, MedicationReminder } from '../types/health';
+import { useI18n } from '@/i18n/hooks';
 
 interface MedicationTrackerScreenProps {
   familyMemberId: string;
@@ -36,6 +37,8 @@ const MedicationItem: React.FC<MedicationItemProps> = ({
   onMarkTaken,
   onDelete,
 }) => {
+  const { t } = useI18n();
+
   const getNextReminder = (): MedicationReminder | null => {
     const now = new Date();
     const currentTime = now.getHours() * 60 + now.getMinutes();
@@ -68,11 +71,11 @@ const MedicationItem: React.FC<MedicationItemProps> = ({
 
   const handleDelete = () => {
     Alert.alert(
-      'Delete Medication',
-      'Are you sure you want to delete this medication?',
+      t('health:medication.deleteMedication'),
+      t('health:medication.deleteConfirm'),
       [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Delete', style: 'destructive', onPress: onDelete },
+        { text: t('common:buttons.cancel'), style: 'cancel' },
+        { text: t('common:buttons.delete'), style: 'destructive', onPress: onDelete },
       ]
     );
   };
@@ -94,7 +97,7 @@ const MedicationItem: React.FC<MedicationItemProps> = ({
         <View style={styles.medicationActions}>
           {!medication.isActive && (
             <View style={styles.inactiveBadge}>
-              <Text style={styles.inactiveBadgeText}>Inactive</Text>
+              <Text style={styles.inactiveBadgeText}>{t('health:medication.inactive')}</Text>
             </View>
           )}
           <TouchableOpacity
@@ -110,7 +113,7 @@ const MedicationItem: React.FC<MedicationItemProps> = ({
       <View style={styles.remindersSection}>
         {hasOverdue && (
           <View style={styles.overdueSection}>
-            <Text style={styles.overdueTitle}>Overdue Reminders</Text>
+            <Text style={styles.overdueTitle}>{t('health:medication.overdueReminders')}</Text>
             {overdueReminders.map((reminder) => (
               <View key={reminder.id} style={styles.reminderItem}>
                 <Text style={styles.overdueReminderTime}>{reminder.time}</Text>
@@ -119,7 +122,7 @@ const MedicationItem: React.FC<MedicationItemProps> = ({
                   onPress={() => onMarkTaken(reminder.id)}
                 >
                   <Ionicons name="checkmark" size={16} color="#fff" />
-                  <Text style={styles.takeButtonText}>Take</Text>
+                  <Text style={styles.takeButtonText}>{t('health:medication.take')}</Text>
                 </TouchableOpacity>
               </View>
             ))}
@@ -128,13 +131,13 @@ const MedicationItem: React.FC<MedicationItemProps> = ({
 
         {nextReminder && (
           <View style={styles.nextReminderSection}>
-            <Text style={styles.nextReminderLabel}>Next dose:</Text>
+            <Text style={styles.nextReminderLabel}>{t('health:medication.nextDose')}</Text>
             <Text style={styles.nextReminderTime}>{nextReminder.time}</Text>
           </View>
         )}
 
         {medication.reminders.length === 0 && (
-          <Text style={styles.noRemindersText}>No reminders set</Text>
+          <Text style={styles.noRemindersText}>{t('health:medication.noReminders')}</Text>
         )}
       </View>
 
@@ -142,15 +145,15 @@ const MedicationItem: React.FC<MedicationItemProps> = ({
       <View style={styles.frequencySection}>
         <Ionicons name="time" size={14} color="#666" />
         <Text style={styles.frequencyText}>
-          {medication.frequency.type === 'daily' && 'Daily'}
-          {medication.frequency.type === 'weekly' && 'Weekly'}
-          {medication.frequency.type === 'monthly' && 'Monthly'}
-          {medication.frequency.type === 'as_needed' && 'As needed'}
-          {medication.frequency.type === 'custom' && 'Custom schedule'}
+          {medication.frequency.type === 'daily' && t('health:frequency.daily')}
+          {medication.frequency.type === 'weekly' && t('health:frequency.weekly')}
+          {medication.frequency.type === 'monthly' && t('health:frequency.monthly')}
+          {medication.frequency.type === 'as_needed' && t('health:frequency.as_needed')}
+          {medication.frequency.type === 'custom' && t('health:frequency.custom')}
         </Text>
         {medication.frequency.times.length > 0 && (
           <Text style={styles.timesText}>
-            ({medication.frequency.times.length} times)
+            ({t('health:medication.times', { count: medication.frequency.times.length })})
           </Text>
         )}
       </View>
@@ -160,7 +163,7 @@ const MedicationItem: React.FC<MedicationItemProps> = ({
         <View style={styles.refillSection}>
           <Ionicons name="warning" size={14} color="#FF9800" />
           <Text style={styles.refillText}>
-            Refill by {new Date(medication.refillReminder).toLocaleDateString()}
+            {t('health:medication.refillBy', { date: new Date(medication.refillReminder).toLocaleDateString() })}
           </Text>
         </View>
       )}
@@ -172,6 +175,7 @@ export const MedicationTrackerScreen: React.FC<MedicationTrackerScreenProps> = (
   familyMemberId,
   onNavigate,
 }) => {
+  const { t } = useI18n();
   const dispatch = useDispatch<AppDispatch>();
   const [refreshing, setRefreshing] = useState(false);
   const [filter, setFilter] = useState<'all' | 'active' | 'inactive'>('active');
@@ -208,7 +212,7 @@ export const MedicationTrackerScreen: React.FC<MedicationTrackerScreenProps> = (
       await dispatch(markMedicationTaken({ medicationId, reminderId }));
     } catch (error) {
       console.error('Error marking medication as taken:', error);
-      Alert.alert('Error', 'Failed to mark medication as taken');
+      Alert.alert(t('health:errors.error'), t('health:errors.saveFailed'));
     }
   };
 
@@ -217,7 +221,7 @@ export const MedicationTrackerScreen: React.FC<MedicationTrackerScreenProps> = (
       await dispatch(deleteMedication(medicationId));
     } catch (error) {
       console.error('Error deleting medication:', error);
-      Alert.alert('Error', 'Failed to delete medication');
+      Alert.alert(t('health:errors.error'), t('health:errors.deleteFailed'));
     }
   };
 
@@ -244,7 +248,9 @@ export const MedicationTrackerScreen: React.FC<MedicationTrackerScreenProps> = (
                 filter === filterType && styles.filterTabTextActive,
               ]}
             >
-              {filterType.charAt(0).toUpperCase() + filterType.slice(1)}
+              {filterType === 'active' && t('health:medication.active')}
+              {filterType === 'inactive' && t('health:medication.inactive')}
+              {filterType === 'all' && t('common:filters.all')}
             </Text>
           </TouchableOpacity>
         ))}
@@ -269,15 +275,15 @@ export const MedicationTrackerScreen: React.FC<MedicationTrackerScreenProps> = (
         ListEmptyComponent={
           <View style={styles.emptyState}>
             <Ionicons name="medical" size={64} color="#E0E0E0" />
-            <Text style={styles.emptyText}>No medications</Text>
+            <Text style={styles.emptyText}>{t('health:medication.noMedications')}</Text>
             <Text style={styles.emptySubtext}>
-              Add medications to track dosages and reminders
+              {t('health:medication.noMedicationsDescription')}
             </Text>
             <TouchableOpacity
               style={styles.addButton}
               onPress={() => onNavigate('AddMedication')}
             >
-              <Text style={styles.addButtonText}>Add First Medication</Text>
+              <Text style={styles.addButtonText}>{t('health:medication.addMedication')}</Text>
             </TouchableOpacity>
           </View>
         }

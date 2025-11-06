@@ -8,6 +8,7 @@ import { ImagePickerComponent } from '../components/Media/ImagePicker';
 import { FilePickerComponent } from '../components/Media/FilePicker';
 import { MediaViewer } from '../components/Media/MediaViewer';
 import { SendMessageRequest, Message, MessageAttachment } from '../types/chat';
+import { useI18n } from '@/i18n/hooks';
 
 interface ChatScreenProps {
   channelId: string;
@@ -15,6 +16,7 @@ interface ChatScreenProps {
 
 export const ChatScreen: React.FC<ChatScreenProps> = ({ channelId }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
   const {
     getChannelMessages,
     getTypingUsers,
@@ -55,7 +57,7 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({ channelId }) => {
     try {
       await sendMessage(channelId, messageData);
     } catch (error) {
-      Alert.alert('Error', 'Failed to send message. Please try again.');
+      Alert.alert(t('common:error'), t('chat:errors.sendFailed'));
     }
   };
 
@@ -65,12 +67,12 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({ channelId }) => {
 
   const handleAttachmentPress = () => {
     Alert.alert(
-      'Add Attachment',
-      'What would you like to share?',
+      t('chat:attachments.addAttachment'),
+      undefined,
       [
-        { text: 'Photo', onPress: () => setShowImagePicker(true) },
-        { text: 'File', onPress: () => setShowFilePicker(true) },
-        { text: 'Cancel', style: 'cancel' },
+        { text: t('chat:attachments.photo'), onPress: () => setShowImagePicker(true) },
+        { text: t('chat:attachments.file'), onPress: () => setShowFilePicker(true) },
+        { text: t('common:buttons.cancel'), style: 'cancel' },
       ]
     );
   };
@@ -101,13 +103,13 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({ channelId }) => {
 
       await handleSendMessage(messageData);
     } catch (error) {
-      Alert.alert('Error', 'Failed to upload image. Please try again.');
+      Alert.alert(t('common:error'), t('chat:attachments.uploadError'));
     }
   };
 
   const handleFileSelected = async (attachment: MessageAttachment) => {
     setShowFilePicker(false);
-    
+
     try {
       // Upload the file
       const uploadResult = await uploadFile({
@@ -128,7 +130,7 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({ channelId }) => {
 
       await handleSendMessage(messageData);
     } catch (error) {
-      Alert.alert('Error', 'Failed to upload file. Please try again.');
+      Alert.alert(t('common:error'), t('chat:attachments.uploadError'));
     }
   };
 
@@ -141,35 +143,42 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({ channelId }) => {
 
   const handleMessageLongPress = (message: Message) => {
     // Show message options
-    const options = ['Copy', 'React', 'Reply'];
+    const options = [
+      { key: 'copy', text: t('chat:messageOptions.copy') },
+      { key: 'react', text: t('chat:messageOptions.react') },
+      { key: 'reply', text: t('chat:messageOptions.reply') },
+    ];
     if (message.senderId === 'current_user_id') { // Would get from auth state
-      options.push('Edit', 'Delete');
+      options.push(
+        { key: 'edit', text: t('chat:messageOptions.edit') },
+        { key: 'delete', text: t('chat:messageOptions.delete') }
+      );
     }
-    options.push('Cancel');
+    options.push({ key: 'cancel', text: t('chat:messageOptions.cancel') });
 
     Alert.alert(
-      'Message Options',
+      t('chat:messageOptions.messageOptions'),
       undefined,
       options.map(option => ({
-        text: option,
-        onPress: () => handleMessageOption(message, option),
-        style: option === 'Cancel' ? 'cancel' : 'default',
+        text: option.text,
+        onPress: () => handleMessageOption(message, option.key),
+        style: option.key === 'cancel' ? 'cancel' : 'default',
       }))
     );
   };
 
   const handleMessageOption = (message: Message, option: string) => {
     switch (option) {
-      case 'React':
+      case 'react':
         // Show reaction picker
         const reactions = ['👍', '❤️', '😂', '😮', '😢', '😡'];
         const reactionButtons = reactions.map(emoji => ({
           text: emoji,
           onPress: () => addReaction(message.id, emoji),
         }));
-        const allButtons = [...reactionButtons, { text: 'Cancel', style: 'cancel' as const, onPress: () => {} }];
+        const allButtons = [...reactionButtons, { text: t('common:buttons.cancel'), style: 'cancel' as const, onPress: () => {} }];
         Alert.alert(
-          'Add Reaction',
+          t('chat:reactions.addReaction'),
           undefined,
           allButtons as any
         );

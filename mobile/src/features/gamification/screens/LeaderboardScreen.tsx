@@ -1,24 +1,26 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { useTheme } from '../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 export default function LeaderboardScreen() {
   const { colors } = useTheme();
+  const { t } = useI18n();
 
   return (
     <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={styles.header}>
-        <Text style={[styles.title, { color: colors.text }]}>Leaderboard</Text>
+        <Text style={[styles.title, { color: colors.text }]}>{t('arcade:leaderboard.title')}</Text>
         <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
-          See who's leading in family challenges
+          {t('arcade:leaderboard.subtitle')}
         </Text>
       </View>
 
       <View style={styles.content}>
         <View style={[styles.card, { backgroundColor: colors.surface }]}>
-          <Text style={[styles.cardTitle, { color: colors.text }]}>Family Rankings</Text>
+          <Text style={[styles.cardTitle, { color: colors.text }]}>{t('arcade:leaderboard.familyRankings')}</Text>
           <Text style={[styles.cardContent, { color: colors.textSecondary }]}>
-            Leaderboard rankings will be displayed here.
+            {t('arcade:leaderboard.emptyDescription')}
           </Text>
         </View>
       </View>

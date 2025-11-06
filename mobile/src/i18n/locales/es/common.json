@@ -7,14 +7,32 @@
     "create": "Crear",
     "back": "Atrás",
     "next": "Siguiente",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "finish": "Finalizar",
+    "confirm": "Confirmar",
+    "retry": "Reintentar",
+    "refresh": "Actualizar",
+    "add": "Agregar",
+    "remove": "Quitar",
+    "upload": "Subir",
+    "download": "Descargar",
+    "share": "Compartir"
   },
   "labels": {
     "name": "Nombre",
     "email": "Correo electrónico",
     "password": "Contraseña",
+    "confirmPassword": "Confirmar contraseña",
+    "description": "Descripción",
     "title": "Título",
+    "date": "Fecha",
+    "time": "Hora",
+    "status": "Estado",
+    "priority": "Prioridad",
+    "category": "Categoría",
     "search": "Buscar",
+    "filter": "Filtrar",
+    "sort": "Ordenar",
     "language": "Idioma",
     "settings": "Configuración"
   },
@@ -22,7 +40,45 @@
     "loading": "Cargando...",
     "success": "Éxito",
     "error": "Error",
+    "pending": "Pendiente",
+    "completed": "Completado",
+    "cancelled": "Cancelado",
     "active": "Activo",
     "inactive": "Inactivo"
+  },
+  "time": {
+    "now": "Ahora",
+    "today": "Hoy",
+    "yesterday": "Ayer",
+    "tomorrow": "Mañana",
+    "thisWeek": "Esta semana",
+    "lastWeek": "La semana pasada",
+    "nextWeek": "La próxima semana",
+    "thisMonth": "Este mes",
+    "lastMonth": "El mes pasado",
+    "nextMonth": "El próximo mes"
+  },
+  "emptyState": {
+    "noData": "No hay datos disponibles",
+    "noResults": "No se encontraron resultados",
+    "noEvents": "No hay eventos hoy",
+    "noActivity": "No hay actividad reciente",
+    "noMembers": "No se encontraron miembros"
+  },
+  "welcome": "¡La aventura de tu familia te espera!",
+  "validation": {
+    "required": "Este campo es obligatorio",
+    "invalidEmail": "Dirección de correo electrónico no válida",
+    "passwordMismatch": "Las contraseñas no coinciden"
+  },
+  "plurals": {
+    "member": "miembro",
+    "member_plural": "miembros",
+    "task": "tarea",
+    "task_plural": "tareas",
+    "ticket": "boleto",
+    "ticket_plural": "boletos",
+    "event": "evento",
+    "event_plural": "eventos"
   }
 }

@@ -15,36 +15,38 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@/utils/navigation';
+import { useI18n } from '@/i18n/hooks';
 import {
   getAccessibilitySettings,
   updateAccessibilitySettings,
 } from '../features/settings/services/settingsService';
 import type { AccessibilitySettings as AccessibilitySettingsType } from '../types/settings';
 
-const FONT_SIZES = [
-  { value: 'small', label: 'Small', size: 12 },
-  { value: 'medium', label: 'Medium', size: 14 },
-  { value: 'large', label: 'Large', size: 16 },
-  { value: 'x-large', label: 'Extra Large', size: 18 },
-];
-
-const CONTRAST_LEVELS = [
-  { value: 'normal', label: 'Normal', description: 'Default contrast' },
-  { value: 'high', label: 'High', description: 'Increased contrast' },
-  {
-    value: 'max',
-    label: 'Maximum',
-    description: 'Maximum contrast (WCAG AAA)',
-  },
-];
-
 export default function AccessibilitySettingsScreen() {
   const navigation = useNavigation();
   const toast = useToast();
+  const { t } = useI18n();
   const [settings, setSettings] = useState<AccessibilitySettingsType | null>(
     null
   );
   const [loading, setLoading] = useState(true);
+
+  const FONT_SIZES = [
+    { value: 'small', label: t('settings:accessibility.textSize.small', 'Small'), size: 12 },
+    { value: 'medium', label: t('settings:accessibility.textSize.medium', 'Medium'), size: 14 },
+    { value: 'large', label: t('settings:accessibility.textSize.large', 'Large'), size: 16 },
+    { value: 'x-large', label: t('settings:accessibility.textSize.xLarge', 'Extra Large'), size: 18 },
+  ];
+
+  const CONTRAST_LEVELS = [
+    { value: 'normal', label: t('settings:accessibility.colorContrast.normal', 'Normal'), description: t('settings:accessibility.colorContrast.normalDescription', 'Default contrast') },
+    { value: 'high', label: t('settings:accessibility.colorContrast.high', 'High'), description: t('settings:accessibility.colorContrast.highDescription', 'Increased contrast') },
+    {
+      value: 'max',
+      label: t('settings:accessibility.colorContrast.max', 'Maximum'),
+      description: t('settings:accessibility.colorContrast.maxDescription', 'Maximum contrast (WCAG AAA)'),
+    },
+  ];
 
   useEffect(() => {
     loadSettings();
@@ -57,7 +59,7 @@ export default function AccessibilitySettingsScreen() {
         setSettings(result.data);
       }
     } catch (error) {
-      toast.show({ description: 'Failed to load settings' });
+      toast.show({ description: t('settings:accessibility.messages.loadFailed', 'Failed to load settings') });
     } finally {
       setLoading(false);
     }
@@ -68,10 +70,10 @@ export default function AccessibilitySettingsScreen() {
     try {
       const result = await updateAccessibilitySettings(settings);
       if (result.success) {
-        toast.show({ description: 'Settings saved', duration: 2000 });
+        toast.show({ description: t('settings:accessibility.messages.saved', 'Settings saved'), duration: 2000 });
       }
     } catch (error) {
-      toast.show({ description: 'Failed to save settings' });
+      toast.show({ description: t('settings:accessibility.messages.saveFailed', 'Failed to save settings') });
     }
   };
 
@@ -79,7 +81,7 @@ export default function AccessibilitySettingsScreen() {
     return (
       <SafeAreaView style={{ flex: 1, backgroundColor: '#F8FAFC' }}>
         <VStack flex={1} alignItems="center" justifyContent="center">
-          <Text color="gray.600">Loading...</Text>
+          <Text color="gray.600">{t('settings:accessibility.loading', 'Loading...')}</Text>
         </VStack>
       </SafeAreaView>
     );
@@ -98,7 +100,7 @@ export default function AccessibilitySettingsScreen() {
             onPress={() => navigation.goBack()}
             leftIcon={<Ionicons name="arrow-back" size={20} color="#8B5CF6" />}
           />
-          <Heading size="lg">Accessibility</Heading>
+          <Heading size="lg">{t('settings:accessibility.screenTitle', 'Accessibility')}</Heading>
         </HStack>
       </VStack>
 
@@ -106,9 +108,12 @@ export default function AccessibilitySettingsScreen() {
         <VStack space={4}>
           {/* Font Size */}
           <Box bg="white" rounded="xl" p={4} shadow={1}>
-            <Heading size="md" mb={4} color="slate.900">
-              📝 Text Size
-            </Heading>
+            <HStack space={2} alignItems="center" mb={4}>
+              <Text fontSize="lg">📝</Text>
+              <Heading size="md" color="slate.900">
+                {t('settings:accessibility.textSize.title', 'Text Size')}
+              </Heading>
+            </HStack>
             <VStack space={3}>
               {FONT_SIZES.map(size => (
                 <Pressable
@@ -142,7 +147,7 @@ export default function AccessibilitySettingsScreen() {
                           fontWeight="bold"
                           color="slate.900"
                         >
-                          Sample Text
+                          {t('settings:accessibility.textSize.sampleText', 'Sample Text')}
                         </Text>
                       </HStack>
                     </Box>
@@ -154,9 +159,12 @@ export default function AccessibilitySettingsScreen() {
 
           {/* Color Contrast */}
           <Box bg="white" rounded="xl" p={4} shadow={1}>
-            <Heading size="md" mb={4} color="slate.900">
-              🎨 Color Contrast
-            </Heading>
+            <HStack space={2} alignItems="center" mb={4}>
+              <Text fontSize="lg">🎨</Text>
+              <Heading size="md" color="slate.900">
+                {t('settings:accessibility.colorContrast.title', 'Color Contrast')}
+              </Heading>
+            </HStack>
             <VStack space={2}>
               {CONTRAST_LEVELS.map(level => (
                 <Pressable
@@ -193,16 +201,19 @@ export default function AccessibilitySettingsScreen() {
 
           {/* Motion & Animation */}
           <Box bg="white" rounded="xl" p={4} shadow={1}>
-            <Heading size="md" mb={4} color="slate.900">
-              ⚡ Motion & Animation
-            </Heading>
+            <HStack space={2} alignItems="center" mb={4}>
+              <Text fontSize="lg">⚡</Text>
+              <Heading size="md" color="slate.900">
+                {t('settings:accessibility.motionAnimation.title', 'Motion & Animation')}
+              </Heading>
+            </HStack>
             <HStack justifyContent="space-between" alignItems="center">
               <VStack flex={1}>
                 <Text fontWeight="600" color="slate.900">
-                  Reduce Motion
+                  {t('settings:accessibility.motionAnimation.reduceMotion', 'Reduce Motion')}
                 </Text>
                 <Text fontSize="sm" color="gray.600">
-                  Minimize animations
+                  {t('settings:accessibility.motionAnimation.reduceMotionDescription', 'Minimize animations')}
                 </Text>
               </VStack>
               <Switch
@@ -217,17 +228,21 @@ export default function AccessibilitySettingsScreen() {
 
           {/* Visual Enhancements */}
           <Box bg="white" rounded="xl" p={4} shadow={1}>
-            <Heading size="md" mb={4} color="slate.900">
-              👁️ Visual Enhancements
-            </Heading>
+            <HStack space={2} alignItems="center" mb={4}>
+              {/* eslint-disable-next-line i18next/no-literal-string */}
+              <Text fontSize="lg">👁️</Text>
+              <Heading size="md" color="slate.900">
+                {t('settings:accessibility.visualEnhancements.title', 'Visual Enhancements')}
+              </Heading>
+            </HStack>
             <VStack space={4}>
               <HStack justifyContent="space-between" alignItems="center">
                 <VStack flex={1}>
                   <Text fontWeight="600" color="slate.900">
-                    High Contrast Mode
+                    {t('settings:accessibility.visualEnhancements.highContrastMode', 'High Contrast Mode')}
                   </Text>
                   <Text fontSize="sm" color="gray.600">
-                    Enhanced separation
+                    {t('settings:accessibility.visualEnhancements.highContrastModeDescription', 'Enhanced separation')}
                   </Text>
                 </VStack>
                 <Switch
@@ -244,10 +259,10 @@ export default function AccessibilitySettingsScreen() {
               <HStack justifyContent="space-between" alignItems="center">
                 <VStack flex={1}>
                   <Text fontWeight="600" color="slate.900">
-                    Large Buttons
+                    {t('settings:accessibility.visualEnhancements.largeButtons', 'Large Buttons')}
                   </Text>
                   <Text fontSize="sm" color="gray.600">
-                    Larger clickable targets
+                    {t('settings:accessibility.visualEnhancements.largeButtonsDescription', 'Larger clickable targets')}
                   </Text>
                 </VStack>
                 <Switch
@@ -264,10 +279,10 @@ export default function AccessibilitySettingsScreen() {
               <HStack justifyContent="space-between" alignItems="center">
                 <VStack flex={1}>
                   <Text fontWeight="600" color="slate.900">
-                    Simplified Layout
+                    {t('settings:accessibility.visualEnhancements.simplifiedLayout', 'Simplified Layout')}
                   </Text>
                   <Text fontSize="sm" color="gray.600">
-                    Less clutter
+                    {t('settings:accessibility.visualEnhancements.simplifiedLayoutDescription', 'Less clutter')}
                   </Text>
                 </VStack>
                 <Switch
@@ -283,17 +298,21 @@ export default function AccessibilitySettingsScreen() {
 
           {/* Screen Reader */}
           <Box bg="white" rounded="xl" p={4} shadow={1}>
-            <Heading size="md" mb={4} color="slate.900">
-              ⌨️ Screen Reader & Keyboard
-            </Heading>
+            <HStack space={2} alignItems="center" mb={4}>
+              {/* eslint-disable-next-line i18next/no-literal-string */}
+              <Text fontSize="lg">⌨️</Text>
+              <Heading size="md" color="slate.900">
+                {t('settings:accessibility.screenReaderKeyboard.title', 'Screen Reader & Keyboard')}
+              </Heading>
+            </HStack>
             <VStack space={4}>
               <HStack justifyContent="space-between" alignItems="center">
                 <VStack flex={1}>
                   <Text fontWeight="600" color="slate.900">
-                    Screen Reader
+                    {t('settings:accessibility.screenReaderKeyboard.screenReader', 'Screen Reader')}
                   </Text>
                   <Text fontSize="sm" color="gray.600">
-                    Full ARIA support
+                    {t('settings:accessibility.screenReaderKeyboard.screenReaderDescription', 'Full ARIA support')}
                   </Text>
                 </VStack>
                 <Switch
@@ -310,10 +329,10 @@ export default function AccessibilitySettingsScreen() {
               <HStack justifyContent="space-between" alignItems="center">
                 <VStack flex={1}>
                   <Text fontWeight="600" color="slate.900">
-                    Keyboard Navigation
+                    {t('settings:accessibility.screenReaderKeyboard.keyboardNavigation', 'Keyboard Navigation')}
                   </Text>
                   <Text fontSize="sm" color="gray.600">
-                    Full keyboard support
+                    {t('settings:accessibility.screenReaderKeyboard.keyboardNavigationDescription', 'Full keyboard support')}
                   </Text>
                 </VStack>
                 <Switch
@@ -333,10 +352,10 @@ export default function AccessibilitySettingsScreen() {
               <HStack justifyContent="space-between" alignItems="center">
                 <VStack flex={1}>
                   <Text fontWeight="600" color="slate.900">
-                    Captions
+                    {t('settings:accessibility.screenReaderKeyboard.captions', 'Captions')}
                   </Text>
                   <Text fontSize="sm" color="gray.600">
-                    Show captions for media
+                    {t('settings:accessibility.screenReaderKeyboard.captionsDescription', 'Show captions for media')}
                   </Text>
                 </VStack>
                 <Switch
@@ -358,11 +377,14 @@ export default function AccessibilitySettingsScreen() {
             borderLeftWidth={4}
             borderLeftColor="green.500"
           >
-            <Heading size="sm" mb={2} color="green.700">
-              ♿ WCAG 2.1 Compliance
-            </Heading>
+            <HStack space={2} alignItems="center" mb={2}>
+              <Text fontSize="md">♿</Text>
+              <Heading size="sm" color="green.700">
+                {t('settings:accessibility.wcag.title', 'WCAG 2.1 Compliance')}
+              </Heading>
+            </HStack>
             <Text fontSize="sm" color="green.700">
-              NestQuest meets AA standards and exceeds AAA in many areas
+              {t('settings:accessibility.wcag.description', 'NestQuest meets AA standards and exceeds AAA in many areas')}
             </Text>
           </Box>
 
@@ -373,7 +395,7 @@ export default function AccessibilitySettingsScreen() {
             mb={4}
           >
             <Text color="white" fontWeight="bold">
-              Save Accessibility Settings
+              {t('settings:accessibility.save', 'Save Accessibility Settings')}
             </Text>
           </Button>
         </VStack>

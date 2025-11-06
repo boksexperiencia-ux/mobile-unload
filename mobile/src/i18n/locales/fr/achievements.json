@@ -1,0 +1,92 @@
+{
+  "title": "Succès",
+  "subtitle": "Suivez les progrès et les jalons de votre famille",
+  "placeholder": "L'interface des succès sera implémentée ici.",
+  "categories": {
+    "all": "Tous les Succès",
+    "locked": "Verrouillés",
+    "unlocked": "Déverrouillés",
+    "inProgress": "En Cours",
+    "completed": "Terminés"
+  },
+  "rarity": {
+    "common": "Commun",
+    "rare": "Rare",
+    "epic": "Épique",
+    "legendary": "Légendaire"
+  },
+  "types": {
+    "task": "Maître des Tâches",
+    "streak": "Cohérence",
+    "family": "Famille",
+    "milestone": "Jalon",
+    "special": "Spécial"
+  },
+  "status": {
+    "locked": "Verrouillé",
+    "unlocked": "Déverrouillé",
+    "inProgress": "En Cours",
+    "completed": "Terminé",
+    "new": "Nouveau !"
+  },
+  "progress": {
+    "label": "Progrès",
+    "current": "{{current}} sur {{total}}",
+    "percentage": "{{percentage}}% terminé",
+    "almostThere": "Presque terminé !",
+    "keepGoing": "Continuez !"
+  },
+  "rewards": {
+    "title": "Récompenses",
+    "xp": "{{amount}} XP",
+    "tickets": "{{amount}} Tickets",
+    "badge": "Badge",
+    "title_badge": "Badge {{title}}"
+  },
+  "details": {
+    "title": "Détails du Succès",
+    "description": "Description",
+    "requirements": "Exigences",
+    "howToUnlock": "Comment Déverrouiller",
+    "unlockedOn": "Déverrouillé le {{date}}",
+    "earnedBy": "Obtenu par {{name}}"
+  },
+  "stats": {
+    "total": "Total des Succès",
+    "completed": "Terminés",
+    "inProgress": "En Cours",
+    "locked": "Verrouillés",
+    "completionRate": "Taux de Complétion"
+  },
+  "actions": {
+    "viewDetails": "Voir les Détails",
+    "trackProgress": "Suivre le Progrès",
+    "share": "Partager le Succès",
+    "claimReward": "Réclamer la Récompense"
+  },
+  "empty": {
+    "title": "Aucun Succès Encore",
+    "description": "Commencez à accomplir des tâches et des quêtes pour débloquer des succès !",
+    "cta": "Voir les Quêtes Disponibles"
+  },
+  "notifications": {
+    "unlocked": "Succès Déverrouillé ! 🎉",
+    "unlockedDescription": "Vous avez déverrouillé {{name}} !",
+    "progressUpdate": "Progrès du Succès",
+    "progressDescription": "{{name}} est {{percentage}}% terminé",
+    "rewardClaimed": "Récompense Réclamée !",
+    "rewardClaimedDescription": "Vous avez réclamé {{reward}} de {{achievement}}"
+  },
+  "filters": {
+    "sortBy": "Trier Par",
+    "sortByName": "Nom",
+    "sortByProgress": "Progrès",
+    "sortByRarity": "Rareté",
+    "sortByDate": "Date de Déverrouillage",
+    "filterBy": "Filtrer Par",
+    "showAll": "Afficher Tout",
+    "showCompleted": "Afficher Terminés",
+    "showInProgress": "Afficher En Cours",
+    "showLocked": "Afficher Verrouillés"
+  }
+}

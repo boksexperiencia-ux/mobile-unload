@@ -20,28 +20,36 @@ export default function DashboardScreen() {
         <View style={styles.statsContainer}>
           <StatsCard
             title="Active Missions"
+            titleKey="dashboard:stats.activeMissions"
             value="12"
             subtitle="In progress"
+            subtitleKey="dashboard:stats.inProgress"
             color="#3b82f6"
           />
           <StatsCard
             title="Family XP"
+            titleKey="dashboard:stats.familyXP"
             value="2,450"
             subtitle="Total earned"
+            subtitleKey="dashboard:stats.totalEarned"
             color="#10b981"
           />
           <StatsCard
             title="Achievements"
+            titleKey="dashboard:stats.achievements"
             value="8"
             subtitle="This month"
+            subtitleKey="dashboard:stats.thisMonth"
             color="#8b5cf6"
           />
         </View>
 
         <View style={styles.content}>
-          <Text style={styles.sectionTitle}>Recent Activity</Text>
+          <Text style={styles.sectionTitle}>
+            {t('dashboard:recentActivity', 'Recent Activity')}
+          </Text>
           <Text style={styles.placeholder}>
-            Recent activity feed will be implemented here.
+            {t('dashboard:recentActivityPlaceholder', 'Recent activity feed will be implemented here.')}
           </Text>
         </View>
       </ScrollView>

@@ -13,6 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { pushNotificationService, NotificationPreferencesExtended } from '../services/notifications/pushNotificationService';
 import { NotificationCategories } from '../services/notifications/notificationService';
+import { useI18n } from '@/i18n/hooks';
 
 interface CategorySettingsProps {
   title: string;
@@ -27,6 +28,7 @@ const CategorySettings: React.FC<CategorySettingsProps> = ({
   preferences,
   onUpdate,
 }) => {
+  const { t } = useI18n();
   const categoryPrefs = preferences.categories[category];
 
   return (
@@ -44,7 +46,7 @@ const CategorySettings: React.FC<CategorySettingsProps> = ({
       {categoryPrefs.enabled && (
         <View style={styles.categoryOptions}>
           <View style={styles.optionRow}>
-            <Text style={styles.optionLabel}>Sound</Text>
+            <Text style={styles.optionLabel}>{t('settings:notifications.sound', 'Sound')}</Text>
             <Switch
               value={categoryPrefs.sound}
               onValueChange={(value) => onUpdate(category, { sound: value })}
@@ -54,7 +56,7 @@ const CategorySettings: React.FC<CategorySettingsProps> = ({
           </View>
 
           <View style={styles.optionRow}>
-            <Text style={styles.optionLabel}>Vibration</Text>
+            <Text style={styles.optionLabel}>{t('settings:notifications.vibration', 'Vibration')}</Text>
             <Switch
               value={categoryPrefs.vibration}
               onValueChange={(value) => onUpdate(category, { vibration: value })}
@@ -64,7 +66,7 @@ const CategorySettings: React.FC<CategorySettingsProps> = ({
           </View>
 
           <View style={styles.optionRow}>
-            <Text style={styles.optionLabel}>Show Preview</Text>
+            <Text style={styles.optionLabel}>{t('settings:notifications.categories.showPreview', 'Show Preview')}</Text>
             <Switch
               value={categoryPrefs.showPreview}
               onValueChange={(value) => onUpdate(category, { showPreview: value })}
@@ -74,7 +76,7 @@ const CategorySettings: React.FC<CategorySettingsProps> = ({
           </View>
 
           <View style={styles.optionRow}>
-            <Text style={styles.optionLabel}>Respect Quiet Hours</Text>
+            <Text style={styles.optionLabel}>{t('settings:notifications.categories.respectQuietHours', 'Respect Quiet Hours')}</Text>
             <Switch
               value={categoryPrefs.quietHours}
               onValueChange={(value) => onUpdate(category, { quietHours: value })}
@@ -84,7 +86,7 @@ const CategorySettings: React.FC<CategorySettingsProps> = ({
           </View>
 
           <View style={styles.priorityContainer}>
-            <Text style={styles.optionLabel}>Priority</Text>
+            <Text style={styles.optionLabel}>{t('settings:notifications.categories.priority', 'Priority')}</Text>
             <View style={styles.priorityButtons}>
               {(['low', 'normal', 'high', 'max'] as const).map((priority) => (
                 <TouchableOpacity
@@ -101,7 +103,7 @@ const CategorySettings: React.FC<CategorySettingsProps> = ({
                       categoryPrefs.priority === priority && styles.priorityButtonTextActive,
                     ]}
                   >
-                    {priority.charAt(0).toUpperCase() + priority.slice(1)}
+                    {t(`settings:notifications.categories.priorities.${priority}`, priority.charAt(0).toUpperCase() + priority.slice(1))}
                   </Text>
                 </TouchableOpacity>
               ))}
@@ -114,6 +116,7 @@ const CategorySettings: React.FC<CategorySettingsProps> = ({
 };
 
 const NotificationSettingsScreen: React.FC = () => {
+  const { t } = useI18n();
   const [preferences, setPreferences] = useState<NotificationPreferencesExtended | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -127,7 +130,10 @@ const NotificationSettingsScreen: React.FC = () => {
       setPreferences(prefs);
     } catch (error) {
       console.error('Failed to load notification preferences:', error);
-      Alert.alert('Error', 'Failed to load notification settings');
+      Alert.alert(
+        t('common:errors.error', 'Error'),
+        t('settings:notifications.errors.loadFailed', 'Failed to load notification settings')
+      );
     } finally {
       setLoading(false);
     }
@@ -142,7 +148,10 @@ const NotificationSettingsScreen: React.FC = () => {
       await pushNotificationService.updatePreferences(updates);
     } catch (error) {
       console.error('Failed to update notification preferences:', error);
-      Alert.alert('Error', 'Failed to update notification settings');
+      Alert.alert(
+        t('common:errors.error', 'Error'),
+        t('settings:notifications.errors.updateFailed', 'Failed to update notification settings')
+      );
       // Revert changes
       setPreferences(preferences);
     }
@@ -190,16 +199,19 @@ const NotificationSettingsScreen: React.FC = () => {
   ) => {
     Alert.prompt(
       title,
-      'Enter time in HH:MM format (24-hour)',
+      t('settings:notifications.quietHours.timePrompt', 'Enter time in HH:MM format (24-hour)'),
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t('common:buttons.cancel', 'Cancel'), style: 'cancel' },
         {
-          text: 'Set',
+          text: t('common:buttons.set', 'Set'),
           onPress: (time?: string) => {
             if (time && /^([01]?[0-9]|2[0-3]):[0-5][0-9]$/.test(time)) {
               onTimeSelected(time);
             } else {
-              Alert.alert('Invalid Time', 'Please enter time in HH:MM format');
+              Alert.alert(
+                t('settings:notifications.quietHours.invalidTime', 'Invalid Time'),
+                t('settings:notifications.quietHours.invalidTimeMessage', 'Please enter time in HH:MM format')
+              );
             }
           },
         },
@@ -213,7 +225,7 @@ const NotificationSettingsScreen: React.FC = () => {
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.loadingContainer}>
-          <Text style={styles.loadingText}>Loading notification settings...</Text>
+          <Text style={styles.loadingText}>{t('settings:notifications.loading', 'Loading notification settings...')}</Text>
         </View>
       </SafeAreaView>
     );
@@ -226,10 +238,10 @@ const NotificationSettingsScreen: React.FC = () => {
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Ionicons name="notifications" size={24} color="#8B5CF6" />
-            <Text style={styles.sectionTitle}>Notifications</Text>
+            <Text style={styles.sectionTitle}>{t('settings:notifications.title', 'Notifications')}</Text>
           </View>
           <View style={styles.masterToggle}>
-            <Text style={styles.masterToggleText}>Enable All Notifications</Text>
+            <Text style={styles.masterToggleText}>{t('settings:notifications.enableAll', 'Enable All Notifications')}</Text>
             <Switch
               value={preferences.enabled}
               onValueChange={(value) => updatePreferences({ enabled: value })}
@@ -245,53 +257,53 @@ const NotificationSettingsScreen: React.FC = () => {
             <View style={styles.section}>
               <View style={styles.sectionHeader}>
                 <Ionicons name="apps" size={24} color="#8B5CF6" />
-                <Text style={styles.sectionTitle}>Categories</Text>
+                <Text style={styles.sectionTitle}>{t('settings:notifications.categories.title', 'Categories')}</Text>
               </View>
 
               <CategorySettings
-                title="Missions & Tasks"
+                title={t('settings:notifications.categories.mission', 'Missions & Tasks')}
                 category="MISSION"
                 preferences={preferences}
                 onUpdate={updateCategoryPreferences}
               />
 
               <CategorySettings
-                title="Budget & Finance"
+                title={t('settings:notifications.categories.budget', 'Budget & Finance')}
                 category="BUDGET"
                 preferences={preferences}
                 onUpdate={updateCategoryPreferences}
               />
 
               <CategorySettings
-                title="Calendar & Events"
+                title={t('settings:notifications.categories.calendar', 'Calendar & Events')}
                 category="CALENDAR"
                 preferences={preferences}
                 onUpdate={updateCategoryPreferences}
               />
 
               <CategorySettings
-                title="Chat & Messages"
+                title={t('settings:notifications.categories.chat', 'Chat & Messages')}
                 category="CHAT"
                 preferences={preferences}
                 onUpdate={updateCategoryPreferences}
               />
 
               <CategorySettings
-                title="Health & Wellness"
+                title={t('settings:notifications.categories.health', 'Health & Wellness')}
                 category="HEALTH"
                 preferences={preferences}
                 onUpdate={updateCategoryPreferences}
               />
 
               <CategorySettings
-                title="Family Updates"
+                title={t('settings:notifications.categories.family', 'Family Updates')}
                 category="FAMILY"
                 preferences={preferences}
                 onUpdate={updateCategoryPreferences}
               />
 
               <CategorySettings
-                title="System Notifications"
+                title={t('settings:notifications.categories.system', 'System Notifications')}
                 category="SYSTEM"
                 preferences={preferences}
                 onUpdate={updateCategoryPreferences}
@@ -302,11 +314,11 @@ const NotificationSettingsScreen: React.FC = () => {
             <View style={styles.section}>
               <View style={styles.sectionHeader}>
                 <Ionicons name="moon" size={24} color="#8B5CF6" />
-                <Text style={styles.sectionTitle}>Quiet Hours</Text>
+                <Text style={styles.sectionTitle}>{t('settings:notifications.quietHours.title', 'Quiet Hours')}</Text>
               </View>
 
               <View style={styles.optionRow}>
-                <Text style={styles.optionLabel}>Enable Quiet Hours</Text>
+                <Text style={styles.optionLabel}>{t('settings:notifications.quietHours.enable', 'Enable Quiet Hours')}</Text>
                 <Switch
                   value={preferences.quietHours.enabled}
                   onValueChange={(value) => updateQuietHours('enabled', value)}
@@ -321,13 +333,13 @@ const NotificationSettingsScreen: React.FC = () => {
                     style={styles.timeButton}
                     onPress={() =>
                       showTimePickerAlert(
-                        'Set Start Time',
+                        t('settings:notifications.quietHours.setStartTime', 'Set Start Time'),
                         preferences.quietHours.start,
                         (time) => updateQuietHours('start', time)
                       )
                     }
                   >
-                    <Text style={styles.timeButtonLabel}>Start Time</Text>
+                    <Text style={styles.timeButtonLabel}>{t('settings:notifications.quietHours.startTime', 'Start Time')}</Text>
                     <Text style={styles.timeButtonValue}>{preferences.quietHours.start}</Text>
                   </TouchableOpacity>
 
@@ -335,18 +347,18 @@ const NotificationSettingsScreen: React.FC = () => {
                     style={styles.timeButton}
                     onPress={() =>
                       showTimePickerAlert(
-                        'Set End Time',
+                        t('settings:notifications.quietHours.setEndTime', 'Set End Time'),
                         preferences.quietHours.end,
                         (time) => updateQuietHours('end', time)
                       )
                     }
                   >
-                    <Text style={styles.timeButtonLabel}>End Time</Text>
+                    <Text style={styles.timeButtonLabel}>{t('settings:notifications.quietHours.endTime', 'End Time')}</Text>
                     <Text style={styles.timeButtonValue}>{preferences.quietHours.end}</Text>
                   </TouchableOpacity>
 
                   <View style={styles.optionRow}>
-                    <Text style={styles.optionLabel}>Allow Urgent Notifications</Text>
+                    <Text style={styles.optionLabel}>{t('settings:notifications.quietHours.allowUrgent', 'Allow Urgent Notifications')}</Text>
                     <Switch
                       value={preferences.quietHours.allowUrgent}
                       onValueChange={(value) => updateQuietHours('allowUrgent', value)}
@@ -362,11 +374,11 @@ const NotificationSettingsScreen: React.FC = () => {
             <View style={styles.section}>
               <View style={styles.sectionHeader}>
                 <Ionicons name="send" size={24} color="#8B5CF6" />
-                <Text style={styles.sectionTitle}>Delivery</Text>
+                <Text style={styles.sectionTitle}>{t('settings:notifications.delivery.title', 'Delivery')}</Text>
               </View>
 
               <View style={styles.optionRow}>
-                <Text style={styles.optionLabel}>Batch Similar Notifications</Text>
+                <Text style={styles.optionLabel}>{t('settings:notifications.delivery.batchNotifications', 'Batch Similar Notifications')}</Text>
                 <Switch
                   value={preferences.delivery.batchNotifications}
                   onValueChange={(value) => updateDeliverySettings('batchNotifications', value)}
@@ -376,7 +388,7 @@ const NotificationSettingsScreen: React.FC = () => {
               </View>
 
               <View style={styles.optionRow}>
-                <Text style={styles.optionLabel}>Respect Do Not Disturb</Text>
+                <Text style={styles.optionLabel}>{t('settings:notifications.delivery.respectDoNotDisturb', 'Respect Do Not Disturb')}</Text>
                 <Switch
                   value={preferences.delivery.respectDoNotDisturb}
                   onValueChange={(value) => updateDeliverySettings('respectDoNotDisturb', value)}
@@ -386,7 +398,7 @@ const NotificationSettingsScreen: React.FC = () => {
               </View>
 
               <View style={styles.sliderContainer}>
-                <Text style={styles.optionLabel}>Max Notifications per Hour</Text>
+                <Text style={styles.optionLabel}>{t('settings:notifications.delivery.maxPerHour', 'Max Notifications per Hour')}</Text>
                 <Text style={styles.sliderValue}>{preferences.delivery.maxPerHour}</Text>
               </View>
             </View>
@@ -395,11 +407,11 @@ const NotificationSettingsScreen: React.FC = () => {
             <View style={styles.section}>
               <View style={styles.sectionHeader}>
                 <Ionicons name="shield-checkmark" size={24} color="#8B5CF6" />
-                <Text style={styles.sectionTitle}>Privacy</Text>
+                <Text style={styles.sectionTitle}>{t('settings:notifications.privacy.title', 'Privacy')}</Text>
               </View>
 
               <View style={styles.optionRow}>
-                <Text style={styles.optionLabel}>Show Sender Name</Text>
+                <Text style={styles.optionLabel}>{t('settings:notifications.privacy.showSenderName', 'Show Sender Name')}</Text>
                 <Switch
                   value={preferences.privacy.showSenderName}
                   onValueChange={(value) => updatePrivacySettings('showSenderName', value)}
@@ -409,7 +421,7 @@ const NotificationSettingsScreen: React.FC = () => {
               </View>
 
               <View style={styles.optionRow}>
-                <Text style={styles.optionLabel}>Show Message Preview</Text>
+                <Text style={styles.optionLabel}>{t('settings:notifications.privacy.showMessagePreview', 'Show Message Preview')}</Text>
                 <Switch
                   value={preferences.privacy.showMessagePreview}
                   onValueChange={(value) => updatePrivacySettings('showMessagePreview', value)}
@@ -419,7 +431,7 @@ const NotificationSettingsScreen: React.FC = () => {
               </View>
 
               <View style={styles.optionRow}>
-                <Text style={styles.optionLabel}>Show on Lock Screen</Text>
+                <Text style={styles.optionLabel}>{t('settings:notifications.privacy.showOnLockScreen', 'Show on Lock Screen')}</Text>
                 <Switch
                   value={preferences.privacy.showOnLockScreen}
                   onValueChange={(value) => updatePrivacySettings('showOnLockScreen', value)}

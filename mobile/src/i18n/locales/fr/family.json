@@ -1,0 +1,130 @@
+{
+  "title": "Famille",
+  "subtitle": "Gérez les membres et les paramètres de votre famille",
+  "members": {
+    "title": "Membres de la Famille",
+    "addMember": "Ajouter un Membre",
+    "editMember": "Modifier le Membre",
+    "removeMember": "Supprimer le Membre",
+    "viewProfile": "Voir le Profil",
+    "online": "En Ligne",
+    "offline": "Hors Ligne",
+    "lastSeen": "Vu pour la dernière fois {{time}}",
+    "membersOnline": "{{online}} sur {{total}} membre en ligne",
+    "membersOnline_plural": "{{online}} sur {{total}} membres en ligne",
+    "totalMembers": "{{count}} Membre",
+    "totalMembers_plural": "{{count}} Membres",
+    "noMembers": "Aucun membre de la famille pour le moment",
+    "inviteMember": "Inviter un Membre"
+  },
+  "roles": {
+    "parent": "Parent",
+    "child": "Enfant",
+    "teen": "Adolescent",
+    "guardian": "Tuteur",
+    "admin": "Administrateur",
+    "member": "Membre"
+  },
+  "profile": {
+    "name": "Nom",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "dateOfBirth": "Date de Naissance",
+    "age": "Âge",
+    "role": "Rôle",
+    "avatar": "Avatar",
+    "changeAvatar": "Changer l'Avatar",
+    "bio": "Biographie",
+    "joinedOn": "Rejoint le {{date}}"
+  },
+  "stats": {
+    "title": "Statistiques",
+    "level": "Niveau",
+    "xp": "XP",
+    "tickets": "Tickets",
+    "tasksCompleted": "Tâches Accomplies",
+    "achievementsUnlocked": "Succès Déverrouillés",
+    "streak": "Série de Jours",
+    "rank": "Rang"
+  },
+  "activity": {
+    "title": "Activité",
+    "recentActivity": "Activité Récente",
+    "noActivity": "Aucune activité récente",
+    "completedTask": "a accompli une mission",
+    "earnedXP": "a gagné {{amount}} XP",
+    "unlockedAchievement": "a déverrouillé un succès",
+    "purchasedReward": "a acheté une récompense",
+    "joinedFamily": "a rejoint la famille",
+    "timeAgo": {
+      "justNow": "À l'instant",
+      "minutesAgo": "il y a {{count}} minute",
+      "minutesAgo_plural": "il y a {{count}} minutes",
+      "hoursAgo": "il y a {{count}} heure",
+      "hoursAgo_plural": "il y a {{count}} heures",
+      "daysAgo": "il y a {{count}} jour",
+      "daysAgo_plural": "il y a {{count}} jours"
+    }
+  },
+  "settings": {
+    "title": "Paramètres de la Famille",
+    "familyName": "Nom de la Famille",
+    "familyCode": "Code de la Famille",
+    "copyCode": "Copier le Code",
+    "codeCopied": "Code de la famille copié !",
+    "privacy": "Confidentialité",
+    "notifications": "Notifications",
+    "permissions": "Autorisations",
+    "manageFamily": "Gérer la Famille"
+  },
+  "invite": {
+    "title": "Inviter un Membre de la Famille",
+    "description": "Partagez ce code avec les membres de la famille pour les rejoindre",
+    "sendInvite": "Envoyer l'Invitation",
+    "copyLink": "Copier le Lien",
+    "linkCopied": "Lien d'invitation copié !",
+    "viaEmail": "Inviter par E-mail",
+    "viaText": "Inviter par SMS",
+    "shareCode": "Partager le Code de la Famille"
+  },
+  "actions": {
+    "viewAll": "Voir Tous les Membres",
+    "addMember": "Ajouter un Membre",
+    "editMember": "Modifier le Membre",
+    "removeMember": "Supprimer le Membre",
+    "viewActivity": "Voir l'Activité",
+    "manageRoles": "Gérer les Rôles",
+    "settings": "Paramètres de la Famille"
+  },
+  "permissions": {
+    "title": "Autorisations",
+    "canCreateTasks": "Peut créer des tâches",
+    "canEditTasks": "Peut modifier des tâches",
+    "canDeleteTasks": "Peut supprimer des tâches",
+    "canManageMembers": "Peut gérer les membres",
+    "canManageBudget": "Peut gérer le budget",
+    "canViewReports": "Peut voir les rapports",
+    "canApproveRewards": "Peut approuver les récompenses"
+  },
+  "empty": {
+    "title": "Aucun Membre de la Famille",
+    "description": "Invitez des membres de la famille pour commencer à utiliser NestQuest ensemble",
+    "cta": "Inviter des Membres"
+  },
+  "myFamily": "Ma Famille",
+  "familyName": "Famille {{name}}",
+  "notifications": {
+    "memberAdded": "{{name}} a rejoint la famille !",
+    "memberRemoved": "{{name}} a quitté la famille",
+    "memberUpdated": "Profil du membre mis à jour",
+    "roleChanged": "Le rôle de {{name}} a changé en {{role}}",
+    "inviteSent": "Invitation envoyée à {{email}}",
+    "error": "Échec de la mise à jour du membre de la famille"
+  },
+  "confirm": {
+    "removeMember": "Supprimer le Membre ?",
+    "removeMemberMessage": "Êtes-vous sûr de vouloir supprimer {{name}} de la famille ? Cette action ne peut pas être annulée.",
+    "leave": "Quitter la Famille ?",
+    "leaveMessage": "Êtes-vous sûr de vouloir quitter cette famille ? Vous perdrez l'accès à toutes les données de la famille."
+  }
+}

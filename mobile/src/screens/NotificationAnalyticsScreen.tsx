@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import { useI18n } from '@/i18n/hooks';
 import { pushNotificationService, NotificationAnalytics } from '../services/notifications/pushNotificationService';
 
 const { width } = Dimensions.get('window');
@@ -60,6 +61,7 @@ const ChartBar: React.FC<ChartBarProps> = ({ label, value, maxValue, color }) =>
 };
 
 const NotificationAnalyticsScreen: React.FC = () => {
+  const { t } = useI18n();
   const [analytics, setAnalytics] = useState<NotificationAnalytics[]>([]);
   const [metrics, setMetrics] = useState<any>(null);
   const [timeRange, setTimeRange] = useState<'24h' | '7d' | '30d'>('7d');
@@ -119,11 +121,11 @@ const NotificationAnalyticsScreen: React.FC = () => {
   const getTimeRangeLabel = (): string => {
     switch (timeRange) {
       case '24h':
-        return 'Last 24 Hours';
+        return t('settings:notificationAnalytics.timeRange.last24Hours', 'Last 24 Hours');
       case '7d':
-        return 'Last 7 Days';
+        return t('settings:notificationAnalytics.timeRange.last7Days', 'Last 7 Days');
       case '30d':
-        return 'Last 30 Days';
+        return t('settings:notificationAnalytics.timeRange.last30Days', 'Last 30 Days');
     }
   };
 
@@ -131,7 +133,7 @@ const NotificationAnalyticsScreen: React.FC = () => {
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.loadingContainer}>
-          <Text style={styles.loadingText}>Loading analytics...</Text>
+          <Text style={styles.loadingText}>{t('settings:notificationAnalytics.loading', 'Loading analytics...')}</Text>
         </View>
       </SafeAreaView>
     );
@@ -146,7 +148,7 @@ const NotificationAnalyticsScreen: React.FC = () => {
       >
         {/* Header */}
         <View style={styles.header}>
-          <Text style={styles.title}>Notification Analytics</Text>
+          <Text style={styles.title}>{t('settings:notificationAnalytics.title', 'Notification Analytics')}</Text>
           <Text style={styles.subtitle}>{getTimeRangeLabel()}</Text>
         </View>
 
@@ -167,7 +169,7 @@ const NotificationAnalyticsScreen: React.FC = () => {
                   timeRange === range && styles.timeRangeButtonTextActive,
                 ]}
               >
-                {range === '24h' ? '24H' : range === '7d' ? '7D' : '30D'}
+                {t(`settings:notificationAnalytics.timeRange.${range}`, range === '24h' ? '24H' : range === '7d' ? '7D' : '30D')}
               </Text>
             </TouchableOpacity>
           ))}
@@ -177,30 +179,30 @@ const NotificationAnalyticsScreen: React.FC = () => {
           <>
             {/* Overview Metrics */}
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>Overview</Text>
+              <Text style={styles.sectionTitle}>{t('settings:notificationAnalytics.overview.title', 'Overview')}</Text>
               <View style={styles.metricsGrid}>
                 <MetricCard
-                  title="Total Sent"
+                  title={t('settings:notificationAnalytics.overview.totalSent', 'Total Sent')}
                   value={metrics.totalSent}
                   icon="send"
                   color="#8B5CF6"
                 />
                 <MetricCard
-                  title="Delivered"
+                  title={t('settings:notificationAnalytics.overview.delivered', 'Delivered')}
                   value={metrics.totalDelivered}
                   subtitle={formatPercentage(metrics.deliveryRate)}
                   icon="checkmark-circle"
                   color="#10B981"
                 />
                 <MetricCard
-                  title="Opened"
+                  title={t('settings:notificationAnalytics.overview.opened', 'Opened')}
                   value={metrics.totalOpened}
                   subtitle={formatPercentage(metrics.openRate)}
                   icon="eye"
                   color="#F59E0B"
                 />
                 <MetricCard
-                  title="Delivery Rate"
+                  title={t('settings:notificationAnalytics.overview.deliveryRate', 'Delivery Rate')}
                   value={formatPercentage(metrics.deliveryRate)}
                   icon="trending-up"
                   color="#3B82F6"
@@ -210,7 +212,7 @@ const NotificationAnalyticsScreen: React.FC = () => {
 
             {/* Category Breakdown */}
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>Notifications by Category</Text>
+              <Text style={styles.sectionTitle}>{t('settings:notificationAnalytics.categories.title', 'Notifications by Category')}</Text>
               <View style={styles.chartContainer}>
                 {Object.entries(metrics.categoryBreakdown)
                   .sort(([, a], [, b]) => (b as number) - (a as number))
@@ -228,10 +230,10 @@ const NotificationAnalyticsScreen: React.FC = () => {
 
             {/* Hourly Distribution */}
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>Hourly Distribution</Text>
+              <Text style={styles.sectionTitle}>{t('settings:notificationAnalytics.hourly.title', 'Hourly Distribution')}</Text>
               <View style={styles.chartContainer}>
                 {Object.entries(metrics.hourlyDistribution)
-                  .sort(([a], [b]) => parseInt(a) - parseInt(b))
+                  .sort(([a], [b]) => parseInt(a, 10) - parseInt(b, 10))
                   .map(([hour, count]) => (
                     <ChartBar
                       key={hour}
@@ -247,7 +249,7 @@ const NotificationAnalyticsScreen: React.FC = () => {
             {/* Action Breakdown */}
             {Object.keys(metrics.actionBreakdown).length > 0 && (
               <View style={styles.section}>
-                <Text style={styles.sectionTitle}>User Actions</Text>
+                <Text style={styles.sectionTitle}>{t('settings:notificationAnalytics.userActions.title', 'User Actions')}</Text>
                 <View style={styles.chartContainer}>
                   {Object.entries(metrics.actionBreakdown)
                     .sort(([, a], [, b]) => (b as number) - (a as number))
@@ -266,7 +268,7 @@ const NotificationAnalyticsScreen: React.FC = () => {
 
             {/* Recent Notifications */}
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>Recent Notifications</Text>
+              <Text style={styles.sectionTitle}>{t('settings:notificationAnalytics.recent.title', 'Recent Notifications')}</Text>
               {analytics.slice(0, 10).map((notification) => (
                 <View key={notification.id} style={styles.notificationItem}>
                   <View style={styles.notificationHeader}>
@@ -290,7 +292,7 @@ const NotificationAnalyticsScreen: React.FC = () => {
                         size={16}
                         color={notification.sentAt ? '#10B981' : '#9CA3AF'}
                       />
-                      <Text style={styles.statusText}>Sent</Text>
+                      <Text style={styles.statusText}>{t('settings:notificationAnalytics.recent.sent', 'Sent')}</Text>
                     </View>
                     <View style={styles.statusItem}>
                       <Ionicons
@@ -298,7 +300,7 @@ const NotificationAnalyticsScreen: React.FC = () => {
                         size={16}
                         color={notification.deliveredAt ? '#10B981' : '#9CA3AF'}
                       />
-                      <Text style={styles.statusText}>Delivered</Text>
+                      <Text style={styles.statusText}>{t('settings:notificationAnalytics.recent.delivered', 'Delivered')}</Text>
                     </View>
                     <View style={styles.statusItem}>
                       <Ionicons
@@ -306,7 +308,7 @@ const NotificationAnalyticsScreen: React.FC = () => {
                         size={16}
                         color={notification.openedAt ? '#10B981' : '#9CA3AF'}
                       />
-                      <Text style={styles.statusText}>Opened</Text>
+                      <Text style={styles.statusText}>{t('settings:notificationAnalytics.recent.opened', 'Opened')}</Text>
                     </View>
                   </View>
                 </View>

@@ -19,20 +19,22 @@ import {
   getAvailableTimezones,
 } from '../features/settings/services/settingsService';
 import type { Language, Theme } from '../types/settings';
+import { useI18n } from '@/i18n/hooks';
 
 type Step = 'welcome' | 'language' | 'theme' | 'notifications' | 'complete';
 
-const STEPS: Array<{ id: Step; title: string; icon: string }> = [
-  { id: 'welcome', title: 'Welcome', icon: '👋' },
-  { id: 'language', title: 'Language', icon: '🌍' },
-  { id: 'theme', title: 'Theme', icon: '🎨' },
-  { id: 'notifications', title: 'Notifications', icon: '🔔' },
-  { id: 'complete', title: 'Complete', icon: '🎉' },
+const getSteps = (t: (key: string) => string): Array<{ id: Step; titleKey: string; icon: string }> => [
+  { id: 'welcome', titleKey: 'onboarding:setupWizard.steps.welcome', icon: '👋' },
+  { id: 'language', titleKey: 'onboarding:setupWizard.steps.language', icon: '🌍' },
+  { id: 'theme', titleKey: 'onboarding:setupWizard.steps.theme', icon: '🎨' },
+  { id: 'notifications', titleKey: 'onboarding:setupWizard.steps.notifications', icon: '🔔' },
+  { id: 'complete', titleKey: 'onboarding:setupWizard.steps.complete', icon: '🎉' },
 ];
 
 export default function SetupWizardScreen() {
   const navigation = useNavigation();
   const toast = useToast();
+  const { t } = useI18n();
   const [step, setStep] = useState<Step>('welcome');
   const [language, setLanguage] = useState<Language>('en');
   const [theme, setTheme] = useState<Theme>('Play');
@@ -41,6 +43,7 @@ export default function SetupWizardScreen() {
   const languages = getAvailableLanguages();
   const timezones = getAvailableTimezones();
 
+  const STEPS = getSteps(t);
   const stepIndex = STEPS.findIndex(s => s.id === step);
   const progressPercent = ((stepIndex + 1) / STEPS.length) * 100;
 
@@ -74,10 +77,10 @@ export default function SetupWizardScreen() {
 
   const handleComplete = async () => {
     try {
-      toast.show({ description: 'Welcome to NestQuest!', duration: 2000 });
+      toast.show({ description: t('onboarding:setupWizard.complete.welcomeMessage'), duration: 2000 });
       navigation.navigate('Home');
     } catch (error) {
-      toast.show({ description: 'Failed to complete setup' });
+      toast.show({ description: t('onboarding:setupWizard.complete.errorMessage') });
     }
   };
 
@@ -96,10 +99,10 @@ export default function SetupWizardScreen() {
       >
         <HStack justifyContent="space-between" alignItems="center" mb={2}>
           <Heading size="lg" color="slate.900">
-            NestQuest Setup
+            {t('onboarding:setupWizard.title')}
           </Heading>
           <Text fontSize="sm" fontWeight="bold" color="purple.600">
-            {stepIndex + 1} of {STEPS.length}
+            {t('onboarding:setupWizard.progress', { current: stepIndex + 1, total: STEPS.length })}
           </Text>
         </HStack>
         <Progress
@@ -127,11 +130,10 @@ export default function SetupWizardScreen() {
               </Box>
               <VStack space={3} alignItems="center">
                 <Heading size="2xl" textAlign="center" color="slate.900">
-                  Let's Get Started!
+                  {t('onboarding:setupWizard.welcome.title')}
                 </Heading>
                 <Text fontSize="md" textAlign="center" color="gray.600">
-                  We'll set up your profile in just a few quick steps. This
-                  should take less than 2 minutes.
+                  {t('onboarding:setupWizard.welcome.description')}
                 </Text>
               </VStack>
               <VStack space={2} alignItems="flex-start">
@@ -139,21 +141,21 @@ export default function SetupWizardScreen() {
                   <Text color="green.500" fontWeight="bold">
                     ✓
                   </Text>
-                  <Text color="gray.700">Choose your preferred language</Text>
+                  <Text color="gray.700">{t('onboarding:setupWizard.welcome.benefits.0')}</Text>
                 </HStack>
                 <HStack space={2} alignItems="flex-start">
                   <Text color="green.500" fontWeight="bold">
                     ✓
                   </Text>
                   <Text color="gray.700">
-                    Select your theme (Professional or Playful)
+                    {t('onboarding:setupWizard.welcome.benefits.1')}
                   </Text>
                 </HStack>
                 <HStack space={2} alignItems="flex-start">
                   <Text color="green.500" fontWeight="bold">
                     ✓
                   </Text>
-                  <Text color="gray.700">Configure notifications</Text>
+                  <Text color="gray.700">{t('onboarding:setupWizard.welcome.benefits.2')}</Text>
                 </HStack>
               </VStack>
             </VStack>
@@ -163,10 +165,10 @@ export default function SetupWizardScreen() {
           {step === 'language' && (
             <VStack space={4}>
               <Heading size="xl" textAlign="center" color="slate.900">
-                🌍 Choose Your Language
+                {t('onboarding:setupWizard.language.title')}
               </Heading>
               <Text textAlign="center" color="gray.600" mb={2}>
-                Select the language you'd like to use
+                {t('onboarding:setupWizard.language.description')}
               </Text>
               <VStack space={2}>
                 {languages.map(lang => (
@@ -204,39 +206,39 @@ export default function SetupWizardScreen() {
           {step === 'theme' && (
             <VStack space={4}>
               <Heading size="xl" textAlign="center" color="slate.900">
-                🎨 Choose Your Theme
+                {t('onboarding:setupWizard.theme.title')}
               </Heading>
               <Text textAlign="center" color="gray.600" mb={2}>
-                Pick a theme that matches your style
+                {t('onboarding:setupWizard.theme.description')}
               </Text>
               <HStack space={3}>
-                {(['Pro', 'Play'] as const).map(t => (
-                  <Pressable key={t} flex={1} onPress={() => setTheme(t)}>
+                {(['Pro', 'Play'] as const).map(themeOption => (
+                  <Pressable key={themeOption} flex={1} onPress={() => setTheme(themeOption)}>
                     {({ isPressed }) => (
                       <Box
                         p={4}
                         rounded="lg"
                         bg={
-                          theme === t
-                            ? t === 'Pro'
+                          theme === themeOption
+                            ? themeOption === 'Pro'
                               ? 'blue.100'
                               : 'purple.100'
                             : 'white'
                         }
-                        borderWidth={theme === t ? 2 : 0}
-                        borderColor={t === 'Pro' ? 'blue.500' : 'purple.500'}
+                        borderWidth={theme === themeOption ? 2 : 0}
+                        borderColor={themeOption === 'Pro' ? 'blue.500' : 'purple.500'}
                         shadow={1}
                         alignItems="center"
                         opacity={isPressed ? 0.8 : 1}
                       >
                         <Text fontSize="3xl" mb={2}>
-                          {t === 'Pro' ? '💼' : '🎮'}
+                          {themeOption === 'Pro' ? '💼' : '🎮'}
                         </Text>
                         <Text fontWeight="bold" color="slate.900" fontSize="sm">
-                          {t} Mode
+                          {t('onboarding:setupWizard.theme.modeLabel', { mode: themeOption })}
                         </Text>
                         <Text fontSize="xs" color="gray.600" mt={1}>
-                          {t === 'Pro' ? 'Professional' : 'Playful'}
+                          {themeOption === 'Pro' ? t('onboarding:setupWizard.theme.professional') : t('onboarding:setupWizard.theme.playful')}
                         </Text>
                       </Box>
                     )}
@@ -250,7 +252,7 @@ export default function SetupWizardScreen() {
           {step === 'notifications' && (
             <VStack space={4}>
               <Heading size="xl" textAlign="center" color="slate.900">
-                🔔 Notifications
+                {t('onboarding:setupWizard.notifications.title')}
               </Heading>
               <Box bg="white" rounded="lg" p={4} shadow={1}>
                 <HStack
@@ -260,10 +262,10 @@ export default function SetupWizardScreen() {
                 >
                   <VStack flex={1}>
                     <Text fontWeight="bold" color="slate.900">
-                      Enable Notifications
+                      {t('onboarding:setupWizard.notifications.enableLabel')}
                     </Text>
                     <Text fontSize="sm" color="gray.600">
-                      Get alerts for tasks, events, and more
+                      {t('onboarding:setupWizard.notifications.enableDescription')}
                     </Text>
                   </VStack>
                   <Switch
@@ -283,7 +285,7 @@ export default function SetupWizardScreen() {
                   borderLeftColor="blue.500"
                 >
                   <Text fontWeight="bold" color="slate.900" mb={3}>
-                    Select Timezone
+                    {t('onboarding:setupWizard.notifications.timezoneLabel')}
                   </Text>
                   <ScrollView maxH="40" mb={3}>
                     <VStack space={2}>
@@ -308,7 +310,7 @@ export default function SetupWizardScreen() {
                     </VStack>
                   </ScrollView>
                   <Text fontSize="xs" color="blue.700" fontWeight="600">
-                    Helps us send notifications at the right time
+                    {t('onboarding:setupWizard.notifications.timezoneHelp')}
                   </Text>
                 </Box>
               )}
@@ -330,10 +332,10 @@ export default function SetupWizardScreen() {
               </Box>
               <VStack space={3} alignItems="center">
                 <Heading size="2xl" textAlign="center" color="slate.900">
-                  You're All Set!
+                  {t('onboarding:setupWizard.complete.title')}
                 </Heading>
                 <Text fontSize="md" textAlign="center" color="gray.600">
-                  Your profile is ready. Let's explore NestQuest together!
+                  {t('onboarding:setupWizard.complete.description')}
                 </Text>
               </VStack>
 
@@ -341,7 +343,7 @@ export default function SetupWizardScreen() {
                 <VStack space={2}>
                   <HStack justifyContent="space-between">
                     <Text fontWeight="600" color="slate.900">
-                      Language:
+                      {t('onboarding:setupWizard.complete.languageLabel')}
                     </Text>
                     <Text color="slate.900" fontWeight="bold">
                       {language.toUpperCase()}
@@ -349,18 +351,20 @@ export default function SetupWizardScreen() {
                   </HStack>
                   <HStack justifyContent="space-between">
                     <Text fontWeight="600" color="slate.900">
-                      Theme:
+                      {t('onboarding:setupWizard.complete.themeLabel')}
                     </Text>
                     <Text color="slate.900" fontWeight="bold">
-                      {theme} Mode
+                      {t('onboarding:setupWizard.theme.modeLabel', { mode: theme })}
                     </Text>
                   </HStack>
                   <HStack justifyContent="space-between">
                     <Text fontWeight="600" color="slate.900">
-                      Notifications:
+                      {t('onboarding:setupWizard.complete.notificationsLabel')}
                     </Text>
                     <Text color="slate.900" fontWeight="bold">
-                      {notificationsEnabled ? 'Enabled' : 'Disabled'}
+                      {notificationsEnabled
+                        ? t('onboarding:setupWizard.complete.enabled')
+                        : t('onboarding:setupWizard.complete.disabled')}
                     </Text>
                   </HStack>
                 </VStack>
@@ -387,7 +391,7 @@ export default function SetupWizardScreen() {
               onPress={handlePrev}
               _text={{ color: 'slate.900', fontWeight: 'bold' }}
             >
-              Back
+              {t('onboarding:setupWizard.buttons.back')}
             </Button>
           )}
           <Button
@@ -397,7 +401,9 @@ export default function SetupWizardScreen() {
             _pressed={{ bg: step === 'complete' ? 'green.600' : 'purple.600' }}
           >
             <Text color="white" fontWeight="bold">
-              {step === 'complete' ? 'Start Using NestQuest' : 'Continue'}
+              {step === 'complete'
+                ? t('onboarding:setupWizard.buttons.startUsing')
+                : t('onboarding:setupWizard.buttons.continue')}
             </Text>
           </Button>
         </HStack>

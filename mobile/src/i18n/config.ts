@@ -12,14 +12,56 @@ import {
 import enCommon from './locales/en/common.json';
 import enNavigation from './locales/en/navigation.json';
 import enMissions from './locales/en/missions.json';
+import enErrors from './locales/en/errors.json';
+import enSettings from './locales/en/settings.json';
+import enDashboard from './locales/en/dashboard.json';
+import enAuth from './locales/en/auth.json';
+import enOnboarding from './locales/en/onboarding.json';
+import enBudget from './locales/en/budget.json';
+import enMeals from './locales/en/meals.json';
+import enHealth from './locales/en/health.json';
+import enChat from './locales/en/chat.json';
+import enArcade from './locales/en/arcade.json';
+import enAchievements from './locales/en/achievements.json';
+import enStore from './locales/en/store.json';
+import enCalendar from './locales/en/calendar.json';
+import enFamily from './locales/en/family.json';
 
 import esCommon from './locales/es/common.json';
 import esNavigation from './locales/es/navigation.json';
 import esMissions from './locales/es/missions.json';
+import esErrors from './locales/es/errors.json';
+import esSettings from './locales/es/settings.json';
+import esDashboard from './locales/es/dashboard.json';
+import esAuth from './locales/es/auth.json';
+import esOnboarding from './locales/es/onboarding.json';
+import esBudget from './locales/es/budget.json';
+import esMeals from './locales/es/meals.json';
+import esHealth from './locales/es/health.json';
+import esChat from './locales/es/chat.json';
+import esArcade from './locales/es/arcade.json';
+import esAchievements from './locales/es/achievements.json';
+import esStore from './locales/es/store.json';
+import esCalendar from './locales/es/calendar.json';
+import esFamily from './locales/es/family.json';
 
 import frCommon from './locales/fr/common.json';
 import frNavigation from './locales/fr/navigation.json';
 import frMissions from './locales/fr/missions.json';
+import frErrors from './locales/fr/errors.json';
+import frSettings from './locales/fr/settings.json';
+import frDashboard from './locales/fr/dashboard.json';
+import frAuth from './locales/fr/auth.json';
+import frOnboarding from './locales/fr/onboarding.json';
+import frBudget from './locales/fr/budget.json';
+import frMeals from './locales/fr/meals.json';
+import frHealth from './locales/fr/health.json';
+import frChat from './locales/fr/chat.json';
+import frArcade from './locales/fr/arcade.json';
+import frAchievements from './locales/fr/achievements.json';
+import frStore from './locales/fr/store.json';
+import frCalendar from './locales/fr/calendar.json';
+import frFamily from './locales/fr/family.json';
 
 // Translation resources
 const resources = {
@@ -27,16 +69,58 @@ const resources = {
     common: enCommon,
     navigation: enNavigation,
     missions: enMissions,
+    errors: enErrors,
+    settings: enSettings,
+    dashboard: enDashboard,
+    auth: enAuth,
+    onboarding: enOnboarding,
+    budget: enBudget,
+    meals: enMeals,
+    health: enHealth,
+    chat: enChat,
+    arcade: enArcade,
+    achievements: enAchievements,
+    store: enStore,
+    calendar: enCalendar,
+    family: enFamily,
   },
   es: {
     common: esCommon,
     navigation: esNavigation,
     missions: esMissions,
+    errors: esErrors,
+    settings: esSettings,
+    dashboard: esDashboard,
+    auth: esAuth,
+    onboarding: esOnboarding,
+    budget: esBudget,
+    meals: esMeals,
+    health: esHealth,
+    chat: esChat,
+    arcade: esArcade,
+    achievements: esAchievements,
+    store: esStore,
+    calendar: esCalendar,
+    family: esFamily,
   },
   fr: {
     common: frCommon,
     navigation: frNavigation,
     missions: frMissions,
+    errors: frErrors,
+    settings: frSettings,
+    dashboard: frDashboard,
+    auth: frAuth,
+    onboarding: frOnboarding,
+    budget: frBudget,
+    meals: frMeals,
+    health: frHealth,
+    chat: frChat,
+    arcade: frArcade,
+    achievements: frAchievements,
+    store: frStore,
+    calendar: frCalendar,
+    family: frFamily,
   },
 };
 
@@ -89,7 +173,7 @@ i18n
 
     // Namespace configuration
     defaultNS: 'common',
-    ns: ['common', 'navigation', 'missions'],
+    ns: ['common', 'navigation', 'missions', 'errors', 'settings', 'dashboard', 'auth', 'onboarding', 'budget', 'meals', 'health', 'chat', 'arcade', 'achievements', 'store', 'calendar', 'family'],
 
     // Interpolation configuration
     interpolation: {
