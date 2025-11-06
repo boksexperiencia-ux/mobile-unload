@@ -24,8 +24,10 @@ import {
   updateGoal,
   deleteGoal,
 } from '../client/services/budgetService';
+import { useI18n } from '@/i18n/hooks';
 
 const BudgetGoalsScreen = () => {
+  const { t } = useI18n();
   const [goals, setGoals] = useState<FinancialGoal[]>([]);
   const [isOpen, setIsOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -55,8 +57,8 @@ const BudgetGoalsScreen = () => {
       setGoals(gls);
     } catch (error) {
       toast.show({
-        title: 'Error',
-        description: 'No se pudieron cargar las metas',
+        title: t('common:error'),
+        description: t('budget:errors.loadFailed'),
         bg: 'error.500',
       });
     } finally {
@@ -72,8 +74,8 @@ const BudgetGoalsScreen = () => {
         formData.targetAmount <= 0
       ) {
         toast.show({
-          title: 'Error',
-          description: 'Completa los campos requeridos',
+          title: t('common:error'),
+          description: t('budget:errors.requiredField'),
           bg: 'warning.500',
         });
         return;
@@ -88,15 +90,15 @@ const BudgetGoalsScreen = () => {
           type: formData.type,
         });
         toast.show({
-          title: 'Éxito',
-          description: 'Meta actualizada',
+          title: t('common:success'),
+          description: t('budget:success.goalUpdated'),
           bg: 'success.500',
         });
       } else {
         await createGoal(formData as CreateGoalInput);
         toast.show({
-          title: 'Éxito',
-          description: 'Meta creada',
+          title: t('common:success'),
+          description: t('budget:success.goalCreated'),
           bg: 'success.500',
         });
       }
@@ -114,8 +116,8 @@ const BudgetGoalsScreen = () => {
       await loadGoals();
     } catch (error) {
       toast.show({
-        title: 'Error',
-        description: 'No se pudo guardar la meta',
+        title: t('common:error'),
+        description: t('budget:errors.saveFailed'),
         bg: 'error.500',
       });
     }
@@ -125,15 +127,15 @@ const BudgetGoalsScreen = () => {
     try {
       await deleteGoal(id);
       toast.show({
-        title: 'Éxito',
-        description: 'Meta eliminada',
+        title: t('common:success'),
+        description: t('budget:goals.deleteSuccess'),
         bg: 'success.500',
       });
       await loadGoals();
     } catch (error) {
       toast.show({
-        title: 'Error',
-        description: 'No se pudo eliminar',
+        title: t('common:error'),
+        description: t('budget:goals.deleteError'),
         bg: 'error.500',
       });
     }
@@ -144,14 +146,14 @@ const BudgetGoalsScreen = () => {
       await updateGoal({ id: goalId, currentAmount: newAmount });
       await loadGoals();
       toast.show({
-        title: 'Éxito',
-        description: 'Progreso actualizado',
+        title: t('common:success'),
+        description: t('budget:success.goalUpdated'),
         bg: 'success.500',
       });
     } catch (error) {
       toast.show({
-        title: 'Error',
-        description: 'No se pudo actualizar',
+        title: t('common:error'),
+        description: t('budget:errors.saveFailed'),
         bg: 'error.500',
       });
     }
@@ -165,11 +167,11 @@ const BudgetGoalsScreen = () => {
     const isCompleted = goal.status === 'completed';
 
     const typeLabel: Record<string, string> = {
-      savings: '💰 Ahorro',
-      debt_payoff: '💳 Pagar Deuda',
-      expense_reduction: '📉 Reducir Gastos',
-      investment: '📈 Inversión',
-      purchase: '🛍️ Compra',
+      savings: `💰 ${t('budget:categories.savings')}`,
+      debt_payoff: `💳 ${t('budget:goals.debtPayoff', 'Pagar Deuda')}`,
+      expense_reduction: `📉 ${t('budget:goals.expenseReduction', 'Reducir Gastos')}`,
+      investment: `📈 ${t('budget:categories.investment', 'Inversión')}`,
+      purchase: `🛍️ ${t('budget:goals.purchase', 'Compra')}`,
     };
 
     const goalTypeLabel = typeLabel[goal.type] || goal.type;
@@ -224,7 +226,7 @@ const BudgetGoalsScreen = () => {
               <Input
                 flex={1}
                 size="sm"
-                placeholder="Agregar monto"
+                placeholder={t('budget:goals.addAmount', 'Add amount')}
                 keyboardType="decimal-pad"
                 onSubmitEditing={e => {
                   const amount = parseFloat(e.nativeEvent.text);
@@ -244,8 +246,8 @@ const BudgetGoalsScreen = () => {
                     });
                     loadGoals();
                     toast.show({
-                      title: '¡Felicidades!',
-                      description: 'Meta completada 🎉',
+                      title: t('common:success'),
+                      description: t('budget:goals.completed'),
                       bg: 'success.500',
                     });
                   }
@@ -273,7 +275,7 @@ const BudgetGoalsScreen = () => {
       <ScrollView>
         <VStack space={4} p={4}>
           <HStack justifyContent="space-between" alignItems="center">
-            <Heading size="lg">Metas Financieras</Heading>
+            <Heading size="lg">{t('budget:goals.title')}</Heading>
             <Button
               size="sm"
               bg="purple.600"
@@ -282,14 +284,14 @@ const BudgetGoalsScreen = () => {
                 <MaterialCommunityIcons name="plus" size={18} color="white" />
               }
             >
-              Nueva
+              {t('budget:goals.createGoal')}
             </Button>
           </HStack>
 
           {activeGoals.length > 0 && (
             <VStack space={2}>
               <Heading size="md" color="gray.900">
-                En Progreso
+                {t('budget:goals.inProgress')}
               </Heading>
               {activeGoals.map(renderGoalCard)}
             </VStack>
@@ -298,7 +300,7 @@ const BudgetGoalsScreen = () => {
           {completedGoals.length > 0 && (
             <VStack space={2}>
               <Heading size="md" color="green.900">
-                Completadas
+                {t('budget:goals.completed')}
               </Heading>
               {completedGoals.map(renderGoalCard)}
             </VStack>
@@ -306,7 +308,7 @@ const BudgetGoalsScreen = () => {
 
           {goals.length === 0 && (
             <Text color="gray.500" textAlign="center" py={8}>
-              No hay metas. ¡Crea una para empezar!
+              {t('budget:goals.noGoals')}
             </Text>
           )}
         </VStack>
@@ -323,7 +325,7 @@ const BudgetGoalsScreen = () => {
           <RNView style={modalStyles.modalContent}>
             <RNView style={modalStyles.header}>
               <Text fontSize="lg" fontWeight="bold">
-                {editingId ? 'Editar Meta' : 'Nueva Meta Financiera'}
+                {editingId ? t('budget:goals.editGoal') : t('budget:goals.createGoal')}
               </Text>
               <TouchableOpacity onPress={() => setIsOpen(false)}>
                 <Text fontSize="xl" color="gray.500">×</Text>
@@ -333,16 +335,16 @@ const BudgetGoalsScreen = () => {
             <ScrollView style={modalStyles.body}>
               <VStack space={3} p={4}>
                 <FormControl>
-                  <FormControl.Label>Nombre</FormControl.Label>
+                  <FormControl.Label>{t('budget:goals.goalName')}</FormControl.Label>
                   <Input
-                    placeholder="Ej: Fondo de Emergencia"
+                    placeholder={t('budget:goals.goalName')}
                     value={formData.name || ''}
                     onChangeText={v => setFormData({ ...formData, name: v })}
                   />
                 </FormControl>
 
                 <FormControl>
-                  <FormControl.Label>Tipo</FormControl.Label>
+                  <FormControl.Label>{t('common:type', 'Tipo')}</FormControl.Label>
                   <Box borderWidth={1} borderColor="gray.300" borderRadius={4}>
                     <Picker
                       selectedValue={formData.type}
@@ -350,10 +352,10 @@ const BudgetGoalsScreen = () => {
                         setFormData({ ...formData, type: v })
                       }
                     >
-                      <Picker.Item label="💰 Ahorro" value="savings" />
-                      <Picker.Item label="💳 Pagar Deuda" value="debt_payoff" />
+                      <Picker.Item label={`💰 ${t('budget:categories.savings')}`} value="savings" />
+                      <Picker.Item label={`💳 ${t('budget:goals.debtPayoff', 'Pagar Deuda')}`} value="debt_payoff" />
                       <Picker.Item
-                        label="📉 Reducir Gastos"
+                        label={`📉 ${t('budget:goals.expenseReduction', 'Reducir Gastos')}`}
                         value="expense_reduction"
                       />
                     </Picker>
@@ -361,7 +363,7 @@ const BudgetGoalsScreen = () => {
                 </FormControl>
 
                 <FormControl>
-                  <FormControl.Label>Monto Objetivo</FormControl.Label>
+                  <FormControl.Label>{t('budget:goals.targetAmount')}</FormControl.Label>
                   <Input
                     keyboardType="decimal-pad"
                     placeholder="0.00"
@@ -373,7 +375,7 @@ const BudgetGoalsScreen = () => {
                 </FormControl>
 
                 <FormControl>
-                  <FormControl.Label>Fecha Objetivo</FormControl.Label>
+                  <FormControl.Label>{t('budget:goals.deadline')}</FormControl.Label>
                   <Input
                     placeholder="YYYY-MM-DD"
                     value={formData.targetDate || ''}
@@ -382,7 +384,7 @@ const BudgetGoalsScreen = () => {
                 </FormControl>
 
                 <Button bg="purple.600" onPress={handleSubmit} mt={4}>
-                  {editingId ? 'Actualizar' : 'Crear Meta'}
+                  {editingId ? t('common:buttons.update') : t('budget:goals.createGoal')}
                 </Button>
               </VStack>
             </ScrollView>

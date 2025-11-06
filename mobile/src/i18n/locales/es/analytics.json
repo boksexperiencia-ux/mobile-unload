@@ -1,0 +1,105 @@
+{
+  "header": {
+    "title": "Análisis y Monitoreo"
+  },
+  "tabs": {
+    "overview": "Resumen",
+    "performance": "Rendimiento",
+    "feedback": "Comentarios",
+    "abTesting": "Pruebas A/B",
+    "features": "Funciones"
+  },
+  "overview": {
+    "title": "Resumen de Análisis",
+    "analyticsCard": {
+      "title": "Resumen de Análisis",
+      "queuedEvents": "Eventos en Cola",
+      "status": "Estado",
+      "on": "ACTIVO",
+      "off": "INACTIVO"
+    },
+    "crashCard": {
+      "title": "Informes de Fallos",
+      "totalReports": "Informes Totales",
+      "pending": "Pendientes"
+    },
+    "featureCard": {
+      "title": "Uso de Funciones",
+      "featuresTracked": "Funciones Rastreadas",
+      "criticalInsights": "Perspectivas Críticas"
+    },
+    "testCard": {
+      "title": "Análisis de Prueba",
+      "testFeedback": "Probar Comentarios",
+      "testBugReport": "Probar Informe de Error"
+    }
+  },
+  "performance": {
+    "title": "Monitoreo de Rendimiento",
+    "summary": {
+      "title": "Resumen de Rendimiento",
+      "totalMetrics": "Métricas Totales",
+      "screenMetrics": "Métricas de Pantalla",
+      "avgLoadTime": "Tiempo Promedio de Carga",
+      "avgApiTime": "Tiempo Promedio de API"
+    },
+    "memory": {
+      "title": "Uso de Memoria"
+    }
+  },
+  "feedback": {
+    "title": "Comentarios de Usuarios",
+    "analytics": {
+      "title": "Análisis de Comentarios",
+      "totalSubmissions": "Envíos Totales",
+      "averageRating": "Calificación Promedio",
+      "responseRate": "Tasa de Respuesta"
+    },
+    "topCategories": {
+      "title": "Categorías Principales",
+      "submissions": "envíos"
+    }
+  },
+  "abTesting": {
+    "title": "Pruebas A/B",
+    "summary": {
+      "title": "Resumen de Pruebas A/B",
+      "activeTests": "Pruebas Activas",
+      "userAssignments": "Asignaciones de Usuarios",
+      "totalParticipants": "Participantes Totales"
+    },
+    "assignments": {
+      "title": "Tus Asignaciones de Prueba",
+      "homeDashboardLayout": "Diseño del Panel de Inicio",
+      "onboardingFlow": "Flujo de Incorporación",
+      "variant": "Variante",
+      "status": "Estado",
+      "participating": "Participando",
+      "notParticipating": "No participando",
+      "notAssigned": "No asignado"
+    }
+  },
+  "features": {
+    "title": "Análisis de Uso de Funciones",
+    "mostUsed": {
+      "title": "Funciones Más Usadas",
+      "uses": "usos",
+      "users": "usuarios"
+    },
+    "insights": {
+      "title": "Perspectivas de Uso",
+      "severity": {
+        "critical": "CRÍTICO",
+        "high": "ALTO",
+        "medium": "MEDIO",
+        "low": "BAJO"
+      }
+    }
+  },
+  "alerts": {
+    "feedbackSuccess": "Comentarios de prueba enviados exitosamente",
+    "feedbackError": "Error al enviar comentarios de prueba",
+    "bugReportSuccess": "Informe de error de prueba enviado exitosamente",
+    "bugReportError": "Error al enviar informe de error de prueba"
+  }
+}

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   ScrollView,
   VStack,
@@ -22,27 +22,29 @@ import { addMission } from '@/features/missions/store/missionSlice';
 import type { FamilyMember } from '@/features/family/store/familySlice';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { Platform, TouchableOpacity } from 'react-native';
-
-const difficultyOptions = [
-  { label: 'Easy (10-20 XP)', value: 'easy', xp: 15, tickets: 5, color: '#10B981' },
-  { label: 'Medium (30-50 XP)', value: 'medium', xp: 40, tickets: 15, color: '#F59E0B' },
-  { label: 'Hard (60-100 XP)', value: 'hard', xp: 80, tickets: 30, color: '#EF4444' },
-];
-
-const categoryOptions = [
-  { label: '🏠 Household', value: 'household' },
-  { label: '📚 Learning', value: 'learning' },
-  { label: '❤️ Health', value: 'health' },
-  { label: '👨‍👩‍👧‍👦 Family', value: 'family' },
-  { label: '👤 Personal', value: 'personal' },
-];
+import { useI18n } from '@/i18n/hooks';
 
 export default function CreateQuestScreen() {
+  const { t } = useI18n();
   const navigation = useNavigation();
   const dispatch = useAppDispatch();
   const toast = useToast();
   const familyMembers = useAppSelector((state: any) => state.family.members);
   const currentUser = familyMembers[0];
+
+  const difficultyOptions = useMemo(() => [
+    { label: t('missions:create.difficulty.easyWithXP'), value: 'easy', xp: 15, tickets: 5, color: '#10B981' },
+    { label: t('missions:create.difficulty.mediumWithXP'), value: 'medium', xp: 40, tickets: 15, color: '#F59E0B' },
+    { label: t('missions:create.difficulty.hardWithXP'), value: 'hard', xp: 80, tickets: 30, color: '#EF4444' },
+  ], [t]);
+
+  const categoryOptions = useMemo(() => [
+    { label: `🏠 ${t('missions:create.categories.household')}`, value: 'household' },
+    { label: `📚 ${t('missions:create.categories.learning')}`, value: 'learning' },
+    { label: `❤️ ${t('missions:create.categories.health')}`, value: 'health' },
+    { label: `👨‍👩‍👧‍👦 ${t('missions:create.categories.family')}`, value: 'family' },
+    { label: `👤 ${t('missions:create.categories.personal')}`, value: 'personal' },
+  ], [t]);
 
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -66,8 +68,8 @@ export default function CreateQuestScreen() {
   const handleSubmit = async () => {
     if (!title.trim()) {
       toast.show({
-        title: 'Missing Title',
-        description: 'Please enter a quest title',
+        title: t('missions:create.validation.missingTitle'),
+        description: t('missions:create.validation.missingTitleDescription'),
         bg: 'error.500',
       });
       return;
@@ -75,8 +77,8 @@ export default function CreateQuestScreen() {
 
     if (!description.trim()) {
       toast.show({
-        title: 'Missing Description',
-        description: 'Please enter a quest description',
+        title: t('missions:create.validation.missingDescription'),
+        description: t('missions:create.validation.missingDescriptionText'),
         bg: 'error.500',
       });
       return;
@@ -113,8 +115,8 @@ export default function CreateQuestScreen() {
       dispatch(addMission(newMission));
 
       toast.show({
-        title: 'Quest Created! 🎉',
-        description: `${title} has been added to the Quest Board`,
+        title: t('missions:create.success.title'),
+        description: t('missions:create.success.description', { title }),
         bg: 'success.500',
       });
 
@@ -122,8 +124,8 @@ export default function CreateQuestScreen() {
     } catch (error) {
       console.error('Error creating quest:', error);
       toast.show({
-        title: 'Error',
-        description: 'Failed to create quest. Please try again.',
+        title: t('missions:create.error.title'),
+        description: t('missions:create.error.description'),
         bg: 'error.500',
       });
     } finally {
@@ -149,11 +151,11 @@ export default function CreateQuestScreen() {
           leftIcon={<Ionicons name="arrow-back" size={20} color="#8B5CF6" />}
           borderRadius="xl"
         >
-          Cancel
+          {t('missions:create.cancel')}
         </Button>
 
         <Heading size="lg" color="magical.purple">
-          Create Quest
+          {t('missions:create.title')}
         </Heading>
 
         <Box w={16} />
@@ -163,9 +165,9 @@ export default function CreateQuestScreen() {
         <VStack space={6}>
           {/* Quest Title */}
           <FormControl isRequired>
-            <FormControl.Label>Quest Title</FormControl.Label>
+            <FormControl.Label>{t('missions:create.form.title')}</FormControl.Label>
             <Input
-              placeholder="Enter quest name..."
+              placeholder={t('missions:create.form.titlePlaceholder')}
               value={title}
               onChangeText={setTitle}
               size="lg"
@@ -180,9 +182,9 @@ export default function CreateQuestScreen() {
 
           {/* Description */}
           <FormControl isRequired>
-            <FormControl.Label>Description</FormControl.Label>
+            <FormControl.Label>{t('missions:create.form.description')}</FormControl.Label>
             <TextArea
-              placeholder="Describe what needs to be done..."
+              placeholder={t('missions:create.form.descriptionPlaceholder')}
               value={description}
               onChangeText={setDescription}
               h={32}
@@ -198,7 +200,7 @@ export default function CreateQuestScreen() {
 
           {/* Difficulty */}
           <FormControl>
-            <FormControl.Label>Difficulty & Rewards</FormControl.Label>
+            <FormControl.Label>{t('missions:create.form.difficulty')}</FormControl.Label>
             <VStack space={3}>
               {difficultyOptions.map((option) => (
                 <TouchableOpacity
@@ -221,13 +223,13 @@ export default function CreateQuestScreen() {
                           <HStack alignItems="center" space={1}>
                             <Ionicons name="flash" size={16} color="#8B5CF6" />
                             <Text fontSize="sm" fontWeight="medium" color="magical.purple">
-                              {option.xp} XP
+                              {option.xp} {t('missions:rewards.xp')}
                             </Text>
                           </HStack>
                           <HStack alignItems="center" space={1}>
                             <Ionicons name="diamond" size={16} color="#F59E0B" />
                             <Text fontSize="sm" fontWeight="medium" color="magical.yellow">
-                              {option.tickets} Tickets
+                              {option.tickets} {t('missions:rewards.tickets')}
                             </Text>
                           </HStack>
                         </HStack>
@@ -253,7 +255,7 @@ export default function CreateQuestScreen() {
 
           {/* Category */}
           <FormControl>
-            <FormControl.Label>Category</FormControl.Label>
+            <FormControl.Label>{t('missions:create.form.category')}</FormControl.Label>
             <Select
               selectedValue={category}
               onValueChange={setCategory}
@@ -273,7 +275,7 @@ export default function CreateQuestScreen() {
 
           {/* Due Date */}
           <FormControl>
-            <FormControl.Label>Due Date (Optional)</FormControl.Label>
+            <FormControl.Label>{t('missions:create.form.dueDateOptional')}</FormControl.Label>
             <TouchableOpacity onPress={() => setShowDatePicker(true)}>
               <Box
                 bg="white"
@@ -284,7 +286,7 @@ export default function CreateQuestScreen() {
               >
                 <HStack justifyContent="space-between" alignItems="center">
                   <Text color={dueDate ? 'gray.800' : 'gray.400'}>
-                    {dueDate ? dueDate.toLocaleDateString() : 'Select due date'}
+                    {dueDate ? dueDate.toLocaleDateString() : t('missions:create.form.selectDueDate')}
                   </Text>
                   <Ionicons name="calendar" size={20} color="#8B5CF6" />
                 </HStack>
@@ -307,7 +309,7 @@ export default function CreateQuestScreen() {
 
           {/* Assign Members */}
           <FormControl>
-            <FormControl.Label>Assign To</FormControl.Label>
+            <FormControl.Label>{t('missions:create.form.assignTo')}</FormControl.Label>
             <VStack space={2}>
               {familyMembers.map((member: FamilyMember) => (
                 <TouchableOpacity
@@ -340,7 +342,7 @@ export default function CreateQuestScreen() {
                             {member.name}
                           </Text>
                           <Text fontSize="xs" color="gray.500">
-                            Level {member.stats.level}
+                            {t('missions:create.memberLevel', { level: member.stats.level })}
                           </Text>
                         </VStack>
                       </HStack>
@@ -375,7 +377,7 @@ export default function CreateQuestScreen() {
             py={4}
             shadow={6}
           >
-            Create Quest
+            {t('missions:create.submit')}
           </Button>
 
           {/* Bottom padding */}

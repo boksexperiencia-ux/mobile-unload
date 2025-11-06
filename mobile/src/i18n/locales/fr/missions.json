@@ -6,23 +6,60 @@
   "myQuests": "Mes Quêtes",
   "availableQuests": "Quêtes Disponibles",
   "create": {
-    "title": "Créer une Mission",
+    "title": "Créer une Quête",
     "newMission": "Nouvelle Mission",
+    "cancel": "Annuler",
+    "submit": "Créer la Quête",
     "form": {
-      "title": "Titre de la Mission",
+      "title": "Titre de la Quête",
+      "titlePlaceholder": "Entrez le nom de la quête...",
       "description": "Description",
-      "difficulty": "Niveau de Difficulté",
+      "descriptionPlaceholder": "Décrivez ce qui doit être fait...",
+      "difficulty": "Difficulté et Récompenses",
+      "difficultyLabel": "Niveau de Difficulté",
+      "category": "Catégorie",
       "reward": "Récompense",
       "dueDate": "Date d'échéance",
+      "dueDateOptional": "Date d'échéance (Optionnelle)",
+      "selectDueDate": "Sélectionner la date d'échéance",
       "assignedMembers": "Membres Assignés",
+      "assignTo": "Assigner à",
       "recurring": "Récurrente"
     },
     "difficulty": {
       "easy": "Facile",
+      "easyWithXP": "Facile (10-20 XP)",
       "medium": "Moyen",
+      "mediumWithXP": "Moyen (30-50 XP)",
       "hard": "Difficile",
+      "hardWithXP": "Difficile (60-100 XP)",
       "expert": "Expert"
-    }
+    },
+    "categories": {
+      "household": "Maison",
+      "learning": "Apprentissage",
+      "health": "Santé",
+      "family": "Famille",
+      "personal": "Personnel"
+    },
+    "validation": {
+      "missingTitle": "Titre Manquant",
+      "missingTitleDescription": "Veuillez entrer un titre de quête",
+      "missingDescription": "Description Manquante",
+      "missingDescriptionText": "Veuillez entrer une description de quête"
+    },
+    "success": {
+      "title": "Quête Créée !",
+      "description": "{{title}} a été ajoutée au Tableau des Quêtes"
+    },
+    "error": {
+      "title": "Erreur",
+      "description": "Échec de la création de la quête. Veuillez réessayer."
+    },
+    "memberLevel": "Niveau {{level}}",
+    "missionForm": "Formulaire de Mission",
+    "missionFormPlaceholder": "Le formulaire de création de mission sera implémenté ici.",
+    "newFamilyMission": "Créer une nouvelle mission familiale"
   },
   "status": {
     "draft": "Brouillon",
@@ -76,13 +113,23 @@
   },
   "notifications": {
     "created": "Quête créée avec succès",
-    "started": "Quête commencée !",
+    "started": "Mission commencée ! Bonne chance !",
     "completed": "Quête terminée ! 🎉",
     "failed": "Quête échouée",
     "assigned": "Nouvelle quête qui vous est assignée",
     "dueToday": "Quête due aujourd'hui",
     "dueTomorrow": "Quête due demain",
     "overdue": "Quête en retard"
+  },
+  "alerts": {
+    "error": "Erreur",
+    "notFound": "Mission introuvable",
+    "success": "Succès",
+    "completeMission": "Terminer la Mission",
+    "confirmComplete": "Êtes-vous sûr de vouloir marquer cette mission comme terminée ?",
+    "congratulations": "Félicitations !",
+    "missionCompletedReward": "Mission terminée ! Vous avez gagné {{xp}} XP et {{tickets}} tickets !",
+    "deleted": "Mission supprimée avec succès"
   },
   "details": {
     "title": "Détails de la Quête",
@@ -101,5 +148,85 @@
     "completed": "Terminées",
     "active": "Actives",
     "completionRate": "Taux de Complétion"
+  },
+  "components": {
+    "createForm": {
+      "createNewMission": "Créer une Nouvelle Mission",
+      "basicInformation": "Informations de Base",
+      "missionTitle": "Titre de la Mission",
+      "missionTitlePlaceholder": "Entrez le titre de la mission...",
+      "description": "Description",
+      "descriptionPlaceholder": "Décrivez ce qui doit être fait...",
+      "missionSettings": "Paramètres de la Mission",
+      "numberOfSteps": "Nombre d'Étapes",
+      "dueDateOptional": "Date d'Échéance (Facultatif)",
+      "dueDatePlaceholder": "AAAA-MM-JJ",
+      "rewards": "Récompenses",
+      "cancel": "Annuler",
+      "createMission": "Créer la Mission",
+      "errorTitle": "Erreur",
+      "errorMissingTitle": "Veuillez entrer un titre de mission",
+      "errorMissingDescription": "Veuillez entrer une description de mission"
+    },
+    "difficultySelector": {
+      "difficultyLevel": "Niveau de Difficulté",
+      "easy": "Facile",
+      "easyDescription": "Tâches simples, achèvement rapide",
+      "medium": "Moyen",
+      "mediumDescription": "Effort modéré requis",
+      "hard": "Difficile",
+      "hardDescription": "Stimulant, effort important"
+    },
+    "rewardCalculator": {
+      "calculatedRewards": "Récompenses Calculées",
+      "tickets": "Tickets",
+      "calculationDetails": "Détails du Calcul",
+      "baseDifficulty": "Difficulté {{difficulty}} de base : {{xp}} XP, {{tickets}} tickets",
+      "stepsMultiplier": "Multiplicateur d'étapes : ×{{multiplier}}",
+      "collaborativeBonus": "Bonus collaboratif : +20%"
+    },
+    "missionCard": {
+      "team": "Équipe"
+    },
+    "missionFilters": {
+      "difficulty": "Difficulté",
+      "status": "Statut",
+      "category": "Catégorie"
+    },
+    "categoryTabs": {
+      "all": "Toutes"
+    },
+    "actionButtons": {
+      "startMission": "Commencer la Mission",
+      "markComplete": "Marquer comme Terminée",
+      "completed": "Terminée ✓",
+      "expired": "Expirée",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "deleteMission": "Supprimer la Mission",
+      "deleteConfirmation": "Êtes-vous sûr de vouloir supprimer cette mission ? Cette action ne peut pas être annulée.",
+      "cancel": "Annuler"
+    },
+    "missionHeader": {
+      "teamBadge": "ÉQUIPE",
+      "category": "Catégorie",
+      "created": "Créée",
+      "dueDate": "Date d'Échéance"
+    },
+    "progressTracker": {
+      "progress": "Progrès",
+      "step": "Étape {{number}}",
+      "started": "Commencée",
+      "completed": "Terminée"
+    },
+    "rewardDisplay": {
+      "rewardsEarned": "Récompenses Gagnées",
+      "rewardsAvailable": "Récompenses Disponibles",
+      "experiencePoints": "Points d'Expérience",
+      "tickets": "Tickets",
+      "totalValue": "Valeur Totale",
+      "totalValueFormat": "{{xp}} XP + {{tickets}} Tickets",
+      "motivationMessage": "Terminez cette mission pour gagner ces récompenses ! 🌟"
+    }
   }
 }

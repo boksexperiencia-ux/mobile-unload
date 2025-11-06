@@ -6,23 +6,60 @@
   "myQuests": "My Quests",
   "availableQuests": "Available Quests",
   "create": {
-    "title": "Create Mission",
+    "title": "Create Quest",
     "newMission": "New Mission",
+    "cancel": "Cancel",
+    "submit": "Create Quest",
     "form": {
-      "title": "Mission Title",
+      "title": "Quest Title",
+      "titlePlaceholder": "Enter quest name...",
       "description": "Description",
-      "difficulty": "Difficulty Level",
+      "descriptionPlaceholder": "Describe what needs to be done...",
+      "difficulty": "Difficulty & Rewards",
+      "difficultyLabel": "Difficulty Level",
+      "category": "Category",
       "reward": "Reward",
       "dueDate": "Due Date",
+      "dueDateOptional": "Due Date (Optional)",
+      "selectDueDate": "Select due date",
       "assignedMembers": "Assigned Members",
+      "assignTo": "Assign To",
       "recurring": "Recurring"
     },
     "difficulty": {
       "easy": "Easy",
+      "easyWithXP": "Easy (10-20 XP)",
       "medium": "Medium",
+      "mediumWithXP": "Medium (30-50 XP)",
       "hard": "Hard",
+      "hardWithXP": "Hard (60-100 XP)",
       "expert": "Expert"
-    }
+    },
+    "categories": {
+      "household": "Household",
+      "learning": "Learning",
+      "health": "Health",
+      "family": "Family",
+      "personal": "Personal"
+    },
+    "validation": {
+      "missingTitle": "Missing Title",
+      "missingTitleDescription": "Please enter a quest title",
+      "missingDescription": "Missing Description",
+      "missingDescriptionText": "Please enter a quest description"
+    },
+    "success": {
+      "title": "Quest Created!",
+      "description": "{{title}} has been added to the Quest Board"
+    },
+    "error": {
+      "title": "Error",
+      "description": "Failed to create quest. Please try again."
+    },
+    "memberLevel": "Level {{level}}",
+    "missionForm": "Mission Form",
+    "missionFormPlaceholder": "Mission creation form will be implemented here.",
+    "newFamilyMission": "Create a new family mission"
   },
   "status": {
     "draft": "Draft",
@@ -76,13 +113,23 @@
   },
   "notifications": {
     "created": "Quest created successfully",
-    "started": "Quest started!",
+    "started": "Mission started! Good luck!",
     "completed": "Quest completed! 🎉",
     "failed": "Quest failed",
     "assigned": "New quest assigned to you",
     "dueToday": "Quest due today",
     "dueTomorrow": "Quest due tomorrow",
     "overdue": "Quest is overdue"
+  },
+  "alerts": {
+    "error": "Error",
+    "notFound": "Mission not found",
+    "success": "Success",
+    "completeMission": "Complete Mission",
+    "confirmComplete": "Are you sure you want to mark this mission as complete?",
+    "congratulations": "Congratulations!",
+    "missionCompletedReward": "Mission completed! You earned {{xp}} XP and {{tickets}} tickets!",
+    "deleted": "Mission deleted successfully"
   },
   "details": {
     "title": "Quest Details",
@@ -101,5 +148,85 @@
     "completed": "Completed",
     "active": "Active",
     "completionRate": "Completion Rate"
+  },
+  "components": {
+    "createForm": {
+      "createNewMission": "Create New Mission",
+      "basicInformation": "Basic Information",
+      "missionTitle": "Mission Title",
+      "missionTitlePlaceholder": "Enter mission title...",
+      "description": "Description",
+      "descriptionPlaceholder": "Describe what needs to be done...",
+      "missionSettings": "Mission Settings",
+      "numberOfSteps": "Number of Steps",
+      "dueDateOptional": "Due Date (Optional)",
+      "dueDatePlaceholder": "YYYY-MM-DD",
+      "rewards": "Rewards",
+      "cancel": "Cancel",
+      "createMission": "Create Mission",
+      "errorTitle": "Error",
+      "errorMissingTitle": "Please enter a mission title",
+      "errorMissingDescription": "Please enter a mission description"
+    },
+    "difficultySelector": {
+      "difficultyLevel": "Difficulty Level",
+      "easy": "Easy",
+      "easyDescription": "Simple tasks, quick completion",
+      "medium": "Medium",
+      "mediumDescription": "Moderate effort required",
+      "hard": "Hard",
+      "hardDescription": "Challenging, significant effort"
+    },
+    "rewardCalculator": {
+      "calculatedRewards": "Calculated Rewards",
+      "tickets": "Tickets",
+      "calculationDetails": "Calculation Details",
+      "baseDifficulty": "Base {{difficulty}} difficulty: {{xp}} XP, {{tickets}} tickets",
+      "stepsMultiplier": "Steps multiplier: ×{{multiplier}}",
+      "collaborativeBonus": "Collaborative bonus: +20%"
+    },
+    "missionCard": {
+      "team": "Team"
+    },
+    "missionFilters": {
+      "difficulty": "Difficulty",
+      "status": "Status",
+      "category": "Category"
+    },
+    "categoryTabs": {
+      "all": "All"
+    },
+    "actionButtons": {
+      "startMission": "Start Mission",
+      "markComplete": "Mark Complete",
+      "completed": "Completed ✓",
+      "expired": "Expired",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteMission": "Delete Mission",
+      "deleteConfirmation": "Are you sure you want to delete this mission? This action cannot be undone.",
+      "cancel": "Cancel"
+    },
+    "missionHeader": {
+      "teamBadge": "TEAM",
+      "category": "Category",
+      "created": "Created",
+      "dueDate": "Due Date"
+    },
+    "progressTracker": {
+      "progress": "Progress",
+      "step": "Step {{number}}",
+      "started": "Started",
+      "completed": "Completed"
+    },
+    "rewardDisplay": {
+      "rewardsEarned": "Rewards Earned",
+      "rewardsAvailable": "Rewards Available",
+      "experiencePoints": "Experience Points",
+      "tickets": "Tickets",
+      "totalValue": "Total Value",
+      "totalValueFormat": "{{xp}} XP + {{tickets}} Tickets",
+      "motivationMessage": "Complete this mission to earn these rewards! 🌟"
+    }
   }
 }

@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 import { MissionProgress } from '../../store/missionSlice';
 
 interface ProgressTrackerProps {
@@ -10,6 +11,7 @@ interface ProgressTrackerProps {
 
 export function ProgressTracker({ progress, difficulty }: ProgressTrackerProps) {
   const { colors } = useTheme();
+  const { t } = useI18n();
   
   const getDifficultyColor = (diff: string) => {
     switch (diff) {
@@ -31,7 +33,9 @@ export function ProgressTracker({ progress, difficulty }: ProgressTrackerProps) 
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={[styles.title, { color: colors.foreground }]}>Progress</Text>
+        <Text style={[styles.title, { color: colors.foreground }]}>
+          {t('missions:components.progressTracker.progress')}
+        </Text>
         <Text style={[styles.stepText, { color: colors.foreground }]}>
           {progress.currentStep} / {progress.totalSteps}
         </Text>
@@ -82,7 +86,7 @@ export function ProgressTracker({ progress, difficulty }: ProgressTrackerProps) 
                 </Text>
               </View>
               <Text style={[styles.stepLabel, { color: colors.mutedForeground }]}>
-                Step {stepNumber}
+                {t('missions:components.progressTracker.step', { number: stepNumber })}
               </Text>
             </View>
           );
@@ -92,16 +96,20 @@ export function ProgressTracker({ progress, difficulty }: ProgressTrackerProps) 
       <View style={styles.timelineContainer}>
         {progress.startedAt && (
           <View style={styles.timelineItem}>
-            <Text style={[styles.timelineLabel, { color: colors.mutedForeground }]}>Started</Text>
+            <Text style={[styles.timelineLabel, { color: colors.mutedForeground }]}>
+              {t('missions:components.progressTracker.started')}
+            </Text>
             <Text style={[styles.timelineValue, { color: colors.foreground }]}>
               {formatDate(progress.startedAt)}
             </Text>
           </View>
         )}
-        
+
         {progress.completedAt && (
           <View style={styles.timelineItem}>
-            <Text style={[styles.timelineLabel, { color: colors.mutedForeground }]}>Completed</Text>
+            <Text style={[styles.timelineLabel, { color: colors.mutedForeground }]}>
+              {t('missions:components.progressTracker.completed')}
+            </Text>
             <Text style={[styles.timelineValue, { color: colors.foreground }]}>
               {formatDate(progress.completedAt)}
             </Text>

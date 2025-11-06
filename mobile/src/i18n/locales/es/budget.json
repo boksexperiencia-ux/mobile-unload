@@ -59,7 +59,11 @@
     "daysRemaining": "{{count}} días restantes",
     "daysRemaining_one": "1 día restante",
     "daysRemaining_zero": "Vence hoy",
-    "overdue": "Vencida"
+    "overdue": "Vencida",
+    "addAmount": "Agregar monto",
+    "debtPayoff": "Pagar Deuda",
+    "expenseReduction": "Reducir Gastos",
+    "purchase": "Compra"
   },
   "categories": {
     "housing": "Vivienda",

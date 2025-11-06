@@ -10,6 +10,7 @@ import {
   TextInput,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useI18n } from '@/i18n/hooks';
 
 interface GroceryListScreenProps {
   familyId?: string;
@@ -40,6 +41,8 @@ const GroceryItemCard: React.FC<GroceryItemCardProps> = ({
   onEdit,
   onDelete,
 }) => {
+  const { t } = useI18n();
+
   const getPriorityColor = () => {
     switch (item.priority) {
       case 'high': return '#F44336';
@@ -51,11 +54,11 @@ const GroceryItemCard: React.FC<GroceryItemCardProps> = ({
 
   const handleDelete = () => {
     Alert.alert(
-      'Delete Item',
-      `Remove "${item.name}" from the grocery list?`,
+      t('meals:groceryList.alerts.deleteItem.title'),
+      t('meals:groceryList.alerts.deleteItem.message', { itemName: item.name }),
       [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Delete', style: 'destructive', onPress: onDelete },
+        { text: t('common:buttons.cancel'), style: 'cancel' },
+        { text: t('common:buttons.delete'), style: 'destructive', onPress: onDelete },
       ]
     );
   };
@@ -83,8 +86,8 @@ const GroceryItemCard: React.FC<GroceryItemCardProps> = ({
         <Text style={styles.itemDetails}>
           {item.quantity} {item.unit} • {item.category}
         </Text>
-        
-        <Text style={styles.addedBy}>Added by {item.addedBy}</Text>
+
+        <Text style={styles.addedBy}>{t('meals:groceryList.item.addedBy', { name: item.addedBy })}</Text>
       </View>
 
       <View style={styles.itemActions}>
@@ -103,6 +106,7 @@ export const GroceryListScreen: React.FC<GroceryListScreenProps> = ({
   familyId = 'default',
   onNavigate,
 }) => {
+  const { t } = useI18n();
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [filterCategory, setFilterCategory] = useState<string>('all');
@@ -182,12 +186,12 @@ export const GroceryListScreen: React.FC<GroceryListScreenProps> = ({
 
   const handleClearCompleted = () => {
     Alert.alert(
-      'Clear Completed Items',
-      'Remove all completed items from the list?',
+      t('meals:groceryList.alerts.clearCompleted.title'),
+      t('meals:groceryList.alerts.clearCompleted.message'),
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t('common:buttons.cancel'), style: 'cancel' },
         {
-          text: 'Clear',
+          text: t('common:buttons.clear', 'Clear'),
           style: 'destructive',
           onPress: () => setGroceryItems(items => items.filter(item => !item.isCompleted)),
         },
@@ -203,7 +207,7 @@ export const GroceryListScreen: React.FC<GroceryListScreenProps> = ({
           <Ionicons name="search" size={20} color="#666" style={styles.searchIcon} />
           <TextInput
             style={styles.searchInput}
-            placeholder="Search grocery items..."
+            placeholder={t('meals:groceryList.search.placeholder')}
             value={searchQuery}
             onChangeText={setSearchQuery}
           />
@@ -232,7 +236,7 @@ export const GroceryListScreen: React.FC<GroceryListScreenProps> = ({
                 filterCategory === category && styles.categoryButtonTextActive,
               ]}
             >
-              {category === 'all' ? 'All' : category}
+              {category === 'all' ? t('common:filters.all') : category}
             </Text>
           </TouchableOpacity>
         ))}
@@ -242,24 +246,24 @@ export const GroceryListScreen: React.FC<GroceryListScreenProps> = ({
       <View style={styles.quickActions}>
         <TouchableOpacity style={styles.quickActionButton} onPress={handleAddItem}>
           <Ionicons name="add-circle" size={20} color="#2196F3" />
-          <Text style={styles.quickActionText}>Add Item</Text>
+          <Text style={styles.quickActionText}>{t('meals:groceryList.quickActions.addItem')}</Text>
         </TouchableOpacity>
-        
+
         <TouchableOpacity
           style={styles.quickActionButton}
           onPress={() => console.log('Import from meal plan')}
         >
           <Ionicons name="restaurant" size={20} color="#FF9800" />
-          <Text style={styles.quickActionText}>From Meal Plan</Text>
+          <Text style={styles.quickActionText}>{t('meals:groceryList.quickActions.fromMealPlan')}</Text>
         </TouchableOpacity>
-        
+
         {completedItems.length > 0 && (
           <TouchableOpacity
             style={styles.quickActionButton}
             onPress={handleClearCompleted}
           >
             <Ionicons name="checkmark-done" size={20} color="#4CAF50" />
-            <Text style={styles.quickActionText}>Clear Done</Text>
+            <Text style={styles.quickActionText}>{t('meals:groceryList.quickActions.clearDone')}</Text>
           </TouchableOpacity>
         )}
       </View>
@@ -268,7 +272,10 @@ export const GroceryListScreen: React.FC<GroceryListScreenProps> = ({
       {filteredItems.length > 0 && (
         <View style={styles.progressSummary}>
           <Text style={styles.progressText}>
-            {completedItems.length} of {filteredItems.length} items completed
+            {t('meals:groceryList.progress.itemsCompleted', {
+              completed: completedItems.length,
+              total: filteredItems.length
+            })}
           </Text>
           <View style={styles.progressBar}>
             <View
@@ -295,13 +302,13 @@ export const GroceryListScreen: React.FC<GroceryListScreenProps> = ({
           <View style={styles.emptyState}>
             <Ionicons name="basket" size={64} color="#E0E0E0" />
             <Text style={styles.emptyText}>
-              {searchQuery ? 'No items match your search' : 'Your grocery list is empty'}
+              {searchQuery ? t('meals:groceryList.emptyState.noMatch') : t('meals:groceryList.emptyState.emptyList')}
             </Text>
             <Text style={styles.emptySubtext}>
-              Add items to start building your shopping list
+              {t('meals:groceryList.emptyState.addPrompt')}
             </Text>
             <TouchableOpacity style={styles.addButton} onPress={handleAddItem}>
-              <Text style={styles.addButtonText}>Add First Item</Text>
+              <Text style={styles.addButtonText}>{t('meals:groceryList.emptyState.addFirstItem')}</Text>
             </TouchableOpacity>
           </View>
         ) : (
@@ -310,7 +317,7 @@ export const GroceryListScreen: React.FC<GroceryListScreenProps> = ({
             {pendingItems.length > 0 && (
               <View style={styles.section}>
                 <Text style={styles.sectionTitle}>
-                  To Buy ({pendingItems.length})
+                  {t('meals:groceryList.sections.toBuy', { count: pendingItems.length })}
                 </Text>
                 {pendingItems.map((item) => (
                   <GroceryItemCard
@@ -328,7 +335,7 @@ export const GroceryListScreen: React.FC<GroceryListScreenProps> = ({
             {completedItems.length > 0 && (
               <View style={styles.section}>
                 <Text style={styles.sectionTitle}>
-                  Completed ({completedItems.length})
+                  {t('meals:groceryList.sections.completed', { count: completedItems.length })}
                 </Text>
                 {completedItems.map((item) => (
                   <GroceryItemCard

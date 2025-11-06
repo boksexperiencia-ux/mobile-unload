@@ -8,21 +8,58 @@
   "create": {
     "title": "Crear Misión",
     "newMission": "Nueva Misión",
+    "cancel": "Cancelar",
+    "submit": "Crear Misión",
     "form": {
       "title": "Título de la Misión",
+      "titlePlaceholder": "Ingresa el nombre de la misión...",
       "description": "Descripción",
-      "difficulty": "Nivel de Dificultad",
+      "descriptionPlaceholder": "Describe lo que hay que hacer...",
+      "difficulty": "Dificultad y Recompensas",
+      "difficultyLabel": "Nivel de Dificultad",
+      "category": "Categoría",
       "reward": "Recompensa",
       "dueDate": "Fecha límite",
+      "dueDateOptional": "Fecha límite (Opcional)",
+      "selectDueDate": "Selecciona fecha límite",
       "assignedMembers": "Miembros Asignados",
+      "assignTo": "Asignar a",
       "recurring": "Recurrente"
     },
     "difficulty": {
       "easy": "Fácil",
+      "easyWithXP": "Fácil (10-20 XP)",
       "medium": "Medio",
+      "mediumWithXP": "Medio (30-50 XP)",
       "hard": "Difícil",
+      "hardWithXP": "Difícil (60-100 XP)",
       "expert": "Experto"
-    }
+    },
+    "categories": {
+      "household": "Hogar",
+      "learning": "Aprendizaje",
+      "health": "Salud",
+      "family": "Familia",
+      "personal": "Personal"
+    },
+    "validation": {
+      "missingTitle": "Falta el Título",
+      "missingTitleDescription": "Por favor ingresa un título para la misión",
+      "missingDescription": "Falta la Descripción",
+      "missingDescriptionText": "Por favor ingresa una descripción para la misión"
+    },
+    "success": {
+      "title": "¡Misión Creada!",
+      "description": "{{title}} ha sido agregada al Tablero de Misiones"
+    },
+    "error": {
+      "title": "Error",
+      "description": "No se pudo crear la misión. Por favor intenta de nuevo."
+    },
+    "memberLevel": "Nivel {{level}}",
+    "missionForm": "Formulario de Misión",
+    "missionFormPlaceholder": "El formulario de creación de misión se implementará aquí.",
+    "newFamilyMission": "Crear una nueva misión familiar"
   },
   "status": {
     "draft": "Borrador",
@@ -76,13 +113,23 @@
   },
   "notifications": {
     "created": "Misión creada exitosamente",
-    "started": "¡Misión iniciada!",
+    "started": "¡Misión iniciada! ¡Buena suerte!",
     "completed": "¡Misión completada! 🎉",
     "failed": "Misión fallida",
     "assigned": "Nueva misión asignada a ti",
     "dueToday": "Misión vence hoy",
     "dueTomorrow": "Misión vence mañana",
     "overdue": "Misión vencida"
+  },
+  "alerts": {
+    "error": "Error",
+    "notFound": "Misión no encontrada",
+    "success": "Éxito",
+    "completeMission": "Completar Misión",
+    "confirmComplete": "¿Estás seguro de que quieres marcar esta misión como completada?",
+    "congratulations": "¡Felicitaciones!",
+    "missionCompletedReward": "¡Misión completada! ¡Ganaste {{xp}} XP y {{tickets}} boletos!",
+    "deleted": "Misión eliminada exitosamente"
   },
   "details": {
     "title": "Detalles de la Misión",
@@ -101,5 +148,85 @@
     "completed": "Completadas",
     "active": "Activas",
     "completionRate": "Tasa de Finalización"
+  },
+  "components": {
+    "createForm": {
+      "createNewMission": "Crear Nueva Misión",
+      "basicInformation": "Información Básica",
+      "missionTitle": "Título de la Misión",
+      "missionTitlePlaceholder": "Ingresa el título de la misión...",
+      "description": "Descripción",
+      "descriptionPlaceholder": "Describe lo que hay que hacer...",
+      "missionSettings": "Configuración de Misión",
+      "numberOfSteps": "Número de Pasos",
+      "dueDateOptional": "Fecha Límite (Opcional)",
+      "dueDatePlaceholder": "AAAA-MM-DD",
+      "rewards": "Recompensas",
+      "cancel": "Cancelar",
+      "createMission": "Crear Misión",
+      "errorTitle": "Error",
+      "errorMissingTitle": "Por favor ingresa un título de misión",
+      "errorMissingDescription": "Por favor ingresa una descripción de misión"
+    },
+    "difficultySelector": {
+      "difficultyLevel": "Nivel de Dificultad",
+      "easy": "Fácil",
+      "easyDescription": "Tareas simples, finalización rápida",
+      "medium": "Medio",
+      "mediumDescription": "Esfuerzo moderado requerido",
+      "hard": "Difícil",
+      "hardDescription": "Desafiante, esfuerzo significativo"
+    },
+    "rewardCalculator": {
+      "calculatedRewards": "Recompensas Calculadas",
+      "tickets": "Boletos",
+      "calculationDetails": "Detalles del Cálculo",
+      "baseDifficulty": "Dificultad {{difficulty}} base: {{xp}} XP, {{tickets}} boletos",
+      "stepsMultiplier": "Multiplicador de pasos: ×{{multiplier}}",
+      "collaborativeBonus": "Bonificación colaborativa: +20%"
+    },
+    "missionCard": {
+      "team": "Equipo"
+    },
+    "missionFilters": {
+      "difficulty": "Dificultad",
+      "status": "Estado",
+      "category": "Categoría"
+    },
+    "categoryTabs": {
+      "all": "Todas"
+    },
+    "actionButtons": {
+      "startMission": "Iniciar Misión",
+      "markComplete": "Marcar Completa",
+      "completed": "Completada ✓",
+      "expired": "Vencida",
+      "edit": "Editar",
+      "delete": "Eliminar",
+      "deleteMission": "Eliminar Misión",
+      "deleteConfirmation": "¿Estás seguro de que deseas eliminar esta misión? Esta acción no se puede deshacer.",
+      "cancel": "Cancelar"
+    },
+    "missionHeader": {
+      "teamBadge": "EQUIPO",
+      "category": "Categoría",
+      "created": "Creada",
+      "dueDate": "Fecha Límite"
+    },
+    "progressTracker": {
+      "progress": "Progreso",
+      "step": "Paso {{number}}",
+      "started": "Iniciada",
+      "completed": "Completada"
+    },
+    "rewardDisplay": {
+      "rewardsEarned": "Recompensas Ganadas",
+      "rewardsAvailable": "Recompensas Disponibles",
+      "experiencePoints": "Puntos de Experiencia",
+      "tickets": "Boletos",
+      "totalValue": "Valor Total",
+      "totalValueFormat": "{{xp}} XP + {{tickets}} Boletos",
+      "motivationMessage": "¡Completa esta misión para obtener estas recompensas! 🌟"
+    }
   }
 }

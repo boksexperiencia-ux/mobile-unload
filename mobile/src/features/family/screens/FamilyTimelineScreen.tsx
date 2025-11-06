@@ -9,6 +9,7 @@ import {
   Image,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useI18n } from '@/i18n/hooks';
 
 interface FamilyTimelineScreenProps {
   familyId?: string;
@@ -38,6 +39,7 @@ const TimelineEventCard: React.FC<TimelineEventCardProps> = ({
   onPress,
   onReact,
 }) => {
+  const { t } = useI18n();
   const getEventIcon = () => {
     switch (event.type) {
       case 'milestone': return 'star';
@@ -72,13 +74,13 @@ const TimelineEventCard: React.FC<TimelineEventCardProps> = ({
     const now = new Date();
     const diffTime = now.getTime() - date.getTime();
     const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-    
-    if (diffDays === 0) return 'Today';
-    if (diffDays === 1) return 'Yesterday';
-    if (diffDays < 7) return `${diffDays} days ago`;
-    if (diffDays < 30) return `${Math.floor(diffDays / 7)} weeks ago`;
-    if (diffDays < 365) return `${Math.floor(diffDays / 30)} months ago`;
-    return `${Math.floor(diffDays / 365)} years ago`;
+
+    if (diffDays === 0) return t('family:timeline.time.today');
+    if (diffDays === 1) return t('family:timeline.time.yesterday');
+    if (diffDays < 7) return t('family:timeline.time.daysAgo', { count: diffDays });
+    if (diffDays < 30) return t('family:timeline.time.weeksAgo', { count: Math.floor(diffDays / 7) });
+    if (diffDays < 365) return t('family:timeline.time.monthsAgo', { count: Math.floor(diffDays / 30) });
+    return t('family:timeline.time.yearsAgo', { count: Math.floor(diffDays / 365) });
   };
 
   return (
@@ -127,13 +129,13 @@ const TimelineEventCard: React.FC<TimelineEventCardProps> = ({
             </View>
           ))}
           {event.tags.length > 3 && (
-            <Text style={styles.moreTags}>+{event.tags.length - 3} more</Text>
+            <Text style={styles.moreTags}>{t('family:timeline.moreTags', { count: event.tags.length - 3 })}</Text>
           )}
         </View>
       )}
 
       <View style={styles.eventFooter}>
-        <Text style={styles.eventAuthor}>by {event.author}</Text>
+        <Text style={styles.eventAuthor}>{t('family:timeline.by', { author: event.author })}</Text>
         
         {event.reactions && event.reactions.length > 0 && (
           <View style={styles.reactionsContainer}>
@@ -164,6 +166,7 @@ export const FamilyTimelineScreen: React.FC<FamilyTimelineScreenProps> = ({
   familyId = 'default',
   onNavigate,
 }) => {
+  const { t } = useI18n();
   const [refreshing, setRefreshing] = useState(false);
   const [filterType, setFilterType] = useState<string>('all');
   const [timelineEvents, setTimelineEvents] = useState<TimelineEvent[]>([
@@ -305,7 +308,7 @@ export const FamilyTimelineScreen: React.FC<FamilyTimelineScreenProps> = ({
                   filterType === type && styles.filterButtonTextActive,
                 ]}
               >
-                {type === 'all' ? 'All' : type.charAt(0).toUpperCase() + type.slice(1)}
+                {t(`family:timeline.types.${type}`)}
               </Text>
             </TouchableOpacity>
           ))}
@@ -316,7 +319,7 @@ export const FamilyTimelineScreen: React.FC<FamilyTimelineScreenProps> = ({
       <View style={styles.addEventContainer}>
         <TouchableOpacity style={styles.addEventButton} onPress={handleAddEvent}>
           <Ionicons name="add-circle" size={20} color="#2196F3" />
-          <Text style={styles.addEventText}>Add Memory</Text>
+          <Text style={styles.addEventText}>{t('family:timeline.addEvent')}</Text>
         </TouchableOpacity>
       </View>
 
@@ -331,12 +334,12 @@ export const FamilyTimelineScreen: React.FC<FamilyTimelineScreenProps> = ({
         {filteredEvents.length === 0 ? (
           <View style={styles.emptyState}>
             <Ionicons name="time" size={64} color="#E0E0E0" />
-            <Text style={styles.emptyText}>No timeline events</Text>
+            <Text style={styles.emptyText}>{t('family:timeline.noEvents')}</Text>
             <Text style={styles.emptySubtext}>
-              Start creating memories by adding your first timeline event
+              {t('family:timeline.noEventsDescription')}
             </Text>
             <TouchableOpacity style={styles.createButton} onPress={handleAddEvent}>
-              <Text style={styles.createButtonText}>Create First Memory</Text>
+              <Text style={styles.createButtonText}>{t('family:timeline.createFirst')}</Text>
             </TouchableOpacity>
           </View>
         ) : (

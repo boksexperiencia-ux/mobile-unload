@@ -10,6 +10,7 @@ import {
   Switch,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useI18n } from '@/i18n/hooks';
 
 interface LocationTrackerScreenProps {
   familyId?: string;
@@ -57,20 +58,21 @@ const FamilyMemberCard: React.FC<FamilyMemberCardProps> = ({
   onViewLocation,
   onSendMessage,
 }) => {
+  const { t } = useI18n();
   const getLocationStatus = () => {
-    if (!member.location) return { text: 'Location unavailable', color: '#999' };
-    if (member.isAtSafeLocation) return { text: 'At safe location', color: '#4CAF50' };
-    return { text: 'Location shared', color: '#2196F3' };
+    if (!member.location) return { text: t('family:location.locationUnavailable'), color: '#999' };
+    if (member.isAtSafeLocation) return { text: t('family:location.atSafeLocation'), color: '#4CAF50' };
+    return { text: t('family:location.locationShared'), color: '#2196F3' };
   };
 
   const formatLastSeen = (lastSeen: string) => {
     const date = new Date(lastSeen);
     const now = new Date();
     const diffMinutes = Math.floor((now.getTime() - date.getTime()) / (1000 * 60));
-    
-    if (diffMinutes < 1) return 'Just now';
-    if (diffMinutes < 60) return `${diffMinutes}m ago`;
-    if (diffMinutes < 1440) return `${Math.floor(diffMinutes / 60)}h ago`;
+
+    if (diffMinutes < 1) return t('family:location.justNow');
+    if (diffMinutes < 60) return t('family:location.minutesAgo', { count: diffMinutes });
+    if (diffMinutes < 1440) return t('family:location.hoursAgo', { count: Math.floor(diffMinutes / 60) });
     return date.toLocaleDateString();
   };
 
@@ -95,7 +97,7 @@ const FamilyMemberCard: React.FC<FamilyMemberCardProps> = ({
           <View style={styles.memberDetails}>
             <Text style={styles.memberName}>{member.name}</Text>
             <Text style={styles.lastSeen}>
-              {member.isOnline ? 'Online' : `Last seen ${formatLastSeen(member.lastSeen)}`}
+              {member.isOnline ? t('family:location.online') : t('family:location.lastSeen', { time: formatLastSeen(member.lastSeen) })}
             </Text>
             <View style={styles.locationStatus}>
               <Ionicons 
@@ -135,11 +137,11 @@ const FamilyMemberCard: React.FC<FamilyMemberCardProps> = ({
           </Text>
           <View style={styles.locationMeta}>
             <Text style={styles.locationAccuracy}>
-              Accuracy: ±{member.location.accuracy}m
+              {t('family:location.accuracy', { meters: member.location.accuracy })}
             </Text>
             {member.batteryLevel && (
               <Text style={styles.batteryLevel}>
-                🔋 {member.batteryLevel}%
+                {t('family:location.battery', { level: member.batteryLevel })}
               </Text>
             )}
           </View>
@@ -147,7 +149,7 @@ const FamilyMemberCard: React.FC<FamilyMemberCardProps> = ({
       )}
 
       <View style={styles.sharingControls}>
-        <Text style={styles.sharingLabel}>Share my location</Text>
+        <Text style={styles.sharingLabel}>{t('family:location.shareLocation')}</Text>
         <Switch
           value={member.sharingEnabled}
           onValueChange={onToggleSharing}
@@ -165,13 +167,14 @@ const SafeLocationCard: React.FC<{
   onDelete: () => void;
   onToggle: () => void;
 }> = ({ location, onEdit, onDelete, onToggle }) => {
+  const { t } = useI18n();
   const handleDelete = () => {
     Alert.alert(
-      'Delete Safe Location',
-      `Remove "${location.name}" from safe locations?`,
+      t('family:location.deleteSafeLocation'),
+      t('family:location.deleteSafeLocationConfirm', { name: location.name }),
       [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Delete', style: 'destructive', onPress: onDelete },
+        { text: t('common:buttons.cancel'), style: 'cancel' },
+        { text: t('common:buttons.delete'), style: 'destructive', onPress: onDelete },
       ]
     );
   };
@@ -185,10 +188,10 @@ const SafeLocationCard: React.FC<{
             {location.address}
           </Text>
           <Text style={styles.safeLocationRadius}>
-            Radius: {location.radius}m
+            {t('family:location.radius', { meters: location.radius })}
           </Text>
         </View>
-        
+
         <View style={styles.safeLocationActions}>
           <TouchableOpacity style={styles.actionButton} onPress={onEdit}>
             <Ionicons name="pencil" size={16} color="#2196F3" />
@@ -200,7 +203,7 @@ const SafeLocationCard: React.FC<{
       </View>
 
       <View style={styles.safeLocationControls}>
-        <Text style={styles.safeLocationLabel}>Active</Text>
+        <Text style={styles.safeLocationLabel}>{t('family:location.active')}</Text>
         <Switch
           value={location.isActive}
           onValueChange={onToggle}
@@ -216,6 +219,7 @@ export const LocationTrackerScreen: React.FC<LocationTrackerScreenProps> = ({
   familyId = 'default',
   onNavigate,
 }) => {
+  const { t } = useI18n();
   const [refreshing, setRefreshing] = useState(false);
   const [activeTab, setActiveTab] = useState<'members' | 'locations'>('members');
   const [familyMembers, setFamilyMembers] = useState<FamilyMember[]>([
@@ -362,7 +366,7 @@ export const LocationTrackerScreen: React.FC<LocationTrackerScreenProps> = ({
             onPress={() => setActiveTab('members')}
           >
             <Text style={[styles.tabText, activeTab === 'members' && styles.activeTabText]}>
-              Family Members
+              {t('family:location.familyMembers')}
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
@@ -370,7 +374,7 @@ export const LocationTrackerScreen: React.FC<LocationTrackerScreenProps> = ({
             onPress={() => setActiveTab('locations')}
           >
             <Text style={[styles.tabText, activeTab === 'locations' && styles.activeTabText]}>
-              Safe Locations
+              {t('family:location.safeLocations')}
             </Text>
           </TouchableOpacity>
         </View>
@@ -380,13 +384,13 @@ export const LocationTrackerScreen: React.FC<LocationTrackerScreenProps> = ({
       <View style={styles.quickActions}>
         <TouchableOpacity style={styles.quickActionButton} onPress={handleViewMap}>
           <Ionicons name="map" size={20} color="#2196F3" />
-          <Text style={styles.quickActionText}>View Map</Text>
+          <Text style={styles.quickActionText}>{t('family:location.viewMap')}</Text>
         </TouchableOpacity>
-        
+
         {activeTab === 'locations' && (
           <TouchableOpacity style={styles.quickActionButton} onPress={handleAddSafeLocation}>
             <Ionicons name="add-circle" size={20} color="#4CAF50" />
-            <Text style={styles.quickActionText}>Add Location</Text>
+            <Text style={styles.quickActionText}>{t('family:location.addLocation')}</Text>
           </TouchableOpacity>
         )}
       </View>
@@ -404,9 +408,9 @@ export const LocationTrackerScreen: React.FC<LocationTrackerScreenProps> = ({
             {familyMembers.length === 0 ? (
               <View style={styles.emptyState}>
                 <Ionicons name="people" size={64} color="#E0E0E0" />
-                <Text style={styles.emptyText}>No family members</Text>
+                <Text style={styles.emptyText}>{t('family:location.noMembers')}</Text>
                 <Text style={styles.emptySubtext}>
-                  Invite family members to start sharing locations
+                  {t('family:location.noMembersDescription')}
                 </Text>
               </View>
             ) : (
@@ -426,12 +430,12 @@ export const LocationTrackerScreen: React.FC<LocationTrackerScreenProps> = ({
             {safeLocations.length === 0 ? (
               <View style={styles.emptyState}>
                 <Ionicons name="shield-checkmark" size={64} color="#E0E0E0" />
-                <Text style={styles.emptyText}>No safe locations</Text>
+                <Text style={styles.emptyText}>{t('family:location.noSafeLocations')}</Text>
                 <Text style={styles.emptySubtext}>
-                  Add safe locations to get notified when family members arrive or leave
+                  {t('family:location.noSafeLocationsDescription')}
                 </Text>
                 <TouchableOpacity style={styles.addButton} onPress={handleAddSafeLocation}>
-                  <Text style={styles.addButtonText}>Add Safe Location</Text>
+                  <Text style={styles.addButtonText}>{t('family:location.addSafeLocation')}</Text>
                 </TouchableOpacity>
               </View>
             ) : (

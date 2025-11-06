@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 interface CategoryPickerProps {
   categories: string[];
@@ -22,11 +23,12 @@ const categoryIcons: { [key: string]: string } = {
 
 export function CategoryPicker({ categories, selectedCategory, onCategorySelect }: CategoryPickerProps) {
   const { colors } = useTheme();
+  const { t } = useI18n();
 
   return (
     <View style={styles.container}>
       <Text style={[styles.label, { color: colors.foreground }]}>
-        Category
+        {t('missions:create.form.category')}
       </Text>
       
       <ScrollView 

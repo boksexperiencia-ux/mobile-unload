@@ -12,6 +12,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAnalytics } from '../hooks/useAnalytics';
 import { useTheme } from '../../app/contexts/ThemeContext';
+import { useI18n } from '../i18n/hooks';
 
 const { width } = Dimensions.get('window');
 
@@ -21,6 +22,7 @@ interface AnalyticsScreenProps {
 
 const AnalyticsScreen: React.FC<AnalyticsScreenProps> = () => {
   const themeContext = useTheme();
+  const { t } = useI18n();
 
   // Fallback colors in case theme is missing or incomplete
   const defaultColors = {
@@ -72,9 +74,9 @@ const AnalyticsScreen: React.FC<AnalyticsScreenProps> = () => {
   const handleTestFeedback = async () => {
     try {
       await submitRating(5, 'analytics', 'Great analytics dashboard!');
-      Alert.alert('Success', 'Test feedback submitted successfully');
+      Alert.alert(t('common:success'), t('analytics:alerts.feedbackSuccess'));
     } catch (error) {
-      Alert.alert('Error', 'Failed to submit test feedback');
+      Alert.alert(t('common:error'), t('analytics:alerts.feedbackError'));
     }
   };
 
@@ -87,88 +89,88 @@ const AnalyticsScreen: React.FC<AnalyticsScreenProps> = () => {
         'Should submit successfully',
         'Actually submits successfully (this is expected)',
       );
-      Alert.alert('Success', 'Test bug report submitted successfully');
+      Alert.alert(t('common:success'), t('analytics:alerts.bugReportSuccess'));
     } catch (error) {
-      Alert.alert('Error', 'Failed to submit test bug report');
+      Alert.alert(t('common:error'), t('analytics:alerts.bugReportError'));
     }
   };
 
   const renderOverviewTab = () => (
     <View style={styles.tabContent}>
-      <Text style={[styles.sectionTitle, { color: colors.text }]}>Analytics Overview</Text>
+      <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('analytics:overview.title')}</Text>
 
       {/* Analytics Summary */}
       <View style={[styles.card, { backgroundColor: colors.surface }]}>
-        <Text style={[styles.cardTitle, { color: colors.text }]}>Analytics Summary</Text>
+        <Text style={[styles.cardTitle, { color: colors.text }]}>{t('analytics:overview.analyticsCard.title')}</Text>
         <View style={styles.statsRow}>
           <View style={styles.statItem}>
             <Text style={[styles.statValue, { color: colors.primary }]}>
               {analyticsSummary?.queuedEvents || 0}
             </Text>
-            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Queued Events</Text>
+            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>{t('analytics:overview.analyticsCard.queuedEvents')}</Text>
           </View>
           <View style={styles.statItem}>
             <Text style={[styles.statValue, { color: colors.primary }]}>
-              {analyticsSummary?.isEnabled ? 'ON' : 'OFF'}
+              {analyticsSummary?.isEnabled ? t('analytics:overview.analyticsCard.on') : t('analytics:overview.analyticsCard.off')}
             </Text>
-            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Status</Text>
+            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>{t('analytics:overview.analyticsCard.status')}</Text>
           </View>
         </View>
       </View>
 
       {/* Crash Reports */}
       <View style={[styles.card, { backgroundColor: colors.surface }]}>
-        <Text style={[styles.cardTitle, { color: colors.text }]}>Crash Reports</Text>
+        <Text style={[styles.cardTitle, { color: colors.text }]}>{t('analytics:overview.crashCard.title')}</Text>
         <View style={styles.statsRow}>
           <View style={styles.statItem}>
             <Text style={[styles.statValue, { color: crashReports.length > 0 ? colors.destructive : colors.success }]}>
               {crashReports.length}
             </Text>
-            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Total Reports</Text>
+            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>{t('analytics:overview.crashCard.totalReports')}</Text>
           </View>
           <View style={styles.statItem}>
             <Text style={[styles.statValue, { color: colors.primary }]}>
               {crashReports.filter(r => !r.extra.sent).length}
             </Text>
-            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Pending</Text>
+            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>{t('analytics:overview.crashCard.pending')}</Text>
           </View>
         </View>
       </View>
 
       {/* Feature Usage */}
       <View style={[styles.card, { backgroundColor: colors.surface }]}>
-        <Text style={[styles.cardTitle, { color: colors.text }]}>Feature Usage</Text>
+        <Text style={[styles.cardTitle, { color: colors.text }]}>{t('analytics:overview.featureCard.title')}</Text>
         <View style={styles.statsRow}>
           <View style={styles.statItem}>
             <Text style={[styles.statValue, { color: colors.primary }]}>
               {featureUsageStats.length}
             </Text>
-            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Features Tracked</Text>
+            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>{t('analytics:overview.featureCard.featuresTracked')}</Text>
           </View>
           <View style={styles.statItem}>
             <Text style={[styles.statValue, { color: colors.primary }]}>
               {usageInsights.filter(i => i.severity === 'critical').length}
             </Text>
-            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Critical Insights</Text>
+            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>{t('analytics:overview.featureCard.criticalInsights')}</Text>
           </View>
         </View>
       </View>
 
       {/* Test Actions */}
       <View style={[styles.card, { backgroundColor: colors.surface }]}>
-        <Text style={[styles.cardTitle, { color: colors.text }]}>Test Analytics</Text>
+        <Text style={[styles.cardTitle, { color: colors.text }]}>{t('analytics:overview.testCard.title')}</Text>
         <View style={styles.buttonRow}>
           <TouchableOpacity
             style={[styles.testButton, { backgroundColor: colors.primary }]}
             onPress={handleTestFeedback}
           >
-            <Text style={[styles.testButtonText, { color: colors.background }]}>Test Feedback</Text>
+            <Text style={[styles.testButtonText, { color: colors.background }]}>{t('analytics:overview.testCard.testFeedback')}</Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={[styles.testButton, { backgroundColor: colors.secondary }]}
             onPress={handleTestBugReport}
           >
-            <Text style={[styles.testButtonText, { color: colors.background }]}>Test Bug Report</Text>
+            <Text style={[styles.testButtonText, { color: colors.background }]}>{t('analytics:overview.testCard.testBugReport')}</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -177,41 +179,41 @@ const AnalyticsScreen: React.FC<AnalyticsScreenProps> = () => {
 
   const renderPerformanceTab = () => (
     <View style={styles.tabContent}>
-      <Text style={[styles.sectionTitle, { color: colors.text }]}>Performance Monitoring</Text>
+      <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('analytics:performance.title')}</Text>
 
       <View style={[styles.card, { backgroundColor: colors.surface }]}>
-        <Text style={[styles.cardTitle, { color: colors.text }]}>Performance Summary</Text>
+        <Text style={[styles.cardTitle, { color: colors.text }]}>{t('analytics:performance.summary.title')}</Text>
         <View style={styles.statsGrid}>
           <View style={styles.statItem}>
             <Text style={[styles.statValue, { color: colors.primary }]}>
               {performanceSummary?.totalMetrics || 0}
             </Text>
-            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Total Metrics</Text>
+            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>{t('analytics:performance.summary.totalMetrics')}</Text>
           </View>
           <View style={styles.statItem}>
             <Text style={[styles.statValue, { color: colors.primary }]}>
               {performanceSummary?.screenMetrics || 0}
             </Text>
-            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Screen Metrics</Text>
+            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>{t('analytics:performance.summary.screenMetrics')}</Text>
           </View>
           <View style={styles.statItem}>
             <Text style={[styles.statValue, { color: colors.primary }]}>
               {performanceSummary?.averageScreenLoadTime || 0}ms
             </Text>
-            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Avg Load Time</Text>
+            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>{t('analytics:performance.summary.avgLoadTime')}</Text>
           </View>
           <View style={styles.statItem}>
             <Text style={[styles.statValue, { color: colors.primary }]}>
               {performanceSummary?.averageAPIResponseTime || 0}ms
             </Text>
-            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Avg API Time</Text>
+            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>{t('analytics:performance.summary.avgApiTime')}</Text>
           </View>
         </View>
       </View>
 
       {performanceSummary?.memoryUsage && (
         <View style={[styles.card, { backgroundColor: colors.surface }]}>
-          <Text style={[styles.cardTitle, { color: colors.text }]}>Memory Usage</Text>
+          <Text style={[styles.cardTitle, { color: colors.text }]}>{t('analytics:performance.memory.title')}</Text>
           <Text style={[styles.statValue, { color: colors.primary }]}>
             {Math.round(performanceSummary.memoryUsage / 1024 / 1024)}MB
           </Text>
@@ -222,42 +224,42 @@ const AnalyticsScreen: React.FC<AnalyticsScreenProps> = () => {
 
   const renderFeedbackTab = () => (
     <View style={styles.tabContent}>
-      <Text style={[styles.sectionTitle, { color: colors.text }]}>User Feedback</Text>
+      <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('analytics:feedback.title')}</Text>
 
       <View style={[styles.card, { backgroundColor: colors.surface }]}>
-        <Text style={[styles.cardTitle, { color: colors.text }]}>Feedback Analytics</Text>
+        <Text style={[styles.cardTitle, { color: colors.text }]}>{t('analytics:feedback.analytics.title')}</Text>
         <View style={styles.statsGrid}>
           <View style={styles.statItem}>
             <Text style={[styles.statValue, { color: colors.primary }]}>
               {feedbackAnalytics?.totalSubmissions || 0}
             </Text>
-            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Total Submissions</Text>
+            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>{t('analytics:feedback.analytics.totalSubmissions')}</Text>
           </View>
           <View style={styles.statItem}>
             <Text style={[styles.statValue, { color: colors.primary }]}>
               {feedbackAnalytics?.averageRating || 0}★
             </Text>
-            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Average Rating</Text>
+            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>{t('analytics:feedback.analytics.averageRating')}</Text>
           </View>
           <View style={styles.statItem}>
             <Text style={[styles.statValue, { color: colors.primary }]}>
               {feedbackAnalytics?.responseRate || 0}%
             </Text>
-            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Response Rate</Text>
+            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>{t('analytics:feedback.analytics.responseRate')}</Text>
           </View>
         </View>
       </View>
 
       {feedbackAnalytics?.topCategories && feedbackAnalytics.topCategories.length > 0 && (
         <View style={[styles.card, { backgroundColor: colors.surface }]}>
-          <Text style={[styles.cardTitle, { color: colors.text }]}>Top Categories</Text>
+          <Text style={[styles.cardTitle, { color: colors.text }]}>{t('analytics:feedback.topCategories.title')}</Text>
           {feedbackAnalytics.topCategories.slice(0, 5).map((category: any, index: number) => (
             <View key={category.category} style={styles.categoryItem}>
               <Text style={[styles.categoryName, { color: colors.text }]}>
                 {index + 1}. {category.category}
               </Text>
               <Text style={[styles.categoryCount, { color: colors.textSecondary }]}>
-                {category.count} submissions
+                {category.count} {t('analytics:feedback.topCategories.submissions')}
               </Text>
             </View>
           ))}
@@ -268,53 +270,53 @@ const AnalyticsScreen: React.FC<AnalyticsScreenProps> = () => {
 
   const renderABTestingTab = () => (
     <View style={styles.tabContent}>
-      <Text style={[styles.sectionTitle, { color: colors.text }]}>A/B Testing</Text>
+      <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('analytics:abTesting.title')}</Text>
 
       <View style={[styles.card, { backgroundColor: colors.surface }]}>
-        <Text style={[styles.cardTitle, { color: colors.text }]}>A/B Testing Summary</Text>
+        <Text style={[styles.cardTitle, { color: colors.text }]}>{t('analytics:abTesting.summary.title')}</Text>
         <View style={styles.statsGrid}>
           <View style={styles.statItem}>
             <Text style={[styles.statValue, { color: colors.primary }]}>
               {abTestingSummary?.activeTests || 0}
             </Text>
-            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Active Tests</Text>
+            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>{t('analytics:abTesting.summary.activeTests')}</Text>
           </View>
           <View style={styles.statItem}>
             <Text style={[styles.statValue, { color: colors.primary }]}>
               {abTestingSummary?.userAssignments || 0}
             </Text>
-            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>User Assignments</Text>
+            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>{t('analytics:abTesting.summary.userAssignments')}</Text>
           </View>
           <View style={styles.statItem}>
             <Text style={[styles.statValue, { color: colors.primary }]}>
               {abTestingSummary?.totalParticipants || 0}
             </Text>
-            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Total Participants</Text>
+            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>{t('analytics:abTesting.summary.totalParticipants')}</Text>
           </View>
         </View>
       </View>
 
       {/* Test Examples */}
       <View style={[styles.card, { backgroundColor: colors.surface }]}>
-        <Text style={[styles.cardTitle, { color: colors.text }]}>Your Test Assignments</Text>
+        <Text style={[styles.cardTitle, { color: colors.text }]}>{t('analytics:abTesting.assignments.title')}</Text>
 
         <View style={styles.testAssignment}>
-          <Text style={[styles.testName, { color: colors.text }]}>Home Dashboard Layout</Text>
+          <Text style={[styles.testName, { color: colors.text }]}>{t('analytics:abTesting.assignments.homeDashboardLayout')}</Text>
           <Text style={[styles.testVariant, { color: colors.textSecondary }]}>
-            Variant: {getVariant('home_dashboard_layout') || 'Not assigned'}
+            {t('analytics:abTesting.assignments.variant')}: {getVariant('home_dashboard_layout') || t('analytics:abTesting.assignments.notAssigned')}
           </Text>
           <Text style={[styles.testStatus, { color: isInTest('home_dashboard_layout') ? colors.success : colors.textSecondary }]}>
-            Status: {isInTest('home_dashboard_layout') ? 'Participating' : 'Not participating'}
+            {t('analytics:abTesting.assignments.status')}: {isInTest('home_dashboard_layout') ? t('analytics:abTesting.assignments.participating') : t('analytics:abTesting.assignments.notParticipating')}
           </Text>
         </View>
 
         <View style={styles.testAssignment}>
-          <Text style={[styles.testName, { color: colors.text }]}>Onboarding Flow</Text>
+          <Text style={[styles.testName, { color: colors.text }]}>{t('analytics:abTesting.assignments.onboardingFlow')}</Text>
           <Text style={[styles.testVariant, { color: colors.textSecondary }]}>
-            Variant: {getVariant('onboarding_flow') || 'Not assigned'}
+            {t('analytics:abTesting.assignments.variant')}: {getVariant('onboarding_flow') || t('analytics:abTesting.assignments.notAssigned')}
           </Text>
           <Text style={[styles.testStatus, { color: isInTest('onboarding_flow') ? colors.success : colors.textSecondary }]}>
-            Status: {isInTest('onboarding_flow') ? 'Participating' : 'Not participating'}
+            {t('analytics:abTesting.assignments.status')}: {isInTest('onboarding_flow') ? t('analytics:abTesting.assignments.participating') : t('analytics:abTesting.assignments.notParticipating')}
           </Text>
         </View>
       </View>
@@ -323,11 +325,11 @@ const AnalyticsScreen: React.FC<AnalyticsScreenProps> = () => {
 
   const renderFeaturesTab = () => (
     <View style={styles.tabContent}>
-      <Text style={[styles.sectionTitle, { color: colors.text }]}>Feature Usage Analytics</Text>
+      <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('analytics:features.title')}</Text>
 
       {/* Top Features */}
       <View style={[styles.card, { backgroundColor: colors.surface }]}>
-        <Text style={[styles.cardTitle, { color: colors.text }]}>Most Used Features</Text>
+        <Text style={[styles.cardTitle, { color: colors.text }]}>{t('analytics:features.mostUsed.title')}</Text>
         {featureUsageStats.slice(0, 5).map((feature, index) => (
           <View key={feature.featureId} style={styles.featureItem}>
             <View style={styles.featureInfo}>
@@ -340,10 +342,10 @@ const AnalyticsScreen: React.FC<AnalyticsScreenProps> = () => {
             </View>
             <View style={styles.featureStats}>
               <Text style={[styles.featureUsage, { color: colors.primary }]}>
-                {feature.usageCount} uses
+                {feature.usageCount} {t('analytics:features.mostUsed.uses')}
               </Text>
               <Text style={[styles.featureUsers, { color: colors.textSecondary }]}>
-                {feature.uniqueUsers.size} users
+                {feature.uniqueUsers.size} {t('analytics:features.mostUsed.users')}
               </Text>
             </View>
           </View>
@@ -353,7 +355,7 @@ const AnalyticsScreen: React.FC<AnalyticsScreenProps> = () => {
       {/* Usage Insights */}
       {usageInsights.length > 0 && (
         <View style={[styles.card, { backgroundColor: colors.surface }]}>
-          <Text style={[styles.cardTitle, { color: colors.text }]}>Usage Insights</Text>
+          <Text style={[styles.cardTitle, { color: colors.text }]}>{t('analytics:features.insights.title')}</Text>
           {usageInsights.slice(0, 3).map((insight) => (
             <View key={`${insight.featureId}-${insight.timestamp}`} style={styles.insightItem}>
               <View style={styles.insightHeader}>
@@ -365,7 +367,7 @@ const AnalyticsScreen: React.FC<AnalyticsScreenProps> = () => {
                   { backgroundColor: getSeverityColor(insight.severity, colors) }
                 ]}>
                   <Text style={[styles.severityText, { color: colors.background }]}>
-                    {insight.severity.toUpperCase()}
+                    {t(`analytics:features.insights.severity.${insight.severity}`)}
                   </Text>
                 </View>
               </View>
@@ -382,13 +384,13 @@ const AnalyticsScreen: React.FC<AnalyticsScreenProps> = () => {
     </View>
   );
 
-  const getSeverityColor = (severity: string, colors: any) => {
+  const getSeverityColor = (severity: string, themeColors: any) => {
     switch (severity) {
-      case 'critical': return colors.destructive;
+      case 'critical': return themeColors.destructive;
       case 'high': return '#FF6B35';
       case 'medium': return '#FFA500';
-      case 'low': return colors.success;
-      default: return colors.textSecondary;
+      case 'low': return themeColors.success;
+      default: return themeColors.textSecondary;
     }
   };
 
@@ -406,7 +408,7 @@ const AnalyticsScreen: React.FC<AnalyticsScreenProps> = () => {
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={[styles.header, { backgroundColor: colors.surface }]}>
-        <Text style={[styles.headerTitle, { color: colors.text }]}>Analytics & Monitoring</Text>
+        <Text style={[styles.headerTitle, { color: colors.text }]}>{t('analytics:header.title')}</Text>
       </View>
 
       {/* Tab Navigation */}
@@ -417,11 +419,11 @@ const AnalyticsScreen: React.FC<AnalyticsScreenProps> = () => {
         contentContainerStyle={styles.tabBarContent}
       >
         {[
-          { key: 'overview', label: 'Overview' },
-          { key: 'performance', label: 'Performance' },
-          { key: 'feedback', label: 'Feedback' },
-          { key: 'abtesting', label: 'A/B Testing' },
-          { key: 'features', label: 'Features' },
+          { key: 'overview', label: t('analytics:tabs.overview') },
+          { key: 'performance', label: t('analytics:tabs.performance') },
+          { key: 'feedback', label: t('analytics:tabs.feedback') },
+          { key: 'abtesting', label: t('analytics:tabs.abTesting') },
+          { key: 'features', label: t('analytics:tabs.features') },
         ].map((tab) => (
           <TouchableOpacity
             key={tab.key}

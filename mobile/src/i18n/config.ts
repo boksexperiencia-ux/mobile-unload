@@ -26,6 +26,7 @@ import enAchievements from './locales/en/achievements.json';
 import enStore from './locales/en/store.json';
 import enCalendar from './locales/en/calendar.json';
 import enFamily from './locales/en/family.json';
+import enAnalytics from './locales/en/analytics.json';
 
 import esCommon from './locales/es/common.json';
 import esNavigation from './locales/es/navigation.json';
@@ -44,6 +45,7 @@ import esAchievements from './locales/es/achievements.json';
 import esStore from './locales/es/store.json';
 import esCalendar from './locales/es/calendar.json';
 import esFamily from './locales/es/family.json';
+import esAnalytics from './locales/es/analytics.json';
 
 import frCommon from './locales/fr/common.json';
 import frNavigation from './locales/fr/navigation.json';
@@ -62,6 +64,7 @@ import frAchievements from './locales/fr/achievements.json';
 import frStore from './locales/fr/store.json';
 import frCalendar from './locales/fr/calendar.json';
 import frFamily from './locales/fr/family.json';
+import frAnalytics from './locales/fr/analytics.json';
 
 // Translation resources
 const resources = {
@@ -83,6 +86,7 @@ const resources = {
     store: enStore,
     calendar: enCalendar,
     family: enFamily,
+    analytics: enAnalytics,
   },
   es: {
     common: esCommon,
@@ -102,6 +106,7 @@ const resources = {
     store: esStore,
     calendar: esCalendar,
     family: esFamily,
+    analytics: esAnalytics,
   },
   fr: {
     common: frCommon,
@@ -121,6 +126,7 @@ const resources = {
     store: frStore,
     calendar: frCalendar,
     family: frFamily,
+    analytics: frAnalytics,
   },
 };
 
@@ -173,7 +179,7 @@ i18n
 
     // Namespace configuration
     defaultNS: 'common',
-    ns: ['common', 'navigation', 'missions', 'errors', 'settings', 'dashboard', 'auth', 'onboarding', 'budget', 'meals', 'health', 'chat', 'arcade', 'achievements', 'store', 'calendar', 'family'],
+    ns: ['common', 'navigation', 'missions', 'errors', 'settings', 'dashboard', 'auth', 'onboarding', 'budget', 'meals', 'health', 'chat', 'arcade', 'achievements', 'store', 'calendar', 'family', 'analytics'],
 
     // Interpolation configuration
     interpolation: {

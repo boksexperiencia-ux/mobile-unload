@@ -6,23 +6,25 @@ import { useTheme } from '../../../../app/contexts/ThemeContext';
 import { useAppSelector, useAppDispatch } from '../../../store/hooks';
 import { updateMission, removeMission, updateMissionProgress } from '../store/missionSlice';
 import { MissionHeader, ProgressTracker, RewardDisplay, ActionButtons } from '../components';
+import { useI18n } from '@/i18n/hooks';
 
 export function MissionDetailScreen() {
   const route = useRoute();
   const navigation = useNavigation();
   const { colors } = useTheme();
   const dispatch = useAppDispatch();
-  
+  const { t } = useI18n();
+
   const { missionId } = route.params as { missionId: string };
-  const mission = useAppSelector(state => 
+  const mission = useAppSelector(state =>
     state.missions.missions.find((m: any) => m.id === missionId)
   );
-  
+
   const currentUser = useAppSelector(state => state.family.members[0]); // Assuming first member is current user
 
   if (!mission) {
-    Alert.alert('Error', 'Mission not found', [
-      { text: 'OK', onPress: () => navigation.goBack() }
+    Alert.alert(t('missions:alerts.error'), t('missions:alerts.notFound'), [
+      { text: t('common:buttons.ok'), onPress: () => navigation.goBack() }
     ]);
     return null;
   }
@@ -37,36 +39,36 @@ export function MissionDetailScreen() {
       },
     };
     dispatch(updateMission(updatedMission));
-    Alert.alert('Success', 'Mission started! Good luck! 🚀');
+    Alert.alert(t('missions:alerts.success'), t('missions:notifications.started'));
   };
 
   const handleCompleteMission = () => {
     Alert.alert(
-      'Complete Mission',
-      'Are you sure you want to mark this mission as complete?',
+      t('missions:alerts.completeMission'),
+      t('missions:alerts.confirmComplete'),
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t('common:buttons.cancel'), style: 'cancel' },
         {
-          text: 'Complete',
+          text: t('missions:actions.complete'),
           onPress: () => {
             const updatedProgress = {
               ...mission.progress,
               currentStep: mission.progress.totalSteps,
               completedAt: new Date().toISOString(),
             };
-            
+
             const updatedMission = {
               ...mission,
               status: 'completed' as const,
               progress: updatedProgress,
             };
-            
+
             dispatch(updateMission(updatedMission));
-            
+
             // TODO: Award XP and tickets to user
             Alert.alert(
-              'Congratulations! 🎉',
-              `Mission completed! You earned ${mission.reward.xp} XP and ${mission.reward.tickets} tickets!`
+              t('missions:alerts.congratulations'),
+              t('missions:alerts.missionCompletedReward', { xp: mission.reward.xp, tickets: mission.reward.tickets })
             );
           }
         }
@@ -81,7 +83,7 @@ export function MissionDetailScreen() {
   const handleDeleteMission = () => {
     dispatch(removeMission(mission.id));
     navigation.goBack();
-    Alert.alert('Success', 'Mission deleted successfully');
+    Alert.alert(t('missions:alerts.success'), t('missions:alerts.deleted'));
   };
 
   const canEdit = mission.createdBy === currentUser?.id;

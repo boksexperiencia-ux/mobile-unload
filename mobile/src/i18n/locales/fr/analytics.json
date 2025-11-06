@@ -1,0 +1,105 @@
+{
+  "header": {
+    "title": "Analyses et Surveillance"
+  },
+  "tabs": {
+    "overview": "Aperçu",
+    "performance": "Performance",
+    "feedback": "Commentaires",
+    "abTesting": "Tests A/B",
+    "features": "Fonctionnalités"
+  },
+  "overview": {
+    "title": "Aperçu des Analyses",
+    "analyticsCard": {
+      "title": "Résumé des Analyses",
+      "queuedEvents": "Événements en File d'Attente",
+      "status": "Statut",
+      "on": "ACTIVÉ",
+      "off": "DÉSACTIVÉ"
+    },
+    "crashCard": {
+      "title": "Rapports de Plantage",
+      "totalReports": "Rapports Totaux",
+      "pending": "En Attente"
+    },
+    "featureCard": {
+      "title": "Utilisation des Fonctionnalités",
+      "featuresTracked": "Fonctionnalités Suivies",
+      "criticalInsights": "Insights Critiques"
+    },
+    "testCard": {
+      "title": "Analyses de Test",
+      "testFeedback": "Tester les Commentaires",
+      "testBugReport": "Tester le Rapport de Bug"
+    }
+  },
+  "performance": {
+    "title": "Surveillance des Performances",
+    "summary": {
+      "title": "Résumé des Performances",
+      "totalMetrics": "Métriques Totales",
+      "screenMetrics": "Métriques d'Écran",
+      "avgLoadTime": "Temps de Chargement Moyen",
+      "avgApiTime": "Temps API Moyen"
+    },
+    "memory": {
+      "title": "Utilisation de la Mémoire"
+    }
+  },
+  "feedback": {
+    "title": "Commentaires des Utilisateurs",
+    "analytics": {
+      "title": "Analyse des Commentaires",
+      "totalSubmissions": "Soumissions Totales",
+      "averageRating": "Note Moyenne",
+      "responseRate": "Taux de Réponse"
+    },
+    "topCategories": {
+      "title": "Catégories Principales",
+      "submissions": "soumissions"
+    }
+  },
+  "abTesting": {
+    "title": "Tests A/B",
+    "summary": {
+      "title": "Résumé des Tests A/B",
+      "activeTests": "Tests Actifs",
+      "userAssignments": "Affectations d'Utilisateurs",
+      "totalParticipants": "Participants Totaux"
+    },
+    "assignments": {
+      "title": "Vos Affectations de Test",
+      "homeDashboardLayout": "Mise en Page du Tableau de Bord d'Accueil",
+      "onboardingFlow": "Flux d'Intégration",
+      "variant": "Variante",
+      "status": "Statut",
+      "participating": "Participant",
+      "notParticipating": "Non participant",
+      "notAssigned": "Non affecté"
+    }
+  },
+  "features": {
+    "title": "Analyse d'Utilisation des Fonctionnalités",
+    "mostUsed": {
+      "title": "Fonctionnalités les Plus Utilisées",
+      "uses": "utilisations",
+      "users": "utilisateurs"
+    },
+    "insights": {
+      "title": "Insights d'Utilisation",
+      "severity": {
+        "critical": "CRITIQUE",
+        "high": "ÉLEVÉ",
+        "medium": "MOYEN",
+        "low": "FAIBLE"
+      }
+    }
+  },
+  "alerts": {
+    "feedbackSuccess": "Commentaires de test soumis avec succès",
+    "feedbackError": "Échec de la soumission des commentaires de test",
+    "bugReportSuccess": "Rapport de bug de test soumis avec succès",
+    "bugReportError": "Échec de la soumission du rapport de bug de test"
+  }
+}

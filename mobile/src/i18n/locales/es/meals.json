@@ -141,5 +141,100 @@
     "dietary": "Preferencias Dietéticas",
     "cuisine": "Cocina",
     "difficulty": "Dificultad"
+  },
+  "recipeFinder": {
+    "title": "Buscar Recetas",
+    "search": {
+      "placeholder": "Buscar recetas...",
+      "button": "Buscar",
+      "noResults": "No se encontraron recetas"
+    },
+    "filters": {
+      "activeFilters": "Filtros activos:",
+      "clearAll": "Limpiar todo",
+      "quickFilters": "Filtros Rápidos"
+    },
+    "metadata": {
+      "minutes": "min",
+      "servings": "porciones",
+      "servings_one": "porción",
+      "rating": "{{rating}} ({{count}})"
+    },
+    "quickFilters": {
+      "breakfast": "Desayuno",
+      "lunch": "Almuerzo",
+      "dinner": "Cena",
+      "easy": "Fácil",
+      "vegetarian": "Vegetariano"
+    },
+    "emptyState": {
+      "noRecipesFound": "No se encontraron recetas",
+      "noRecipesAvailable": "No hay recetas disponibles",
+      "adjustFilters": "Intenta ajustar tu búsqueda o filtros",
+      "addRecipesPrompt": "Agrega recetas para comenzar a construir tu colección"
+    },
+    "buttons": {
+      "addRecipe": "Agregar Receta"
+    },
+    "tags": {
+      "moreTags": "+{{count}}"
+    }
+  },
+  "groceryList": {
+    "title": "Lista de Compras",
+    "search": {
+      "placeholder": "Buscar artículos..."
+    },
+    "categories": {
+      "all": "Todos",
+      "produce": "Frutas y Verduras",
+      "dairy": "Lácteos",
+      "meat": "Carne",
+      "bakery": "Panadería",
+      "pantry": "Despensa",
+      "frozen": "Congelados",
+      "other": "Otro"
+    },
+    "quickActions": {
+      "addItem": "Agregar Artículo",
+      "fromMealPlan": "Del Plan de Comidas",
+      "clearDone": "Limpiar Completados"
+    },
+    "progress": {
+      "itemsCompleted": "{{completed}} de {{total}} artículos completados"
+    },
+    "sections": {
+      "toBuy": "Por Comprar ({{count}})",
+      "completed": "Completados ({{count}})"
+    },
+    "item": {
+      "quantity": "{{quantity}} {{unit}}",
+      "addedBy": "Agregado por {{name}}",
+      "priority": {
+        "high": "alta",
+        "medium": "media",
+        "low": "baja"
+      }
+    },
+    "alerts": {
+      "deleteItem": {
+        "title": "Eliminar Artículo",
+        "message": "¿Eliminar \"{{itemName}}\" de la lista de compras?",
+        "cancel": "Cancelar",
+        "delete": "Eliminar"
+      },
+      "clearCompleted": {
+        "title": "Limpiar Artículos Completados",
+        "message": "¿Eliminar todos los artículos completados de la lista?",
+        "cancel": "Cancelar",
+        "clear": "Limpiar"
+      }
+    },
+    "emptyState": {
+      "noMatch": "No hay artículos que coincidan con tu búsqueda",
+      "emptyList": "Tu lista de compras está vacía",
+      "addPrompt": "Agrega artículos para comenzar tu lista de compras",
+      "addFirstItem": "Agregar Primer Artículo"
+    }
   }
 }

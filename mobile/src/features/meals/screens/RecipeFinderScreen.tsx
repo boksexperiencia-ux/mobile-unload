@@ -21,6 +21,7 @@ import {
   clearRecipeFilters,
 } from '../store/mealsSlice';
 import { Recipe, RecipeFilters } from '../types/meals';
+import { useI18n } from '@/i18n/hooks';
 
 interface RecipeFinderScreenProps {
   onNavigate: (screen: string, params?: any) => void;
@@ -37,6 +38,8 @@ const RecipeCard: React.FC<RecipeCardProps> = ({
   onPress,
   onToggleFavorite,
 }) => {
+  const { t } = useI18n();
+
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {
       case 'easy':
@@ -108,7 +111,7 @@ const RecipeCard: React.FC<RecipeCardProps> = ({
           
           <View style={styles.metadataItem}>
             <Ionicons name="people" size={14} color="#666" />
-            <Text style={styles.metadataText}>{recipe.servings} servings</Text>
+            <Text style={styles.metadataText}>{recipe.servings} {t('meals:recipeFinder.metadata.servings', { count: recipe.servings })}</Text>
           </View>
           
           <View style={styles.metadataItem}>
@@ -164,6 +167,7 @@ const RecipeCard: React.FC<RecipeCardProps> = ({
 export const RecipeFinderScreen: React.FC<RecipeFinderScreenProps> = ({
   onNavigate,
 }) => {
+  const { t } = useI18n();
   const dispatch = useDispatch<AppDispatch>();
   const [refreshing, setRefreshing] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
@@ -252,7 +256,7 @@ export const RecipeFinderScreen: React.FC<RecipeFinderScreenProps> = ({
           <Ionicons name="search" size={20} color="#666" style={styles.searchIcon} />
           <TextInput
             style={styles.searchInput}
-            placeholder="Search recipes..."
+            placeholder={t('meals:recipeFinder.search.placeholder')}
             value={searchQuery}
             onChangeText={handleSearchChange}
             onSubmitEditing={handleSearchSubmit}
@@ -283,12 +287,12 @@ export const RecipeFinderScreen: React.FC<RecipeFinderScreenProps> = ({
       {/* Active Filters */}
       {hasActiveFilters && (
         <View style={styles.activeFiltersContainer}>
-          <Text style={styles.activeFiltersText}>Active filters:</Text>
+          <Text style={styles.activeFiltersText}>{t('meals:recipeFinder.filters.activeFilters')}</Text>
           <TouchableOpacity
             style={styles.clearFiltersButton}
             onPress={handleClearFilters}
           >
-            <Text style={styles.clearFiltersText}>Clear all</Text>
+            <Text style={styles.clearFiltersText}>{t('meals:recipeFinder.filters.clearAll')}</Text>
           </TouchableOpacity>
         </View>
       )}
@@ -340,12 +344,12 @@ export const RecipeFinderScreen: React.FC<RecipeFinderScreenProps> = ({
           <View style={styles.emptyState}>
             <Ionicons name="restaurant" size={64} color="#E0E0E0" />
             <Text style={styles.emptyText}>
-              {searchQuery ? 'No recipes found' : 'No recipes available'}
+              {searchQuery ? t('meals:recipeFinder.emptyState.noRecipesFound') : t('meals:recipeFinder.emptyState.noRecipesAvailable')}
             </Text>
             <Text style={styles.emptySubtext}>
               {searchQuery
-                ? 'Try adjusting your search or filters'
-                : 'Add recipes to start building your collection'
+                ? t('meals:recipeFinder.emptyState.adjustFilters')
+                : t('meals:recipeFinder.emptyState.addRecipesPrompt')
               }
             </Text>
             {!searchQuery && (
@@ -353,7 +357,7 @@ export const RecipeFinderScreen: React.FC<RecipeFinderScreenProps> = ({
                 style={styles.addButton}
                 onPress={() => onNavigate('AddRecipe')}
               >
-                <Text style={styles.addButtonText}>Add Recipe</Text>
+                <Text style={styles.addButtonText}>{t('meals:recipeFinder.buttons.addRecipe')}</Text>
               </TouchableOpacity>
             )}
           </View>

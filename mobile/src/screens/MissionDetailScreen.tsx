@@ -1,20 +1,22 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useI18n } from '@/i18n/hooks';
 
 export function MissionDetailScreen() {
+  const { t } = useI18n();
+
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView style={styles.scrollView}>
         <View style={styles.header}>
-          <Text style={styles.title}>Mission Details</Text>
-          <Text style={styles.subtitle}>Complete mission information</Text>
+          <Text style={styles.title}>{t('missions:details.title')}</Text>
+          <Text style={styles.subtitle}>{t('missions:subtitle')}</Text>
         </View>
 
         <View style={styles.content}>
           <Text style={styles.placeholder}>
-            Mission detail interface will be implemented here. This will show
-            mission description, requirements, progress, and completion actions.
+            {t('missions:placeholder')}
           </Text>
         </View>
       </ScrollView>

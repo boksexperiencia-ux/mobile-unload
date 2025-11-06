@@ -1,9 +1,211 @@
 {
+  "app": {
+    "slides": {
+      "welcome": {
+        "title": "Bienvenue sur NestQuest",
+        "description": "Transformez la vie de votre famille avec des tâches gamifiées, des récompenses et de la collaboration."
+      },
+      "missions": {
+        "title": "Accomplissez des Missions Ensemble",
+        "description": "Transformez les tâches ménagères et les objectifs en missions familiales passionnantes avec des XP et des récompenses."
+      },
+      "connected": {
+        "title": "Restez Connecté",
+        "description": "Gardez votre famille organisée avec des calendriers partagés, des discussions et la gestion du budget."
+      },
+      "progress": {
+        "title": "Suivez Vos Progrès",
+        "description": "Regardez votre famille se renforcer avec des réalisations, des niveaux et une compétition amicale."
+      }
+    },
+    "buttons": {
+      "getStarted": "Commencer",
+      "next": "Suivant",
+      "skip": "Passer"
+    }
+  },
   "welcome": {
-    "title": "Bienvenue dans Renouvellements",
-    "subtitle": "Gérez tous vos paiements récurrents en un seul endroit",
-    "description": "Le module Renouvellements vous aide à gérer tous vos paiements récurrents",
-    "getStarted": "Commencer"
+    "title": "Bienvenue sur NestQuest !",
+    "subtitle": "Votre Aventure Familiale Commence",
+    "description": "NestQuest aide les familles à rester organisées, à mieux communiquer et à s'amuser ensemble grâce à des tâches gamifiées et des expériences partagées.",
+    "features": {
+      "missions": "Missions Familiales",
+      "budget": "Suivi du Budget",
+      "calendar": "Calendrier Familial",
+      "chat": "Discussion Familiale"
+    },
+    "buttons": {
+      "skip": "Passer",
+      "getStarted": "Commencer"
+    },
+    "setupTime": "Prend environ 10 minutes à configurer"
+  },
+  "familySetup": {
+    "steps": {
+      "familyName": "Nom de Famille",
+      "addMembers": "Ajouter des Membres",
+      "review": "Réviser et Inviter"
+    },
+    "validation": {
+      "incompleteTitle": "Informations Incomplètes",
+      "incompleteMessage": "Veuillez remplir tous les champs requis avant de continuer."
+    },
+    "progress": {
+      "step": "Étape {{current}} sur {{total}}"
+    },
+    "familyName": {
+      "title": "Quel est le nom de votre famille ?",
+      "description": "Cela sera affiché dans toute l'application et aidera à identifier votre famille.",
+      "placeholder": "Entrez le nom de votre famille",
+      "examplesLabel": "Exemples :",
+      "examplesText": "La Famille Dupont • Foyer Martin • Équipe Lefebvre"
+    },
+    "addMembers": {
+      "title": "Ajouter des Membres de la Famille",
+      "description": "Ajoutez les membres de la famille qui utiliseront NestQuest. Vous pouvez toujours en ajouter plus tard.",
+      "memberNumber": "Membre {{number}}",
+      "namePlaceholder": "Nom complet",
+      "emailPlaceholder": "Adresse e-mail",
+      "roleLabel": "Rôle :",
+      "roles": {
+        "parent": "Parent",
+        "guardian": "Tuteur",
+        "child": "Enfant"
+      },
+      "addButton": "Ajouter un Autre Membre"
+    },
+    "review": {
+      "title": "Réviser et Envoyer les Invitations",
+      "description": "Révisez la configuration de votre famille et envoyez des invitations aux membres de la famille.",
+      "familyNameLabel": "Nom de Famille",
+      "membersLabel": "Membres de la Famille ({{count}})",
+      "invitationNote": "Des e-mails d'invitation seront envoyés à tous les membres de la famille. Ils pourront rejoindre en utilisant le lien d'invitation."
+    },
+    "buttons": {
+      "next": "Suivant",
+      "complete": "Terminer la Configuration"
+    }
+  },
+  "featureTour": {
+    "title": "Découvrez les Fonctionnalités Clés",
+    "subtitle": "Choisissez les fonctionnalités que vous souhaitez explorer avec des visites guidées",
+    "tourDuration": "Visite de {{minutes}} min",
+    "features": {
+      "missions": {
+        "title": "Missions Familiales",
+        "description": "Transformez les tâches quotidiennes en aventures engageantes qui motivent votre famille",
+        "benefits": {
+          "0": "Gamifiez les corvées et les responsabilités",
+          "1": "Gagnez des XP et des récompenses pour l'achèvement",
+          "2": "Développez de bonnes habitudes ensemble",
+          "3": "Suivez les progrès et célébrez le succès"
+        }
+      },
+      "budget": {
+        "title": "Gestion Intelligente du Budget",
+        "description": "Suivez les dépenses, fixez des objectifs et enseignez la responsabilité financière",
+        "benefits": {
+          "0": "Suivez facilement les dépenses familiales",
+          "1": "Fixez et atteignez des objectifs d'épargne",
+          "2": "Informations sur les dépenses optimisées par l'IA",
+          "3": "Apprenez aux enfants à gérer l'argent"
+        }
+      },
+      "calendar": {
+        "title": "Calendrier Familial",
+        "description": "Gardez tout le monde synchronisé avec des horaires et des événements partagés",
+        "benefits": {
+          "0": "Planification familiale partagée",
+          "1": "Rappels d'événements et notifications",
+          "2": "Intégration Google Calendar",
+          "3": "Ne manquez jamais de dates importantes"
+        }
+      },
+      "chat": {
+        "title": "Communication Familiale",
+        "description": "Restez connecté avec la messagerie en temps réel et le partage de fichiers",
+        "benefits": {
+          "0": "Messagerie familiale en temps réel",
+          "1": "Canaux de discussion par sujet",
+          "2": "Partagez des photos et des fichiers",
+          "3": "Coordonnez facilement les activités"
+        }
+      }
+    },
+    "summary": {
+      "title": "Résumé de la Visite",
+      "description": "Vous avez sélectionné {{count}} fonctionnalité à explorer. Temps estimé : {{minutes}} minutes.",
+      "description_other": "Vous avez sélectionné {{count}} fonctionnalités à explorer. Temps estimé : {{minutes}} minutes."
+    },
+    "buttons": {
+      "skipAll": "Tout Passer",
+      "continueWithoutTours": "Continuer Sans Visites",
+      "startTours": "Démarrer {{count}} Visite",
+      "startTours_other": "Démarrer {{count}} Visites",
+      "exploreOwn": "Je vais explorer par moi-même"
+    }
+  },
+  "setupWizard": {
+    "title": "Configuration de NestQuest",
+    "progress": "{{current}} sur {{total}}",
+    "steps": {
+      "welcome": "Bienvenue",
+      "language": "Langue",
+      "theme": "Thème",
+      "notifications": "Notifications",
+      "complete": "Terminé"
+    },
+    "welcome": {
+      "title": "Commençons !",
+      "description": "Nous allons configurer votre profil en quelques étapes rapides. Cela devrait prendre moins de 2 minutes.",
+      "benefits": {
+        "0": "Choisissez votre langue préférée",
+        "1": "Sélectionnez votre thème (Professionnel ou Ludique)",
+        "2": "Configurez les notifications"
+      }
+    },
+    "language": {
+      "title": "🌍 Choisissez Votre Langue",
+      "description": "Sélectionnez la langue que vous souhaitez utiliser"
+    },
+    "theme": {
+      "title": "🎨 Choisissez Votre Thème",
+      "description": "Choisissez un thème qui correspond à votre style",
+      "modeLabel": "Mode {{mode}}",
+      "professional": "Professionnel",
+      "playful": "Ludique"
+    },
+    "notifications": {
+      "title": "🔔 Notifications",
+      "enableLabel": "Activer les Notifications",
+      "enableDescription": "Recevez des alertes pour les tâches, les événements et plus encore",
+      "timezoneLabel": "Sélectionner le Fuseau Horaire",
+      "timezoneHelp": "Nous aide à envoyer des notifications au bon moment"
+    },
+    "complete": {
+      "title": "Vous Êtes Prêt !",
+      "description": "Votre profil est prêt. Explorons NestQuest ensemble !",
+      "languageLabel": "Langue :",
+      "themeLabel": "Thème :",
+      "notificationsLabel": "Notifications :",
+      "enabled": "Activées",
+      "disabled": "Désactivées",
+      "welcomeMessage": "Bienvenue sur NestQuest !",
+      "errorMessage": "Échec de la configuration"
+    },
+    "buttons": {
+      "back": "Retour",
+      "continue": "Continuer",
+      "startUsing": "Commencer à Utiliser NestQuest"
+    }
+  },
+  "renewals": {
+    "welcome": {
+      "title": "Bienvenue dans Renouvellements",
+      "subtitle": "Gérez tous vos paiements récurrents en un seul endroit",
+      "description": "Le module Renouvellements vous aide à gérer tous vos paiements récurrents",
+      "getStarted": "Commencer"
+    }
   },
   "steps": {
     "welcome": {

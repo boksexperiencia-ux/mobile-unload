@@ -16,7 +16,10 @@
     "remove": "Quitar",
     "upload": "Subir",
     "download": "Descargar",
-    "share": "Compartir"
+    "share": "Compartir",
+    "clear": "Limpiar",
+    "clearAll": "Limpiar Todo",
+    "update": "Actualizar"
   },
   "labels": {
     "name": "Nombre",

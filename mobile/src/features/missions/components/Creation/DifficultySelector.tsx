@@ -1,43 +1,45 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 interface DifficultySelectorProps {
   selectedDifficulty: 'easy' | 'medium' | 'hard';
   onDifficultySelect: (difficulty: 'easy' | 'medium' | 'hard') => void;
 }
 
-const difficulties = [
-  {
-    value: 'easy' as const,
-    label: 'Easy',
-    description: 'Simple tasks, quick completion',
-    color: '#10B981',
-    icon: '🟢',
-  },
-  {
-    value: 'medium' as const,
-    label: 'Medium',
-    description: 'Moderate effort required',
-    color: '#F59E0B',
-    icon: '🟡',
-  },
-  {
-    value: 'hard' as const,
-    label: 'Hard',
-    description: 'Challenging, significant effort',
-    color: '#EF4444',
-    icon: '🔴',
-  },
-];
-
 export function DifficultySelector({ selectedDifficulty, onDifficultySelect }: DifficultySelectorProps) {
   const { colors } = useTheme();
+  const { t } = useI18n();
+
+  const difficulties = useMemo(() => [
+    {
+      value: 'easy' as const,
+      label: t('missions:components.difficultySelector.easy'),
+      description: t('missions:components.difficultySelector.easyDescription'),
+      color: '#10B981',
+      icon: '🟢',
+    },
+    {
+      value: 'medium' as const,
+      label: t('missions:components.difficultySelector.medium'),
+      description: t('missions:components.difficultySelector.mediumDescription'),
+      color: '#F59E0B',
+      icon: '🟡',
+    },
+    {
+      value: 'hard' as const,
+      label: t('missions:components.difficultySelector.hard'),
+      description: t('missions:components.difficultySelector.hardDescription'),
+      color: '#EF4444',
+      icon: '🔴',
+    },
+  ], [t]);
 
   return (
     <View style={styles.container}>
       <Text style={[styles.label, { color: colors.foreground }]}>
-        Difficulty Level
+        {t('missions:components.difficultySelector.difficultyLevel')}
       </Text>
       
       <View style={styles.optionsContainer}>

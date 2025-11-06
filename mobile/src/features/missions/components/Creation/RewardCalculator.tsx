@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Card, CardContent } from '../../../../components/ui/Card';
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 interface RewardCalculatorProps {
   difficulty: 'easy' | 'medium' | 'hard';
@@ -17,6 +18,7 @@ export function RewardCalculator({
   onRewardCalculated,
 }: RewardCalculatorProps) {
   const { colors } = useTheme();
+  const { t } = useI18n();
 
   const calculateRewards = () => {
     // Base rewards by difficulty
@@ -63,13 +65,13 @@ export function RewardCalculator({
       <CardContent style={styles.content}>
         <View style={styles.header}>
           <Text style={[styles.title, { color: colors.foreground }]}>
-            Calculated Rewards
+            {t('missions:components.rewardCalculator.calculatedRewards')}
           </Text>
           <View style={[styles.difficultyBadge, { backgroundColor: getDifficultyColor(difficulty) }]}>
             <Text style={styles.difficultyText}>{difficulty.toUpperCase()}</Text>
           </View>
         </View>
-        
+
         <View style={styles.rewardsContainer}>
           <View style={styles.rewardItem}>
             <View style={[styles.rewardIcon, { backgroundColor: '#FEF3C7' }]}>
@@ -80,11 +82,11 @@ export function RewardCalculator({
                 {rewards.xp}
               </Text>
               <Text style={[styles.rewardLabel, { color: colors.mutedForeground }]}>
-                XP
+                {t('missions:xp')}
               </Text>
             </View>
           </View>
-          
+
           <View style={styles.rewardItem}>
             <View style={[styles.rewardIcon, { backgroundColor: '#DBEAFE' }]}>
               <Text style={styles.iconText}>🎫</Text>
@@ -94,7 +96,7 @@ export function RewardCalculator({
                 {rewards.tickets}
               </Text>
               <Text style={[styles.rewardLabel, { color: colors.mutedForeground }]}>
-                Tickets
+                {t('missions:components.rewardCalculator.tickets')}
               </Text>
             </View>
           </View>
@@ -102,19 +104,25 @@ export function RewardCalculator({
         
         <View style={styles.calculationDetails}>
           <Text style={[styles.detailsTitle, { color: colors.foreground }]}>
-            Calculation Details
+            {t('missions:components.rewardCalculator.calculationDetails')}
           </Text>
           <Text style={[styles.detailsText, { color: colors.mutedForeground }]}>
-            • Base {difficulty} difficulty: {calculateRewards().xp / (totalSteps > 1 ? Math.min(totalSteps, 5) + (Math.max(totalSteps - 5, 0) * 0.5) : 1)} XP, {calculateRewards().tickets / (totalSteps > 1 ? Math.min(totalSteps, 5) + (Math.max(totalSteps - 5, 0) * 0.5) : 1)} tickets
+            {t('missions:components.rewardCalculator.baseDifficulty', {
+              difficulty,
+              xp: Math.round(calculateRewards().xp / (totalSteps > 1 ? Math.min(totalSteps, 5) + (Math.max(totalSteps - 5, 0) * 0.5) : 1)),
+              tickets: Math.round(calculateRewards().tickets / (totalSteps > 1 ? Math.min(totalSteps, 5) + (Math.max(totalSteps - 5, 0) * 0.5) : 1))
+            })}
           </Text>
           {totalSteps > 1 && (
             <Text style={[styles.detailsText, { color: colors.mutedForeground }]}>
-              • Steps multiplier: ×{Math.min(totalSteps, 5) + (Math.max(totalSteps - 5, 0) * 0.5)}
+              {t('missions:components.rewardCalculator.stepsMultiplier', {
+                multiplier: (Math.min(totalSteps, 5) + (Math.max(totalSteps - 5, 0) * 0.5)).toFixed(1)
+              })}
             </Text>
           )}
           {isCollaborative && (
             <Text style={[styles.detailsText, { color: colors.mutedForeground }]}>
-              • Collaborative bonus: +20%
+              {t('missions:components.rewardCalculator.collaborativeBonus')}
             </Text>
           )}
         </View>

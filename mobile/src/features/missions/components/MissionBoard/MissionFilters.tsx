@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 interface MissionFiltersProps {
   selectedDifficulty: string[];
@@ -12,9 +13,6 @@ interface MissionFiltersProps {
   categories: string[];
 }
 
-const difficulties = ['easy', 'medium', 'hard'];
-const statuses = ['available', 'in_progress', 'completed'];
-
 export function MissionFilters({
   selectedDifficulty,
   selectedCategory,
@@ -25,6 +23,10 @@ export function MissionFilters({
   categories,
 }: MissionFiltersProps) {
   const { colors } = useTheme();
+  const { t } = useI18n();
+
+  const difficulties = useMemo(() => ['easy', 'medium', 'hard'], []);
+  const statuses = useMemo(() => ['available', 'in_progress', 'completed'], []);
 
   const toggleFilter = (value: string, selected: string[], onChange: (values: string[]) => void) => {
     if (selected.includes(value)) {
@@ -34,18 +36,14 @@ export function MissionFilters({
     }
   };
 
-  const FilterChip = ({ 
-    label, 
-    isSelected, 
-    onPress, 
-    color 
-  }: { 
-    label: string; 
-    isSelected: boolean; 
-    onPress: () => void;
-    color?: string;
-  }) => (
+  const renderFilterChip = (
+    label: string,
+    isSelected: boolean,
+    onPress: () => void,
+    color?: string
+  ) => (
     <TouchableOpacity
+      key={label}
       style={[
         styles.chip,
         {
@@ -89,46 +87,49 @@ export function MissionFilters({
   return (
     <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
       <View style={styles.section}>
-        <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Difficulty</Text>
+        <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+          {t('missions:components.missionFilters.difficulty')}
+        </Text>
         <View style={styles.chipContainer}>
-          {difficulties.map((difficulty) => (
-            <FilterChip
-              key={difficulty}
-              label={difficulty.charAt(0).toUpperCase() + difficulty.slice(1)}
-              isSelected={selectedDifficulty.includes(difficulty)}
-              onPress={() => toggleFilter(difficulty, selectedDifficulty, onDifficultyChange)}
-              color={getDifficultyColor(difficulty)}
-            />
-          ))}
+          {difficulties.map((difficulty) =>
+            renderFilterChip(
+              t(`missions:difficulty.${difficulty}`),
+              selectedDifficulty.includes(difficulty),
+              () => toggleFilter(difficulty, selectedDifficulty, onDifficultyChange),
+              getDifficultyColor(difficulty)
+            )
+          )}
         </View>
       </View>
 
       <View style={styles.section}>
-        <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Status</Text>
+        <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+          {t('missions:components.missionFilters.status')}
+        </Text>
         <View style={styles.chipContainer}>
-          {statuses.map((status) => (
-            <FilterChip
-              key={status}
-              label={status.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())}
-              isSelected={selectedStatus.includes(status)}
-              onPress={() => toggleFilter(status, selectedStatus, onStatusChange)}
-              color={getStatusColor(status)}
-            />
-          ))}
+          {statuses.map((status) =>
+            renderFilterChip(
+              t(`missions:status.${status}`),
+              selectedStatus.includes(status),
+              () => toggleFilter(status, selectedStatus, onStatusChange),
+              getStatusColor(status)
+            )
+          )}
         </View>
       </View>
 
       <View style={styles.section}>
-        <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Category</Text>
+        <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+          {t('missions:components.missionFilters.category')}
+        </Text>
         <View style={styles.chipContainer}>
-          {categories.map((category) => (
-            <FilterChip
-              key={category}
-              label={category}
-              isSelected={selectedCategory.includes(category)}
-              onPress={() => toggleFilter(category, selectedCategory, onCategoryChange)}
-            />
-          ))}
+          {categories.map((category) =>
+            renderFilterChip(
+              category,
+              selectedCategory.includes(category),
+              () => toggleFilter(category, selectedCategory, onCategoryChange)
+            )
+          )}
         </View>
       </View>
     </ScrollView>

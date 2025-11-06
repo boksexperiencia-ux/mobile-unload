@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 import { Mission } from '../../store/missionSlice';
 
 interface MissionHeaderProps {
@@ -9,6 +10,7 @@ interface MissionHeaderProps {
 
 export function MissionHeader({ mission }: MissionHeaderProps) {
   const { colors } = useTheme();
+  const { t } = useI18n();
   
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {
@@ -44,7 +46,9 @@ export function MissionHeader({ mission }: MissionHeaderProps) {
         </View>
         {mission.isCollaborative && (
           <View style={[styles.collaborativeBadge, { backgroundColor: colors.primary }]}>
-            <Text style={styles.badgeText}>👥 TEAM</Text>
+            <Text style={styles.badgeText}>
+              👥 {t('missions:components.missionHeader.teamBadge')}
+            </Text>
           </View>
         )}
       </View>
@@ -59,20 +63,26 @@ export function MissionHeader({ mission }: MissionHeaderProps) {
       
       <View style={styles.metaContainer}>
         <View style={styles.metaItem}>
-          <Text style={[styles.metaLabel, { color: colors.mutedForeground }]}>Category</Text>
+          <Text style={[styles.metaLabel, { color: colors.mutedForeground }]}>
+            {t('missions:components.missionHeader.category')}
+          </Text>
           <Text style={[styles.metaValue, { color: colors.foreground }]}>{mission.category}</Text>
         </View>
-        
+
         <View style={styles.metaItem}>
-          <Text style={[styles.metaLabel, { color: colors.mutedForeground }]}>Created</Text>
+          <Text style={[styles.metaLabel, { color: colors.mutedForeground }]}>
+            {t('missions:components.missionHeader.created')}
+          </Text>
           <Text style={[styles.metaValue, { color: colors.foreground }]}>
             {formatDate(mission.createdAt)}
           </Text>
         </View>
-        
+
         {mission.dueDate && (
           <View style={styles.metaItem}>
-            <Text style={[styles.metaLabel, { color: colors.mutedForeground }]}>Due Date</Text>
+            <Text style={[styles.metaLabel, { color: colors.mutedForeground }]}>
+              {t('missions:components.missionHeader.dueDate')}
+            </Text>
             <Text style={[styles.metaValue, { color: colors.foreground }]}>
               {formatDate(mission.dueDate)}
             </Text>

@@ -141,5 +141,100 @@
     "dietary": "Dietary Preferences",
     "cuisine": "Cuisine",
     "difficulty": "Difficulty"
+  },
+  "recipeFinder": {
+    "title": "Find Recipes",
+    "search": {
+      "placeholder": "Search recipes...",
+      "button": "Search",
+      "noResults": "No recipes found"
+    },
+    "filters": {
+      "activeFilters": "Active filters:",
+      "clearAll": "Clear all",
+      "quickFilters": "Quick Filters"
+    },
+    "metadata": {
+      "minutes": "min",
+      "servings": "servings",
+      "servings_one": "serving",
+      "rating": "{{rating}} ({{count}})"
+    },
+    "quickFilters": {
+      "breakfast": "Breakfast",
+      "lunch": "Lunch",
+      "dinner": "Dinner",
+      "easy": "Easy",
+      "vegetarian": "Vegetarian"
+    },
+    "emptyState": {
+      "noRecipesFound": "No recipes found",
+      "noRecipesAvailable": "No recipes available",
+      "adjustFilters": "Try adjusting your search or filters",
+      "addRecipesPrompt": "Add recipes to start building your collection"
+    },
+    "buttons": {
+      "addRecipe": "Add Recipe"
+    },
+    "tags": {
+      "moreTags": "+{{count}}"
+    }
+  },
+  "groceryList": {
+    "title": "Grocery List",
+    "search": {
+      "placeholder": "Search grocery items..."
+    },
+    "categories": {
+      "all": "All",
+      "produce": "Produce",
+      "dairy": "Dairy",
+      "meat": "Meat",
+      "bakery": "Bakery",
+      "pantry": "Pantry",
+      "frozen": "Frozen",
+      "other": "Other"
+    },
+    "quickActions": {
+      "addItem": "Add Item",
+      "fromMealPlan": "From Meal Plan",
+      "clearDone": "Clear Done"
+    },
+    "progress": {
+      "itemsCompleted": "{{completed}} of {{total}} items completed"
+    },
+    "sections": {
+      "toBuy": "To Buy ({{count}})",
+      "completed": "Completed ({{count}})"
+    },
+    "item": {
+      "quantity": "{{quantity}} {{unit}}",
+      "addedBy": "Added by {{name}}",
+      "priority": {
+        "high": "high",
+        "medium": "medium",
+        "low": "low"
+      }
+    },
+    "alerts": {
+      "deleteItem": {
+        "title": "Delete Item",
+        "message": "Remove \"{{itemName}}\" from the grocery list?",
+        "cancel": "Cancel",
+        "delete": "Delete"
+      },
+      "clearCompleted": {
+        "title": "Clear Completed Items",
+        "message": "Remove all completed items from the list?",
+        "cancel": "Cancel",
+        "clear": "Clear"
+      }
+    },
+    "emptyState": {
+      "noMatch": "No items match your search",
+      "emptyList": "Your grocery list is empty",
+      "addPrompt": "Add items to start building your shopping list",
+      "addFirstItem": "Add First Item"
+    }
   }
 }

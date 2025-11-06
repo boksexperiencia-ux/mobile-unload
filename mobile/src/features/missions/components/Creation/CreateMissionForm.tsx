@@ -4,6 +4,7 @@ import { Input } from '../../../../components/ui/Input';
 import { Button } from '../../../../components/ui/Button';
 import { Card, CardContent } from '../../../../components/ui/Card';
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 import { DifficultySelector } from './DifficultySelector';
 import { RewardCalculator } from './RewardCalculator';
 import { CategoryPicker } from './CategoryPicker';
@@ -16,6 +17,7 @@ interface CreateMissionFormProps {
 
 export function CreateMissionForm({ onSubmit, onCancel, categories }: CreateMissionFormProps) {
   const { colors } = useTheme();
+  const { t } = useI18n();
   const [formData, setFormData] = useState({
     title: '',
     description: '',
@@ -25,17 +27,23 @@ export function CreateMissionForm({ onSubmit, onCancel, categories }: CreateMiss
     dueDate: '',
     isCollaborative: false,
   });
-  
+
   const [calculatedReward, setCalculatedReward] = useState({ xp: 50, tickets: 5 });
 
   const handleSubmit = () => {
     if (!formData.title.trim()) {
-      Alert.alert('Error', 'Please enter a mission title');
+      Alert.alert(
+        t('missions:components.createForm.errorTitle'),
+        t('missions:components.createForm.errorMissingTitle')
+      );
       return;
     }
-    
+
     if (!formData.description.trim()) {
-      Alert.alert('Error', 'Please enter a mission description');
+      Alert.alert(
+        t('missions:components.createForm.errorTitle'),
+        t('missions:components.createForm.errorMissingDescription')
+      );
       return;
     }
 
@@ -65,37 +73,37 @@ export function CreateMissionForm({ onSubmit, onCancel, categories }: CreateMiss
       <Card style={styles.formCard}>
         <CardContent style={styles.cardContent}>
           <Text style={[styles.title, { color: colors.foreground }]}>
-            Create New Mission
+            {t('missions:components.createForm.createNewMission')}
           </Text>
-          
+
           <View style={styles.section}>
             <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-              Basic Information
+              {t('missions:components.createForm.basicInformation')}
             </Text>
 
             <Input
-              label="Mission Title"
+              label={t('missions:components.createForm.missionTitle')}
               value={formData.title}
               onChangeText={(value) => updateFormData('title', value)}
-              placeholder="Enter mission title..."
+              placeholder={t('missions:components.createForm.missionTitlePlaceholder')}
               containerStyle={styles.input}
             />
 
             <Input
-              label="Description"
+              label={t('missions:components.createForm.description')}
               value={formData.description}
               onChangeText={(value) => updateFormData('description', value)}
-              placeholder="Describe what needs to be done..."
+              placeholder={t('missions:components.createForm.descriptionPlaceholder')}
               multiline
               numberOfLines={4}
               containerStyle={styles.input}
               inputStyle={styles.textArea}
             />
           </View>
-          
+
           <View style={styles.section}>
             <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-              Mission Settings
+              {t('missions:components.createForm.missionSettings')}
             </Text>
             
             <CategoryPicker
@@ -110,26 +118,26 @@ export function CreateMissionForm({ onSubmit, onCancel, categories }: CreateMiss
             />
 
             <Input
-              label="Number of Steps"
+              label={t('missions:components.createForm.numberOfSteps')}
               value={formData.totalSteps.toString()}
-              onChangeText={(value) => updateFormData('totalSteps', parseInt(value) || 1)}
+              onChangeText={(value) => updateFormData('totalSteps', parseInt(value, 10) || 1)}
               keyboardType="numeric"
               placeholder="1"
               containerStyle={styles.input}
             />
 
             <Input
-              label="Due Date (Optional)"
+              label={t('missions:components.createForm.dueDateOptional')}
               value={formData.dueDate}
               onChangeText={(value) => updateFormData('dueDate', value)}
-              placeholder="YYYY-MM-DD"
+              placeholder={t('missions:components.createForm.dueDatePlaceholder')}
               containerStyle={styles.input}
             />
           </View>
-          
+
           <View style={styles.section}>
             <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-              Rewards
+              {t('missions:components.createForm.rewards')}
             </Text>
             
             <RewardCalculator
@@ -142,13 +150,13 @@ export function CreateMissionForm({ onSubmit, onCancel, categories }: CreateMiss
           
           <View style={styles.actions}>
             <Button
-              title="Cancel"
+              title={t('missions:components.createForm.cancel')}
               onPress={onCancel}
               variant="outline"
               style={styles.cancelButton}
             />
             <Button
-              title="Create Mission"
+              title={t('missions:components.createForm.createMission')}
               onPress={handleSubmit}
               style={styles.submitButton}
             />

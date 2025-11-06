@@ -29,8 +29,10 @@ import {
   EXPENSE_CATEGORIES,
   INCOME_CATEGORIES,
 } from '../client/services/budgetService';
+import { useI18n } from '@/i18n/hooks';
 
 const BudgetTransactionsScreen = () => {
+  const { t } = useI18n();
   const [transactions, setTransactions] = useState<BudgetTransaction[]>([]);
   const [isOpen, setIsOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -62,8 +64,8 @@ const BudgetTransactionsScreen = () => {
       setTransactions(txns);
     } catch (error) {
       toast.show({
-        title: 'Error',
-        description: 'No se pudieron cargar las transacciones',
+        title: t('common:error'),
+        description: t('budget:errors.loadFailed'),
         bg: 'error.500',
       });
     } finally {
@@ -75,8 +77,8 @@ const BudgetTransactionsScreen = () => {
     try {
       if (!formData.description || !formData.amount || formData.amount <= 0) {
         toast.show({
-          title: 'Error',
-          description: 'Completa todos los campos',
+          title: t('common:error'),
+          description: t('budget:errors.requiredField'),
           bg: 'warning.500',
         });
         return;
@@ -88,8 +90,8 @@ const BudgetTransactionsScreen = () => {
           ...formData,
         });
         toast.show({
-          title: 'Éxito',
-          description: 'Transacción actualizada',
+          title: t('common:success'),
+          description: t('budget:success.transactionUpdated'),
           bg: 'success.500',
         });
       } else {
@@ -99,8 +101,8 @@ const BudgetTransactionsScreen = () => {
           userId,
         });
         toast.show({
-          title: 'Éxito',
-          description: 'Transacción registrada',
+          title: t('common:success'),
+          description: t('budget:success.transactionAdded'),
           bg: 'success.500',
         });
       }
@@ -117,8 +119,8 @@ const BudgetTransactionsScreen = () => {
       await loadTransactions();
     } catch (error) {
       toast.show({
-        title: 'Error',
-        description: 'No se pudo guardar la transacción',
+        title: t('common:error'),
+        description: t('budget:errors.saveFailed'),
         bg: 'error.500',
       });
     }
@@ -128,15 +130,15 @@ const BudgetTransactionsScreen = () => {
     try {
       await deleteTransaction(id);
       toast.show({
-        title: 'Éxito',
-        description: 'Transacción eliminada',
+        title: t('common:success'),
+        description: t('budget:transactions.deleteSuccess'),
         bg: 'success.500',
       });
       await loadTransactions();
     } catch (error) {
       toast.show({
-        title: 'Error',
-        description: 'No se pudo eliminar',
+        title: t('common:error'),
+        description: t('budget:transactions.deleteError'),
         bg: 'error.500',
       });
     }
@@ -163,7 +165,7 @@ const BudgetTransactionsScreen = () => {
       <ScrollView>
         <VStack space={4} p={4}>
           <HStack justifyContent="space-between" alignItems="center">
-            <Heading size="lg">Transacciones</Heading>
+            <Heading size="lg">{t('budget:transactions.title')}</Heading>
             <Button
               size="sm"
               bg="purple.600"
@@ -172,7 +174,7 @@ const BudgetTransactionsScreen = () => {
                 <MaterialCommunityIcons name="plus" size={18} color="white" />
               }
             >
-              Nueva
+              {t('budget:transactions.addTransaction')}
             </Button>
           </HStack>
 
@@ -187,10 +189,10 @@ const BudgetTransactionsScreen = () => {
                 onPress={() => setTypeFilter(type)}
               >
                 {type === 'all'
-                  ? 'Todo'
+                  ? t('common:filters.all')
                   : type === 'income'
-                    ? 'Ingresos'
-                    : 'Gastos'}
+                    ? t('budget:transactions.income')
+                    : t('budget:transactions.expense')}
               </Button>
             ))}
           </HStack>
@@ -199,7 +201,7 @@ const BudgetTransactionsScreen = () => {
           <VStack space={2}>
             {filtered.length === 0 ? (
               <Text color="gray.500" textAlign="center" py={8}>
-                No hay transacciones
+                {t('budget:transactions.noTransactions')}
               </Text>
             ) : (
               filtered
@@ -282,7 +284,7 @@ const BudgetTransactionsScreen = () => {
           <RNView style={modalStyles.modalContent}>
             <RNView style={modalStyles.header}>
               <Text style={modalStyles.headerText}>
-                {editingId ? 'Editar Transacción' : 'Nueva Transacción'}
+                {editingId ? t('budget:transactions.editTransaction') : t('budget:transactions.addTransaction')}
               </Text>
               <TouchableOpacity onPress={() => setIsOpen(false)} style={modalStyles.closeButton}>
                 <Text style={modalStyles.closeButtonText}>✕</Text>
@@ -292,7 +294,7 @@ const BudgetTransactionsScreen = () => {
             <ScrollView style={modalStyles.body}>
               <VStack space={3}>
                 <FormControl>
-                  <FormControl.Label>Tipo</FormControl.Label>
+                  <FormControl.Label>{t('budget:transactions.type')}</FormControl.Label>
                   <Box borderWidth={1} borderColor="gray.300" borderRadius={4}>
                     <Picker
                       selectedValue={formData.type}
@@ -304,14 +306,14 @@ const BudgetTransactionsScreen = () => {
                         })
                       }
                     >
-                      <Picker.Item label="Gasto" value="expense" />
-                      <Picker.Item label="Ingreso" value="income" />
+                      <Picker.Item label={t('budget:transactions.expense')} value="expense" />
+                      <Picker.Item label={t('budget:transactions.income')} value="income" />
                     </Picker>
                   </Box>
                 </FormControl>
 
                 <FormControl>
-                  <FormControl.Label>Categoría</FormControl.Label>
+                  <FormControl.Label>{t('budget:transactions.category')}</FormControl.Label>
                   <Box borderWidth={1} borderColor="gray.300" borderRadius={4}>
                     <Picker
                       selectedValue={formData.category as string}
@@ -327,7 +329,7 @@ const BudgetTransactionsScreen = () => {
                 </FormControl>
 
                 <FormControl>
-                  <FormControl.Label>Monto</FormControl.Label>
+                  <FormControl.Label>{t('budget:transactions.amount')}</FormControl.Label>
                   <Input
                     keyboardType="decimal-pad"
                     placeholder="0.00"
@@ -339,9 +341,9 @@ const BudgetTransactionsScreen = () => {
                 </FormControl>
 
                 <FormControl>
-                  <FormControl.Label>Descripción</FormControl.Label>
+                  <FormControl.Label>{t('budget:transactions.description')}</FormControl.Label>
                   <Input
-                    placeholder="Ej: Compra en Costco"
+                    placeholder={t('budget:transactions.description')}
                     value={formData.description || ''}
                     onChangeText={value =>
                       setFormData({ ...formData, description: value })
@@ -350,7 +352,7 @@ const BudgetTransactionsScreen = () => {
                 </FormControl>
 
                 <FormControl>
-                  <FormControl.Label>Fecha</FormControl.Label>
+                  <FormControl.Label>{t('budget:transactions.date')}</FormControl.Label>
                   <Input
                     placeholder="YYYY-MM-DD"
                     value={formData.date || ''}
@@ -361,7 +363,7 @@ const BudgetTransactionsScreen = () => {
                 </FormControl>
 
                 <Button bg="purple.600" onPress={handleSubmit} mt={4}>
-                  {editingId ? 'Actualizar' : 'Guardar'}
+                  {editingId ? t('common:buttons.update') : t('common:buttons.save')}
                 </Button>
               </VStack>
             </ScrollView>

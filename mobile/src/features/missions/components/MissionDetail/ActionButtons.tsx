@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, StyleSheet, Alert } from 'react-native';
 import { Button } from '../../../../components/ui/Button';
+import { useI18n } from '@/i18n/hooks';
 import { Mission } from '../../store/missionSlice';
 
 interface ActionButtonsProps {
@@ -22,14 +23,15 @@ export function ActionButtons({
   canEdit = false,
   canDelete = false,
 }: ActionButtonsProps) {
-  
+  const { t } = useI18n();
+
   const handleDelete = () => {
     Alert.alert(
-      'Delete Mission',
-      'Are you sure you want to delete this mission? This action cannot be undone.',
+      t('missions:components.actionButtons.deleteMission'),
+      t('missions:components.actionButtons.deleteConfirmation'),
       [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Delete', style: 'destructive', onPress: onDelete },
+        { text: t('missions:components.actionButtons.cancel'), style: 'cancel' },
+        { text: t('missions:components.actionButtons.delete'), style: 'destructive', onPress: onDelete },
       ]
     );
   };
@@ -39,7 +41,7 @@ export function ActionButtons({
       case 'available':
         return (
           <Button
-            title="Start Mission"
+            title={t('missions:components.actionButtons.startMission')}
             onPress={onStart}
             style={styles.primaryButton}
           />
@@ -47,7 +49,7 @@ export function ActionButtons({
       case 'in_progress':
         return (
           <Button
-            title="Mark Complete"
+            title={t('missions:components.actionButtons.markComplete')}
             onPress={onComplete}
             style={styles.primaryButton}
           />
@@ -55,7 +57,7 @@ export function ActionButtons({
       case 'completed':
         return (
           <Button
-            title="Completed ✓"
+            title={t('missions:components.actionButtons.completed')}
             onPress={() => {}}
             disabled
             style={[styles.primaryButton, styles.completedButton] as any}
@@ -64,7 +66,7 @@ export function ActionButtons({
       case 'expired':
         return (
           <Button
-            title="Expired"
+            title={t('missions:components.actionButtons.expired')}
             onPress={() => {}}
             disabled
             style={[styles.primaryButton, styles.expiredButton] as any}
@@ -85,7 +87,7 @@ export function ActionButtons({
         <View style={styles.secondaryActions}>
           {canEdit && (
             <Button
-              title="Edit"
+              title={t('missions:components.actionButtons.edit')}
               onPress={onEdit}
               variant="outline"
               style={styles.secondaryButton}
@@ -93,7 +95,7 @@ export function ActionButtons({
           )}
           {canDelete && (
             <Button
-              title="Delete"
+              title={t('missions:components.actionButtons.delete')}
               onPress={handleDelete}
               variant="outline"
               style={[styles.secondaryButton, styles.deleteButton] as any}

@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useDispatch, useSelector } from 'react-redux';
+import { useI18n } from '@/i18n/hooks';
 import { RootState, AppDispatch } from '../../../store';
 import { DocumentsService } from '../services/documentsService';
 import { FamilyDocument, DocumentFilters } from '../types/documents';
@@ -35,6 +36,7 @@ const DocumentItem: React.FC<DocumentItemProps> = ({
   onDelete,
   onDownload,
 }) => {
+  const { t } = useI18n();
   const getFileIcon = () => {
     return DocumentsService.getFileTypeIcon(document.mimeType);
   };
@@ -56,11 +58,11 @@ const DocumentItem: React.FC<DocumentItemProps> = ({
 
   const handleDelete = () => {
     Alert.alert(
-      'Delete Document',
-      `Are you sure you want to delete "${document.title}"?`,
+      t('family:documents.deleteDocument'),
+      t('family:documents.deleteConfirm', { title: document.title }),
       [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Delete', style: 'destructive', onPress: onDelete },
+        { text: t('common:buttons.cancel'), style: 'cancel' },
+        { text: t('common:buttons.delete'), style: 'destructive', onPress: onDelete },
       ]
     );
   };
@@ -129,12 +131,12 @@ const DocumentItem: React.FC<DocumentItemProps> = ({
 
       <View style={styles.documentFooter}>
         <Text style={styles.uploadInfo}>
-          Uploaded {new Date(document.uploadedAt).toLocaleDateString()}
+          {t('family:documents.uploaded', { date: new Date(document.uploadedAt).toLocaleDateString() })}
         </Text>
-        
+
         {document.expirationDate && (
           <Text style={styles.expirationInfo}>
-            Expires {new Date(document.expirationDate).toLocaleDateString()}
+            {t('family:documents.expires', { date: new Date(document.expirationDate).toLocaleDateString() })}
           </Text>
         )}
       </View>
@@ -159,6 +161,7 @@ export const FamilyDocumentsScreen: React.FC<FamilyDocumentsScreenProps> = ({
   familyId,
   onNavigate,
 }) => {
+  const { t } = useI18n();
   const [documents, setDocuments] = useState<FamilyDocument[]>([]);
   const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
@@ -177,7 +180,7 @@ export const FamilyDocumentsScreen: React.FC<FamilyDocumentsScreenProps> = ({
       setDocuments(result);
     } catch (error) {
       console.error('Error loading documents:', error);
-      Alert.alert('Error', 'Failed to load documents');
+      Alert.alert(t('common:status.error'), t('family:documents.loadError'));
     } finally {
       setLoading(false);
     }
@@ -196,7 +199,7 @@ export const FamilyDocumentsScreen: React.FC<FamilyDocumentsScreenProps> = ({
         setDocuments(results.map(result => result.document));
       } catch (error) {
         console.error('Error searching documents:', error);
-        Alert.alert('Error', 'Failed to search documents');
+        Alert.alert(t('common:status.error'), t('family:documents.searchError'));
       }
     } else {
       loadDocuments();
@@ -217,7 +220,7 @@ export const FamilyDocumentsScreen: React.FC<FamilyDocumentsScreenProps> = ({
       setDocuments(prev => prev.filter(doc => doc.id !== document.id));
     } catch (error) {
       console.error('Error deleting document:', error);
-      Alert.alert('Error', 'Failed to delete document');
+      Alert.alert(t('common:status.error'), t('family:documents.deleteError'));
     }
   };
 
@@ -225,10 +228,10 @@ export const FamilyDocumentsScreen: React.FC<FamilyDocumentsScreenProps> = ({
     try {
       const blob = await DocumentsService.downloadDocument(document.id);
       // Handle download - this would typically save to device storage
-      Alert.alert('Success', 'Document downloaded successfully');
+      Alert.alert(t('common:status.success'), t('family:documents.downloadSuccess'));
     } catch (error) {
       console.error('Error downloading document:', error);
-      Alert.alert('Error', 'Failed to download document');
+      Alert.alert(t('common:status.error'), t('family:documents.downloadError'));
     }
   };
 
@@ -249,7 +252,7 @@ export const FamilyDocumentsScreen: React.FC<FamilyDocumentsScreenProps> = ({
           <Ionicons name="search" size={20} color="#666" style={styles.searchIcon} />
           <TextInput
             style={styles.searchInput}
-            placeholder="Search documents..."
+            placeholder={t('family:documents.searchPlaceholder')}
             value={searchQuery}
             onChangeText={setSearchQuery}
             onSubmitEditing={handleSearch}
@@ -280,23 +283,23 @@ export const FamilyDocumentsScreen: React.FC<FamilyDocumentsScreenProps> = ({
           onPress={() => onNavigate('AddDocument')}
         >
           <Ionicons name="add-circle" size={20} color="#2196F3" />
-          <Text style={styles.quickActionText}>Add Document</Text>
+          <Text style={styles.quickActionText}>{t('family:documents.addDocument')}</Text>
         </TouchableOpacity>
-        
+
         <TouchableOpacity
           style={styles.quickActionButton}
           onPress={() => onNavigate('DocumentCategories')}
         >
           <Ionicons name="folder" size={20} color="#FF9800" />
-          <Text style={styles.quickActionText}>Categories</Text>
+          <Text style={styles.quickActionText}>{t('family:documents.categories')}</Text>
         </TouchableOpacity>
-        
+
         <TouchableOpacity
           style={styles.quickActionButton}
           onPress={() => onNavigate('DocumentStats')}
         >
           <Ionicons name="stats-chart" size={20} color="#4CAF50" />
-          <Text style={styles.quickActionText}>Statistics</Text>
+          <Text style={styles.quickActionText}>{t('family:documents.statistics')}</Text>
         </TouchableOpacity>
       </View>
 
@@ -320,11 +323,11 @@ export const FamilyDocumentsScreen: React.FC<FamilyDocumentsScreenProps> = ({
         ListEmptyComponent={
           <View style={styles.emptyState}>
             <Ionicons name="folder-open" size={64} color="#E0E0E0" />
-            <Text style={styles.emptyText}>No documents found</Text>
+            <Text style={styles.emptyText}>{t('family:documents.noDocuments')}</Text>
             <Text style={styles.emptySubtext}>
               {searchQuery
-                ? 'Try adjusting your search terms'
-                : 'Add documents to keep your family organized'
+                ? t('family:documents.noDocumentsSearch')
+                : t('family:documents.noDocumentsDescription')
               }
             </Text>
             {!searchQuery && (
@@ -332,7 +335,7 @@ export const FamilyDocumentsScreen: React.FC<FamilyDocumentsScreenProps> = ({
                 style={styles.addButton}
                 onPress={() => onNavigate('AddDocument')}
               >
-                <Text style={styles.addButtonText}>Add First Document</Text>
+                <Text style={styles.addButtonText}>{t('family:documents.addFirst')}</Text>
               </TouchableOpacity>
             )}
           </View>

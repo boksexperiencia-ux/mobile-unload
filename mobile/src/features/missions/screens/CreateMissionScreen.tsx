@@ -1,24 +1,26 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { useTheme } from '../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 export default function CreateMissionScreen() {
   const { colors } = useTheme();
+  const { t } = useI18n();
 
   return (
     <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={styles.header}>
-        <Text style={[styles.title, { color: colors.text }]}>Create Mission</Text>
+        <Text style={[styles.title, { color: colors.text }]}>{t('missions:create.title')}</Text>
         <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
-          Create a new family mission
+          {t('missions:create.newFamilyMission')}
         </Text>
       </View>
 
       <View style={styles.content}>
         <View style={[styles.card, { backgroundColor: colors.surface }]}>
-          <Text style={[styles.cardTitle, { color: colors.text }]}>Mission Form</Text>
+          <Text style={[styles.cardTitle, { color: colors.text }]}>{t('missions:create.missionForm')}</Text>
           <Text style={[styles.cardContent, { color: colors.textSecondary }]}>
-            Mission creation form will be implemented here.
+            {t('missions:create.missionFormPlaceholder')}
           </Text>
         </View>
       </View>

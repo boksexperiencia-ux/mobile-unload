@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Card, CardContent } from '../../../../components/ui/Card';
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 interface RewardDisplayProps {
   xp: number;
@@ -11,16 +12,20 @@ interface RewardDisplayProps {
 
 export function RewardDisplay({ xp, tickets, isCompleted = false }: RewardDisplayProps) {
   const { colors } = useTheme();
+  const { t } = useI18n();
 
   return (
     <Card style={styles.container}>
       <CardContent style={styles.content}>
         <View style={styles.header}>
           <Text style={[styles.title, { color: colors.foreground }]}>
-            {isCompleted ? 'Rewards Earned' : 'Rewards Available'}
+            {isCompleted
+              ? t('missions:components.rewardDisplay.rewardsEarned')
+              : t('missions:components.rewardDisplay.rewardsAvailable')}
           </Text>
           {isCompleted && (
             <View style={styles.completedBadge}>
+              {/* eslint-disable-next-line i18next/no-literal-string */}
               <Text style={styles.completedText}>✓</Text>
             </View>
           )}
@@ -36,11 +41,11 @@ export function RewardDisplay({ xp, tickets, isCompleted = false }: RewardDispla
                 {xp}
               </Text>
               <Text style={[styles.rewardLabel, { color: colors.mutedForeground }]}>
-                Experience Points
+                {t('missions:components.rewardDisplay.experiencePoints')}
               </Text>
             </View>
           </View>
-          
+
           <View style={styles.rewardItem}>
             <View style={[styles.rewardIcon, { backgroundColor: '#DBEAFE' }]}>
               <Text style={styles.iconText}>🎫</Text>
@@ -50,25 +55,25 @@ export function RewardDisplay({ xp, tickets, isCompleted = false }: RewardDispla
                 {tickets}
               </Text>
               <Text style={[styles.rewardLabel, { color: colors.mutedForeground }]}>
-                Tickets
+                {t('missions:components.rewardDisplay.tickets')}
               </Text>
             </View>
           </View>
         </View>
-        
+
         <View style={styles.totalContainer}>
           <Text style={[styles.totalLabel, { color: colors.mutedForeground }]}>
-            Total Value
+            {t('missions:components.rewardDisplay.totalValue')}
           </Text>
           <Text style={[styles.totalValue, { color: colors.foreground }]}>
-            {xp} XP + {tickets} Tickets
+            {t('missions:components.rewardDisplay.totalValueFormat', { xp, tickets })}
           </Text>
         </View>
-        
+
         {!isCompleted && (
           <View style={styles.motivationContainer}>
             <Text style={[styles.motivationText, { color: colors.mutedForeground }]}>
-              Complete this mission to earn these rewards! 🌟
+              {t('missions:components.rewardDisplay.motivationMessage')}
             </Text>
           </View>
         )}

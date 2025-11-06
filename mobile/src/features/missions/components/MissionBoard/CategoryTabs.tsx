@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 interface CategoryTabsProps {
   categories: string[];
@@ -10,8 +11,9 @@ interface CategoryTabsProps {
 
 export function CategoryTabs({ categories, selectedCategory, onCategorySelect }: CategoryTabsProps) {
   const { colors } = useTheme();
+  const { t } = useI18n();
 
-  const allCategories = ['All', ...categories];
+  const allCategories = useMemo(() => [t('missions:components.categoryTabs.all'), ...categories], [t, categories]);
 
   return (
     <ScrollView 
@@ -20,7 +22,7 @@ export function CategoryTabs({ categories, selectedCategory, onCategorySelect }:
       contentContainerStyle={styles.container}
     >
       {allCategories.map((category) => {
-        const isSelected = category === 'All' ? selectedCategory === null : selectedCategory === category;
+        const isSelected = category === t('missions:components.categoryTabs.all') ? selectedCategory === null : selectedCategory === category;
         
         return (
           <TouchableOpacity
@@ -32,7 +34,7 @@ export function CategoryTabs({ categories, selectedCategory, onCategorySelect }:
                 borderColor: isSelected ? colors.primary : colors.border,
               }
             ]}
-            onPress={() => onCategorySelect(category === 'All' ? null : category)}
+            onPress={() => onCategorySelect(category === t('missions:components.categoryTabs.all') ? null : category)}
           >
             <Text
               style={[

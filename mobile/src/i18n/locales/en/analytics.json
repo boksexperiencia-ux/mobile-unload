@@ -1,0 +1,105 @@
+{
+  "header": {
+    "title": "Analytics & Monitoring"
+  },
+  "tabs": {
+    "overview": "Overview",
+    "performance": "Performance",
+    "feedback": "Feedback",
+    "abTesting": "A/B Testing",
+    "features": "Features"
+  },
+  "overview": {
+    "title": "Analytics Overview",
+    "analyticsCard": {
+      "title": "Analytics Summary",
+      "queuedEvents": "Queued Events",
+      "status": "Status",
+      "on": "ON",
+      "off": "OFF"
+    },
+    "crashCard": {
+      "title": "Crash Reports",
+      "totalReports": "Total Reports",
+      "pending": "Pending"
+    },
+    "featureCard": {
+      "title": "Feature Usage",
+      "featuresTracked": "Features Tracked",
+      "criticalInsights": "Critical Insights"
+    },
+    "testCard": {
+      "title": "Test Analytics",
+      "testFeedback": "Test Feedback",
+      "testBugReport": "Test Bug Report"
+    }
+  },
+  "performance": {
+    "title": "Performance Monitoring",
+    "summary": {
+      "title": "Performance Summary",
+      "totalMetrics": "Total Metrics",
+      "screenMetrics": "Screen Metrics",
+      "avgLoadTime": "Avg Load Time",
+      "avgApiTime": "Avg API Time"
+    },
+    "memory": {
+      "title": "Memory Usage"
+    }
+  },
+  "feedback": {
+    "title": "User Feedback",
+    "analytics": {
+      "title": "Feedback Analytics",
+      "totalSubmissions": "Total Submissions",
+      "averageRating": "Average Rating",
+      "responseRate": "Response Rate"
+    },
+    "topCategories": {
+      "title": "Top Categories",
+      "submissions": "submissions"
+    }
+  },
+  "abTesting": {
+    "title": "A/B Testing",
+    "summary": {
+      "title": "A/B Testing Summary",
+      "activeTests": "Active Tests",
+      "userAssignments": "User Assignments",
+      "totalParticipants": "Total Participants"
+    },
+    "assignments": {
+      "title": "Your Test Assignments",
+      "homeDashboardLayout": "Home Dashboard Layout",
+      "onboardingFlow": "Onboarding Flow",
+      "variant": "Variant",
+      "status": "Status",
+      "participating": "Participating",
+      "notParticipating": "Not participating",
+      "notAssigned": "Not assigned"
+    }
+  },
+  "features": {
+    "title": "Feature Usage Analytics",
+    "mostUsed": {
+      "title": "Most Used Features",
+      "uses": "uses",
+      "users": "users"
+    },
+    "insights": {
+      "title": "Usage Insights",
+      "severity": {
+        "critical": "CRITICAL",
+        "high": "HIGH",
+        "medium": "MEDIUM",
+        "low": "LOW"
+      }
+    }
+  },
+  "alerts": {
+    "feedbackSuccess": "Test feedback submitted successfully",
+    "feedbackError": "Failed to submit test feedback",
+    "bugReportSuccess": "Test bug report submitted successfully",
+    "bugReportError": "Failed to submit test bug report"
+  }
+}

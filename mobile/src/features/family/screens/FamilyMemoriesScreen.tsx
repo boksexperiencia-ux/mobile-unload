@@ -11,6 +11,7 @@ import {
   Dimensions,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useI18n } from '@/i18n/hooks';
 import { DocumentsService } from '../services/documentsService';
 import { FamilyMemory, MemoryFilters } from '../types/documents';
 
@@ -37,6 +38,7 @@ const MemoryItem: React.FC<MemoryItemProps> = ({
   onComment,
   onDelete,
 }) => {
+  const { t } = useI18n();
   const getMemoryTypeIcon = (type: string) => {
     switch (type) {
       case 'photo':
@@ -93,11 +95,11 @@ const MemoryItem: React.FC<MemoryItemProps> = ({
 
   const handleDelete = () => {
     Alert.alert(
-      'Delete Memory',
-      `Are you sure you want to delete "${memory.title}"?`,
+      t('family:memories.deleteMemory'),
+      t('family:memories.deleteConfirm', { title: memory.title }),
       [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Delete', style: 'destructive', onPress: onDelete },
+        { text: t('common:buttons.cancel'), style: 'cancel' },
+        { text: t('common:buttons.delete'), style: 'destructive', onPress: onDelete },
       ]
     );
   };
@@ -156,7 +158,7 @@ const MemoryItem: React.FC<MemoryItemProps> = ({
           <View style={styles.mediaCount}>
             <Ionicons name="images" size={12} color="#666" />
             <Text style={styles.mediaCountText}>
-              {memory.mediaFiles.length} files
+              {t('family:memories.files', { count: memory.mediaFiles.length })}
             </Text>
           </View>
         )}
@@ -176,7 +178,7 @@ const MemoryItem: React.FC<MemoryItemProps> = ({
           <View style={styles.participantsContainer}>
             <Ionicons name="people" size={12} color="#666" />
             <Text style={styles.participantsText}>
-              {memory.participants.length} participant{memory.participants.length > 1 ? 's' : ''}
+              {t('family:memories.participants', { count: memory.participants.length })}
             </Text>
           </View>
         )}
@@ -229,6 +231,7 @@ export const FamilyMemoriesScreen: React.FC<FamilyMemoriesScreenProps> = ({
   familyId,
   onNavigate,
 }) => {
+  const { t } = useI18n();
   const [memories, setMemories] = useState<FamilyMemory[]>([]);
   const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
@@ -246,7 +249,7 @@ export const FamilyMemoriesScreen: React.FC<FamilyMemoriesScreenProps> = ({
       setMemories(result);
     } catch (error) {
       console.error('Error loading memories:', error);
-      Alert.alert('Error', 'Failed to load memories');
+      Alert.alert(t('common:status.error'), t('family:memories.loadError'));
     } finally {
       setLoading(false);
     }
@@ -269,7 +272,7 @@ export const FamilyMemoriesScreen: React.FC<FamilyMemoriesScreenProps> = ({
       loadMemories();
     } catch (error) {
       console.error('Error reacting to memory:', error);
-      Alert.alert('Error', 'Failed to react to memory');
+      Alert.alert(t('common:status.error'), t('family:memories.reactError'));
     }
   };
 
@@ -283,7 +286,7 @@ export const FamilyMemoriesScreen: React.FC<FamilyMemoriesScreenProps> = ({
       setMemories(prev => prev.filter(mem => mem.id !== memory.id));
     } catch (error) {
       console.error('Error deleting memory:', error);
-      Alert.alert('Error', 'Failed to delete memory');
+      Alert.alert(t('common:status.error'), t('family:memories.deleteError'));
     }
   };
 
@@ -402,15 +405,15 @@ export const FamilyMemoriesScreen: React.FC<FamilyMemoriesScreenProps> = ({
           ListEmptyComponent={
             <View style={styles.emptyState}>
               <Ionicons name="images" size={64} color="#E0E0E0" />
-              <Text style={styles.emptyText}>No memories yet</Text>
+              <Text style={styles.emptyText}>{t('family:memories.noMemories')}</Text>
               <Text style={styles.emptySubtext}>
-                Start capturing and sharing your family moments
+                {t('family:memories.noMemoriesDescription')}
               </Text>
               <TouchableOpacity
                 style={styles.createButton}
                 onPress={() => onNavigate('AddMemory')}
               >
-                <Text style={styles.createButtonText}>Create First Memory</Text>
+                <Text style={styles.createButtonText}>{t('family:memories.createFirst')}</Text>
               </TouchableOpacity>
             </View>
           }

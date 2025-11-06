@@ -59,7 +59,11 @@
     "daysRemaining": "{{count}} jours restants",
     "daysRemaining_one": "1 jour restant",
     "daysRemaining_zero": "Échéance aujourd'hui",
-    "overdue": "En Retard"
+    "overdue": "En Retard",
+    "addAmount": "Ajouter un montant",
+    "debtPayoff": "Remboursement de Dette",
+    "expenseReduction": "Réduction des Dépenses",
+    "purchase": "Achat"
   },
   "categories": {
     "housing": "Logement",

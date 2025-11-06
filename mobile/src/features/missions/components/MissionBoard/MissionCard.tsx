@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Card, CardContent } from '../../../../components/ui/Card';
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 import { Mission } from '../../store/missionSlice';
 
 interface MissionCardProps {
@@ -11,6 +12,7 @@ interface MissionCardProps {
 
 export function MissionCard({ mission, onPress }: MissionCardProps) {
   const { colors } = useTheme();
+  const { t } = useI18n();
   
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {
@@ -42,6 +44,7 @@ export function MissionCard({ mission, onPress }: MissionCardProps) {
               <Text style={styles.difficultyText}>{mission.difficulty.toUpperCase()}</Text>
             </View>
             <View style={[styles.statusBadge, { backgroundColor: getStatusColor(mission.status) }]}>
+              {/* eslint-disable-next-line i18next/no-literal-string */}
               <Text style={styles.statusText}>●</Text>
             </View>
           </View>
@@ -88,7 +91,9 @@ export function MissionCard({ mission, onPress }: MissionCardProps) {
           
           {mission.isCollaborative && (
             <View style={styles.collaborativeBadge}>
-              <Text style={styles.collaborativeText}>👥 Team</Text>
+              <Text style={styles.collaborativeText}>
+                👥 {t('missions:components.missionCard.team')}
+              </Text>
             </View>
           )}
         </CardContent>

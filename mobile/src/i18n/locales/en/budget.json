@@ -59,7 +59,11 @@
     "daysRemaining": "{{count}} days remaining",
     "daysRemaining_one": "1 day remaining",
     "daysRemaining_zero": "Due today",
-    "overdue": "Overdue"
+    "overdue": "Overdue",
+    "addAmount": "Add amount",
+    "debtPayoff": "Debt Payoff",
+    "expenseReduction": "Reduce Expenses",
+    "purchase": "Purchase"
   },
   "categories": {
     "housing": "Housing",

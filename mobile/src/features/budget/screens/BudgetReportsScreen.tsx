@@ -1,24 +1,26 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { useTheme } from '../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 export default function BudgetReportsScreen() {
   const { colors } = useTheme();
+  const { t } = useI18n();
 
   return (
     <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={styles.header}>
-        <Text style={[styles.title, { color: colors.text }]}>Budget Reports</Text>
+        <Text style={[styles.title, { color: colors.text }]}>{t('budget:reports.title')}</Text>
         <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
-          View detailed financial reports
+          {t('budget:reports.description')}
         </Text>
       </View>
 
       <View style={styles.content}>
         <View style={[styles.card, { backgroundColor: colors.surface }]}>
-          <Text style={[styles.cardTitle, { color: colors.text }]}>Financial Reports</Text>
+          <Text style={[styles.cardTitle, { color: colors.text }]}>{t('budget:reports.title')}</Text>
           <Text style={[styles.cardContent, { color: colors.textSecondary }]}>
-            Detailed budget reports will be displayed here.
+            {t('budget:reports.description')}
           </Text>
         </View>
       </View>

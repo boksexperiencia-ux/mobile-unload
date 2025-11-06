@@ -1,20 +1,22 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useI18n } from '@/i18n/hooks';
 
 export function QuestBoardScreen() {
+  const { t } = useI18n();
+
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView style={styles.scrollView}>
         <View style={styles.header}>
-          <Text style={styles.title}>Quest Board</Text>
-          <Text style={styles.subtitle}>Available missions and quests</Text>
+          <Text style={styles.title}>{t('missions:questBoard')}</Text>
+          <Text style={styles.subtitle}>{t('missions:subtitle')}</Text>
         </View>
 
         <View style={styles.content}>
           <Text style={styles.placeholder}>
-            Quest board interface will be implemented here. This will show
-            available missions, progress tracking, and quest details.
+            {t('missions:placeholder')}
           </Text>
         </View>
       </ScrollView>
