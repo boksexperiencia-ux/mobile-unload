@@ -12,6 +12,7 @@ import '../src/i18n/config'; // Initialize i18n
 import { useEffect, useState } from 'react';
 import { initializeStorage } from '../src/services/storage/storageInitializer';
 import { View, Text, ActivityIndicator, StyleSheet } from 'react-native';
+import { DevMenuContainer } from '../src/components/debug/DevMenu';
 
 // Suppress SSRProvider warning from NativeBase in React 18
 const originalWarn = console.warn;
@@ -91,6 +92,7 @@ export default function RootLayout() {
               <AuthProvider>
                 <Slot />
                 <StatusBar style="auto" />
+                <DevMenuContainer />
               </AuthProvider>
             </ThemeProvider>
           </SafeAreaProvider>

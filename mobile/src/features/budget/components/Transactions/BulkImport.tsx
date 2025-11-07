@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as DocumentPicker from 'expo-document-picker';
+import { useI18n } from '@/i18n/hooks';
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
 import { 
   TransactionBulkImport, 
@@ -32,6 +33,7 @@ export function BulkImport({
   isImporting = false,
   onClose,
 }: BulkImportProps) {
+  const { t } = useI18n();
   const { colors } = useTheme();
   const [selectedFile, setSelectedFile] = useState<any>(null);
   const [fileFormat, setFileFormat] = useState<'csv' | 'xlsx' | 'qif' | 'ofx'>('csv');
@@ -81,13 +83,13 @@ export function BulkImport({
         }
       }
     } catch (error) {
-      Alert.alert('Error', 'Failed to pick file. Please try again.');
+      Alert.alert(t('budget:createGoal.errorTitle'), t('budget:bulkImport.filePickError'));
     }
   };
 
   const handleImport = () => {
     if (!selectedFile) {
-      Alert.alert('Error', 'Please select a file to import.');
+      Alert.alert(t('budget:createGoal.errorTitle'), t('budget:bulkImport.selectFileError'));
       return;
     }
 
@@ -103,7 +105,7 @@ export function BulkImport({
   const renderFileSelector = () => (
     <Card style={styles.section}>
       <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-        Select File
+        {t('budget:bulkImport.selectFile')}
       </Text>
       
       {selectedFile ? (
@@ -139,10 +141,10 @@ export function BulkImport({
         >
           <Ionicons name="cloud-upload-outline" size={32} color={colors.mutedForeground} />
           <Text style={[styles.filePickerText, { color: colors.mutedForeground }]}>
-            Choose file to import
+            {t('budget:bulkImport.chooseFile')}
           </Text>
           <Text style={[styles.filePickerSubtext, { color: colors.mutedForeground }]}>
-            Supports CSV, Excel, QIF, OFX
+            {t('budget:bulkImport.supportedFormats')}
           </Text>
         </TouchableOpacity>
       )}
@@ -152,14 +154,14 @@ export function BulkImport({
   const renderFormatSelector = () => (
     <Card style={styles.section}>
       <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-        File Format
+        {t('budget:bulkImport.fileFormat')}
       </Text>
       <View style={styles.formatButtons}>
         {[
-          { value: 'csv', label: 'CSV', description: 'Comma-separated values' },
-          { value: 'xlsx', label: 'Excel', description: 'Excel spreadsheet' },
-          { value: 'qif', label: 'QIF', description: 'Quicken Interchange Format' },
-          { value: 'ofx', label: 'OFX', description: 'Open Financial Exchange' },
+          { value: 'csv', label: t('budget:bulkImport.csv'), description: t('budget:bulkImport.csvDescription') },
+          { value: 'xlsx', label: t('budget:bulkImport.excel'), description: t('budget:bulkImport.excelDescription') },
+          { value: 'qif', label: t('budget:bulkImport.qif'), description: t('budget:bulkImport.qifDescription') },
+          { value: 'ofx', label: t('budget:bulkImport.ofx'), description: t('budget:bulkImport.ofxDescription') },
         ].map((format) => (
           <TouchableOpacity
             key={format.value}
@@ -196,52 +198,52 @@ export function BulkImport({
   const renderFieldMapping = () => (
     <Card style={styles.section}>
       <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-        Field Mapping
+        {t('budget:bulkImport.fieldMapping')}
       </Text>
       <Text style={[styles.sectionDescription, { color: colors.mutedForeground }]}>
-        Map your file columns to transaction fields
+        {t('budget:bulkImport.fieldMappingDescription')}
       </Text>
-      
+
       <View style={styles.mappingFields}>
         <Input
-          label="Date Column"
+          label={t('budget:bulkImport.dateColumn')}
           value={fieldMapping.date}
-          onChangeText={(value) => 
+          onChangeText={(value) =>
             setFieldMapping(prev => ({ ...prev, date: value }))
           }
           placeholder="date"
         />
         <Input
-          label="Amount Column"
+          label={t('budget:bulkImport.amountColumn')}
           value={fieldMapping.amount}
-          onChangeText={(value) => 
+          onChangeText={(value) =>
             setFieldMapping(prev => ({ ...prev, amount: value }))
           }
           placeholder="amount"
           containerStyle={styles.mappingField}
         />
         <Input
-          label="Description Column"
+          label={t('budget:bulkImport.descriptionColumn')}
           value={fieldMapping.description}
-          onChangeText={(value) => 
+          onChangeText={(value) =>
             setFieldMapping(prev => ({ ...prev, description: value }))
           }
           placeholder="description"
           containerStyle={styles.mappingField}
         />
         <Input
-          label="Category Column (Optional)"
+          label={t('budget:bulkImport.categoryColumn')}
           value={fieldMapping.category || ''}
-          onChangeText={(value) => 
+          onChangeText={(value) =>
             setFieldMapping(prev => ({ ...prev, category: value || undefined }))
           }
           placeholder="category"
           containerStyle={styles.mappingField}
         />
         <Input
-          label="Type Column (Optional)"
+          label={t('budget:bulkImport.typeColumn')}
           value={fieldMapping.type || ''}
-          onChangeText={(value) => 
+          onChangeText={(value) =>
             setFieldMapping(prev => ({ ...prev, type: value || undefined }))
           }
           placeholder="type"
@@ -257,37 +259,37 @@ export function BulkImport({
     return (
       <Card style={styles.section}>
         <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-          Import Results
+          {t('budget:bulkImport.importResults')}
         </Text>
-        
+
         <View style={styles.resultStats}>
           <View style={styles.resultStat}>
             <Text style={[styles.resultNumber, { color: '#10b981' }]}>
               {importResult.imported}
             </Text>
             <Text style={[styles.resultLabel, { color: colors.mutedForeground }]}>
-              Imported
+              {t('budget:bulkImport.imported')}
             </Text>
           </View>
-          
+
           {importResult.duplicates > 0 && (
             <View style={styles.resultStat}>
               <Text style={[styles.resultNumber, { color: '#f59e0b' }]}>
                 {importResult.duplicates}
               </Text>
               <Text style={[styles.resultLabel, { color: colors.mutedForeground }]}>
-                Duplicates
+                {t('budget:bulkImport.duplicates')}
               </Text>
             </View>
           )}
-          
+
           {importResult.errors.length > 0 && (
             <View style={styles.resultStat}>
               <Text style={[styles.resultNumber, { color: colors.destructive }]}>
                 {importResult.errors.length}
               </Text>
               <Text style={[styles.resultLabel, { color: colors.mutedForeground }]}>
-                Errors
+                {t('budget:bulkImport.errors')}
               </Text>
             </View>
           )}
@@ -296,7 +298,7 @@ export function BulkImport({
         {importResult.errors.length > 0 && (
           <View style={styles.errorsList}>
             <Text style={[styles.errorsTitle, { color: colors.destructive }]}>
-              Errors:
+              {t('budget:bulkImport.errorsTitle')}
             </Text>
             {importResult.errors.slice(0, 5).map((error, index) => (
               <Text key={index} style={[styles.errorText, { color: colors.mutedForeground }]}>
@@ -305,7 +307,7 @@ export function BulkImport({
             ))}
             {importResult.errors.length > 5 && (
               <Text style={[styles.errorText, { color: colors.mutedForeground }]}>
-                ... and {importResult.errors.length - 5} more
+                {t('budget:bulkImport.andMore', { count: importResult.errors.length - 5 })}
               </Text>
             )}
           </View>
@@ -317,23 +319,23 @@ export function BulkImport({
   return (
     <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>
       <Text style={[styles.title, { color: colors.foreground }]}>
-        Import Transactions
+        {t('budget:bulkImport.title')}
       </Text>
-      
+
       {renderFileSelector()}
       {renderFormatSelector()}
       {renderFieldMapping()}
       {renderImportResult()}
-      
+
       <View style={styles.actions}>
         <Button
-          title="Cancel"
+          title={t('budget:bulkImport.cancel')}
           variant="outline"
           onPress={onClose}
           style={styles.actionButton}
         />
         <Button
-          title="Import"
+          title={t('budget:bulkImport.import')}
           onPress={handleImport}
           loading={isImporting}
           disabled={!selectedFile}

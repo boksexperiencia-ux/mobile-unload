@@ -32,6 +32,7 @@ declare module 'lucide-react-native' {
 }
 import { RouteProp } from '@react-navigation/native';
 import { useNavigation } from '@/utils/navigation';
+import { useI18n } from '@/i18n/hooks';
 import {
   fetchGoalById,
   updateGoal,
@@ -66,6 +67,7 @@ export default function GoalDetailScreen({
 }: GoalDetailScreenProps): React.ReactElement {
   const { goalId } = route.params;
   const navigation = useNavigation();
+  const { t } = useI18n();
   const [goal, setGoal] = useState<Goal | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [newSubGoalTitle, setNewSubGoalTitle] = useState('');
@@ -80,16 +82,16 @@ export default function GoalDetailScreen({
       if (result.success && result.data) {
         setGoal(result.data);
       } else {
-        Alert.alert('Error', 'Failed to load goal');
+        Alert.alert(t('budget:createGoal.errorTitle'), t('budget:goalDetail.loadError'));
         navigation.goBack();
       }
     } catch {
-      Alert.alert('Error', 'Failed to load goal');
+      Alert.alert(t('budget:createGoal.errorTitle'), t('budget:goalDetail.loadError'));
       navigation.goBack();
     } finally {
       setIsLoading(false);
     }
-  }, [goalId, navigation]);
+  }, [goalId, navigation, t]);
 
   useEffect(() => {
     loadGoal();
@@ -103,7 +105,7 @@ export default function GoalDetailScreen({
         setGoal(result.data);
       }
     } catch {
-      Alert.alert('Error', 'Failed to update goal');
+      Alert.alert(t('budget:createGoal.errorTitle'), t('budget:goalDetail.updateError'));
     }
   };
 
@@ -126,7 +128,7 @@ export default function GoalDetailScreen({
         setNewSubGoalTitle('');
       }
     } catch {
-      Alert.alert('Error', 'Failed to add subgoal');
+      Alert.alert(t('budget:createGoal.errorTitle'), t('budget:goalDetail.addSubgoalError'));
     }
   };
 
@@ -142,7 +144,7 @@ export default function GoalDetailScreen({
         setGoal(result.data);
       }
     } catch {
-      Alert.alert('Error', 'Failed to update subgoal');
+      Alert.alert(t('budget:createGoal.errorTitle'), t('budget:goalDetail.updateSubgoalError'));
     }
   };
 
@@ -172,7 +174,7 @@ export default function GoalDetailScreen({
         >
           <ArrowLeft size={24} color={colors.text} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Goal Details</Text>
+        <Text style={styles.headerTitle}>{t('budget:goalDetail.title')}</Text>
         <View style={styles.headerSpacer} />
       </View>
 
@@ -204,7 +206,7 @@ export default function GoalDetailScreen({
         {/* Progress Card */}
         <View style={styles.progressCard}>
           <View style={styles.progressHeader}>
-            <Text style={styles.progressLabel}>Progress</Text>
+            <Text style={styles.progressLabel}>{t('budget:goalDetail.progress')}</Text>
             <Text style={styles.progressPercentage}>{progressPercentage}%</Text>
           </View>
 
@@ -216,27 +218,27 @@ export default function GoalDetailScreen({
 
           <View style={styles.progressDetails}>
             <View>
-              <Text style={styles.detailLabel}>Target</Text>
+              <Text style={styles.detailLabel}>{t('budget:goalDetail.target')}</Text>
               <Text style={styles.detailValue}>
                 {goal.currentValue || 0} / {goal.targetValue || '∞'}{' '}
                 {goal.unit || ''}
               </Text>
             </View>
             <View>
-              <Text style={styles.detailLabel}>Due Date</Text>
+              <Text style={styles.detailLabel}>{t('budget:goalDetail.dueDate')}</Text>
               <Text style={styles.detailValue}>
                 {new Date(goal.dueDate).toLocaleDateString()}
               </Text>
             </View>
             <View>
-              <Text style={styles.detailLabel}>Days Left</Text>
+              <Text style={styles.detailLabel}>{t('budget:goalDetail.daysLeft')}</Text>
               <Text
                 style={[
                   styles.detailValue,
                   { color: daysLeft <= 0 ? colors.danger : colors.text },
                 ]}
               >
-                {daysLeft > 0 ? `${daysLeft}d` : 'Overdue'}
+                {daysLeft > 0 ? `${daysLeft}d` : t('budget:goalDetail.overdue')}
               </Text>
             </View>
           </View>
@@ -251,14 +253,14 @@ export default function GoalDetailScreen({
                 onPress={() => handleStatusChange('paused')}
               >
                 <Pause size={18} color={colors.text} />
-                <Text style={styles.actionButtonText}>Pause</Text>
+                <Text style={styles.actionButtonText}>{t('budget:goalDetail.pause')}</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 style={[styles.actionButton, styles.completeButton]}
                 onPress={() => handleStatusChange('completed')}
               >
                 <CheckCircle size={18} color={colors.text} />
-                <Text style={styles.actionButtonText}>Complete</Text>
+                <Text style={styles.actionButtonText}>{t('budget:goalDetail.complete')}</Text>
               </TouchableOpacity>
             </>
           )}
@@ -268,7 +270,7 @@ export default function GoalDetailScreen({
               onPress={() => handleStatusChange('active')}
             >
               <Play size={18} color={colors.text} />
-              <Text style={styles.actionButtonText}>Resume</Text>
+              <Text style={styles.actionButtonText}>{t('budget:goalDetail.resume')}</Text>
             </TouchableOpacity>
           )}
         </View>
@@ -287,7 +289,7 @@ export default function GoalDetailScreen({
                   activeTab === tab && styles.activeTabText,
                 ]}
               >
-                {tab.charAt(0).toUpperCase() + tab.slice(1)}
+                {t(`budget:goalDetail.${tab}`)}
               </Text>
             </TouchableOpacity>
           ))}
@@ -298,20 +300,20 @@ export default function GoalDetailScreen({
           <View style={styles.tabContent}>
             {/* Description */}
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>Description</Text>
+              <Text style={styles.sectionTitle}>{t('budget:goalDetail.description')}</Text>
               <Text style={styles.descriptionText}>{goal.description}</Text>
             </View>
 
             {/* Goal Info */}
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>Goal Information</Text>
+              <Text style={styles.sectionTitle}>{t('budget:goalDetail.goalInformation')}</Text>
               <View style={styles.infoGrid}>
                 <View style={styles.infoItem}>
-                  <Text style={styles.infoLabel}>Priority</Text>
+                  <Text style={styles.infoLabel}>{t('budget:goalDetail.priority')}</Text>
                   <Text style={styles.infoValue}>{goal.priority}</Text>
                 </View>
                 <View style={styles.infoItem}>
-                  <Text style={styles.infoLabel}>Scope</Text>
+                  <Text style={styles.infoLabel}>{t('budget:goalDetail.scope')}</Text>
                   <Text style={styles.infoValue}>{goal.scope}</Text>
                 </View>
               </View>
@@ -320,7 +322,7 @@ export default function GoalDetailScreen({
             {/* Responsible Members */}
             {goal.responsibles && goal.responsibles.length > 0 && (
               <View style={styles.section}>
-                <Text style={styles.sectionTitle}>Responsible</Text>
+                <Text style={styles.sectionTitle}>{t('budget:goalDetail.responsible')}</Text>
                 <View style={styles.membersList}>
                   {goal.responsibles.map(member => (
                     <View key={member} style={styles.memberTag}>
@@ -335,7 +337,7 @@ export default function GoalDetailScreen({
             {/* Rewards */}
             {goal.rewards && goal.rewards.length > 0 && (
               <View style={styles.section}>
-                <Text style={styles.sectionTitle}>Rewards</Text>
+                <Text style={styles.sectionTitle}>{t('budget:goalDetail.rewards')}</Text>
                 {goal.rewards.map((reward, idx) => (
                   <View key={idx} style={styles.rewardItem}>
                     <Trophy size={16} color={colors.secondary} />
@@ -358,7 +360,7 @@ export default function GoalDetailScreen({
             <View style={styles.addSubgoalContainer}>
               <TextInput
                 style={styles.subgoalInput}
-                placeholder="Add a new subgoal..."
+                placeholder={t('budget:goalDetail.addSubgoal')}
                 placeholderTextColor={colors.textSecondary}
                 value={newSubGoalTitle}
                 onChangeText={setNewSubGoalTitle}
@@ -404,7 +406,7 @@ export default function GoalDetailScreen({
                       </Text>
                       {subGoal.dueDate && (
                         <Text style={styles.subgoalDueDate}>
-                          Due: {new Date(subGoal.dueDate).toLocaleDateString()}
+                          {t('budget:goalDetail.due', { date: new Date(subGoal.dueDate).toLocaleDateString() })}
                         </Text>
                       )}
                     </View>
@@ -416,7 +418,7 @@ export default function GoalDetailScreen({
             ) : (
               <View style={styles.emptyState}>
                 <Flag size={32} color={colors.textSecondary} />
-                <Text style={styles.emptyStateText}>No subgoals yet</Text>
+                <Text style={styles.emptyStateText}>{t('budget:goalDetail.noSubgoals')}</Text>
               </View>
             )}
           </View>
@@ -426,7 +428,7 @@ export default function GoalDetailScreen({
           <View style={styles.tabContent}>
             <View style={styles.emptyState}>
               <MessageCircle size={32} color={colors.textSecondary} />
-              <Text style={styles.emptyStateText}>No activity yet</Text>
+              <Text style={styles.emptyStateText}>{t('budget:goalDetail.noActivity')}</Text>
             </View>
           </View>
         )}

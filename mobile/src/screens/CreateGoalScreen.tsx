@@ -15,6 +15,7 @@ import {
 import { useNavigation } from '@/utils/navigation';
 import { ArrowLeft, Plus, X, Calendar, Award } from 'lucide-react-native';
 import { createGoal } from '../features/gamification/services/goalService';
+import { useI18n } from '@/i18n/hooks';
 import type {
   CreateGoalInput,
   GoalCategory,
@@ -72,6 +73,7 @@ const familyMembers = [
 
 export default function CreateGoalScreen(): React.ReactElement {
   const navigation = useNavigation();
+  const { t } = useI18n();
   const [isLoading, setIsLoading] = useState(false);
   const [selectedIcon, setSelectedIcon] = useState('🎯');
   const [selectedCategory, setSelectedCategory] =
@@ -100,12 +102,12 @@ export default function CreateGoalScreen(): React.ReactElement {
 
   const handleCreateGoal = async () => {
     if (!formData.title.trim() || !formData.description.trim()) {
-      Alert.alert('Error', 'Please fill in title and description');
+      Alert.alert(t('budget:createGoal.errorTitle'), t('budget:createGoal.errorFillRequired'));
       return;
     }
 
     if (!formData.dueDate) {
-      Alert.alert('Error', 'Please select a due date');
+      Alert.alert(t('budget:createGoal.errorTitle'), t('budget:createGoal.errorSelectDueDate'));
       return;
     }
 
@@ -130,19 +132,19 @@ export default function CreateGoalScreen(): React.ReactElement {
 
       const result = await createGoal(input);
       if (result.success && result.data) {
-        Alert.alert('Success', 'Goal created successfully!', [
+        Alert.alert(t('budget:createGoal.successTitle'), t('budget:createGoal.successMessage'), [
           {
-            text: 'OK',
+            text: t('budget:createGoal.ok'),
             onPress: () => {
               navigation.navigate('GoalDetail', { goalId: result.data!.id });
             },
           },
         ]);
       } else {
-        Alert.alert('Error', result.error || 'Failed to create goal');
+        Alert.alert(t('budget:createGoal.errorTitle'), result.error || t('budget:createGoal.errorCreateFailed'));
       }
     } catch (error) {
-      Alert.alert('Error', 'Failed to create goal');
+      Alert.alert(t('budget:createGoal.errorTitle'), t('budget:createGoal.errorCreateFailed'));
     } finally {
       setIsLoading(false);
     }
@@ -166,7 +168,7 @@ export default function CreateGoalScreen(): React.ReactElement {
         >
           <ArrowLeft size={24} color={colors.text} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Create Goal</Text>
+        <Text style={styles.headerTitle}>{t('budget:createGoal.title')}</Text>
         <View style={styles.headerSpacer} />
       </View>
 
@@ -176,22 +178,22 @@ export default function CreateGoalScreen(): React.ReactElement {
       >
         {/* Icon Selector */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Choose Icon</Text>
+          <Text style={styles.sectionTitle}>{t('budget:createGoal.chooseIcon')}</Text>
           <TouchableOpacity
             style={styles.iconSelector}
             onPress={() => setShowIconPicker(true)}
           >
             <Text style={styles.selectedIcon}>{selectedIcon}</Text>
-            <Text style={styles.selectorText}>Tap to change icon</Text>
+            <Text style={styles.selectorText}>{t('budget:createGoal.tapToChange')}</Text>
           </TouchableOpacity>
         </View>
 
         {/* Title */}
         <View style={styles.section}>
-          <Text style={styles.label}>Goal Title *</Text>
+          <Text style={styles.label}>{t('budget:createGoal.goalTitle')}</Text>
           <TextInput
             style={styles.input}
-            placeholder="e.g., Save for vacation"
+            placeholder={t('budget:createGoal.titlePlaceholder')}
             placeholderTextColor={colors.textSecondary}
             value={formData.title}
             onChangeText={text => setFormData({ ...formData, title: text })}
@@ -200,10 +202,10 @@ export default function CreateGoalScreen(): React.ReactElement {
 
         {/* Description */}
         <View style={styles.section}>
-          <Text style={styles.label}>Description *</Text>
+          <Text style={styles.label}>{t('budget:createGoal.description')}</Text>
           <TextInput
             style={[styles.input, styles.textArea]}
-            placeholder="Describe your goal..."
+            placeholder={t('budget:createGoal.descriptionPlaceholder')}
             placeholderTextColor={colors.textSecondary}
             value={formData.description}
             onChangeText={text =>
@@ -216,21 +218,20 @@ export default function CreateGoalScreen(): React.ReactElement {
 
         {/* Category */}
         <View style={styles.section}>
-          <Text style={styles.label}>Category *</Text>
+          <Text style={styles.label}>{t('budget:createGoal.category')}</Text>
           <TouchableOpacity
             style={styles.selectButton}
             onPress={() => setShowCategoryPicker(true)}
           >
             <Text style={styles.selectButtonText}>
-              {selectedCategory.charAt(0).toUpperCase() +
-                selectedCategory.slice(1)}
+              {t(`budget:createGoal.${selectedCategory}`)}
             </Text>
           </TouchableOpacity>
         </View>
 
         {/* Priority */}
         <View style={styles.section}>
-          <Text style={styles.label}>Priority</Text>
+          <Text style={styles.label}>{t('budget:createGoal.priority')}</Text>
           <View style={styles.buttonGroup}>
             {priorities.map(priority => (
               <TouchableOpacity
@@ -248,7 +249,7 @@ export default function CreateGoalScreen(): React.ReactElement {
                       styles.priorityButtonTextActive,
                   ]}
                 >
-                  {priority.charAt(0).toUpperCase() + priority.slice(1)}
+                  {t(`budget:createGoal.${priority}`)}
                 </Text>
               </TouchableOpacity>
             ))}
@@ -257,7 +258,7 @@ export default function CreateGoalScreen(): React.ReactElement {
 
         {/* Scope */}
         <View style={styles.section}>
-          <Text style={styles.label}>Goal Type</Text>
+          <Text style={styles.label}>{t('budget:createGoal.goalType')}</Text>
           <View style={styles.scopeButtons}>
             {(['personal', 'family'] as const).map(scope => (
               <TouchableOpacity
@@ -274,7 +275,7 @@ export default function CreateGoalScreen(): React.ReactElement {
                     selectedScope === scope && styles.scopeButtonTextActive,
                   ]}
                 >
-                  {scope.charAt(0).toUpperCase() + scope.slice(1)}
+                  {t(`budget:createGoal.${scope}`)}
                 </Text>
               </TouchableOpacity>
             ))}
@@ -285,10 +286,10 @@ export default function CreateGoalScreen(): React.ReactElement {
         <View style={styles.section}>
           <View style={styles.row}>
             <View style={[styles.col, { marginRight: 8 }]}>
-              <Text style={styles.label}>Target Value</Text>
+              <Text style={styles.label}>{t('budget:createGoal.targetValue')}</Text>
               <TextInput
                 style={styles.input}
-                placeholder="e.g., 5000"
+                placeholder={t('budget:createGoal.targetPlaceholder')}
                 placeholderTextColor={colors.textSecondary}
                 value={formData.targetValue}
                 onChangeText={text =>
@@ -298,10 +299,10 @@ export default function CreateGoalScreen(): React.ReactElement {
               />
             </View>
             <View style={styles.col}>
-              <Text style={styles.label}>Unit</Text>
+              <Text style={styles.label}>{t('budget:createGoal.unit')}</Text>
               <TextInput
                 style={styles.input}
-                placeholder="e.g., $"
+                placeholder={t('budget:createGoal.unitPlaceholder')}
                 placeholderTextColor={colors.textSecondary}
                 value={formData.unit}
                 onChangeText={text => setFormData({ ...formData, unit: text })}
@@ -312,15 +313,15 @@ export default function CreateGoalScreen(): React.ReactElement {
 
         {/* Due Date */}
         <View style={styles.section}>
-          <Text style={styles.label}>Due Date</Text>
+          <Text style={styles.label}>{t('budget:createGoal.dueDate')}</Text>
           <TouchableOpacity
             style={styles.dateButton}
             onPress={() => {
               // In a real app, use DatePickerIOS or react-native-date-picker
-              Alert.prompt('Enter due date (YYYY-MM-DD)', formData.dueDate, [
-                { text: 'Cancel', onPress: () => {} },
+              Alert.prompt(t('budget:createGoal.enterDueDatePrompt'), formData.dueDate, [
+                { text: t('budget:createGoal.cancel'), onPress: () => {} },
                 {
-                  text: 'OK',
+                  text: t('budget:createGoal.ok'),
                   onPress: (date?: string) => setFormData({ ...formData, dueDate: date || '' }),
                 },
               ]);
@@ -333,7 +334,7 @@ export default function CreateGoalScreen(): React.ReactElement {
 
         {/* Tracking Type */}
         <View style={styles.section}>
-          <Text style={styles.label}>Tracking Type</Text>
+          <Text style={styles.label}>{t('budget:createGoal.trackingType')}</Text>
           {trackingTypes.map(type => (
             <TouchableOpacity
               key={type}
@@ -351,12 +352,10 @@ export default function CreateGoalScreen(): React.ReactElement {
               />
               <View style={styles.trackingContent}>
                 <Text style={styles.trackingTitle}>
-                  {type.charAt(0).toUpperCase() + type.slice(1)}
+                  {t(`budget:createGoal.${type}`)}
                 </Text>
                 <Text style={styles.trackingDescription}>
-                  {type === 'manual' && 'You update progress manually'}
-                  {type === 'automatic' && 'Auto-synced from integrations'}
-                  {type === 'hybrid' && 'Both manual and automatic'}
+                  {t(`budget:createGoal.${type}Description`)}
                 </Text>
               </View>
             </TouchableOpacity>
@@ -366,7 +365,7 @@ export default function CreateGoalScreen(): React.ReactElement {
         {/* Responsible Members */}
         <View style={styles.section}>
           <View style={styles.memberHeader}>
-            <Text style={styles.label}>Responsible Members</Text>
+            <Text style={styles.label}>{t('budget:createGoal.responsibleMembers')}</Text>
             <TouchableOpacity onPress={() => setShowMemberPicker(true)}>
               <Plus size={18} color={colors.primary} />
             </TouchableOpacity>
@@ -400,7 +399,7 @@ export default function CreateGoalScreen(): React.ReactElement {
           ) : (
             <>
               <Award size={20} color="white" />
-              <Text style={styles.createButtonText}>Create Goal</Text>
+              <Text style={styles.createButtonText}>{t('budget:createGoal.createButton')}</Text>
             </>
           )}
         </TouchableOpacity>
@@ -417,7 +416,7 @@ export default function CreateGoalScreen(): React.ReactElement {
       >
         <SafeAreaView style={styles.modal}>
           <View style={styles.modalHeader}>
-            <Text style={styles.modalTitle}>Select Icon</Text>
+            <Text style={styles.modalTitle}>{t('budget:createGoal.selectIcon')}</Text>
             <TouchableOpacity onPress={() => setShowIconPicker(false)}>
               <X size={24} color={colors.text} />
             </TouchableOpacity>
@@ -453,7 +452,7 @@ export default function CreateGoalScreen(): React.ReactElement {
       >
         <SafeAreaView style={styles.modal}>
           <View style={styles.modalHeader}>
-            <Text style={styles.modalTitle}>Select Category</Text>
+            <Text style={styles.modalTitle}>{t('budget:createGoal.selectCategory')}</Text>
             <TouchableOpacity onPress={() => setShowCategoryPicker(false)}>
               <X size={24} color={colors.text} />
             </TouchableOpacity>
@@ -469,7 +468,7 @@ export default function CreateGoalScreen(): React.ReactElement {
                 }}
               >
                 <Text style={styles.modalOptionText}>
-                  {category.charAt(0).toUpperCase() + category.slice(1)}
+                  {t(`budget:createGoal.${category}`)}
                 </Text>
               </TouchableOpacity>
             )}
@@ -487,7 +486,7 @@ export default function CreateGoalScreen(): React.ReactElement {
       >
         <SafeAreaView style={styles.modal}>
           <View style={styles.modalHeader}>
-            <Text style={styles.modalTitle}>Select Members</Text>
+            <Text style={styles.modalTitle}>{t('budget:createGoal.selectMembers')}</Text>
             <TouchableOpacity onPress={() => setShowMemberPicker(false)}>
               <X size={24} color={colors.text} />
             </TouchableOpacity>

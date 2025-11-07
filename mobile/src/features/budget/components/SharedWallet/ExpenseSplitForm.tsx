@@ -9,6 +9,7 @@ import {
   Alert,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useI18n } from '@/i18n/hooks';
 import { SharedWalletService } from '../../services/sharedWalletService';
 import { WalletParticipant, ExpenseSplit } from '../../types/sharedWallet';
 
@@ -29,6 +30,7 @@ export const ExpenseSplitForm: React.FC<ExpenseSplitFormProps> = ({
   onSplitsChange,
   onCancel,
 }) => {
+  const { t } = useI18n();
   const [splitType, setSplitType] = useState<SplitType>('equal');
   const [splits, setSplits] = useState<ExpenseSplit[]>([]);
   const [customAmounts, setCustomAmounts] = useState<Record<string, string>>({});
@@ -139,12 +141,12 @@ export const ExpenseSplitForm: React.FC<ExpenseSplitFormProps> = ({
 
   const renderSplitTypeSelector = () => (
     <View style={styles.splitTypeSelector}>
-      <Text style={styles.sectionTitle}>Split Type</Text>
+      <Text style={styles.sectionTitle}>{t('budget:expenseSplit.splitType')}</Text>
       <View style={styles.splitTypeButtons}>
         {[
-          { type: 'equal' as const, label: 'Equal Split', icon: 'pie-chart-outline' },
-          { type: 'percentage' as const, label: 'Percentage', icon: 'stats-chart-outline' },
-          { type: 'custom' as const, label: 'Custom Amount', icon: 'calculator-outline' },
+          { type: 'equal' as const, label: t('budget:expenseSplit.equalSplit'), icon: 'pie-chart-outline' },
+          { type: 'percentage' as const, label: t('budget:expenseSplit.percentageSplit'), icon: 'stats-chart-outline' },
+          { type: 'custom' as const, label: t('budget:expenseSplit.customAmount'), icon: 'calculator-outline' },
         ].map(({ type, label, icon }) => (
           <TouchableOpacity
             key={type}
@@ -175,9 +177,9 @@ export const ExpenseSplitForm: React.FC<ExpenseSplitFormProps> = ({
 
   const renderEqualSplit = () => (
     <View style={styles.splitDetails}>
-      <Text style={styles.sectionTitle}>Equal Split</Text>
+      <Text style={styles.sectionTitle}>{t('budget:expenseSplit.equalSplit')}</Text>
       <Text style={styles.splitDescription}>
-        Each participant pays an equal amount
+        {t('budget:expenseSplit.equalDescription')}
       </Text>
       {splits.map(split => (
         <View key={split.userId} style={styles.splitItem}>
@@ -199,13 +201,13 @@ export const ExpenseSplitForm: React.FC<ExpenseSplitFormProps> = ({
 
   const renderPercentageSplit = () => (
     <View style={styles.splitDetails}>
-      <Text style={styles.sectionTitle}>Percentage Split</Text>
+      <Text style={styles.sectionTitle}>{t('budget:expenseSplit.percentageSplit')}</Text>
       <Text style={styles.splitDescription}>
-        Set the percentage each participant should pay
+        {t('budget:expenseSplit.percentageDescription')}
       </Text>
-      
+
       <View style={styles.totalIndicator}>
-        <Text style={styles.totalLabel}>Total Percentage:</Text>
+        <Text style={styles.totalLabel}>{t('budget:expenseSplit.totalPercentage')}</Text>
         <Text
           style={[
             styles.totalValue,
@@ -252,13 +254,13 @@ export const ExpenseSplitForm: React.FC<ExpenseSplitFormProps> = ({
 
   const renderCustomSplit = () => (
     <View style={styles.splitDetails}>
-      <Text style={styles.sectionTitle}>Custom Amount Split</Text>
+      <Text style={styles.sectionTitle}>{t('budget:expenseSplit.customAmount')}</Text>
       <Text style={styles.splitDescription}>
-        Set the exact amount each participant should pay
+        {t('budget:expenseSplit.customDescription')}
       </Text>
-      
+
       <View style={styles.totalIndicator}>
-        <Text style={styles.totalLabel}>Total Amount:</Text>
+        <Text style={styles.totalLabel}>{t('budget:expenseSplit.totalAmount')}</Text>
         <Text
           style={[
             styles.totalValue,
@@ -302,32 +304,32 @@ export const ExpenseSplitForm: React.FC<ExpenseSplitFormProps> = ({
 
   const renderSplitSummary = () => (
     <View style={styles.splitSummary}>
-      <Text style={styles.sectionTitle}>Split Summary</Text>
+      <Text style={styles.sectionTitle}>{t('budget:expenseSplit.splitSummary')}</Text>
       <View style={styles.summaryRow}>
-        <Text style={styles.summaryLabel}>Total Amount:</Text>
+        <Text style={styles.summaryLabel}>{t('budget:expenseSplit.totalAmount')}</Text>
         <Text style={styles.summaryValue}>
           {SharedWalletService.formatCurrency(amount, currency)}
         </Text>
       </View>
       <View style={styles.summaryRow}>
-        <Text style={styles.summaryLabel}>Split Among:</Text>
-        <Text style={styles.summaryValue}>{participants.length} participants</Text>
+        <Text style={styles.summaryLabel}>{t('budget:expenseSplit.splitAmong')}</Text>
+        <Text style={styles.summaryValue}>{t('budget:expenseSplit.participants', { count: participants.length })}</Text>
       </View>
       <View style={styles.summaryRow}>
-        <Text style={styles.summaryLabel}>Split Type:</Text>
+        <Text style={styles.summaryLabel}>{t('budget:expenseSplit.splitTypeLabel')}</Text>
         <Text style={styles.summaryValue}>
-          {splitType === 'equal' && 'Equal Split'}
-          {splitType === 'percentage' && 'Percentage Split'}
-          {splitType === 'custom' && 'Custom Amount'}
+          {splitType === 'equal' && t('budget:expenseSplit.equalSplit')}
+          {splitType === 'percentage' && t('budget:expenseSplit.percentageSplit')}
+          {splitType === 'custom' && t('budget:expenseSplit.customAmount')}
         </Text>
       </View>
-      
+
       {!isValidSplit() && (
         <View style={styles.validationError}>
           <Ionicons name="warning" size={16} color="#ef4444" />
           <Text style={styles.validationErrorText}>
-            {splitType === 'percentage' && 'Percentages must add up to 100%'}
-            {splitType === 'custom' && 'Custom amounts must equal the total amount'}
+            {splitType === 'percentage' && t('budget:expenseSplit.percentagesMustAdd')}
+            {splitType === 'custom' && t('budget:expenseSplit.amountsMustEqual')}
           </Text>
         </View>
       )}
@@ -340,7 +342,7 @@ export const ExpenseSplitForm: React.FC<ExpenseSplitFormProps> = ({
         <TouchableOpacity onPress={onCancel} style={styles.cancelButton}>
           <Ionicons name="close" size={24} color="#6b7280" />
         </TouchableOpacity>
-        <Text style={styles.title}>Split Expense</Text>
+        <Text style={styles.title}>{t('budget:expenseSplit.title')}</Text>
         <View style={styles.placeholder} />
       </View>
 
@@ -364,12 +366,12 @@ export const ExpenseSplitForm: React.FC<ExpenseSplitFormProps> = ({
             if (isValidSplit()) {
               onSplitsChange(splits);
             } else {
-              Alert.alert('Invalid Split', 'Please ensure the split amounts are correct.');
+              Alert.alert(t('budget:expenseSplit.invalidSplit'), t('budget:expenseSplit.invalidSplitMessage'));
             }
           }}
           disabled={!isValidSplit()}
         >
-          <Text style={styles.confirmButtonText}>Confirm Split</Text>
+          <Text style={styles.confirmButtonText}>{t('budget:expenseSplit.confirmSplit')}</Text>
         </TouchableOpacity>
       </View>
     </View>

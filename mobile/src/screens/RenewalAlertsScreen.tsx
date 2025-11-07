@@ -26,6 +26,7 @@ import {
 import { useFocusEffect } from '@react-navigation/native';
 import { useNavigation } from '@/utils/navigation';
 import { LinearGradient } from 'expo-linear-gradient';
+import { useI18n } from '@/i18n/hooks';
 import {
   checkAlertsToSend,
   muteAlerts,
@@ -53,6 +54,7 @@ interface AlertGroup {
 
 export default function RenewalAlertsScreen(): React.ReactElement {
   const navigation = useNavigation();
+  const { t } = useI18n();
   const [alerts, setAlerts] = useState<RenewalAlert[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -74,7 +76,7 @@ export default function RenewalAlertsScreen(): React.ReactElement {
         setAlerts(result.data);
       }
     } catch (error) {
-      Alert.alert('Error', 'Failed to load alerts');
+      Alert.alert(t('budget:renewalAlerts.error'), t('budget:renewalAlerts.failedToLoad'));
     } finally {
       setIsLoading(false);
     }
@@ -92,7 +94,7 @@ export default function RenewalAlertsScreen(): React.ReactElement {
 
   const handleMuteRenewal = async (renewalId: string) => {
     if (!muteUntilDate) {
-      Alert.alert('Error', 'Please select a date');
+      Alert.alert(t('budget:renewalAlerts.error'), t('budget:renewalAlerts.selectDate'));
       return;
     }
 
@@ -101,7 +103,7 @@ export default function RenewalAlertsScreen(): React.ReactElement {
       setAlerts(alerts.filter(a => a.renewalId !== renewalId));
       setSelectedAlertId(null);
       setMuteUntilDate('');
-      Alert.alert('Success', 'Alerts muted until the selected date');
+      Alert.alert(t('budget:renewalAlerts.success'), t('budget:renewalAlerts.alertsMuted'));
     }
   };
 
@@ -109,7 +111,7 @@ export default function RenewalAlertsScreen(): React.ReactElement {
     const result = await unmuteAlerts(renewalId);
     if (result.success) {
       await loadAlerts();
-      Alert.alert('Success', 'Alerts reactivated');
+      Alert.alert(t('budget:renewalAlerts.success'), t('budget:renewalAlerts.alertsReactivated'));
     }
   };
 
@@ -120,11 +122,11 @@ export default function RenewalAlertsScreen(): React.ReactElement {
 
     const groups: AlertGroup[] = [];
     if (urgent.length > 0)
-      groups.push({ title: '🚨 Urgentes (Hoy)', alerts: urgent });
+      groups.push({ title: t('budget:renewalAlerts.urgent'), alerts: urgent });
     if (soon.length > 0)
-      groups.push({ title: '⚠️ Pronto (3 días)', alerts: soon });
+      groups.push({ title: t('budget:renewalAlerts.soon'), alerts: soon });
     if (upcoming.length > 0)
-      groups.push({ title: '📋 Próximos (7 días)', alerts: upcoming });
+      groups.push({ title: t('budget:renewalAlerts.upcoming'), alerts: upcoming });
 
     return groups;
   };
@@ -169,7 +171,7 @@ export default function RenewalAlertsScreen(): React.ReactElement {
           <View style={styles.detailItem}>
             <Clock size={14} color={colors.secondary} />
             <Text style={styles.detailText}>
-              {alert.daysRemaining} día{alert.daysRemaining > 1 ? 's' : ''}
+              {t('budget:renewalAlerts.days', { count: alert.daysRemaining })}
             </Text>
           </View>
         </View>
@@ -183,7 +185,7 @@ export default function RenewalAlertsScreen(): React.ReactElement {
             }}
           >
             <VolumeX size={16} color={colors.text} />
-            <Text style={styles.actionButtonText}>Silenciar</Text>
+            <Text style={styles.actionButtonText}>{t('budget:renewalAlerts.mute')}</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -193,7 +195,7 @@ export default function RenewalAlertsScreen(): React.ReactElement {
             }
           >
             <Check size={16} color={colors.text} />
-            <Text style={styles.actionButtonText}>Ver Detalles</Text>
+            <Text style={styles.actionButtonText}>{t('budget:renewalAlerts.viewDetails')}</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -223,9 +225,9 @@ export default function RenewalAlertsScreen(): React.ReactElement {
             <ChevronLeft size={24} color="white" />
           </TouchableOpacity>
           <View style={styles.headerText}>
-            <Text style={styles.headerTitle}>Alertas</Text>
+            <Text style={styles.headerTitle}>{t('budget:renewalAlerts.title')}</Text>
             <Text style={styles.headerSubtitle}>
-              {alerts.length} notificación{alerts.length !== 1 ? 'es' : ''}
+              {t('budget:renewalAlerts.notifications', { count: alerts.length })}
             </Text>
           </View>
           <Bell size={24} color="white" />
@@ -241,9 +243,9 @@ export default function RenewalAlertsScreen(): React.ReactElement {
         {alertGroups.length === 0 ? (
           <View style={styles.emptyState}>
             <Bell size={48} color={colors.textSecondary} />
-            <Text style={styles.emptyTitle}>Sin alertas</Text>
+            <Text style={styles.emptyTitle}>{t('budget:renewalAlerts.noAlerts')}</Text>
             <Text style={styles.emptyText}>
-              No hay renovaciones próximas a vencer
+              {t('budget:renewalAlerts.noAlertsDescription')}
             </Text>
           </View>
         ) : (
@@ -276,7 +278,7 @@ export default function RenewalAlertsScreen(): React.ReactElement {
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>Silenciar Alertas</Text>
+              <Text style={styles.modalTitle}>{t('budget:renewalAlerts.muteAlerts')}</Text>
               <TouchableOpacity
                 onPress={() => {
                   setShowPreferences(false);
@@ -288,7 +290,7 @@ export default function RenewalAlertsScreen(): React.ReactElement {
               </TouchableOpacity>
             </View>
 
-            <Text style={styles.modalLabel}>Silenciar hasta:</Text>
+            <Text style={styles.modalLabel}>{t('budget:renewalAlerts.muteUntil')}</Text>
             <TextInput
               style={styles.dateInput}
               placeholder="YYYY-MM-DD"
@@ -298,7 +300,7 @@ export default function RenewalAlertsScreen(): React.ReactElement {
             />
 
             <Text style={styles.modalDescription}>
-              Las alertas se reanudarán después de la fecha seleccionada
+              {t('budget:renewalAlerts.muteDescription')}
             </Text>
 
             <View style={styles.modalActions}>
@@ -310,14 +312,14 @@ export default function RenewalAlertsScreen(): React.ReactElement {
                   setMuteUntilDate('');
                 }}
               >
-                <Text style={styles.cancelButtonText}>Cancelar</Text>
+                <Text style={styles.cancelButtonText}>{t('common:buttons.cancel')}</Text>
               </TouchableOpacity>
 
               <TouchableOpacity
                 style={styles.muteButton}
                 onPress={() => handleMuteRenewal(selectedAlertId!)}
               >
-                <Text style={styles.muteButtonText}>Silenciar</Text>
+                <Text style={styles.muteButtonText}>{t('budget:renewalAlerts.mute')}</Text>
               </TouchableOpacity>
             </View>
           </View>

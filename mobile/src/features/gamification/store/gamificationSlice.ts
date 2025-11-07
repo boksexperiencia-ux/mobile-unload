@@ -357,3 +357,19 @@ export const {
 } = gamificationSlice.actions;
 
 export default gamificationSlice.reducer;
+
+// Selectors
+export const selectGamificationState = (state: { gamification: GamificationState }) => state.gamification;
+export const selectUserStats = (userId: string) => (state: { gamification: GamificationState }) =>
+  state.gamification.userStats[userId];
+export const selectLeaderboard = (state: { gamification: GamificationState }) => state.gamification.leaderboard;
+export const selectRewards = (state: { gamification: GamificationState }) => state.gamification.rewards;
+export const selectPurchases = (state: { gamification: GamificationState }) => state.gamification.purchases;
+export const selectUserStreak = (userId: string) => (state: { gamification: GamificationState }) =>
+  state.gamification.streaks[userId];
+export const selectUserXPHistory = (userId: string) => (state: { gamification: GamificationState }) =>
+  state.gamification.xpHistory[userId] || [];
+export const selectAvatarEvolution = (userId: string) => (state: { gamification: GamificationState }) =>
+  state.gamification.avatarEvolution[userId];
+export const selectGamificationLoading = (state: { gamification: GamificationState }) => state.gamification.isLoading;
+export const selectGamificationError = (state: { gamification: GamificationState }) => state.gamification.error;

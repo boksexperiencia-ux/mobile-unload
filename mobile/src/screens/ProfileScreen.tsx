@@ -7,6 +7,13 @@ import { useI18n } from '@/i18n/hooks';
 import { useTheme } from '../../app/contexts/ThemeContext';
 import { useAppSelector, useAppDispatch, RootState } from '@/store';
 import { selectCurrentUser, updateProfileCompletion } from '@/features/auth/store/authSlice';
+import {
+  selectUserStats,
+  selectUserStreak,
+  selectUserXPHistory,
+  selectAvatarEvolution,
+} from '@/features/gamification/store/gamificationSlice';
+import { MOCK_ACHIEVEMENTS } from '@/data/mockProfileData';
 import { ProfileCompletionCard } from '@/components/profile/ProfileCompletionCard';
 import { LevelProgressBar } from '@/components/profile/LevelProgressBar';
 import { AchievementCarousel } from '@/components/profile/AchievementCarousel';
@@ -29,10 +36,23 @@ const ProfileScreen: React.FC = () => {
   // Use profile completion hook
   const profileCompletion = useProfileCompletion();
 
-  // Get achievements from gamification store
-  // TODO: Phase 2 - Implement achievement definitions in gamificationSlice
-  // For now, using empty array since achievement system will be completed in Phase 2
-  const achievements: any[] = [];
+  // Get gamification data from store
+  const userStats = useAppSelector(selectUserStats(user?.id || ''));
+  const userStreak = useAppSelector(selectUserStreak(user?.id || ''));
+  const xpHistory = useAppSelector(selectUserXPHistory(user?.id || ''));
+  const avatarEvolution = useAppSelector(selectAvatarEvolution(user?.id || ''));
+
+  // Get achievements (using mock data for now)
+  // Filter to show only unlocked achievements in carousel
+  const unlockedAchievements = MOCK_ACHIEVEMENTS.filter(a => a.isUnlocked).map(a => ({
+    id: a.id,
+    name: a.title,
+    description: a.description,
+    icon: a.icon,
+    category: a.category,
+    rarity: a.rarity,
+    unlockedAt: a.unlockedAt,
+  }));
 
   // State
   const [isAvatarPickerVisible, setIsAvatarPickerVisible] = useState(false);
@@ -79,8 +99,8 @@ const ProfileScreen: React.FC = () => {
   };
 
   const handleViewStats = () => {
-    // TODO: Navigate to detailed stats screen when implemented
-    Alert.alert(t('profile:stats.title', 'Statistics'), t('profile:stats.comingSoon', 'Detailed statistics coming soon!'));
+    // Navigate to stats screen (will be implemented in Phase 1)
+    router.push('/stats');
   };
 
   const handleAchievementPress = (achievement: any) => {
@@ -204,22 +224,24 @@ const ProfileScreen: React.FC = () => {
         />
 
         {/* Streak Widget - Phase 4 */}
-        <View style={styles.phase4Container}>
-          <StreakWidget
-            currentStreak={user.streak || 0}
-            longestStreak={user.longestStreak || 0}
-            lastActivityDate={user.lastActivityDate}
-            mode={displayMode}
-          />
-        </View>
+        {userStreak && (
+          <View style={styles.phase4Container}>
+            <StreakWidget
+              currentStreak={userStreak.currentStreak}
+              longestStreak={userStreak.longestStreak}
+              lastActivityDate={userStreak.lastActivityDate}
+              mode={displayMode}
+            />
+          </View>
+        )}
 
         {/* Profile Milestones Banner - Phase 4 */}
         <View style={styles.phase4Container}>
           <ProfileMilestonesBanner
             profileCompletionPercentage={user.profileCompletionPercentage || 0}
             level={currentLevel}
-            achievementsCount={achievements.length}
-            streak={user.streak || 0}
+            achievementsCount={unlockedAchievements.length}
+            streak={userStreak?.currentStreak || 0}
             mode={displayMode}
           />
         </View>
@@ -246,7 +268,7 @@ const ProfileScreen: React.FC = () => {
 
           <StatCard
             label={t('profile:stats.streak', 'Streak')}
-            value="0"
+            value={`${userStreak?.currentStreak || 0}`}
             icon="flame"
             iconColor={displayTheme.colors.streak}
             mode={displayMode}
@@ -256,7 +278,7 @@ const ProfileScreen: React.FC = () => {
 
         {/* Achievement Carousel */}
         <AchievementCarousel
-          achievements={achievements}
+          achievements={unlockedAchievements}
           maxVisible={6}
           onAchievementPress={handleAchievementPress}
           onViewAllPress={handleViewAllAchievements}

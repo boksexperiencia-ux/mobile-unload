@@ -19,6 +19,7 @@ import {
 import { useFocusEffect } from '@react-navigation/native';
 import { useNavigation } from '@/utils/navigation';
 import { LinearGradient } from 'expo-linear-gradient';
+import { useI18n } from '@/i18n/hooks';
 import { fetchRenewals } from '../services/renewalService';
 import {
   getAggregatedBudgetImpact,
@@ -42,6 +43,7 @@ const colors = {
 
 export default function RenewalBudgetScreen(): React.ReactElement {
   const navigation = useNavigation();
+  const { t } = useI18n();
   const [renewals, setRenewals] = useState<Renewal[]>([]);
   const [impact, setImpact] = useState<AggregatedBudgetImpact | null>(null);
   const [recommendations, setRecommendations] = useState<string[]>([]);
@@ -108,7 +110,7 @@ export default function RenewalBudgetScreen(): React.ReactElement {
   if (!impact) {
     return (
       <SafeAreaView style={styles.container}>
-        <Text style={styles.errorText}>No data available</Text>
+        <Text style={styles.errorText}>{t('budget:renewalBudget.noDataAvailable')}</Text>
       </SafeAreaView>
     );
   }
@@ -126,8 +128,8 @@ export default function RenewalBudgetScreen(): React.ReactElement {
             <ChevronLeft size={24} color="white" />
           </TouchableOpacity>
           <View style={styles.headerText}>
-            <Text style={styles.headerTitle}>Presupuesto</Text>
-            <Text style={styles.headerSubtitle}>Análisis de gasto</Text>
+            <Text style={styles.headerTitle}>{t('budget:renewalBudget.title')}</Text>
+            <Text style={styles.headerSubtitle}>{t('budget:renewalBudget.subtitle')}</Text>
           </View>
           <View style={styles.headerPlaceholder} />
         </View>
@@ -148,7 +150,7 @@ export default function RenewalBudgetScreen(): React.ReactElement {
               <TrendingUp size={20} color={colors.primary} />
             </View>
             <View style={styles.summaryContent}>
-              <Text style={styles.summaryLabel}>Mensual</Text>
+              <Text style={styles.summaryLabel}>{t('budget:renewalBudget.monthly')}</Text>
               <Text style={styles.summaryValue}>
                 ${impact.totalMonthlyAmount.toFixed(2)}
               </Text>
@@ -162,7 +164,7 @@ export default function RenewalBudgetScreen(): React.ReactElement {
               <Calendar size={20} color={colors.secondary} />
             </View>
             <View style={styles.summaryContent}>
-              <Text style={styles.summaryLabel}>Anual</Text>
+              <Text style={styles.summaryLabel}>{t('budget:renewalBudget.annual')}</Text>
               <Text style={styles.summaryValue}>
                 ${impact.totalAnnualAmount.toFixed(2)}
               </Text>
@@ -181,10 +183,9 @@ export default function RenewalBudgetScreen(): React.ReactElement {
             <View style={styles.unpaidHeader}>
               <AlertTriangle size={20} color={colors.danger} />
               <View style={styles.unpaidContent}>
-                <Text style={styles.unpaidTitle}>Pagos Pendientes</Text>
+                <Text style={styles.unpaidTitle}>{t('budget:renewalBudget.pendingPayments')}</Text>
                 <Text style={styles.unpaidAmount}>
-                  {impact.unpaidCount} renovación
-                  {impact.unpaidCount > 1 ? 'es' : ''} • $
+                  {t('budget:renewalBudget.renewals', { count: impact.unpaidCount })} • $
                   {impact.unpaidAmount.toFixed(2)}
                 </Text>
               </View>
@@ -194,7 +195,7 @@ export default function RenewalBudgetScreen(): React.ReactElement {
 
         {/* Category Breakdown */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Por Categoría</Text>
+          <Text style={styles.sectionTitle}>{t('budget:renewalBudget.byCategory')}</Text>
           <View style={styles.categoryList}>
             {Object.entries(impact.byCategory)
               .sort((a, b) => b[1] - a[1])
@@ -225,7 +226,7 @@ export default function RenewalBudgetScreen(): React.ReactElement {
         {/* Recommendations */}
         {recommendations.length > 0 && (
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Recomendaciones</Text>
+            <Text style={styles.sectionTitle}>{t('budget:renewalBudget.recommendations')}</Text>
             <View style={styles.recommendationsList}>
               {recommendations.map((rec: any, idx: number) => (
                 <View key={idx} style={styles.recommendationItem}>
@@ -248,15 +249,14 @@ export default function RenewalBudgetScreen(): React.ReactElement {
 
         {/* 6-Month Projection */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Proyección 6 Meses</Text>
+          <Text style={styles.sectionTitle}>{t('budget:renewalBudget.sixMonthProjection')}</Text>
           <View style={styles.projectionList}>
             {projections.map((proj: any) => (
               <View key={proj.month} style={styles.projectionItem}>
                 <View style={styles.projectionInfo}>
                   <Text style={styles.projectionMonth}>{proj.month}</Text>
                   <Text style={styles.projectionCount}>
-                    {proj.renewalCount} renovación
-                    {proj.renewalCount > 1 ? 'es' : ''}
+                    {t('budget:renewalBudget.renewals', { count: proj.renewalCount })}
                   </Text>
                 </View>
                 <Text style={styles.projectionAmount}>
@@ -270,7 +270,7 @@ export default function RenewalBudgetScreen(): React.ReactElement {
         {/* Upcoming This Month */}
         {impact.upcomingThisMonth.length > 0 && (
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Este Mes</Text>
+            <Text style={styles.sectionTitle}>{t('budget:renewalBudget.thisMonth')}</Text>
             <View style={styles.upcomingList}>
               {impact.upcomingThisMonth.map((item: any) => (
                 <View key={item.renewalId} style={styles.upcomingItem}>
