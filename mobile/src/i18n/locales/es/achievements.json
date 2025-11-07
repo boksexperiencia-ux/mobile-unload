@@ -2,6 +2,7 @@
   "title": "Logros",
   "subtitle": "Rastrea el progreso y los hitos de tu familia",
   "placeholder": "La interfaz de logros se implementará aquí.",
+  "emptyState": "¡Todavía no hay logros. Completa misiones para ganarlos!",
   "categories": {
     "all": "Todos los Logros",
     "locked": "Bloqueados",

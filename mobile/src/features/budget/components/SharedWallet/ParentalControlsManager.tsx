@@ -21,6 +21,7 @@ import {
 } from '../../store/sharedWalletSlice';
 import { ParentalControl, WalletParticipant } from '../../types/sharedWallet';
 import { SharedWalletService } from '../../services/sharedWalletService';
+import { useI18n } from '@/i18n/hooks';
 
 interface ParentalControlsManagerProps {
   familyId: string;
@@ -38,6 +39,7 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
   onClose,
 }) => {
   const dispatch = useDispatch<AppDispatch>();
+  const { t } = useI18n();
   const { parentalControls, currentWallet, isLoading } = useSelector(
     (state: RootState) => state.sharedWallet
   );
@@ -61,27 +63,27 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
   });
 
   const categories = [
-    'Food & Dining',
-    'Transportation',
-    'Shopping',
-    'Entertainment',
-    'Bills & Utilities',
-    'Healthcare',
-    'Education',
-    'Travel',
-    'Gaming',
-    'Subscriptions',
-    'Other',
+    t('budget:sharedWallet.parentalControlsManager.categories.foodDining'),
+    t('budget:sharedWallet.parentalControlsManager.categories.transportation'),
+    t('budget:sharedWallet.parentalControlsManager.categories.shopping'),
+    t('budget:sharedWallet.parentalControlsManager.categories.entertainment'),
+    t('budget:sharedWallet.parentalControlsManager.categories.billsUtilities'),
+    t('budget:sharedWallet.parentalControlsManager.categories.healthcare'),
+    t('budget:sharedWallet.parentalControlsManager.categories.education'),
+    t('budget:sharedWallet.parentalControlsManager.categories.travel'),
+    t('budget:sharedWallet.parentalControlsManager.categories.gaming'),
+    t('budget:sharedWallet.parentalControlsManager.categories.subscriptions'),
+    t('budget:sharedWallet.parentalControlsManager.categories.other'),
   ];
 
   const daysOfWeek = [
-    'Monday',
-    'Tuesday',
-    'Wednesday',
-    'Thursday',
-    'Friday',
-    'Saturday',
-    'Sunday',
+    t('budget:sharedWallet.parentalControlsManager.daysOfWeek.monday'),
+    t('budget:sharedWallet.parentalControlsManager.daysOfWeek.tuesday'),
+    t('budget:sharedWallet.parentalControlsManager.daysOfWeek.wednesday'),
+    t('budget:sharedWallet.parentalControlsManager.daysOfWeek.thursday'),
+    t('budget:sharedWallet.parentalControlsManager.daysOfWeek.friday'),
+    t('budget:sharedWallet.parentalControlsManager.daysOfWeek.saturday'),
+    t('budget:sharedWallet.parentalControlsManager.daysOfWeek.sunday'),
   ];
 
   useEffect(() => {
@@ -141,7 +143,10 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
   const handleSubmit = async () => {
     try {
       if (!formData.childUserId) {
-        Alert.alert('Error', 'Please select a child user');
+        Alert.alert(
+          t('common:errors.error'),
+          t('budget:sharedWallet.parentalControlsManager.errors.selectChild')
+        );
         return;
       }
 
@@ -175,7 +180,10 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
             updates: controlData,
           }) as any
         ).unwrap();
-        Alert.alert('Success', 'Parental control updated successfully');
+        Alert.alert(
+          t('common:success.success'),
+          t('budget:sharedWallet.parentalControlsManager.success.updated')
+        );
       } else {
         await dispatch(
           createParentalControl({
@@ -184,34 +192,46 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
             control: controlData,
           }) as any
         ).unwrap();
-        Alert.alert('Success', 'Parental control created successfully');
+        Alert.alert(
+          t('common:success.success'),
+          t('budget:sharedWallet.parentalControlsManager.success.created')
+        );
       }
 
       resetForm();
     } catch (error) {
       console.error('Failed to save parental control:', error);
-      Alert.alert('Error', 'Failed to save parental control. Please try again.');
+      Alert.alert(
+        t('common:errors.error'),
+        t('budget:sharedWallet.parentalControlsManager.errors.saveFailed')
+      );
     }
   };
 
   const handleDelete = (controlId: string) => {
     Alert.alert(
-      'Delete Parental Control',
-      'Are you sure you want to delete this parental control? This action cannot be undone.',
+      t('budget:sharedWallet.parentalControlsManager.deleteControl'),
+      t('budget:sharedWallet.parentalControlsManager.confirmDelete'),
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t('common:buttons.cancel'), style: 'cancel' },
         {
-          text: 'Delete',
+          text: t('common:buttons.delete'),
           style: 'destructive',
           onPress: async () => {
             try {
               await dispatch(
                 deleteParentalControl({ familyId, walletId, controlId }) as any
               ).unwrap();
-              Alert.alert('Success', 'Parental control deleted successfully');
+              Alert.alert(
+                t('common:success.success'),
+                t('budget:sharedWallet.parentalControlsManager.success.deleted')
+              );
             } catch (error) {
               console.error('Failed to delete parental control:', error);
-              Alert.alert('Error', 'Failed to delete parental control. Please try again.');
+              Alert.alert(
+                t('common:errors.error'),
+                t('budget:sharedWallet.parentalControlsManager.errors.deleteFailed')
+              );
             }
           },
         },
@@ -252,7 +272,7 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
 
   const getChildName = (childUserId: string) => {
     const participant = participants.find(p => p.userId === childUserId);
-    return participant?.userName || 'Unknown User';
+    return participant?.userName || t('budget:sharedWallet.parentalControlsManager.unknownUser');
   };
 
   const getAvailableChildren = () => {
@@ -269,7 +289,10 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
         <View style={styles.controlInfo}>
           <Text style={styles.childName}>{getChildName(control.childUserId)}</Text>
           <Text style={styles.controlStatus}>
-            {control.isActive ? 'Active' : 'Inactive'}
+            {control.isActive
+              ? t('budget:sharedWallet.parentalControlsManager.status.active')
+              : t('budget:sharedWallet.parentalControlsManager.status.inactive')
+            }
           </Text>
         </View>
         <View style={styles.controlActions}>
@@ -290,7 +313,9 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
 
       <View style={styles.controlDetails}>
         <View style={styles.detailRow}>
-          <Text style={styles.detailLabel}>Approval Required Over:</Text>
+          <Text style={styles.detailLabel}>
+            {t('budget:sharedWallet.parentalControlsManager.labels.approvalRequiredOver')}
+          </Text>
           <Text style={styles.detailValue}>
             {SharedWalletService.formatCurrency(
               control.settings.requireApprovalForAmountOver,
@@ -299,7 +324,9 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
           </Text>
         </View>
         <View style={styles.detailRow}>
-          <Text style={styles.detailLabel}>Daily Limit:</Text>
+          <Text style={styles.detailLabel}>
+            {t('budget:sharedWallet.parentalControlsManager.labels.dailyLimit')}
+          </Text>
           <Text style={styles.detailValue}>
             {SharedWalletService.formatCurrency(
               control.settings.dailySpendingLimit,
@@ -308,7 +335,9 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
           </Text>
         </View>
         <View style={styles.detailRow}>
-          <Text style={styles.detailLabel}>Weekly Limit:</Text>
+          <Text style={styles.detailLabel}>
+            {t('budget:sharedWallet.parentalControlsManager.labels.weeklyLimit')}
+          </Text>
           <Text style={styles.detailValue}>
             {SharedWalletService.formatCurrency(
               control.settings.weeklySpendingLimit,
@@ -317,7 +346,9 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
           </Text>
         </View>
         <View style={styles.detailRow}>
-          <Text style={styles.detailLabel}>Monthly Limit:</Text>
+          <Text style={styles.detailLabel}>
+            {t('budget:sharedWallet.parentalControlsManager.labels.monthlyLimit')}
+          </Text>
           <Text style={styles.detailValue}>
             {SharedWalletService.formatCurrency(
               control.settings.monthlySpendingLimit,
@@ -328,7 +359,9 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
 
         {control.settings.blockedCategories.length > 0 && (
           <View style={styles.detailRow}>
-            <Text style={styles.detailLabel}>Blocked Categories:</Text>
+            <Text style={styles.detailLabel}>
+              {t('budget:sharedWallet.parentalControlsManager.labels.blockedCategories')}
+            </Text>
             <Text style={styles.detailValue}>
               {control.settings.blockedCategories.join(', ')}
             </Text>
@@ -336,17 +369,21 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
         )}
 
         <View style={styles.detailRow}>
-          <Text style={styles.detailLabel}>Allowed Hours:</Text>
+          <Text style={styles.detailLabel}>
+            {t('budget:sharedWallet.parentalControlsManager.labels.allowedHours')}
+          </Text>
           <Text style={styles.detailValue}>
             {control.settings.timeRestrictions.allowedHours.start} - {control.settings.timeRestrictions.allowedHours.end}
           </Text>
         </View>
 
         <View style={styles.detailRow}>
-          <Text style={styles.detailLabel}>Allowed Days:</Text>
+          <Text style={styles.detailLabel}>
+            {t('budget:sharedWallet.parentalControlsManager.labels.allowedDays')}
+          </Text>
           <Text style={styles.detailValue}>
             {control.settings.timeRestrictions.allowedDays.length === 7
-              ? 'All days'
+              ? t('budget:sharedWallet.parentalControlsManager.labels.allDays')
               : control.settings.timeRestrictions.allowedDays.join(', ')
             }
           </Text>
@@ -362,13 +399,18 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
           <Ionicons name="close" size={24} color="#6b7280" />
         </TouchableOpacity>
         <Text style={styles.formTitle}>
-          {editingControl ? 'Edit Parental Control' : 'Create Parental Control'}
+          {editingControl
+            ? t('budget:sharedWallet.parentalControlsManager.editControl')
+            : t('budget:sharedWallet.parentalControlsManager.createControl')
+          }
         </Text>
         <View style={styles.placeholder} />
       </View>
 
       <View style={styles.formSection}>
-        <Text style={styles.sectionTitle}>Child Selection</Text>
+        <Text style={styles.sectionTitle}>
+          {t('budget:sharedWallet.parentalControlsManager.form.childSelection')}
+        </Text>
         <View style={styles.childSelector}>
           {editingControl ? (
             <Text style={styles.selectedChild}>
@@ -399,65 +441,79 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
       </View>
 
       <View style={styles.formSection}>
-        <Text style={styles.sectionTitle}>Spending Limits</Text>
+        <Text style={styles.sectionTitle}>
+          {t('budget:sharedWallet.parentalControlsManager.form.spendingLimits')}
+        </Text>
 
         <View style={styles.inputGroup}>
-          <Text style={styles.inputLabel}>Require Approval Over</Text>
+          <Text style={styles.inputLabel}>
+            {t('budget:sharedWallet.parentalControlsManager.form.requireApprovalOver')}
+          </Text>
           <TextInput
             style={styles.input}
             value={formData.requireApprovalForAmountOver}
             onChangeText={(text) =>
               setFormData({ ...formData, requireApprovalForAmountOver: text })
             }
-            placeholder="50"
+            placeholder={t('budget:sharedWallet.parentalControlsManager.placeholders.requireApprovalOver')}
             keyboardType="numeric"
           />
         </View>
 
         <View style={styles.inputGroup}>
-          <Text style={styles.inputLabel}>Daily Spending Limit</Text>
+          <Text style={styles.inputLabel}>
+            {t('budget:sharedWallet.parentalControlsManager.form.dailySpendingLimit')}
+          </Text>
           <TextInput
             style={styles.input}
             value={formData.dailySpendingLimit}
             onChangeText={(text) =>
               setFormData({ ...formData, dailySpendingLimit: text })
             }
-            placeholder="100"
+            placeholder={t('budget:sharedWallet.parentalControlsManager.placeholders.dailySpendingLimit')}
             keyboardType="numeric"
           />
         </View>
 
         <View style={styles.inputGroup}>
-          <Text style={styles.inputLabel}>Weekly Spending Limit</Text>
+          <Text style={styles.inputLabel}>
+            {t('budget:sharedWallet.parentalControlsManager.form.weeklySpendingLimit')}
+          </Text>
           <TextInput
             style={styles.input}
             value={formData.weeklySpendingLimit}
             onChangeText={(text) =>
               setFormData({ ...formData, weeklySpendingLimit: text })
             }
-            placeholder="500"
+            placeholder={t('budget:sharedWallet.parentalControlsManager.placeholders.weeklySpendingLimit')}
             keyboardType="numeric"
           />
         </View>
 
         <View style={styles.inputGroup}>
-          <Text style={styles.inputLabel}>Monthly Spending Limit</Text>
+          <Text style={styles.inputLabel}>
+            {t('budget:sharedWallet.parentalControlsManager.form.monthlySpendingLimit')}
+          </Text>
           <TextInput
             style={styles.input}
             value={formData.monthlySpendingLimit}
             onChangeText={(text) =>
               setFormData({ ...formData, monthlySpendingLimit: text })
             }
-            placeholder="2000"
+            placeholder={t('budget:sharedWallet.parentalControlsManager.placeholders.monthlySpendingLimit')}
             keyboardType="numeric"
           />
         </View>
       </View>
 
       <View style={styles.formSection}>
-        <Text style={styles.sectionTitle}>Category Restrictions</Text>
+        <Text style={styles.sectionTitle}>
+          {t('budget:sharedWallet.parentalControlsManager.form.categoryRestrictions')}
+        </Text>
 
-        <Text style={styles.subsectionTitle}>Blocked Categories</Text>
+        <Text style={styles.subsectionTitle}>
+          {t('budget:sharedWallet.parentalControlsManager.form.blockedCategoriesLabel')}
+        </Text>
         <View style={styles.categoryGrid}>
           {categories.map(category => (
             <TouchableOpacity
@@ -482,11 +538,15 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
       </View>
 
       <View style={styles.formSection}>
-        <Text style={styles.sectionTitle}>Time Restrictions</Text>
+        <Text style={styles.sectionTitle}>
+          {t('budget:sharedWallet.parentalControlsManager.form.timeRestrictions')}
+        </Text>
 
         <View style={styles.timeInputs}>
           <View style={styles.timeInputGroup}>
-            <Text style={styles.inputLabel}>Start Time</Text>
+            <Text style={styles.inputLabel}>
+              {t('budget:sharedWallet.parentalControlsManager.form.startTime')}
+            </Text>
             <TextInput
               style={styles.timeInput}
               value={formData.allowedHours.start}
@@ -496,11 +556,13 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
                   allowedHours: { ...formData.allowedHours, start: text },
                 })
               }
-              placeholder="08:00"
+              placeholder={t('budget:sharedWallet.parentalControlsManager.placeholders.startTime')}
             />
           </View>
           <View style={styles.timeInputGroup}>
-            <Text style={styles.inputLabel}>End Time</Text>
+            <Text style={styles.inputLabel}>
+              {t('budget:sharedWallet.parentalControlsManager.form.endTime')}
+            </Text>
             <TextInput
               style={styles.timeInput}
               value={formData.allowedHours.end}
@@ -510,12 +572,14 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
                   allowedHours: { ...formData.allowedHours, end: text },
                 })
               }
-              placeholder="20:00"
+              placeholder={t('budget:sharedWallet.parentalControlsManager.placeholders.endTime')}
             />
           </View>
         </View>
 
-        <Text style={styles.subsectionTitle}>Allowed Days</Text>
+        <Text style={styles.subsectionTitle}>
+          {t('budget:sharedWallet.parentalControlsManager.form.allowedDaysLabel')}
+        </Text>
         <View style={styles.daysGrid}>
           {daysOfWeek.map(day => (
             <TouchableOpacity
@@ -547,10 +611,10 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
         >
           <Text style={styles.submitButtonText}>
             {isLoading
-              ? 'Saving...'
+              ? t('budget:sharedWallet.parentalControlsManager.buttons.saving')
               : editingControl
-                ? 'Update Control'
-                : 'Create Control'
+                ? t('budget:sharedWallet.parentalControlsManager.buttons.updateControl')
+                : t('budget:sharedWallet.parentalControlsManager.buttons.createControl')
             }
           </Text>
         </TouchableOpacity>
@@ -568,7 +632,9 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
         <TouchableOpacity onPress={onClose} style={styles.closeButton}>
           <Ionicons name="close" size={24} color="#6b7280" />
         </TouchableOpacity>
-        <Text style={styles.title}>Parental Controls</Text>
+        <Text style={styles.title}>
+          {t('budget:sharedWallet.parentalControlsManager.title')}
+        </Text>
         <TouchableOpacity
           style={styles.addButton}
           onPress={() => setShowCreateForm(true)}
@@ -587,16 +653,20 @@ export const ParentalControlsManager: React.FC<ParentalControlsManagerProps> = (
         {parentalControls.length === 0 ? (
           <View style={styles.emptyContainer}>
             <Ionicons name="shield-outline" size={64} color="#9ca3af" />
-            <Text style={styles.emptyTitle}>No Parental Controls</Text>
+            <Text style={styles.emptyTitle}>
+              {t('budget:sharedWallet.parentalControlsManager.emptyState.title')}
+            </Text>
             <Text style={styles.emptyMessage}>
-              Set up parental controls to manage spending limits and restrictions for family members.
+              {t('budget:sharedWallet.parentalControlsManager.emptyState.message')}
             </Text>
             {getAvailableChildren().length > 0 && (
               <TouchableOpacity
                 style={styles.createFirstButton}
                 onPress={() => setShowCreateForm(true)}
               >
-                <Text style={styles.createFirstButtonText}>Create First Control</Text>
+                <Text style={styles.createFirstButtonText}>
+                  {t('budget:sharedWallet.parentalControlsManager.buttons.createFirstControl')}
+                </Text>
               </TouchableOpacity>
             )}
           </View>

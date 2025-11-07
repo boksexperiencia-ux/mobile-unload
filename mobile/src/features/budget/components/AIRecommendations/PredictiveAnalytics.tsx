@@ -7,6 +7,7 @@ import {
   Dimensions,
 } from 'react-native';
 import { BudgetStats, BudgetGoal, Transaction, BudgetProjection } from '../../types';
+import { useI18n } from '@/i18n/hooks';
 
 interface PredictiveAnalyticsProps {
   stats: BudgetStats;
@@ -23,6 +24,8 @@ export const PredictiveAnalytics: React.FC<PredictiveAnalyticsProps> = ({
   transactions,
   projections,
 }) => {
+  const { t } = useI18n();
+
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
@@ -120,7 +123,7 @@ export const PredictiveAnalytics: React.FC<PredictiveAnalyticsProps> = ({
           category: category.category,
           currentAmount: category.amount,
           potentialSavings,
-          description: `Reduce ${category.category} spending by 15%`,
+          description: t('budget:ai.predictiveAnalytics.savingsOpportunities.reduce', { category: category.category }),
           confidence: 70,
         });
       }
@@ -141,7 +144,7 @@ export const PredictiveAnalytics: React.FC<PredictiveAnalyticsProps> = ({
         category: 'subscriptions',
         currentAmount: subscriptionExpenses,
         potentialSavings: subscriptionExpenses * 0.3,
-        description: 'Cancel unused subscriptions',
+        description: t('budget:ai.predictiveAnalytics.savingsOpportunities.cancelSubscriptions'),
         confidence: 85,
       });
     }
@@ -170,29 +173,40 @@ export const PredictiveAnalytics: React.FC<PredictiveAnalyticsProps> = ({
       }
     };
 
+    const getRiskLabel = (risk: string) => {
+      switch (risk) {
+        case 'high': return t('budget:ai.predictiveAnalytics.budgetOverrun.highRisk');
+        case 'medium': return t('budget:ai.predictiveAnalytics.budgetOverrun.mediumRisk');
+        case 'low': return t('budget:ai.predictiveAnalytics.budgetOverrun.lowRisk');
+        default: return risk.toUpperCase();
+      }
+    };
+
     return (
       <View style={styles.predictionCard}>
-        <Text style={styles.cardTitle}>Budget Overrun Prediction</Text>
+        <Text style={styles.cardTitle}>{t('budget:ai.predictiveAnalytics.budgetOverrun.title')}</Text>
         <View style={styles.predictionHeader}>
           <Text style={styles.riskIcon}>{getRiskIcon(overrun.risk)}</Text>
           <View style={styles.predictionInfo}>
             <Text style={[styles.riskLevel, { color: getRiskColor(overrun.risk) }]}>
-              {overrun.risk.toUpperCase()} RISK
+              {getRiskLabel(overrun.risk)}
             </Text>
             <Text style={styles.projectedAmount}>
-              Projected: {formatCurrency(overrun.projected)}
+              {t('budget:ai.predictiveAnalytics.budgetOverrun.projected', { amount: formatCurrency(overrun.projected) })}
             </Text>
           </View>
         </View>
-        
+
         {overrun.amount > 0 ? (
           <Text style={styles.predictionText}>
-            You may exceed your average monthly budget by {formatCurrency(overrun.amount)} 
-            ({overrun.percentage.toFixed(1)}%) this month.
+            {t('budget:ai.predictiveAnalytics.budgetOverrun.exceedMessage', {
+              amount: formatCurrency(overrun.amount),
+              percentage: overrun.percentage.toFixed(1)
+            })}
           </Text>
         ) : (
           <Text style={styles.predictionText}>
-            You're on track to stay within your monthly budget. Great job!
+            {t('budget:ai.predictiveAnalytics.budgetOverrun.onTrackMessage')}
           </Text>
         )}
       </View>
@@ -205,17 +219,26 @@ export const PredictiveAnalytics: React.FC<PredictiveAnalyticsProps> = ({
     if (activeGoals.length === 0) {
       return (
         <View style={styles.predictionCard}>
-          <Text style={styles.cardTitle}>Goal Achievement Predictions</Text>
+          <Text style={styles.cardTitle}>{t('budget:ai.predictiveAnalytics.goalPredictions.title')}</Text>
           <Text style={styles.noGoalsText}>
-            No active goals to analyze. Create a goal to see predictions!
+            {t('budget:ai.predictiveAnalytics.goalPredictions.noGoals')}
           </Text>
         </View>
       );
     }
 
+    const getLikelihoodLabel = (likelihood: string) => {
+      switch (likelihood) {
+        case 'high': return t('budget:ai.predictiveAnalytics.goalPredictions.high');
+        case 'medium': return t('budget:ai.predictiveAnalytics.goalPredictions.medium');
+        case 'low': return t('budget:ai.predictiveAnalytics.goalPredictions.low');
+        default: return likelihood.toUpperCase();
+      }
+    };
+
     return (
       <View style={styles.predictionCard}>
-        <Text style={styles.cardTitle}>Goal Achievement Predictions</Text>
+        <Text style={styles.cardTitle}>{t('budget:ai.predictiveAnalytics.goalPredictions.title')}</Text>
         {activeGoals.slice(0, 3).map(goal => {
           const prediction = predictGoalAchievement(goal);
           if (!prediction) return null;
@@ -233,18 +256,18 @@ export const PredictiveAnalytics: React.FC<PredictiveAnalyticsProps> = ({
             <View key={goal.id} style={styles.goalPrediction}>
               <Text style={styles.goalTitle}>{goal.title}</Text>
               <View style={styles.goalPredictionRow}>
-                <Text style={styles.goalLabel}>Achievement Likelihood:</Text>
+                <Text style={styles.goalLabel}>{t('budget:ai.predictiveAnalytics.goalPredictions.achievementLikelihood')}</Text>
                 <Text style={[
                   styles.goalLikelihood,
                   { color: getLikelihoodColor(prediction.likelihood) }
                 ]}>
-                  {prediction.likelihood.toUpperCase()}
+                  {getLikelihoodLabel(prediction.likelihood)}
                 </Text>
               </View>
               <Text style={styles.goalPredictionText}>
                 {prediction.onTrack
-                  ? `On track! Continue contributing ${formatCurrency(prediction.monthlyRequired)}/month.`
-                  : `Need ${formatCurrency(prediction.monthlyRequired)}/month to reach goal by deadline.`}
+                  ? t('budget:ai.predictiveAnalytics.goalPredictions.onTrack', { amount: formatCurrency(prediction.monthlyRequired) })
+                  : t('budget:ai.predictiveAnalytics.goalPredictions.needMore', { amount: formatCurrency(prediction.monthlyRequired) })}
               </Text>
             </View>
           );
@@ -259,9 +282,9 @@ export const PredictiveAnalytics: React.FC<PredictiveAnalyticsProps> = ({
     if (opportunities.length === 0) {
       return (
         <View style={styles.predictionCard}>
-          <Text style={styles.cardTitle}>Savings Opportunities</Text>
+          <Text style={styles.cardTitle}>{t('budget:ai.predictiveAnalytics.savingsOpportunities.title')}</Text>
           <Text style={styles.noOpportunitiesText}>
-            Your spending looks optimized! Keep up the good work.
+            {t('budget:ai.predictiveAnalytics.savingsOpportunities.noOpportunities')}
           </Text>
         </View>
       );
@@ -269,13 +292,13 @@ export const PredictiveAnalytics: React.FC<PredictiveAnalyticsProps> = ({
 
     return (
       <View style={styles.predictionCard}>
-        <Text style={styles.cardTitle}>Savings Opportunities</Text>
+        <Text style={styles.cardTitle}>{t('budget:ai.predictiveAnalytics.savingsOpportunities.title')}</Text>
         {opportunities.map((opportunity, index) => (
           <View key={index} style={styles.opportunityItem}>
             <View style={styles.opportunityHeader}>
               <Text style={styles.opportunityTitle}>{opportunity.description}</Text>
               <Text style={styles.opportunitySavings}>
-                Save {formatCurrency(opportunity.potentialSavings)}
+                {t('budget:ai.predictiveAnalytics.savingsOpportunities.save', { amount: formatCurrency(opportunity.potentialSavings) })}
               </Text>
             </View>
             <View style={styles.opportunityMeta}>
@@ -283,7 +306,7 @@ export const PredictiveAnalytics: React.FC<PredictiveAnalyticsProps> = ({
                 {opportunity.category}
               </Text>
               <Text style={styles.opportunityConfidence}>
-                {opportunity.confidence}% confidence
+                {t('budget:ai.predictiveAnalytics.savingsOpportunities.confidence', { percentage: opportunity.confidence })}
               </Text>
             </View>
           </View>
@@ -297,24 +320,24 @@ export const PredictiveAnalytics: React.FC<PredictiveAnalyticsProps> = ({
 
     return (
       <View style={styles.predictionCard}>
-        <Text style={styles.cardTitle}>3-Month Projections</Text>
+        <Text style={styles.cardTitle}>{t('budget:ai.predictiveAnalytics.projections.title')}</Text>
         {projections.slice(0, 3).map((projection, index) => (
           <View key={index} style={styles.projectionItem}>
             <Text style={styles.projectionMonth}>{projection.month}</Text>
             <View style={styles.projectionRow}>
-              <Text style={styles.projectionLabel}>Income:</Text>
+              <Text style={styles.projectionLabel}>{t('budget:ai.predictiveAnalytics.projections.income')}</Text>
               <Text style={styles.projectionValue}>
                 {formatCurrency(projection.projectedIncome)}
               </Text>
             </View>
             <View style={styles.projectionRow}>
-              <Text style={styles.projectionLabel}>Expenses:</Text>
+              <Text style={styles.projectionLabel}>{t('budget:ai.predictiveAnalytics.projections.expenses')}</Text>
               <Text style={styles.projectionValue}>
                 {formatCurrency(projection.projectedExpenses)}
               </Text>
             </View>
             <View style={styles.projectionRow}>
-              <Text style={styles.projectionLabel}>Balance:</Text>
+              <Text style={styles.projectionLabel}>{t('budget:ai.predictiveAnalytics.projections.balance')}</Text>
               <Text style={[
                 styles.projectionValue,
                 { color: projection.projectedBalance >= 0 ? '#10b981' : '#ef4444' }
@@ -323,7 +346,7 @@ export const PredictiveAnalytics: React.FC<PredictiveAnalyticsProps> = ({
               </Text>
             </View>
             <Text style={styles.projectionConfidence}>
-              {(projection.confidence * 100).toFixed(0)}% confidence
+              {t('budget:ai.predictiveAnalytics.projections.confidence', { percentage: (projection.confidence * 100).toFixed(0) })}
             </Text>
           </View>
         ))}
@@ -334,8 +357,8 @@ export const PredictiveAnalytics: React.FC<PredictiveAnalyticsProps> = ({
   return (
     <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
       <View style={styles.content}>
-        <Text style={styles.title}>Predictive Analytics</Text>
-        
+        <Text style={styles.title}>{t('budget:ai.predictiveAnalytics.title')}</Text>
+
         {renderBudgetOverrunPrediction()}
         {renderGoalPredictions()}
         {renderSavingsOpportunities()}

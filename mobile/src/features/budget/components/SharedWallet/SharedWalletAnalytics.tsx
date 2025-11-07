@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import { Ionicons } from '@expo/vector-icons';
+import { useI18n } from '@/i18n/hooks';
 import { RootState, AppDispatch } from '../../../../store';
 import { fetchWalletAnalytics } from '../../store/sharedWalletSlice';
 import { WalletAnalytics, SharedWallet } from '../../types/sharedWallet';
@@ -28,6 +29,7 @@ export const SharedWalletAnalytics: React.FC<SharedWalletAnalyticsProps> = ({
   wallet,
   onClose,
 }) => {
+  const { t } = useI18n();
   const dispatch = useDispatch<AppDispatch>();
   const { analytics, isLoadingAnalytics } = useSelector(
     (state: RootState) => state.sharedWallet
@@ -83,7 +85,7 @@ export const SharedWalletAnalytics: React.FC<SharedWalletAnalyticsProps> = ({
               selectedPeriod === period && styles.periodButtonTextActive,
             ]}
           >
-            {period.charAt(0).toUpperCase() + period.slice(1)}
+            {t(`budget:sharedWallet.analyticsView.periods.${period}`)}
           </Text>
         </TouchableOpacity>
       ))}
@@ -99,21 +101,21 @@ export const SharedWalletAnalytics: React.FC<SharedWalletAnalyticsProps> = ({
     return (
       <View style={styles.overviewCards}>
         <View style={styles.overviewCard}>
-          <Text style={styles.cardTitle}>Total Income</Text>
+          <Text style={styles.cardTitle}>{t('budget:sharedWallet.analyticsView.overview.totalIncome')}</Text>
           <Text style={[styles.cardValue, { color: '#10b981' }]}>
             {SharedWalletService.formatCurrency(analytics.totalIncome, wallet.currency)}
           </Text>
         </View>
 
         <View style={styles.overviewCard}>
-          <Text style={styles.cardTitle}>Total Expenses</Text>
+          <Text style={styles.cardTitle}>{t('budget:sharedWallet.analyticsView.overview.totalExpenses')}</Text>
           <Text style={[styles.cardValue, { color: '#ef4444' }]}>
             {SharedWalletService.formatCurrency(analytics.totalExpenses, wallet.currency)}
           </Text>
         </View>
 
         <View style={styles.overviewCard}>
-          <Text style={styles.cardTitle}>Current Balance</Text>
+          <Text style={styles.cardTitle}>{t('budget:sharedWallet.analyticsView.overview.currentBalance')}</Text>
           <Text
             style={[
               styles.cardValue,
@@ -125,7 +127,7 @@ export const SharedWalletAnalytics: React.FC<SharedWalletAnalyticsProps> = ({
         </View>
 
         <View style={styles.overviewCard}>
-          <Text style={styles.cardTitle}>Savings Rate</Text>
+          <Text style={styles.cardTitle}>{t('budget:sharedWallet.analyticsView.overview.savingsRate')}</Text>
           <Text style={[styles.cardValue, { color: healthColor }]}>
             {analytics.savingsRate.toFixed(1)}%
           </Text>
@@ -142,7 +144,7 @@ export const SharedWalletAnalytics: React.FC<SharedWalletAnalyticsProps> = ({
 
     return (
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Wallet Health</Text>
+        <Text style={styles.sectionTitle}>{t('budget:sharedWallet.analyticsView.health.title')}</Text>
         <View style={styles.healthCard}>
           <View style={styles.healthScore}>
             <View style={[styles.healthCircle, { borderColor: healthColor }]}>
@@ -155,7 +157,7 @@ export const SharedWalletAnalytics: React.FC<SharedWalletAnalyticsProps> = ({
             </Text>
           </View>
           <View style={styles.healthFactors}>
-            <Text style={styles.healthFactorsTitle}>Key Factors:</Text>
+            <Text style={styles.healthFactorsTitle}>{t('budget:sharedWallet.analyticsView.health.keyFactors')}</Text>
             {walletHealth.factors.map((factor, index) => (
               <View key={index} style={styles.healthFactor}>
                 <Ionicons name="checkmark-circle" size={16} color={healthColor} />
@@ -175,7 +177,7 @@ export const SharedWalletAnalytics: React.FC<SharedWalletAnalyticsProps> = ({
 
     return (
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Contributions by User</Text>
+        <Text style={styles.sectionTitle}>{t('budget:sharedWallet.analyticsView.contributions.title')}</Text>
         <View style={styles.contributionsChart}>
           {analytics.contributionsByUser.map((contribution: any) => (
             <View key={contribution.userId} style={styles.contributionItem}>
@@ -210,7 +212,7 @@ export const SharedWalletAnalytics: React.FC<SharedWalletAnalyticsProps> = ({
 
     return (
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Expenses by Category</Text>
+        <Text style={styles.sectionTitle}>{t('budget:sharedWallet.analyticsView.expensesByCategory.title')}</Text>
         <View style={styles.categoriesChart}>
           {analytics.expensesByCategory.slice(0, 5).map((category: any, index: number) => (
             <View key={category.category} style={styles.categoryItem}>
@@ -240,7 +242,7 @@ export const SharedWalletAnalytics: React.FC<SharedWalletAnalyticsProps> = ({
 
     return (
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Expenses by User</Text>
+        <Text style={styles.sectionTitle}>{t('budget:sharedWallet.analyticsView.expensesByUser.title')}</Text>
         <View style={styles.expensesChart}>
           {analytics.expensesByUser.map((expense: any) => (
             <View key={expense.userId} style={styles.expenseItem}>
@@ -264,7 +266,7 @@ export const SharedWalletAnalytics: React.FC<SharedWalletAnalyticsProps> = ({
                 {expense.percentage.toFixed(1)}%
               </Text>
               <Text style={styles.expenseTransactions}>
-                {expense.transactionCount} transactions
+                {t('budget:sharedWallet.analyticsView.expensesByUser.transactions', { count: expense.transactionCount })}
               </Text>
             </View>
           ))}
@@ -278,26 +280,26 @@ export const SharedWalletAnalytics: React.FC<SharedWalletAnalyticsProps> = ({
 
     return (
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Trends</Text>
+        <Text style={styles.sectionTitle}>{t('budget:sharedWallet.analyticsView.trends.title')}</Text>
         <View style={styles.trendsChart}>
           {analytics.trends.map((trend: any, index: number) => (
             <View key={index} style={styles.trendItem}>
               <Text style={styles.trendPeriod}>{trend.period}</Text>
               <View style={styles.trendStats}>
                 <View style={styles.trendStat}>
-                  <Text style={styles.trendLabel}>Income</Text>
+                  <Text style={styles.trendLabel}>{t('budget:sharedWallet.analyticsView.trends.income')}</Text>
                   <Text style={[styles.trendValue, { color: '#10b981' }]}>
                     {SharedWalletService.formatCurrency(trend.income, wallet.currency)}
                   </Text>
                 </View>
                 <View style={styles.trendStat}>
-                  <Text style={styles.trendLabel}>Expenses</Text>
+                  <Text style={styles.trendLabel}>{t('budget:sharedWallet.analyticsView.trends.expenses')}</Text>
                   <Text style={[styles.trendValue, { color: '#ef4444' }]}>
                     {SharedWalletService.formatCurrency(trend.expenses, wallet.currency)}
                   </Text>
                 </View>
                 <View style={styles.trendStat}>
-                  <Text style={styles.trendLabel}>Balance</Text>
+                  <Text style={styles.trendLabel}>{t('budget:sharedWallet.analyticsView.trends.balance')}</Text>
                   <Text
                     style={[
                       styles.trendValue,
@@ -321,7 +323,7 @@ export const SharedWalletAnalytics: React.FC<SharedWalletAnalyticsProps> = ({
         <TouchableOpacity onPress={onClose} style={styles.closeButton}>
           <Ionicons name="close" size={24} color="#6b7280" />
         </TouchableOpacity>
-        <Text style={styles.title}>{wallet.name} Analytics</Text>
+        <Text style={styles.title}>{t('budget:sharedWallet.analyticsView.title', { walletName: wallet.name })}</Text>
         <View style={styles.placeholder} />
       </View>
 
@@ -335,7 +337,7 @@ export const SharedWalletAnalytics: React.FC<SharedWalletAnalyticsProps> = ({
       >
         {isLoadingAnalytics ? (
           <View style={styles.loadingContainer}>
-            <Text style={styles.loadingText}>Loading analytics...</Text>
+            <Text style={styles.loadingText}>{t('budget:sharedWallet.analyticsView.loading')}</Text>
           </View>
         ) : analytics ? (
           <>
@@ -349,9 +351,9 @@ export const SharedWalletAnalytics: React.FC<SharedWalletAnalyticsProps> = ({
         ) : (
           <View style={styles.emptyContainer}>
             <Ionicons name="analytics-outline" size={64} color="#9ca3af" />
-            <Text style={styles.emptyTitle}>No Analytics Data</Text>
+            <Text style={styles.emptyTitle}>{t('budget:sharedWallet.analyticsView.emptyState.title')}</Text>
             <Text style={styles.emptyMessage}>
-              Analytics will be available once there are transactions in this wallet.
+              {t('budget:sharedWallet.analyticsView.emptyState.message')}
             </Text>
           </View>
         )}

@@ -101,3 +101,10 @@ export const persistor = persistStore(store);
 // 8. EXPORTED DISPATCH TYPE
 // Now that store exists, we can safely derive AppDispatch.
 export type AppDispatch = typeof store.dispatch;
+
+// 9. TYPED HOOKS
+// Export pre-typed versions of useDispatch and useSelector for better TypeScript support
+import { useDispatch, useSelector, TypedUseSelectorHook } from 'react-redux';
+
+export const useAppDispatch = () => useDispatch<AppDispatch>();
+export const useAppSelector: TypedUseSelectorHook<RootState> = useSelector;

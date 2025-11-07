@@ -2,6 +2,7 @@
   "title": "Succès",
   "subtitle": "Suivez les progrès et les jalons de votre famille",
   "placeholder": "L'interface des succès sera implémentée ici.",
+  "emptyState": "Aucun succès pour le moment. Accomplissez des missions pour les débloquer !",
   "categories": {
     "all": "Tous les Succès",
     "locked": "Verrouillés",

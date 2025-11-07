@@ -1,47 +1,112 @@
-import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation } from '@/utils/navigation';
-import { Card, CardContent } from '../components/ui/Card';
+import { Ionicons } from '@expo/vector-icons';
+import { router } from '@/utils/navigation';
+import { useI18n } from '@/i18n/hooks';
 import { useTheme } from '../../app/contexts/ThemeContext';
-import { useAppSelector } from '../store/hooks';
-import { XPTracker, StreakTracker } from '../features/gamification/components';
+import { useAppSelector, useAppDispatch, RootState } from '@/store';
+import { selectCurrentUser, updateProfileCompletion } from '@/features/auth/store/authSlice';
+import { ProfileCompletionCard } from '@/components/profile/ProfileCompletionCard';
+import { LevelProgressBar } from '@/components/profile/LevelProgressBar';
+import { AchievementCarousel } from '@/components/profile/AchievementCarousel';
+import { AvatarPicker } from '@/components/profile/AvatarPicker';
+import { LevelUpModal } from '@/components/profile/LevelUpModal';
+import { StatCard } from '@/components/profile/StatCard';
+import { RoleBadge } from '@/components/profile/RoleBadge';
+import { useProfileCompletion } from '@/hooks/useProfileCompletion';
+import { StreakWidget } from '@/components/profile/StreakWidget';
+import { ProfileMilestonesBanner } from '@/components/profile/ProfileMilestonesBanner';
+import { AvatarEvolutionTimeline } from '@/components/profile/AvatarEvolutionTimeline';
+import { avatarEvolutionService } from '@/services/avatarEvolutionService';
 
 const ProfileScreen: React.FC = () => {
-  const navigation = useNavigation();
-  const { colors } = useTheme();
-  
-  const currentUser = useAppSelector(state => state.family.members[0]); // Assuming first member is current user
-  const userStats = useAppSelector(state => 
-    currentUser ? state.gamification?.userStats?.[currentUser.id] : null
-  );
-  const userStreak = useAppSelector(state => 
-    currentUser ? state.gamification?.streaks?.[currentUser.id] : null
-  );
-  const { achievements } = useAppSelector(state => state.missions);
-  
-  const unlockedAchievements = currentUser?.achievements || [];
-  const totalAchievements = achievements.length;
-  const completionRate = totalAchievements > 0 ? (unlockedAchievements.length / totalAchievements) * 100 : 0;
+  const { t } = useI18n();
+  const dispatch = useAppDispatch();
+  const user = useAppSelector(selectCurrentUser);
+  const { displayMode, displayTheme } = useTheme();
 
-  const handleEditProfile = () => {
-    (navigation as any).navigate('EditProfile');
+  // Use profile completion hook
+  const profileCompletion = useProfileCompletion();
+
+  // Get achievements from gamification store
+  // TODO: Phase 2 - Implement achievement definitions in gamificationSlice
+  // For now, using empty array since achievement system will be completed in Phase 2
+  const achievements: any[] = [];
+
+  // State
+  const [isAvatarPickerVisible, setIsAvatarPickerVisible] = useState(false);
+  const [isLevelUpModalVisible, setIsLevelUpModalVisible] = useState(false);
+  const [levelUpData, setLevelUpData] = useState({ from: 0, to: 0 });
+
+  // Sync profile completion to Redux
+  useEffect(() => {
+    if (user && profileCompletion.percentage !== user.profileCompletionPercentage) {
+      dispatch(updateProfileCompletion(profileCompletion.percentage));
+    }
+  }, [user, profileCompletion.percentage, dispatch]);
+
+  // Calculate XP to next level
+  const getXPForLevel = (level: number) => {
+    return Math.floor(100 * Math.pow(1.1, level));
   };
 
-  const handleViewAchievements = () => {
-    (navigation as any).navigate('Achievements');
+  const currentXP = user?.xp || 0;
+  const currentLevel = user?.level || 1;
+  const xpToNextLevel = getXPForLevel(currentLevel);
+
+  // Get avatar evolution stages
+  const evolutionStages = avatarEvolutionService.getEvolutionStages();
+
+  // Handle profile completion actions
+  const handleProfileAction = (sectionId: string) => {
+    switch (sectionId) {
+      case 'avatar':
+        setIsAvatarPickerVisible(true);
+        break;
+      case 'bio':
+      case 'preferences':
+        router.push('/edit-profile');
+        break;
+      default:
+        break;
+    }
   };
 
-  const handleViewSettings = () => {
-    (navigation as any).navigate('Settings');
+  const handleAvatarSelected = (avatarUrl: string, avatarType: 'upload' | 'preset' | 'ai') => {
+    // Avatar is updated via Redux in AvatarPicker
+    setIsAvatarPickerVisible(false);
   };
 
-  if (!currentUser) {
+  const handleViewStats = () => {
+    // TODO: Navigate to detailed stats screen when implemented
+    Alert.alert(t('profile:stats.title', 'Statistics'), t('profile:stats.comingSoon', 'Detailed statistics coming soon!'));
+  };
+
+  const handleAchievementPress = (achievement: any) => {
+    // TODO: Show achievement detail modal
+    Alert.alert(achievement.name, achievement.description);
+  };
+
+  const handleViewAllAchievements = () => {
+    router.push('/achievements');
+  };
+
+  const handleSettings = () => {
+    router.push('/settings');
+  };
+
+  const handleFamily = () => {
+    router.push('/family');
+  };
+
+  if (!user) {
     return (
-      <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
+      <SafeAreaView style={[styles.container, { backgroundColor: displayTheme.colors.background }]}>
         <View style={styles.errorContainer}>
-          <Text style={[styles.errorText, { color: colors.foreground }]}>
-            No user data available
+          <Ionicons name="person-circle-outline" size={64} color={displayTheme.colors.textSecondary} />
+          <Text style={[styles.errorText, { color: displayTheme.colors.textPrimary }]}>
+            {t('profile:errors.noUserData', 'No user data available')}
           </Text>
         </View>
       </SafeAreaView>
@@ -49,151 +114,242 @@ const ProfileScreen: React.FC = () => {
   }
 
   return (
-    <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
-      <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
+    <SafeAreaView style={[styles.container, { backgroundColor: displayTheme.colors.background }]}>
+      <ScrollView
+        style={styles.scrollView}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollViewContent}
+      >
         {/* Profile Header */}
-        <Card style={styles.profileCard}>
-          <CardContent style={styles.profileContent}>
-            <View style={styles.avatarContainer}>
-              <View style={[styles.avatar, { backgroundColor: colors.primary }]}>
+        <View style={styles.header}>
+          {/* Avatar with tap-to-edit */}
+          <TouchableOpacity
+            style={styles.avatarContainer}
+            onPress={() => setIsAvatarPickerVisible(true)}
+            activeOpacity={0.7}
+          >
+            {user.avatar ? (
+              <Image source={{ uri: user.avatar }} style={styles.avatar} />
+            ) : (
+              <View style={[styles.avatarPlaceholder, { backgroundColor: displayTheme.colors.primary }]}>
                 <Text style={styles.avatarText}>
-                  {currentUser.name.charAt(0).toUpperCase()}
+                  {user.name.charAt(0).toUpperCase()}
                 </Text>
               </View>
-              <View style={[styles.levelBadge, { backgroundColor: '#F59E0B' }]}>
-                <Text style={styles.levelText}>{currentUser.level}</Text>
-              </View>
+            )}
+            {/* Level Badge */}
+            <View style={[styles.levelBadge, { backgroundColor: displayTheme.colors.primary }]}>
+              <Ionicons name="trophy" size={12} color="#FFFFFF" />
+              <Text style={styles.levelBadgeText}>{currentLevel}</Text>
             </View>
-            
-            <Text style={[styles.userName, { color: colors.foreground }]}>
-              {currentUser.name}
-            </Text>
-            
-            <Text style={[styles.userRole, { color: colors.mutedForeground }]}>
-              {currentUser.role.charAt(0).toUpperCase() + currentUser.role.slice(1)}
-            </Text>
-            
-            <TouchableOpacity 
-              style={[styles.editButton, { borderColor: colors.primary }]}
-              onPress={handleEditProfile}
-            >
-              <Text style={[styles.editButtonText, { color: colors.primary }]}>
-                Edit Profile
-              </Text>
-            </TouchableOpacity>
-          </CardContent>
-        </Card>
+            {/* Edit indicator */}
+            <View style={[styles.editIndicator, { backgroundColor: displayTheme.colors.primary }]}>
+              <Ionicons name="camera" size={14} color="#FFFFFF" />
+            </View>
+          </TouchableOpacity>
 
-        {/* Simple Stats Display */}
-        <Card style={styles.statsCard}>
-          <CardContent style={styles.statsContent}>
-            <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-              Your Progress
+          {/* User Info */}
+          <Text style={[styles.userName, { color: displayTheme.colors.textPrimary }]}>
+            {user.name}
+          </Text>
+          {user.username && (
+            <Text style={[styles.userUsername, { color: displayTheme.colors.textSecondary }]}>
+              @{user.username}
             </Text>
-            <View style={styles.statsGrid}>
-              <View style={styles.statItem}>
-                <Text style={[styles.statValue, { color: colors.primary }]}>
-                  {currentUser?.level || 1}
-                </Text>
-                <Text style={[styles.statLabel, { color: colors.mutedForeground }]}>
-                  Level
-                </Text>
-              </View>
-              <View style={styles.statItem}>
-                <Text style={[styles.statValue, { color: '#F59E0B' }]}>
-                  {currentUser?.xp || 0}
-                </Text>
-                <Text style={[styles.statLabel, { color: colors.mutedForeground }]}>
-                  XP
-                </Text>
-              </View>
-            </View>
-          </CardContent>
-        </Card>
+          )}
+          <View style={styles.roleBadgeContainer}>
+            <RoleBadge
+              role={user.role}
+              size="medium"
+              showIcon={true}
+              mode={displayMode}
+            />
+          </View>
+          {user.bio && (
+            <Text style={[styles.userBio, { color: displayTheme.colors.textPrimary }]}>
+              {user.bio}
+            </Text>
+          )}
 
-        {/* Stats Overview */}
-        <Card style={styles.statsCard}>
-          <CardContent style={styles.statsContent}>
-            <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-              Overview
+          {/* Edit Profile Button */}
+          <TouchableOpacity
+            style={[styles.editButton, { borderColor: displayTheme.colors.primary }]}
+            onPress={() => router.push('/edit-profile')}
+            activeOpacity={0.7}
+          >
+            <Ionicons name="create-outline" size={16} color={displayTheme.colors.primary} />
+            <Text style={[styles.editButtonText, { color: displayTheme.colors.primary }]}>
+              {t('profile:editProfile', 'Edit Profile')}
             </Text>
-            
-            <View style={styles.statsGrid}>
-              <View style={styles.statItem}>
-                <Text style={[styles.statValue, { color: colors.primary }]}>
-                  {currentUser.tickets}
-                </Text>
-                <Text style={[styles.statLabel, { color: colors.mutedForeground }]}>
-                  Tickets
-                </Text>
-              </View>
-              
-              <View style={styles.statItem}>
-                <Text style={[styles.statValue, { color: '#10B981' }]}>
-                  {unlockedAchievements.length}
-                </Text>
-                <Text style={[styles.statLabel, { color: colors.mutedForeground }]}>
-                  Achievements
-                </Text>
-              </View>
-              
-              <View style={styles.statItem}>
-                <Text style={[styles.statValue, { color: '#F59E0B' }]}>
-                  {Math.round(completionRate)}%
-                </Text>
-                <Text style={[styles.statLabel, { color: colors.mutedForeground }]}>
-                  Completion
-                </Text>
-              </View>
-            </View>
-          </CardContent>
-        </Card>
+          </TouchableOpacity>
+        </View>
+
+        {/* Profile Completion Card */}
+        {user.profileCompletionPercentage !== undefined && user.profileCompletionPercentage < 100 && (
+          <ProfileCompletionCard
+            user={user}
+            onActionPress={handleProfileAction}
+            mode={displayMode}
+          />
+        )}
+
+        {/* Level Progress Bar */}
+        <LevelProgressBar
+          currentLevel={currentLevel}
+          currentXP={currentXP}
+          xpToNextLevel={xpToNextLevel}
+          mode={displayMode}
+          variant="detailed"
+          onPress={handleViewStats}
+        />
+
+        {/* Streak Widget - Phase 4 */}
+        <View style={styles.phase4Container}>
+          <StreakWidget
+            currentStreak={user.streak || 0}
+            longestStreak={user.longestStreak || 0}
+            lastActivityDate={user.lastActivityDate}
+            mode={displayMode}
+          />
+        </View>
+
+        {/* Profile Milestones Banner - Phase 4 */}
+        <View style={styles.phase4Container}>
+          <ProfileMilestonesBanner
+            profileCompletionPercentage={user.profileCompletionPercentage || 0}
+            level={currentLevel}
+            achievementsCount={achievements.length}
+            streak={user.streak || 0}
+            mode={displayMode}
+          />
+        </View>
+
+        {/* Stats Grid - Using StatCard components */}
+        <View style={styles.statsGrid}>
+          <StatCard
+            label={t('profile:stats.xp', 'XP')}
+            value={currentXP.toLocaleString()}
+            icon="flash"
+            iconColor={displayTheme.colors.xp}
+            mode={displayMode}
+            style={styles.statCardItem}
+          />
+
+          <StatCard
+            label={t('profile:stats.tickets', 'Tickets')}
+            value={(user.tickets || 0).toLocaleString()}
+            icon="ticket"
+            iconColor={displayTheme.colors.tickets}
+            mode={displayMode}
+            style={styles.statCardItem}
+          />
+
+          <StatCard
+            label={t('profile:stats.streak', 'Streak')}
+            value="0"
+            icon="flame"
+            iconColor={displayTheme.colors.streak}
+            mode={displayMode}
+            style={styles.statCardItem}
+          />
+        </View>
+
+        {/* Achievement Carousel */}
+        <AchievementCarousel
+          achievements={achievements}
+          maxVisible={6}
+          onAchievementPress={handleAchievementPress}
+          onViewAllPress={handleViewAllAchievements}
+          mode={displayMode}
+        />
+
+        {/* Avatar Evolution Timeline - Phase 4 */}
+        <View style={styles.phase4Container}>
+          <AvatarEvolutionTimeline
+            currentLevel={currentLevel}
+            evolutionStages={evolutionStages}
+            mode={displayMode}
+          />
+        </View>
 
         {/* Quick Actions */}
-        <Card style={styles.actionsCard}>
-          <CardContent style={styles.actionsContent}>
-            <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-              Quick Actions
+        <View style={[styles.quickActions, { backgroundColor: '#FFFFFF' }]}>
+          <Text style={[styles.quickActionsTitle, { color: displayTheme.colors.textPrimary }]}>
+            {t('profile:quickActions', 'Quick Actions')}
+          </Text>
+
+          <TouchableOpacity
+            style={styles.actionButton}
+            onPress={handleViewStats}
+            activeOpacity={0.7}
+          >
+            <Ionicons name="stats-chart" size={20} color={displayTheme.colors.primary} />
+            <Text style={[styles.actionButtonText, { color: displayTheme.colors.textPrimary }]}>
+              {t('profile:actions.viewStats', 'View Statistics')}
             </Text>
-            
-            <TouchableOpacity 
-              style={styles.actionItem}
-              onPress={handleViewAchievements}
-            >
-              <Text style={styles.actionIcon}>🏆</Text>
-              <View style={styles.actionInfo}>
-                <Text style={[styles.actionTitle, { color: colors.foreground }]}>
-                  View Achievements
-                </Text>
-                <Text style={[styles.actionSubtitle, { color: colors.mutedForeground }]}>
-                  {unlockedAchievements.length} of {totalAchievements} unlocked
-                </Text>
-              </View>
-              <Text style={[styles.actionArrow, { color: colors.mutedForeground }]}>
-                →
-              </Text>
-            </TouchableOpacity>
-            
-            <TouchableOpacity 
-              style={styles.actionItem}
-              onPress={handleViewSettings}
-            >
-              <Text style={styles.actionIcon}>⚙️</Text>
-              <View style={styles.actionInfo}>
-                <Text style={[styles.actionTitle, { color: colors.foreground }]}>
-                  Settings
-                </Text>
-                <Text style={[styles.actionSubtitle, { color: colors.mutedForeground }]}>
-                  Preferences and privacy
-                </Text>
-              </View>
-              <Text style={[styles.actionArrow, { color: colors.mutedForeground }]}>
-                →
-              </Text>
-            </TouchableOpacity>
-          </CardContent>
-        </Card>
+            <Ionicons name="chevron-forward" size={20} color={displayTheme.colors.textSecondary} />
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.actionButton}
+            onPress={handleViewAllAchievements}
+            activeOpacity={0.7}
+          >
+            <Ionicons name="trophy" size={20} color={displayTheme.colors.primary} />
+            <Text style={[styles.actionButtonText, { color: displayTheme.colors.textPrimary }]}>
+              {t('profile:actions.viewAchievements', 'View Achievements')}
+            </Text>
+            <Ionicons name="chevron-forward" size={20} color={displayTheme.colors.textSecondary} />
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.actionButton}
+            onPress={handleFamily}
+            activeOpacity={0.7}
+          >
+            <Ionicons name="people" size={20} color={displayTheme.colors.primary} />
+            <Text style={[styles.actionButtonText, { color: displayTheme.colors.textPrimary }]}>
+              {t('profile:actions.viewFamily', 'Family')}
+            </Text>
+            <Ionicons name="chevron-forward" size={20} color={displayTheme.colors.textSecondary} />
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.actionButton}
+            onPress={handleSettings}
+            activeOpacity={0.7}
+          >
+            <Ionicons name="settings" size={20} color={displayTheme.colors.primary} />
+            <Text style={[styles.actionButtonText, { color: displayTheme.colors.textPrimary }]}>
+              {t('common:labels.settings', 'Settings')}
+            </Text>
+            <Ionicons name="chevron-forward" size={20} color={displayTheme.colors.textSecondary} />
+          </TouchableOpacity>
+        </View>
       </ScrollView>
+
+      {/* Avatar Picker Modal */}
+      <AvatarPicker
+        isVisible={isAvatarPickerVisible}
+        currentAvatarUrl={user.avatar}
+        userId={user.id}
+        userLevel={currentLevel}
+        onClose={() => setIsAvatarPickerVisible(false)}
+        onSelect={handleAvatarSelected}
+        mode={displayMode}
+      />
+
+      {/* Level Up Modal */}
+      <LevelUpModal
+        isVisible={isLevelUpModalVisible}
+        fromLevel={levelUpData.from}
+        toLevel={levelUpData.to}
+        rewards={[
+          { type: 'tickets', value: 50, description: '+50 Tickets' },
+        ]}
+        onDismiss={() => setIsLevelUpModalVisible(false)}
+        mode={displayMode}
+      />
     </SafeAreaView>
   );
 };
@@ -205,134 +361,147 @@ const styles = StyleSheet.create({
   scrollView: {
     flex: 1,
   },
+  scrollViewContent: {
+    paddingBottom: 32,
+  },
   errorContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    padding: 32,
   },
   errorText: {
     fontSize: 16,
+    marginTop: 16,
   },
-  profileCard: {
-    margin: 16,
-    marginBottom: 8,
-  },
-  profileContent: {
+  header: {
     alignItems: 'center',
-    padding: 20,
+    paddingTop: 20,
+    paddingBottom: 24,
+    backgroundColor: '#FFFFFF',
   },
   avatarContainer: {
     position: 'relative',
     marginBottom: 16,
   },
   avatar: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
+    width: 100,
+    height: 100,
+    borderRadius: 50,
+  },
+  avatarPlaceholder: {
+    width: 100,
+    height: 100,
+    borderRadius: 50,
     justifyContent: 'center',
     alignItems: 'center',
   },
   avatarText: {
-    color: 'white',
-    fontSize: 32,
-    fontWeight: 'bold',
+    color: '#FFFFFF',
+    fontSize: 36,
+    fontWeight: '700',
   },
   levelBadge: {
     position: 'absolute',
-    bottom: -4,
-    right: -4,
-    width: 28,
-    height: 28,
-    borderRadius: 14,
+    bottom: 0,
+    right: 0,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 12,
+    borderWidth: 2,
+    borderColor: '#FFFFFF',
+    gap: 2,
+  },
+  levelBadgeText: {
+    color: '#FFFFFF',
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  editIndicator: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 2,
-    borderColor: 'white',
-  },
-  levelText: {
-    color: 'white',
-    fontSize: 12,
-    fontWeight: 'bold',
+    borderColor: '#FFFFFF',
   },
   userName: {
     fontSize: 24,
-    fontWeight: 'bold',
+    fontWeight: '700',
     marginBottom: 4,
   },
-  userRole: {
+  userUsername: {
     fontSize: 14,
+    marginBottom: 8,
+  },
+  roleBadgeContainer: {
+    marginBottom: 12,
+  },
+  userBio: {
+    fontSize: 14,
+    textAlign: 'center',
     marginBottom: 16,
+    paddingHorizontal: 32,
   },
   editButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
     paddingHorizontal: 20,
     paddingVertical: 8,
     borderRadius: 20,
     borderWidth: 1,
+    gap: 6,
   },
   editButtonText: {
     fontSize: 14,
     fontWeight: '600',
   },
-  statsCard: {
-    margin: 16,
-    marginTop: 8,
-    marginBottom: 8,
-  },
-  statsContent: {
-    padding: 16,
-  },
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: '600',
-    marginBottom: 16,
-  },
   statsGrid: {
     flexDirection: 'row',
-    justifyContent: 'space-around',
+    paddingHorizontal: 16,
+    gap: 12,
+    marginVertical: 8,
   },
-  statItem: {
-    alignItems: 'center',
+  statCardItem: {
+    flex: 1,
   },
-  statValue: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 4,
-  },
-  statLabel: {
-    fontSize: 12,
-  },
-  actionsCard: {
-    margin: 16,
+  quickActions: {
+    marginHorizontal: 16,
     marginTop: 8,
-    marginBottom: 32,
-  },
-  actionsContent: {
+    borderRadius: 12,
     padding: 16,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
+    elevation: 2,
   },
-  actionItem: {
+  quickActionsTitle: {
+    fontSize: 16,
+    fontWeight: '600',
+    marginBottom: 12,
+  },
+  actionButton: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#E5E7EB',
+    borderBottomColor: '#F3F4F6',
+    gap: 12,
   },
-  actionIcon: {
-    fontSize: 24,
-    marginRight: 16,
-  },
-  actionInfo: {
+  actionButtonText: {
     flex: 1,
-  },
-  actionTitle: {
     fontSize: 16,
-    fontWeight: '600',
-    marginBottom: 2,
   },
-  actionSubtitle: {
-    fontSize: 12,
-  },
-  actionArrow: {
-    fontSize: 16,
+  phase4Container: {
+    marginHorizontal: 16,
+    marginVertical: 8,
   },
 });
 

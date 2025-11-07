@@ -1,0 +1,38 @@
+{
+  "center": {
+    "title": "Centre d'Aide",
+    "searchHelp": "Rechercher des Articles d'Aide",
+    "categories": "Catégories",
+    "popular": "Articles Populaires",
+    "contactSupport": "Contacter le Support",
+    "noResults": "Aucun article trouvé",
+    "searchPlaceholder": "Comment pouvons-nous vous aider?"
+  },
+  "article": {
+    "helpful": "Était-ce utile?",
+    "yes": "Oui",
+    "no": "Non",
+    "relatedArticles": "Articles Connexes",
+    "lastUpdated": "Dernière mise à jour {{date}}",
+    "readTime": "{{minutes}} min de lecture"
+  },
+  "categories": {
+    "gettingStarted": "Commencer",
+    "account": "Compte et Paramètres",
+    "budget": "Budget et Finances",
+    "calendar": "Calendrier et Événements",
+    "family": "Gestion Familiale",
+    "troubleshooting": "Dépannage"
+  },
+  "contact": {
+    "title": "Contacter le Support",
+    "email": "Support par E-mail",
+    "phone": "Support Téléphonique",
+    "chat": "Chat en Direct",
+    "response": "Nous répondons généralement dans les 24 heures",
+    "sendMessage": "Envoyer un Message",
+    "subject": "Sujet",
+    "message": "Message",
+    "success": "Message envoyé avec succès"
+  }
+}

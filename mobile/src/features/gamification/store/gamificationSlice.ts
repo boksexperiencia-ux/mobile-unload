@@ -1,4 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import type { AvatarAccessory } from '@/types/avatar';
 
 export interface UserStats {
   userId: string;
@@ -11,6 +12,19 @@ export interface UserStats {
   lastActivityDate: string;
   achievements: string[];
   badges: string[];
+}
+
+export interface AvatarEvolutionState {
+  userId: string;
+  currentStage: number;
+  unlockedAccessories: string[];
+  equippedAccessories: Record<string, string | null>;
+  evolutionHistory: {
+    stage: number;
+    unlockedAt: string;
+    accessories: string[];
+  }[];
+  lastEvolutionDate?: string;
 }
 
 export interface LeaderboardEntry {
@@ -63,6 +77,7 @@ export interface GamificationState {
   purchases: Purchase[];
   streaks: { [userId: string]: Streak };
   xpHistory: { [userId: string]: { date: string; xp: number; source: string }[] };
+  avatarEvolution: { [userId: string]: AvatarEvolutionState };
   isLoading: boolean;
   error: string | null;
 }
@@ -74,6 +89,7 @@ const initialState: GamificationState = {
   purchases: [],
   streaks: {},
   xpHistory: {},
+  avatarEvolution: {},
   isLoading: false,
   error: null,
 };
@@ -246,17 +262,64 @@ const gamificationSlice = createSlice({
     addBadge: (state, action: PayloadAction<{ userId: string; badgeId: string }>) => {
       const { userId, badgeId } = action.payload;
       const userStats = state.userStats[userId];
-      
+
       if (userStats && !userStats.badges.includes(badgeId)) {
         userStats.badges.push(badgeId);
       }
     },
-    
+
+    // Avatar Evolution
+    setAvatarEvolution: (state, action: PayloadAction<AvatarEvolutionState>) => {
+      state.avatarEvolution[action.payload.userId] = action.payload;
+    },
+
+    unlockAccessory: (state, action: PayloadAction<{ userId: string; accessoryId: string }>) => {
+      const { userId, accessoryId } = action.payload;
+      const evolution = state.avatarEvolution[userId];
+
+      if (evolution && !evolution.unlockedAccessories.includes(accessoryId)) {
+        evolution.unlockedAccessories.push(accessoryId);
+      }
+    },
+
+    equipAccessory: (state, action: PayloadAction<{ userId: string; type: string; accessoryId: string }>) => {
+      const { userId, type, accessoryId } = action.payload;
+      const evolution = state.avatarEvolution[userId];
+
+      if (evolution) {
+        evolution.equippedAccessories[type] = accessoryId;
+      }
+    },
+
+    unequipAccessory: (state, action: PayloadAction<{ userId: string; type: string }>) => {
+      const { userId, type } = action.payload;
+      const evolution = state.avatarEvolution[userId];
+
+      if (evolution) {
+        evolution.equippedAccessories[type] = null;
+      }
+    },
+
+    recordEvolution: (state, action: PayloadAction<{ userId: string; stage: number; accessories: string[] }>) => {
+      const { userId, stage, accessories } = action.payload;
+      const evolution = state.avatarEvolution[userId];
+
+      if (evolution) {
+        evolution.currentStage = stage;
+        evolution.lastEvolutionDate = new Date().toISOString();
+        evolution.evolutionHistory.push({
+          stage,
+          unlockedAt: new Date().toISOString(),
+          accessories,
+        });
+      }
+    },
+
     setError: (state, action: PayloadAction<string>) => {
       state.error = action.payload;
       state.isLoading = false;
     },
-    
+
     clearError: (state) => {
       state.error = null;
     },
@@ -284,6 +347,11 @@ export const {
   incrementStreak,
   unlockAchievement,
   addBadge,
+  setAvatarEvolution,
+  unlockAccessory,
+  equipAccessory,
+  unequipAccessory,
+  recordEvolution,
   setError,
   clearError,
 } = gamificationSlice.actions;

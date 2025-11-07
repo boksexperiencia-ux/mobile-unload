@@ -93,7 +93,268 @@
     "expenseSplit": "Split Expense",
     "approvalRequired": "Approval Required",
     "approve": "Approve",
-    "reject": "Reject"
+    "reject": "Reject",
+    "createForm": {
+      "title": "Create Shared Wallet",
+      "sections": {
+        "basicInformation": "Basic Information",
+        "participants": "Participants",
+        "walletRules": "Wallet Rules"
+      },
+      "labels": {
+        "walletName": "Wallet Name",
+        "walletNameRequired": "Wallet Name *",
+        "description": "Description",
+        "currency": "Currency",
+        "initialBalance": "Initial Balance",
+        "familyMember": "Family Member",
+        "role": "Role",
+        "contributionLimit": "Contribution Limit (Optional)",
+        "approvalAmountThreshold": "Approval Amount Threshold",
+        "dailyLimit": "Daily Limit"
+      },
+      "placeholders": {
+        "walletName": "e.g., Family Vacation Fund",
+        "description": "Optional description for this wallet",
+        "currency": "USD",
+        "initialBalance": "0.00",
+        "selectMember": "Select member",
+        "contributionLimit": "No limit",
+        "approvalThreshold": "100",
+        "dailyLimit": "500"
+      },
+      "roles": {
+        "admin": "Admin",
+        "contributor": "Contributor",
+        "viewer": "Viewer"
+      },
+      "rules": {
+        "approvalRequired": "Approval Required",
+        "approvalRequiredDescription": "Require approval for expenses over a certain amount",
+        "dailySpendingLimit": "Daily Spending Limit",
+        "dailySpendingLimitDescription": "Set a daily spending limit for all participants",
+        "approvalRequiredName": "Approval Required for Large Expenses",
+        "approvalRequiredReason": "Expenses over {{currency}} {{amount}} require approval",
+        "approvalRequiredMessage": "This expense requires approval from an admin",
+        "dailySpendingName": "Daily Spending Limit",
+        "dailySpendingReason": "Daily spending limit of {{currency}} {{amount}}",
+        "dailySpendingMessage": "Daily spending limit exceeded",
+        "categoryRestrictions": "Category Restrictions",
+        "categoryRestrictionsReason": "Blocked categories: {{categories}}",
+        "categoryRestrictionsMessage": "This category is not allowed"
+      },
+      "buttons": {
+        "addParticipant": "Add Participant",
+        "createWallet": "Create Shared Wallet",
+        "creating": "Creating...",
+        "changeRole": "Change Role",
+        "cancel": "Cancel"
+      },
+      "participantInfo": {
+        "limit": "Limit: {{currency}} {{amount}}"
+      },
+      "dialogs": {
+        "selectMember": "Select Member",
+        "chooseMember": "Choose a family member",
+        "selectRole": "Select Role",
+        "chooseRole": "Choose participant role",
+        "changeRole": "Change Role",
+        "changeRoleFor": "Change role for {{name}}"
+      },
+      "errors": {
+        "selectMember": "Please select a family member",
+        "memberAlreadyAdded": "This member is already added",
+        "walletNameRequired": "Wallet name is required",
+        "participantRequired": "At least one participant is required",
+        "adminRequired": "At least one admin is required",
+        "invalidBalance": "Initial balance must be a valid non-negative number",
+        "createFailed": "Failed to create shared wallet. Please try again."
+      },
+      "success": {
+        "created": "Shared wallet created successfully!"
+      }
+    },
+    "analyticsView": {
+      "title": "{{walletName}} Analytics",
+      "periods": {
+        "week": "Week",
+        "month": "Month",
+        "quarter": "Quarter",
+        "year": "Year"
+      },
+      "overview": {
+        "totalIncome": "Total Income",
+        "totalExpenses": "Total Expenses",
+        "currentBalance": "Current Balance",
+        "savingsRate": "Savings Rate"
+      },
+      "health": {
+        "title": "Wallet Health",
+        "keyFactors": "Key Factors:"
+      },
+      "contributions": {
+        "title": "Contributions by User"
+      },
+      "expensesByCategory": {
+        "title": "Expenses by Category"
+      },
+      "expensesByUser": {
+        "title": "Expenses by User",
+        "transactions": "{{count}} transactions",
+        "transactions_one": "1 transaction"
+      },
+      "trends": {
+        "title": "Trends",
+        "income": "Income",
+        "expenses": "Expenses",
+        "balance": "Balance"
+      },
+      "loading": "Loading analytics...",
+      "emptyState": {
+        "title": "No Analytics Data",
+        "message": "Analytics will be available once there are transactions in this wallet."
+      }
+    },
+    "approvalWorkflow": {
+      "title": "Approval Workflow",
+      "detailTitle": "Approval Request",
+      "success": {
+        "approved": "Request approved successfully",
+        "rejected": "Request rejected"
+      },
+      "errors": {
+        "approveFailed": "Failed to approve request. Please try again.",
+        "rejectFailed": "Failed to reject request. Please try again."
+      },
+      "labels": {
+        "requestedBy": "Requested by {{name}}",
+        "reason": "Reason:",
+        "approvals": "Approvals: {{approved}} / {{total}}",
+        "amount": "Amount:",
+        "category": "Category:",
+        "description": "Description:",
+        "date": "Date:",
+        "expires": "Expires: {{date}}"
+      },
+      "status": {
+        "pending": "PENDING",
+        "approved": "APPROVED",
+        "rejected": "REJECTED",
+        "awaitingResponse": "Awaiting your response",
+        "userApproved": "You approved",
+        "userRejected": "You rejected",
+        "alreadyResponded": "You have already {{status}} this request"
+      },
+      "tabs": {
+        "pending": "Pending ({{count}})",
+        "history": "History ({{count}})"
+      },
+      "emptyStates": {
+        "noPendingTitle": "No Pending Approvals",
+        "noPendingMessage": "All approval requests have been processed.",
+        "noHistoryTitle": "No History",
+        "noHistoryMessage": "No approval requests have been processed yet."
+      },
+      "sections": {
+        "transactionDetails": "Transaction Details",
+        "approvalStatus": "Approval Status",
+        "yourResponse": "Your Response"
+      },
+      "inputs": {
+        "commentPlaceholder": "Add a comment (optional)"
+      },
+      "buttons": {
+        "approve": "Approve",
+        "reject": "Reject"
+      },
+      "unknownUser": "Unknown User"
+    },
+    "parentalControlsManager": {
+      "title": "Parental Controls",
+      "createControl": "Create Parental Control",
+      "editControl": "Edit Parental Control",
+      "deleteControl": "Delete Parental Control",
+      "confirmDelete": "Are you sure you want to delete this parental control? This action cannot be undone.",
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "labels": {
+        "approvalRequiredOver": "Approval Required Over:",
+        "dailyLimit": "Daily Limit:",
+        "weeklyLimit": "Weekly Limit:",
+        "monthlyLimit": "Monthly Limit:",
+        "blockedCategories": "Blocked Categories:",
+        "allowedHours": "Allowed Hours:",
+        "allowedDays": "Allowed Days:",
+        "allDays": "All days"
+      },
+      "form": {
+        "childSelection": "Child Selection",
+        "spendingLimits": "Spending Limits",
+        "categoryRestrictions": "Category Restrictions",
+        "timeRestrictions": "Time Restrictions",
+        "requireApprovalOver": "Require Approval Over",
+        "dailySpendingLimit": "Daily Spending Limit",
+        "weeklySpendingLimit": "Weekly Spending Limit",
+        "monthlySpendingLimit": "Monthly Spending Limit",
+        "blockedCategoriesLabel": "Blocked Categories",
+        "startTime": "Start Time",
+        "endTime": "End Time",
+        "allowedDaysLabel": "Allowed Days"
+      },
+      "placeholders": {
+        "requireApprovalOver": "50",
+        "dailySpendingLimit": "100",
+        "weeklySpendingLimit": "500",
+        "monthlySpendingLimit": "2000",
+        "startTime": "08:00",
+        "endTime": "20:00"
+      },
+      "buttons": {
+        "updateControl": "Update Control",
+        "createControl": "Create Control",
+        "saving": "Saving...",
+        "createFirstControl": "Create First Control"
+      },
+      "emptyState": {
+        "title": "No Parental Controls",
+        "message": "Set up parental controls to manage spending limits and restrictions for family members."
+      },
+      "categories": {
+        "foodDining": "Food & Dining",
+        "transportation": "Transportation",
+        "shopping": "Shopping",
+        "entertainment": "Entertainment",
+        "billsUtilities": "Bills & Utilities",
+        "healthcare": "Healthcare",
+        "education": "Education",
+        "travel": "Travel",
+        "gaming": "Gaming",
+        "subscriptions": "Subscriptions",
+        "other": "Other"
+      },
+      "daysOfWeek": {
+        "monday": "Monday",
+        "tuesday": "Tuesday",
+        "wednesday": "Wednesday",
+        "thursday": "Thursday",
+        "friday": "Friday",
+        "saturday": "Saturday",
+        "sunday": "Sunday"
+      },
+      "success": {
+        "created": "Parental control created successfully",
+        "updated": "Parental control updated successfully",
+        "deleted": "Parental control deleted successfully"
+      },
+      "errors": {
+        "selectChild": "Please select a child user",
+        "saveFailed": "Failed to save parental control. Please try again.",
+        "deleteFailed": "Failed to delete parental control. Please try again."
+      },
+      "unknownUser": "Unknown User"
+    }
   },
   "reports": {
     "title": "Budget Reports",
@@ -129,7 +390,44 @@
     "successes": "Successes",
     "attention": "Attention",
     "excellent": "Excellent",
-    "information": "Information"
+    "information": "Information",
+    "predictiveAnalytics": {
+      "title": "Predictive Analytics",
+      "budgetOverrun": {
+        "title": "Budget Overrun Prediction",
+        "highRisk": "HIGH RISK",
+        "mediumRisk": "MEDIUM RISK",
+        "lowRisk": "LOW RISK",
+        "projected": "Projected: {{amount}}",
+        "exceedMessage": "You may exceed your average monthly budget by {{amount}} ({{percentage}}%) this month.",
+        "onTrackMessage": "You're on track to stay within your monthly budget. Great job!"
+      },
+      "goalPredictions": {
+        "title": "Goal Achievement Predictions",
+        "achievementLikelihood": "Achievement Likelihood:",
+        "high": "HIGH",
+        "medium": "MEDIUM",
+        "low": "LOW",
+        "onTrack": "On track! Continue contributing {{amount}}/month.",
+        "needMore": "Need {{amount}}/month to reach goal by deadline.",
+        "noGoals": "No active goals to analyze. Create a goal to see predictions!"
+      },
+      "savingsOpportunities": {
+        "title": "Savings Opportunities",
+        "save": "Save {{amount}}",
+        "confidence": "{{percentage}}% confidence",
+        "noOpportunities": "Your spending looks optimized! Keep up the good work.",
+        "reduce": "Reduce {{category}} spending by 15%",
+        "cancelSubscriptions": "Cancel unused subscriptions"
+      },
+      "projections": {
+        "title": "3-Month Projections",
+        "income": "Income:",
+        "expenses": "Expenses:",
+        "balance": "Balance:",
+        "confidence": "{{percentage}}% confidence"
+      }
+    }
   },
   "quickActions": {
     "addExpense": "Add Expense",

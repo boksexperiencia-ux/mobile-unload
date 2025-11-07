@@ -47,11 +47,44 @@ export interface ChangePasswordRequest {
 
 export interface UpdateProfileRequest {
   name?: string;
+  username?: string;
   email?: string;
-  settings?: {
-    allowNotifications: boolean;
-    theme: 'LIGHT' | 'DARK' | 'AUTO';
-    language: string;
+  bio?: string;
+  favoriteColor?: string;
+  avatar?: string;
+  avatarType?: 'upload' | 'preset' | 'ai';
+  preferences?: {
+    mode?: 'pro' | 'play';
+    theme?: 'light' | 'dark' | 'system';
+    language?: 'en' | 'es' | 'fr';
+    notifications?: {
+      enabled?: boolean;
+      push?: boolean;
+      sound?: boolean;
+      vibration?: boolean;
+      categories?: {
+        tasks?: boolean;
+        calendar?: boolean;
+        budget?: boolean;
+        health?: boolean;
+        chat?: boolean;
+        achievements?: boolean;
+        family?: boolean;
+      };
+      quietHours?: {
+        enabled?: boolean;
+        start?: string;
+        end?: string;
+      };
+    };
+  };
+  privacySettings?: {
+    profileVisibility?: 'public' | 'family' | 'private';
+    showActivityFeed?: boolean;
+    showAchievements?: boolean;
+    showStats?: boolean;
+    allowFamilyChat?: boolean;
+    allowDirectMessages?: boolean;
   };
 }
 
@@ -59,13 +92,50 @@ export interface UserProfileResponse {
   id: string;
   email: string;
   name: string;
-  role: 'PARENT' | 'CHILD' | 'GUARDIAN';
+  username?: string;
+  bio?: string;
+  favoriteColor?: string;
+  avatar?: string;
+  avatarType?: 'upload' | 'preset' | 'ai';
+  role: 'PARENT' | 'CHILD' | 'GUARDIAN' | 'HELPER' | 'GUEST';
   familyId?: string;
   isActive: boolean;
-  settings: {
-    allowNotifications: boolean;
-    theme: 'LIGHT' | 'DARK' | 'AUTO';
-    language: string;
+  level: number;
+  xp: number;
+  tickets: number;
+  profileCompletionPercentage?: number;
+  preferences?: {
+    mode: 'pro' | 'play';
+    theme: 'light' | 'dark' | 'system';
+    language: 'en' | 'es' | 'fr';
+    notifications: {
+      enabled: boolean;
+      push: boolean;
+      sound: boolean;
+      vibration: boolean;
+      categories: {
+        tasks: boolean;
+        calendar: boolean;
+        budget: boolean;
+        health: boolean;
+        chat: boolean;
+        achievements: boolean;
+        family: boolean;
+      };
+      quietHours?: {
+        enabled: boolean;
+        start: string;
+        end: string;
+      };
+    };
+  };
+  privacySettings?: {
+    profileVisibility: 'public' | 'family' | 'private';
+    showActivityFeed: boolean;
+    showAchievements: boolean;
+    showStats: boolean;
+    allowFamilyChat: boolean;
+    allowDirectMessages: boolean;
   };
   createdAt: string;
   updatedAt: string;

@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import { Ionicons } from '@expo/vector-icons';
+import { useI18n } from '@/i18n/hooks';
 import { RootState, AppDispatch } from '../../../../store';
 import { createSharedWallet } from '../../store/sharedWalletSlice';
 import {
@@ -40,6 +41,7 @@ export const CreateSharedWalletForm: React.FC<CreateSharedWalletFormProps> = ({
 }) => {
   const dispatch = useDispatch<AppDispatch>();
   const { isLoading } = useSelector((state: RootState) => state.sharedWallet);
+  const { t } = useI18n();
 
   const [formData, setFormData] = useState({
     name: '',
@@ -102,7 +104,7 @@ export const CreateSharedWalletForm: React.FC<CreateSharedWalletFormProps> = ({
 
   const handleAddParticipant = () => {
     if (!selectedMember) {
-      Alert.alert('Error', 'Please select a family member');
+      Alert.alert(t('errors:error'), t('budget:sharedWallet.createForm.errors.selectMember'));
       return;
     }
 
@@ -111,7 +113,7 @@ export const CreateSharedWalletForm: React.FC<CreateSharedWalletFormProps> = ({
 
     const existingParticipant = participants.find(p => p.userId === selectedMember);
     if (existingParticipant) {
-      Alert.alert('Error', 'This member is already added');
+      Alert.alert(t('errors:error'), t('budget:sharedWallet.createForm.errors.memberAlreadyAdded'));
       return;
     }
 
@@ -143,24 +145,24 @@ export const CreateSharedWalletForm: React.FC<CreateSharedWalletFormProps> = ({
 
   const validateForm = (): boolean => {
     if (!formData.name.trim()) {
-      Alert.alert('Error', 'Wallet name is required');
+      Alert.alert(t('errors:error'), t('budget:sharedWallet.createForm.errors.walletNameRequired'));
       return false;
     }
 
     if (participants.length === 0) {
-      Alert.alert('Error', 'At least one participant is required');
+      Alert.alert(t('errors:error'), t('budget:sharedWallet.createForm.errors.participantRequired'));
       return false;
     }
 
     const adminCount = participants.filter(p => p.role === 'admin').length;
     if (adminCount === 0) {
-      Alert.alert('Error', 'At least one admin is required');
+      Alert.alert(t('errors:error'), t('budget:sharedWallet.createForm.errors.adminRequired'));
       return false;
     }
 
     const initialBalance = parseFloat(formData.initialBalance);
     if (isNaN(initialBalance) || initialBalance < 0) {
-      Alert.alert('Error', 'Initial balance must be a valid non-negative number');
+      Alert.alert(t('errors:error'), t('budget:sharedWallet.createForm.errors.invalidBalance'));
       return false;
     }
 
@@ -176,15 +178,18 @@ export const CreateSharedWalletForm: React.FC<CreateSharedWalletFormProps> = ({
       if (rules.enableApprovalRule) {
         walletRules.push({
           type: 'approval_required',
-          name: 'Approval Required for Large Expenses',
-          description: `Expenses over ${formData.currency} ${rules.requireApprovalOver} require approval`,
+          name: t('budget:sharedWallet.createForm.rules.approvalRequiredName'),
+          description: t('budget:sharedWallet.createForm.rules.approvalRequiredReason', {
+            currency: formData.currency,
+            amount: rules.requireApprovalOver
+          }),
           condition: {
             minApprovalAmount: parseFloat(rules.requireApprovalOver),
             requiredApprovers: 1,
           },
           action: {
             type: 'require_approval',
-            message: 'This expense requires approval from an admin',
+            message: t('budget:sharedWallet.createForm.rules.approvalRequiredMessage'),
           },
           active: true,
         });
@@ -193,15 +198,18 @@ export const CreateSharedWalletForm: React.FC<CreateSharedWalletFormProps> = ({
       if (rules.enableSpendingLimit) {
         walletRules.push({
           type: 'spending_limit',
-          name: 'Daily Spending Limit',
-          description: `Daily spending limit of ${formData.currency} ${rules.dailySpendingLimit}`,
+          name: t('budget:sharedWallet.createForm.rules.dailySpendingName'),
+          description: t('budget:sharedWallet.createForm.rules.dailySpendingReason', {
+            currency: formData.currency,
+            amount: rules.dailySpendingLimit
+          }),
           condition: {
             maxAmount: parseFloat(rules.dailySpendingLimit),
             period: 'daily' as const,
           },
           action: {
             type: 'limit',
-            message: 'Daily spending limit exceeded',
+            message: t('budget:sharedWallet.createForm.rules.dailySpendingMessage'),
           },
           active: true,
         });
@@ -210,14 +218,16 @@ export const CreateSharedWalletForm: React.FC<CreateSharedWalletFormProps> = ({
       if (rules.enableCategoryRestriction && rules.blockedCategories.length > 0) {
         walletRules.push({
           type: 'category_restriction',
-          name: 'Category Restrictions',
-          description: `Blocked categories: ${rules.blockedCategories.join(', ')}`,
+          name: t('budget:sharedWallet.createForm.rules.categoryRestrictions'),
+          description: t('budget:sharedWallet.createForm.rules.categoryRestrictionsReason', {
+            categories: rules.blockedCategories.join(', ')
+          }),
           condition: {
             blockedCategories: rules.blockedCategories,
           },
           action: {
             type: 'block',
-            message: 'This category is not allowed',
+            message: t('budget:sharedWallet.createForm.rules.categoryRestrictionsMessage'),
           },
           active: true,
         });
@@ -234,14 +244,14 @@ export const CreateSharedWalletForm: React.FC<CreateSharedWalletFormProps> = ({
 
       try {
         await dispatch(createSharedWallet({ familyId, wallet: walletData }) as any).unwrap();
-        Alert.alert('Success', 'Shared wallet created successfully!');
+        Alert.alert(t('common:success'), t('budget:sharedWallet.createForm.success.created'));
         onSuccess();
       } catch (unwrapError) {
         throw unwrapError;
       }
     } catch (error) {
       console.error('Failed to create shared wallet:', error);
-      Alert.alert('Error', 'Failed to create shared wallet. Please try again.');
+      Alert.alert(t('errors:error'), t('budget:sharedWallet.createForm.errors.createFailed'));
     }
   };
 
@@ -255,32 +265,32 @@ export const CreateSharedWalletForm: React.FC<CreateSharedWalletFormProps> = ({
         <TouchableOpacity onPress={onCancel} style={styles.cancelButton}>
           <Ionicons name="close" size={24} color="#6b7280" />
         </TouchableOpacity>
-        <Text style={styles.title}>Create Shared Wallet</Text>
+        <Text style={styles.title}>{t('budget:sharedWallet.createForm.title')}</Text>
         <View style={styles.placeholder} />
       </View>
 
       {/* Basic Information */}
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Basic Information</Text>
+        <Text style={styles.sectionTitle}>{t('budget:sharedWallet.createForm.sections.basicInformation')}</Text>
 
         <View style={styles.inputGroup}>
-          <Text style={styles.label}>Wallet Name *</Text>
+          <Text style={styles.label}>{t('budget:sharedWallet.createForm.labels.walletNameRequired')}</Text>
           <TextInput
             style={styles.input}
             value={formData.name}
             onChangeText={(text) => setFormData({ ...formData, name: text })}
-            placeholder="e.g., Family Vacation Fund"
+            placeholder={t('budget:sharedWallet.createForm.placeholders.walletName')}
             maxLength={50}
           />
         </View>
 
         <View style={styles.inputGroup}>
-          <Text style={styles.label}>Description</Text>
+          <Text style={styles.label}>{t('budget:sharedWallet.createForm.labels.description')}</Text>
           <TextInput
             style={[styles.input, styles.textArea]}
             value={formData.description}
             onChangeText={(text) => setFormData({ ...formData, description: text })}
-            placeholder="Optional description for this wallet"
+            placeholder={t('budget:sharedWallet.createForm.placeholders.description')}
             multiline
             numberOfLines={3}
             maxLength={200}
@@ -289,22 +299,22 @@ export const CreateSharedWalletForm: React.FC<CreateSharedWalletFormProps> = ({
 
         <View style={styles.row}>
           <View style={[styles.inputGroup, styles.flex1]}>
-            <Text style={styles.label}>Currency</Text>
+            <Text style={styles.label}>{t('budget:sharedWallet.createForm.labels.currency')}</Text>
             <TextInput
               style={styles.input}
               value={formData.currency}
               onChangeText={(text) => setFormData({ ...formData, currency: text.toUpperCase() })}
-              placeholder="USD"
+              placeholder={t('budget:sharedWallet.createForm.placeholders.currency')}
               maxLength={3}
             />
           </View>
           <View style={[styles.inputGroup, styles.flex1, styles.marginLeft]}>
-            <Text style={styles.label}>Initial Balance</Text>
+            <Text style={styles.label}>{t('budget:sharedWallet.createForm.labels.initialBalance')}</Text>
             <TextInput
               style={styles.input}
               value={formData.initialBalance}
               onChangeText={(text) => setFormData({ ...formData, initialBalance: text })}
-              placeholder="0.00"
+              placeholder={t('budget:sharedWallet.createForm.placeholders.initialBalance')}
               keyboardType="numeric"
             />
           </View>
@@ -313,21 +323,21 @@ export const CreateSharedWalletForm: React.FC<CreateSharedWalletFormProps> = ({
 
       {/* Participants */}
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Participants</Text>
+        <Text style={styles.sectionTitle}>{t('budget:sharedWallet.createForm.sections.participants')}</Text>
 
         {availableMembers.length > 0 && (
           <View style={styles.addParticipantForm}>
             <View style={styles.row}>
               <View style={[styles.inputGroup, styles.flex2]}>
-                <Text style={styles.label}>Family Member</Text>
+                <Text style={styles.label}>{t('budget:sharedWallet.createForm.labels.familyMember')}</Text>
                 <View style={styles.pickerContainer}>
                   <TouchableOpacity
                     style={styles.picker}
                     onPress={() => {
                       // In a real app, this would open a picker modal
                       Alert.alert(
-                        'Select Member',
-                        'Choose a family member',
+                        t('budget:sharedWallet.createForm.dialogs.selectMember'),
+                        t('budget:sharedWallet.createForm.dialogs.chooseMember'),
                         availableMembers.map(member => ({
                           text: member.name,
                           onPress: () => setSelectedMember(member.id),
@@ -338,7 +348,7 @@ export const CreateSharedWalletForm: React.FC<CreateSharedWalletFormProps> = ({
                     <Text style={styles.pickerText}>
                       {selectedMember
                         ? availableMembers.find(m => m.id === selectedMember)?.name
-                        : 'Select member'
+                        : t('budget:sharedWallet.createForm.placeholders.selectMember')
                       }
                     </Text>
                     <Ionicons name="chevron-down" size={20} color="#6b7280" />
@@ -346,23 +356,23 @@ export const CreateSharedWalletForm: React.FC<CreateSharedWalletFormProps> = ({
                 </View>
               </View>
               <View style={[styles.inputGroup, styles.flex1, styles.marginLeft]}>
-                <Text style={styles.label}>Role</Text>
+                <Text style={styles.label}>{t('budget:sharedWallet.createForm.labels.role')}</Text>
                 <View style={styles.pickerContainer}>
                   <TouchableOpacity
                     style={styles.picker}
                     onPress={() => {
                       Alert.alert(
-                        'Select Role',
-                        'Choose participant role',
+                        t('budget:sharedWallet.createForm.dialogs.selectRole'),
+                        t('budget:sharedWallet.createForm.dialogs.chooseRole'),
                         [
-                          { text: 'Admin', onPress: () => setMemberRole('admin') },
-                          { text: 'Contributor', onPress: () => setMemberRole('contributor') },
-                          { text: 'Viewer', onPress: () => setMemberRole('viewer') },
+                          { text: t('budget:sharedWallet.createForm.roles.admin'), onPress: () => setMemberRole('admin') },
+                          { text: t('budget:sharedWallet.createForm.roles.contributor'), onPress: () => setMemberRole('contributor') },
+                          { text: t('budget:sharedWallet.createForm.roles.viewer'), onPress: () => setMemberRole('viewer') },
                         ]
                       );
                     }}
                   >
-                    <Text style={styles.pickerText}>{memberRole}</Text>
+                    <Text style={styles.pickerText}>{t(`budget:sharedWallet.createForm.roles.${memberRole}`)}</Text>
                     <Ionicons name="chevron-down" size={20} color="#6b7280" />
                   </TouchableOpacity>
                 </View>
@@ -371,12 +381,12 @@ export const CreateSharedWalletForm: React.FC<CreateSharedWalletFormProps> = ({
 
             {memberRole === 'contributor' && (
               <View style={styles.inputGroup}>
-                <Text style={styles.label}>Contribution Limit (Optional)</Text>
+                <Text style={styles.label}>{t('budget:sharedWallet.createForm.labels.contributionLimit')}</Text>
                 <TextInput
                   style={styles.input}
                   value={contributionLimit}
                   onChangeText={setContributionLimit}
-                  placeholder="No limit"
+                  placeholder={t('budget:sharedWallet.createForm.placeholders.contributionLimit')}
                   keyboardType="numeric"
                 />
               </View>
@@ -384,7 +394,7 @@ export const CreateSharedWalletForm: React.FC<CreateSharedWalletFormProps> = ({
 
             <TouchableOpacity style={styles.addButton} onPress={handleAddParticipant}>
               <Ionicons name="add" size={20} color="#ffffff" />
-              <Text style={styles.addButtonText}>Add Participant</Text>
+              <Text style={styles.addButtonText}>{t('budget:sharedWallet.createForm.buttons.addParticipant')}</Text>
             </TouchableOpacity>
           </View>
         )}
@@ -401,10 +411,13 @@ export const CreateSharedWalletForm: React.FC<CreateSharedWalletFormProps> = ({
                   </View>
                   <View style={styles.participantDetails}>
                     <Text style={styles.participantName}>{participant.userName}</Text>
-                    <Text style={styles.participantRole}>{participant.role}</Text>
+                    <Text style={styles.participantRole}>{t(`budget:sharedWallet.createForm.roles.${participant.role}`)}</Text>
                     {participant.contributionLimit && (
                       <Text style={styles.participantLimit}>
-                        Limit: {formData.currency} {participant.contributionLimit}
+                        {t('budget:sharedWallet.createForm.participantInfo.limit', {
+                          currency: formData.currency,
+                          amount: participant.contributionLimit
+                        })}
                       </Text>
                     )}
                   </View>
@@ -414,13 +427,13 @@ export const CreateSharedWalletForm: React.FC<CreateSharedWalletFormProps> = ({
                     style={styles.roleButton}
                     onPress={() => {
                       Alert.alert(
-                        'Change Role',
-                        `Change role for ${participant.userName}`,
+                        t('budget:sharedWallet.createForm.dialogs.changeRole'),
+                        t('budget:sharedWallet.createForm.dialogs.changeRoleFor', { name: participant.userName }),
                         [
-                          { text: 'Admin', onPress: () => handleUpdateParticipantRole(participant.userId, 'admin') },
-                          { text: 'Contributor', onPress: () => handleUpdateParticipantRole(participant.userId, 'contributor') },
-                          { text: 'Viewer', onPress: () => handleUpdateParticipantRole(participant.userId, 'viewer') },
-                          { text: 'Cancel', style: 'cancel' },
+                          { text: t('budget:sharedWallet.createForm.roles.admin'), onPress: () => handleUpdateParticipantRole(participant.userId, 'admin') },
+                          { text: t('budget:sharedWallet.createForm.roles.contributor'), onPress: () => handleUpdateParticipantRole(participant.userId, 'contributor') },
+                          { text: t('budget:sharedWallet.createForm.roles.viewer'), onPress: () => handleUpdateParticipantRole(participant.userId, 'viewer') },
+                          { text: t('budget:sharedWallet.createForm.buttons.cancel'), style: 'cancel' },
                         ]
                       );
                     }}
@@ -442,11 +455,11 @@ export const CreateSharedWalletForm: React.FC<CreateSharedWalletFormProps> = ({
 
       {/* Rules */}
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Wallet Rules</Text>
+        <Text style={styles.sectionTitle}>{t('budget:sharedWallet.createForm.sections.walletRules')}</Text>
 
         <View style={styles.ruleItem}>
           <View style={styles.ruleHeader}>
-            <Text style={styles.ruleTitle}>Approval Required</Text>
+            <Text style={styles.ruleTitle}>{t('budget:sharedWallet.createForm.rules.approvalRequired')}</Text>
             <Switch
               value={rules.enableApprovalRule}
               onValueChange={(value) => setRules({ ...rules, enableApprovalRule: value })}
@@ -455,15 +468,15 @@ export const CreateSharedWalletForm: React.FC<CreateSharedWalletFormProps> = ({
           {rules.enableApprovalRule && (
             <View style={styles.ruleContent}>
               <Text style={styles.ruleDescription}>
-                Require approval for expenses over a certain amount
+                {t('budget:sharedWallet.createForm.rules.approvalRequiredDescription')}
               </Text>
               <View style={styles.inputGroup}>
-                <Text style={styles.label}>Approval Amount Threshold</Text>
+                <Text style={styles.label}>{t('budget:sharedWallet.createForm.labels.approvalAmountThreshold')}</Text>
                 <TextInput
                   style={styles.input}
                   value={rules.requireApprovalOver}
                   onChangeText={(text) => setRules({ ...rules, requireApprovalOver: text })}
-                  placeholder="100"
+                  placeholder={t('budget:sharedWallet.createForm.placeholders.approvalThreshold')}
                   keyboardType="numeric"
                 />
               </View>
@@ -473,7 +486,7 @@ export const CreateSharedWalletForm: React.FC<CreateSharedWalletFormProps> = ({
 
         <View style={styles.ruleItem}>
           <View style={styles.ruleHeader}>
-            <Text style={styles.ruleTitle}>Daily Spending Limit</Text>
+            <Text style={styles.ruleTitle}>{t('budget:sharedWallet.createForm.rules.dailySpendingLimit')}</Text>
             <Switch
               value={rules.enableSpendingLimit}
               onValueChange={(value) => setRules({ ...rules, enableSpendingLimit: value })}
@@ -482,15 +495,15 @@ export const CreateSharedWalletForm: React.FC<CreateSharedWalletFormProps> = ({
           {rules.enableSpendingLimit && (
             <View style={styles.ruleContent}>
               <Text style={styles.ruleDescription}>
-                Set a daily spending limit for all participants
+                {t('budget:sharedWallet.createForm.rules.dailySpendingLimitDescription')}
               </Text>
               <View style={styles.inputGroup}>
-                <Text style={styles.label}>Daily Limit</Text>
+                <Text style={styles.label}>{t('budget:sharedWallet.createForm.labels.dailyLimit')}</Text>
                 <TextInput
                   style={styles.input}
                   value={rules.dailySpendingLimit}
                   onChangeText={(text) => setRules({ ...rules, dailySpendingLimit: text })}
-                  placeholder="500"
+                  placeholder={t('budget:sharedWallet.createForm.placeholders.dailyLimit')}
                   keyboardType="numeric"
                 />
               </View>
@@ -507,7 +520,7 @@ export const CreateSharedWalletForm: React.FC<CreateSharedWalletFormProps> = ({
           disabled={isLoading}
         >
           <Text style={styles.submitButtonText}>
-            {isLoading ? 'Creating...' : 'Create Shared Wallet'}
+            {isLoading ? t('budget:sharedWallet.createForm.buttons.creating') : t('budget:sharedWallet.createForm.buttons.createWallet')}
           </Text>
         </TouchableOpacity>
       </View>

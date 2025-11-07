@@ -2,6 +2,7 @@
   "title": "Achievements",
   "subtitle": "Track your family's progress and milestones",
   "placeholder": "Achievements interface will be implemented here.",
+  "emptyState": "No achievements yet. Complete missions to earn them!",
   "categories": {
     "all": "All Achievements",
     "locked": "Locked",

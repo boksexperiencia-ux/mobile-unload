@@ -1,8 +1,10 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { useColorScheme } from 'react-native';
+import { useColorScheme, Animated } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { proTheme, playTheme, type ProTheme, type PlayTheme } from '@/config/themes';
 
 export type Theme = 'light' | 'dark' | 'system';
+export type DisplayMode = 'pro' | 'play';
 
 export interface ThemeColors {
   primary: string;
@@ -102,31 +104,49 @@ interface ThemeContextType {
   colors: ThemeColors;
   isDark: boolean;
   setTheme: (theme: Theme) => void;
+  // Display mode (Pro/Play)
+  displayMode: DisplayMode;
+  setDisplayMode: (mode: DisplayMode) => void;
+  displayTheme: typeof proTheme | typeof playTheme;
+  // Transition animation value
+  transitionOpacity: Animated.Value;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 const THEME_STORAGE_KEY = '@nestquest_theme';
+const DISPLAY_MODE_STORAGE_KEY = '@nestquest_display_mode';
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const systemColorScheme = useColorScheme();
   const [theme, setThemeState] = useState<Theme>('system');
-  
+  const [displayMode, setDisplayModeState] = useState<DisplayMode>('play');
+  const [transitionOpacity] = useState(new Animated.Value(1));
+
   // Determine if dark mode should be active
   const isDark = theme === 'dark' || (theme === 'system' && systemColorScheme === 'dark');
-  
+
   // Get current colors based on theme
   const colors = isDark ? darkColors : lightColors;
 
-  // Load theme from storage on mount
+  // Get display theme (Pro or Play)
+  const displayTheme = displayMode === 'pro' ? proTheme : playTheme;
+
+  // Load theme and display mode from storage on mount
   useEffect(() => {
     loadTheme();
+    loadDisplayMode();
   }, []);
 
   // Save theme to storage when it changes
   useEffect(() => {
     saveTheme(theme);
   }, [theme]);
+
+  // Save display mode to storage when it changes
+  useEffect(() => {
+    saveDisplayMode(displayMode);
+  }, [displayMode]);
 
   const loadTheme = async () => {
     try {
@@ -147,8 +167,55 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const loadDisplayMode = async () => {
+    try {
+      const savedMode = await AsyncStorage.getItem(DISPLAY_MODE_STORAGE_KEY);
+      if (savedMode && ['pro', 'play'].includes(savedMode)) {
+        setDisplayModeState(savedMode as DisplayMode);
+      }
+    } catch (error) {
+      console.error('Failed to load display mode:', error);
+    }
+  };
+
+  const saveDisplayMode = async (newMode: DisplayMode) => {
+    try {
+      await AsyncStorage.setItem(DISPLAY_MODE_STORAGE_KEY, newMode);
+    } catch (error) {
+      console.error('Failed to save display mode:', error);
+    }
+  };
+
   const setTheme = (newTheme: Theme) => {
     setThemeState(newTheme);
+  };
+
+  const setDisplayMode = (newMode: DisplayMode) => {
+    // Animate transition
+    Animated.sequence([
+      // Fade out
+      Animated.timing(transitionOpacity, {
+        toValue: 0,
+        duration: 150,
+        useNativeDriver: true,
+      }),
+      // Change mode (happens during fade)
+      Animated.timing(transitionOpacity, {
+        toValue: 0,
+        duration: 0,
+        useNativeDriver: true,
+      }),
+    ]).start(() => {
+      // Update display mode
+      setDisplayModeState(newMode);
+
+      // Fade in
+      Animated.timing(transitionOpacity, {
+        toValue: 1,
+        duration: 300,
+        useNativeDriver: true,
+      }).start();
+    });
   };
 
   const value: ThemeContextType = {
@@ -156,6 +223,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     colors,
     isDark,
     setTheme,
+    displayMode,
+    setDisplayMode,
+    displayTheme,
+    transitionOpacity,
   };
 
   return (

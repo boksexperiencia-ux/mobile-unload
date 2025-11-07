@@ -93,7 +93,268 @@
     "expenseSplit": "Partager Dépense",
     "approvalRequired": "Approbation Requise",
     "approve": "Approuver",
-    "reject": "Rejeter"
+    "reject": "Rejeter",
+    "createForm": {
+      "title": "Créer un Portefeuille Partagé",
+      "sections": {
+        "basicInformation": "Informations de Base",
+        "participants": "Participants",
+        "walletRules": "Règles du Portefeuille"
+      },
+      "labels": {
+        "walletName": "Nom du Portefeuille",
+        "walletNameRequired": "Nom du Portefeuille *",
+        "description": "Description",
+        "currency": "Devise",
+        "initialBalance": "Solde Initial",
+        "familyMember": "Membre de la Famille",
+        "role": "Rôle",
+        "contributionLimit": "Limite de Contribution (Optionnelle)",
+        "approvalAmountThreshold": "Seuil de Montant pour Approbation",
+        "dailyLimit": "Limite Quotidienne"
+      },
+      "placeholders": {
+        "walletName": "ex., Fonds de Vacances Familiales",
+        "description": "Description optionnelle pour ce portefeuille",
+        "currency": "USD",
+        "initialBalance": "0.00",
+        "selectMember": "Sélectionner un membre",
+        "contributionLimit": "Pas de limite",
+        "approvalThreshold": "100",
+        "dailyLimit": "500"
+      },
+      "roles": {
+        "admin": "Administrateur",
+        "contributor": "Contributeur",
+        "viewer": "Observateur"
+      },
+      "rules": {
+        "approvalRequired": "Approbation Requise",
+        "approvalRequiredDescription": "Exiger une approbation pour les dépenses au-dessus d'un certain montant",
+        "dailySpendingLimit": "Limite de Dépenses Quotidiennes",
+        "dailySpendingLimitDescription": "Définir une limite de dépenses quotidiennes pour tous les participants",
+        "approvalRequiredName": "Approbation Requise pour Grandes Dépenses",
+        "approvalRequiredReason": "Les dépenses au-dessus de {{currency}} {{amount}} nécessitent une approbation",
+        "approvalRequiredMessage": "Cette dépense nécessite l'approbation d'un administrateur",
+        "dailySpendingName": "Limite de Dépenses Quotidiennes",
+        "dailySpendingReason": "Limite de dépenses quotidiennes de {{currency}} {{amount}}",
+        "dailySpendingMessage": "Limite de dépenses quotidiennes dépassée",
+        "categoryRestrictions": "Restrictions de Catégories",
+        "categoryRestrictionsReason": "Catégories bloquées : {{categories}}",
+        "categoryRestrictionsMessage": "Cette catégorie n'est pas autorisée"
+      },
+      "buttons": {
+        "addParticipant": "Ajouter un Participant",
+        "createWallet": "Créer un Portefeuille Partagé",
+        "creating": "Création en cours...",
+        "changeRole": "Changer le Rôle",
+        "cancel": "Annuler"
+      },
+      "participantInfo": {
+        "limit": "Limite : {{currency}} {{amount}}"
+      },
+      "dialogs": {
+        "selectMember": "Sélectionner un Membre",
+        "chooseMember": "Choisissez un membre de la famille",
+        "selectRole": "Sélectionner un Rôle",
+        "chooseRole": "Choisissez le rôle du participant",
+        "changeRole": "Changer le Rôle",
+        "changeRoleFor": "Changer le rôle pour {{name}}"
+      },
+      "errors": {
+        "selectMember": "Veuillez sélectionner un membre de la famille",
+        "memberAlreadyAdded": "Ce membre a déjà été ajouté",
+        "walletNameRequired": "Le nom du portefeuille est requis",
+        "participantRequired": "Au moins un participant est requis",
+        "adminRequired": "Au moins un administrateur est requis",
+        "invalidBalance": "Le solde initial doit être un nombre valide non négatif",
+        "createFailed": "Échec de la création du portefeuille partagé. Veuillez réessayer."
+      },
+      "success": {
+        "created": "Portefeuille partagé créé avec succès !"
+      }
+    },
+    "analyticsView": {
+      "title": "Analyses de {{walletName}}",
+      "periods": {
+        "week": "Semaine",
+        "month": "Mois",
+        "quarter": "Trimestre",
+        "year": "Année"
+      },
+      "overview": {
+        "totalIncome": "Revenus Totaux",
+        "totalExpenses": "Dépenses Totales",
+        "currentBalance": "Solde Actuel",
+        "savingsRate": "Taux d'Épargne"
+      },
+      "health": {
+        "title": "Santé du Portefeuille",
+        "keyFactors": "Facteurs Clés :"
+      },
+      "contributions": {
+        "title": "Contributions par Utilisateur"
+      },
+      "expensesByCategory": {
+        "title": "Dépenses par Catégorie"
+      },
+      "expensesByUser": {
+        "title": "Dépenses par Utilisateur",
+        "transactions": "{{count}} transactions",
+        "transactions_one": "1 transaction"
+      },
+      "trends": {
+        "title": "Tendances",
+        "income": "Revenus",
+        "expenses": "Dépenses",
+        "balance": "Solde"
+      },
+      "loading": "Chargement des analyses...",
+      "emptyState": {
+        "title": "Aucune Donnée d'Analyse",
+        "message": "Les analyses seront disponibles une fois qu'il y aura des transactions dans ce portefeuille."
+      }
+    },
+    "approvalWorkflow": {
+      "title": "Flux d'Approbation",
+      "detailTitle": "Demande d'Approbation",
+      "success": {
+        "approved": "Demande approuvée avec succès",
+        "rejected": "Demande rejetée"
+      },
+      "errors": {
+        "approveFailed": "Échec de l'approbation de la demande. Veuillez réessayer.",
+        "rejectFailed": "Échec du rejet de la demande. Veuillez réessayer."
+      },
+      "labels": {
+        "requestedBy": "Demandé par {{name}}",
+        "reason": "Raison :",
+        "approvals": "Approbations : {{approved}} / {{total}}",
+        "amount": "Montant :",
+        "category": "Catégorie :",
+        "description": "Description :",
+        "date": "Date :",
+        "expires": "Expire le : {{date}}"
+      },
+      "status": {
+        "pending": "EN ATTENTE",
+        "approved": "APPROUVÉE",
+        "rejected": "REJETÉE",
+        "awaitingResponse": "En attente de votre réponse",
+        "userApproved": "Vous avez approuvé",
+        "userRejected": "Vous avez rejeté",
+        "alreadyResponded": "Vous avez déjà {{status}} cette demande"
+      },
+      "tabs": {
+        "pending": "En attente ({{count}})",
+        "history": "Historique ({{count}})"
+      },
+      "emptyStates": {
+        "noPendingTitle": "Aucune Approbation en Attente",
+        "noPendingMessage": "Toutes les demandes d'approbation ont été traitées.",
+        "noHistoryTitle": "Aucun Historique",
+        "noHistoryMessage": "Aucune demande d'approbation n'a encore été traitée."
+      },
+      "sections": {
+        "transactionDetails": "Détails de la Transaction",
+        "approvalStatus": "Statut d'Approbation",
+        "yourResponse": "Votre Réponse"
+      },
+      "inputs": {
+        "commentPlaceholder": "Ajouter un commentaire (optionnel)"
+      },
+      "buttons": {
+        "approve": "Approuver",
+        "reject": "Rejeter"
+      },
+      "unknownUser": "Utilisateur Inconnu"
+    },
+    "parentalControlsManager": {
+      "title": "Contrôles Parentaux",
+      "createControl": "Créer un Contrôle Parental",
+      "editControl": "Modifier le Contrôle Parental",
+      "deleteControl": "Supprimer le Contrôle Parental",
+      "confirmDelete": "Êtes-vous sûr de vouloir supprimer ce contrôle parental ? Cette action ne peut pas être annulée.",
+      "status": {
+        "active": "Actif",
+        "inactive": "Inactif"
+      },
+      "labels": {
+        "approvalRequiredOver": "Approbation Requise Au-dessus de :",
+        "dailyLimit": "Limite Quotidienne :",
+        "weeklyLimit": "Limite Hebdomadaire :",
+        "monthlyLimit": "Limite Mensuelle :",
+        "blockedCategories": "Catégories Bloquées :",
+        "allowedHours": "Heures Autorisées :",
+        "allowedDays": "Jours Autorisés :",
+        "allDays": "Tous les jours"
+      },
+      "form": {
+        "childSelection": "Sélection de l'Enfant",
+        "spendingLimits": "Limites de Dépenses",
+        "categoryRestrictions": "Restrictions de Catégories",
+        "timeRestrictions": "Restrictions de Temps",
+        "requireApprovalOver": "Approbation Requise Au-dessus de",
+        "dailySpendingLimit": "Limite de Dépenses Quotidiennes",
+        "weeklySpendingLimit": "Limite de Dépenses Hebdomadaires",
+        "monthlySpendingLimit": "Limite de Dépenses Mensuelles",
+        "blockedCategoriesLabel": "Catégories Bloquées",
+        "startTime": "Heure de Début",
+        "endTime": "Heure de Fin",
+        "allowedDaysLabel": "Jours Autorisés"
+      },
+      "placeholders": {
+        "requireApprovalOver": "50",
+        "dailySpendingLimit": "100",
+        "weeklySpendingLimit": "500",
+        "monthlySpendingLimit": "2000",
+        "startTime": "08:00",
+        "endTime": "20:00"
+      },
+      "buttons": {
+        "updateControl": "Mettre à Jour le Contrôle",
+        "createControl": "Créer le Contrôle",
+        "saving": "Enregistrement...",
+        "createFirstControl": "Créer le Premier Contrôle"
+      },
+      "emptyState": {
+        "title": "Aucun Contrôle Parental",
+        "message": "Configurez des contrôles parentaux pour gérer les limites de dépenses et les restrictions pour les membres de la famille."
+      },
+      "categories": {
+        "foodDining": "Nourriture et Restaurants",
+        "transportation": "Transport",
+        "shopping": "Achats",
+        "entertainment": "Divertissement",
+        "billsUtilities": "Factures et Services",
+        "healthcare": "Santé",
+        "education": "Éducation",
+        "travel": "Voyage",
+        "gaming": "Jeux",
+        "subscriptions": "Abonnements",
+        "other": "Autre"
+      },
+      "daysOfWeek": {
+        "monday": "Lundi",
+        "tuesday": "Mardi",
+        "wednesday": "Mercredi",
+        "thursday": "Jeudi",
+        "friday": "Vendredi",
+        "saturday": "Samedi",
+        "sunday": "Dimanche"
+      },
+      "success": {
+        "created": "Contrôle parental créé avec succès",
+        "updated": "Contrôle parental mis à jour avec succès",
+        "deleted": "Contrôle parental supprimé avec succès"
+      },
+      "errors": {
+        "selectChild": "Veuillez sélectionner un utilisateur enfant",
+        "saveFailed": "Échec de l'enregistrement du contrôle parental. Veuillez réessayer.",
+        "deleteFailed": "Échec de la suppression du contrôle parental. Veuillez réessayer."
+      },
+      "unknownUser": "Utilisateur Inconnu"
+    }
   },
   "reports": {
     "title": "Rapports Budgétaires",
@@ -129,7 +390,44 @@
     "successes": "Succès",
     "attention": "Attention",
     "excellent": "Excellent",
-    "information": "Information"
+    "information": "Information",
+    "predictiveAnalytics": {
+      "title": "Analyse Prédictive",
+      "budgetOverrun": {
+        "title": "Prédiction de Dépassement de Budget",
+        "highRisk": "RISQUE ÉLEVÉ",
+        "mediumRisk": "RISQUE MOYEN",
+        "lowRisk": "RISQUE FAIBLE",
+        "projected": "Projeté : {{amount}}",
+        "exceedMessage": "Vous pourriez dépasser votre budget mensuel moyen de {{amount}} ({{percentage}}%) ce mois-ci.",
+        "onTrackMessage": "Vous êtes en bonne voie pour respecter votre budget mensuel. Excellent travail !"
+      },
+      "goalPredictions": {
+        "title": "Prédictions de Réalisation des Objectifs",
+        "achievementLikelihood": "Probabilité de Réalisation :",
+        "high": "ÉLEVÉE",
+        "medium": "MOYENNE",
+        "low": "FAIBLE",
+        "onTrack": "Sur la bonne voie ! Continuez à contribuer {{amount}}/mois.",
+        "needMore": "Besoin de {{amount}}/mois pour atteindre l'objectif avant la date limite.",
+        "noGoals": "Aucun objectif actif à analyser. Créez un objectif pour voir les prédictions !"
+      },
+      "savingsOpportunities": {
+        "title": "Opportunités d'Épargne",
+        "save": "Économisez {{amount}}",
+        "confidence": "{{percentage}}% de confiance",
+        "noOpportunities": "Vos dépenses semblent optimisées ! Continuez comme ça.",
+        "reduce": "Réduire les dépenses en {{category}} de 15%",
+        "cancelSubscriptions": "Annuler les abonnements non utilisés"
+      },
+      "projections": {
+        "title": "Projections sur 3 Mois",
+        "income": "Revenus :",
+        "expenses": "Dépenses :",
+        "balance": "Solde :",
+        "confidence": "{{percentage}}% de confiance"
+      }
+    }
   },
   "quickActions": {
     "addExpense": "Ajouter Dépense",

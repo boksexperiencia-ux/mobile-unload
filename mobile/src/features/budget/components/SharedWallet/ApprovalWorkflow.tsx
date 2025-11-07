@@ -19,6 +19,7 @@ import {
 } from '../../store/sharedWalletSlice';
 import { BudgetApprovalRequest, SharedTransaction } from '../../types/sharedWallet';
 import { SharedWalletService } from '../../services/sharedWalletService';
+import { useI18n } from '@/i18n/hooks';
 
 interface ApprovalWorkflowProps {
   familyId: string;
@@ -37,6 +38,7 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
   const { approvalRequests, currentWallet, isLoading } = useSelector(
     (state: RootState) => state.sharedWallet
   );
+  const { t } = useI18n();
 
   const [activeTab, setActiveTab] = useState<'pending' | 'history'>('pending');
   const [refreshing, setRefreshing] = useState(false);
@@ -73,12 +75,18 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
         }) as any
       ).unwrap();
 
-      Alert.alert('Success', 'Request approved successfully');
+      Alert.alert(
+        t('common:success', 'Success'),
+        t('budget:sharedWallet.approvalWorkflow.success.approved')
+      );
       setSelectedRequest(null);
       setResponseComment('');
     } catch (error) {
       console.error('Failed to approve request:', error);
-      Alert.alert('Error', 'Failed to approve request. Please try again.');
+      Alert.alert(
+        t('common:error', 'Error'),
+        t('budget:sharedWallet.approvalWorkflow.errors.approveFailed')
+      );
     }
   };
 
@@ -94,12 +102,18 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
         }) as any
       ).unwrap();
 
-      Alert.alert('Success', 'Request rejected');
+      Alert.alert(
+        t('common:success', 'Success'),
+        t('budget:sharedWallet.approvalWorkflow.success.rejected')
+      );
       setSelectedRequest(null);
       setResponseComment('');
     } catch (error) {
       console.error('Failed to reject request:', error);
-      Alert.alert('Error', 'Failed to reject request. Please try again.');
+      Alert.alert(
+        t('common:error', 'Error'),
+        t('budget:sharedWallet.approvalWorkflow.errors.rejectFailed')
+      );
     }
   };
 
@@ -164,7 +178,7 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
           <View style={styles.requestStatus}>
             <Ionicons name={statusIcon as any} size={20} color={statusColor} />
             <Text style={[styles.statusText, { color: statusColor }]}>
-              {request.status.toUpperCase()}
+              {t(`budget:sharedWallet.approvalWorkflow.status.${request.status}`)}
             </Text>
           </View>
         </View>
@@ -173,7 +187,7 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
 
         <View style={styles.requestDetails}>
           <Text style={styles.requestedBy}>
-            Requested by {request.requestedByName}
+            {t('budget:sharedWallet.approvalWorkflow.labels.requestedBy', { name: request.requestedByName })}
           </Text>
           <Text style={styles.requestDate}>
             {new Date(request.createdAt).toLocaleDateString()}
@@ -182,14 +196,19 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
 
         {request.reason && (
           <View style={styles.reasonContainer}>
-            <Text style={styles.reasonLabel}>Reason:</Text>
+            <Text style={styles.reasonLabel}>
+              {t('budget:sharedWallet.approvalWorkflow.labels.reason')}
+            </Text>
             <Text style={styles.reasonText}>{request.reason}</Text>
           </View>
         )}
 
         <View style={styles.approvalProgress}>
           <Text style={styles.approvalLabel}>
-            Approvals: {request.responses.filter(r => r.status === 'approved').length} / {request.approvers.length}
+            {t('budget:sharedWallet.approvalWorkflow.labels.approvals', {
+              approved: request.responses.filter(r => r.status === 'approved').length,
+              total: request.approvers.length
+            })}
           </Text>
 
           {userResponse && (
@@ -200,21 +219,25 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
                 color="#ffffff"
               />
               <Text style={styles.userResponseText}>
-                You {userResponse.status}
+                {t(`budget:sharedWallet.approvalWorkflow.status.user${userResponse.status === 'approved' ? 'Approved' : 'Rejected'}`)}
               </Text>
             </View>
           )}
 
           {canRespond && (
             <View style={styles.pendingBadge}>
-              <Text style={styles.pendingText}>Awaiting your response</Text>
+              <Text style={styles.pendingText}>
+                {t('budget:sharedWallet.approvalWorkflow.status.awaitingResponse')}
+              </Text>
             </View>
           )}
         </View>
 
         {request.expiresAt && (
           <Text style={styles.expiryText}>
-            Expires: {new Date(request.expiresAt).toLocaleDateString()}
+            {t('budget:sharedWallet.approvalWorkflow.labels.expires', {
+              date: new Date(request.expiresAt).toLocaleDateString()
+            })}
           </Text>
         )}
       </TouchableOpacity>
@@ -236,15 +259,21 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
           >
             <Ionicons name="arrow-back" size={24} color="#6b7280" />
           </TouchableOpacity>
-          <Text style={styles.detailTitle}>Approval Request</Text>
+          <Text style={styles.detailTitle}>
+            {t('budget:sharedWallet.approvalWorkflow.detailTitle')}
+          </Text>
           <View style={styles.placeholder} />
         </View>
 
         <ScrollView style={styles.detailContent}>
           <View style={styles.detailSection}>
-            <Text style={styles.detailSectionTitle}>Transaction Details</Text>
+            <Text style={styles.detailSectionTitle}>
+              {t('budget:sharedWallet.approvalWorkflow.sections.transactionDetails')}
+            </Text>
             <View style={styles.detailRow}>
-              <Text style={styles.detailLabel}>Amount:</Text>
+              <Text style={styles.detailLabel}>
+                {t('budget:sharedWallet.approvalWorkflow.labels.amount')}
+              </Text>
               <Text style={styles.detailValue}>
                 {SharedWalletService.formatCurrency(
                   selectedRequest.amount,
@@ -253,19 +282,27 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
               </Text>
             </View>
             <View style={styles.detailRow}>
-              <Text style={styles.detailLabel}>Category:</Text>
+              <Text style={styles.detailLabel}>
+                {t('budget:sharedWallet.approvalWorkflow.labels.category')}
+              </Text>
               <Text style={styles.detailValue}>{selectedRequest.category}</Text>
             </View>
             <View style={styles.detailRow}>
-              <Text style={styles.detailLabel}>Description:</Text>
+              <Text style={styles.detailLabel}>
+                {t('budget:sharedWallet.approvalWorkflow.labels.description')}
+              </Text>
               <Text style={styles.detailValue}>{selectedRequest.description}</Text>
             </View>
             <View style={styles.detailRow}>
-              <Text style={styles.detailLabel}>Requested by:</Text>
+              <Text style={styles.detailLabel}>
+                {t('budget:sharedWallet.approvalWorkflow.labels.requestedBy', { name: '' }).replace(' ', '')}:
+              </Text>
               <Text style={styles.detailValue}>{selectedRequest.requestedByName}</Text>
             </View>
             <View style={styles.detailRow}>
-              <Text style={styles.detailLabel}>Date:</Text>
+              <Text style={styles.detailLabel}>
+                {t('budget:sharedWallet.approvalWorkflow.labels.date')}
+              </Text>
               <Text style={styles.detailValue}>
                 {new Date(selectedRequest.createdAt).toLocaleDateString()}
               </Text>
@@ -274,13 +311,17 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
 
           {selectedRequest.reason && (
             <View style={styles.detailSection}>
-              <Text style={styles.detailSectionTitle}>Reason</Text>
+              <Text style={styles.detailSectionTitle}>
+                {t('budget:sharedWallet.approvalWorkflow.labels.reason').replace(':', '')}
+              </Text>
               <Text style={styles.reasonDetailText}>{selectedRequest.reason}</Text>
             </View>
           )}
 
           <View style={styles.detailSection}>
-            <Text style={styles.detailSectionTitle}>Approval Status</Text>
+            <Text style={styles.detailSectionTitle}>
+              {t('budget:sharedWallet.approvalWorkflow.sections.approvalStatus')}
+            </Text>
             {selectedRequest.responses.map(response => (
               <View key={response.userId} style={styles.responseItem}>
                 <View style={styles.responseInfo}>
@@ -294,7 +335,7 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
                       },
                     ]}
                   >
-                    {response.status.toUpperCase()}
+                    {t(`budget:sharedWallet.approvalWorkflow.status.${response.status}`)}
                   </Text>
                 </View>
                 {response.comment && (
@@ -314,10 +355,10 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
                   <View key={approverId} style={styles.responseItem}>
                     <View style={styles.responseInfo}>
                       <Text style={styles.responseName}>
-                        {participant?.userName || 'Unknown User'}
+                        {participant?.userName || t('budget:sharedWallet.approvalWorkflow.unknownUser')}
                       </Text>
                       <Text style={[styles.responseStatus, { color: '#f59e0b' }]}>
-                        PENDING
+                        {t('budget:sharedWallet.approvalWorkflow.status.pending')}
                       </Text>
                     </View>
                   </View>
@@ -327,12 +368,14 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
 
           {canRespond && (
             <View style={styles.detailSection}>
-              <Text style={styles.detailSectionTitle}>Your Response</Text>
+              <Text style={styles.detailSectionTitle}>
+                {t('budget:sharedWallet.approvalWorkflow.sections.yourResponse')}
+              </Text>
               <TextInput
                 style={styles.commentInput}
                 value={responseComment}
                 onChangeText={setResponseComment}
-                placeholder="Add a comment (optional)"
+                placeholder={t('budget:sharedWallet.approvalWorkflow.inputs.commentPlaceholder')}
                 multiline
                 numberOfLines={3}
               />
@@ -346,13 +389,17 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
               style={styles.rejectButton}
               onPress={() => handleReject(selectedRequest.id, responseComment)}
             >
-              <Text style={styles.rejectButtonText}>Reject</Text>
+              <Text style={styles.rejectButtonText}>
+                {t('budget:sharedWallet.approvalWorkflow.buttons.reject')}
+              </Text>
             </TouchableOpacity>
             <TouchableOpacity
               style={styles.approveButton}
               onPress={() => handleApprove(selectedRequest.id, responseComment)}
             >
-              <Text style={styles.approveButtonText}>Approve</Text>
+              <Text style={styles.approveButtonText}>
+                {t('budget:sharedWallet.approvalWorkflow.buttons.approve')}
+              </Text>
             </TouchableOpacity>
           </View>
         )}
@@ -360,7 +407,9 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
         {userResponse && (
           <View style={styles.alreadyRespondedFooter}>
             <Text style={styles.alreadyRespondedText}>
-              You have already {userResponse.status} this request
+              {t('budget:sharedWallet.approvalWorkflow.status.alreadyResponded', {
+                status: userResponse.status
+              })}
             </Text>
           </View>
         )}
@@ -381,7 +430,9 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
         <TouchableOpacity onPress={onClose} style={styles.closeButton}>
           <Ionicons name="close" size={24} color="#6b7280" />
         </TouchableOpacity>
-        <Text style={styles.title}>Approval Workflow</Text>
+        <Text style={styles.title}>
+          {t('budget:sharedWallet.approvalWorkflow.title')}
+        </Text>
         <View style={styles.placeholder} />
       </View>
 
@@ -391,7 +442,7 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
           onPress={() => setActiveTab('pending')}
         >
           <Text style={[styles.tabText, activeTab === 'pending' && styles.activeTabText]}>
-            Pending ({pendingRequests.length})
+            {t('budget:sharedWallet.approvalWorkflow.tabs.pending', { count: pendingRequests.length })}
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
@@ -399,7 +450,7 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
           onPress={() => setActiveTab('history')}
         >
           <Text style={[styles.tabText, activeTab === 'history' && styles.activeTabText]}>
-            History ({historyRequests.length})
+            {t('budget:sharedWallet.approvalWorkflow.tabs.history', { count: historyRequests.length })}
           </Text>
         </TouchableOpacity>
       </View>
@@ -414,9 +465,11 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
           pendingRequests.length === 0 ? (
             <View style={styles.emptyContainer}>
               <Ionicons name="checkmark-circle-outline" size={64} color="#9ca3af" />
-              <Text style={styles.emptyTitle}>No Pending Approvals</Text>
+              <Text style={styles.emptyTitle}>
+                {t('budget:sharedWallet.approvalWorkflow.emptyStates.noPendingTitle')}
+              </Text>
               <Text style={styles.emptyMessage}>
-                All approval requests have been processed.
+                {t('budget:sharedWallet.approvalWorkflow.emptyStates.noPendingMessage')}
               </Text>
             </View>
           ) : (
@@ -427,9 +480,11 @@ export const ApprovalWorkflow: React.FC<ApprovalWorkflowProps> = ({
         ) : historyRequests.length === 0 ? (
           <View style={styles.emptyContainer}>
             <Ionicons name="time-outline" size={64} color="#9ca3af" />
-            <Text style={styles.emptyTitle}>No History</Text>
+            <Text style={styles.emptyTitle}>
+              {t('budget:sharedWallet.approvalWorkflow.emptyStates.noHistoryTitle')}
+            </Text>
             <Text style={styles.emptyMessage}>
-              No approval requests have been processed yet.
+              {t('budget:sharedWallet.approvalWorkflow.emptyStates.noHistoryMessage')}
             </Text>
           </View>
         ) : (

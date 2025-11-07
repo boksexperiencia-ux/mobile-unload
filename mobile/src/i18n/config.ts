@@ -27,6 +27,10 @@ import enStore from './locales/en/store.json';
 import enCalendar from './locales/en/calendar.json';
 import enFamily from './locales/en/family.json';
 import enAnalytics from './locales/en/analytics.json';
+import enProfile from './locales/en/profile.json';
+import enHelp from './locales/en/help.json';
+import enNotifications from './locales/en/notifications.json';
+import enDebug from './locales/en/debug.json';
 
 import esCommon from './locales/es/common.json';
 import esNavigation from './locales/es/navigation.json';
@@ -46,6 +50,10 @@ import esStore from './locales/es/store.json';
 import esCalendar from './locales/es/calendar.json';
 import esFamily from './locales/es/family.json';
 import esAnalytics from './locales/es/analytics.json';
+import esProfile from './locales/es/profile.json';
+import esHelp from './locales/es/help.json';
+import esNotifications from './locales/es/notifications.json';
+import esDebug from './locales/es/debug.json';
 
 import frCommon from './locales/fr/common.json';
 import frNavigation from './locales/fr/navigation.json';
@@ -65,6 +73,10 @@ import frStore from './locales/fr/store.json';
 import frCalendar from './locales/fr/calendar.json';
 import frFamily from './locales/fr/family.json';
 import frAnalytics from './locales/fr/analytics.json';
+import frProfile from './locales/fr/profile.json';
+import frHelp from './locales/fr/help.json';
+import frNotifications from './locales/fr/notifications.json';
+import frDebug from './locales/fr/debug.json';
 
 // Translation resources
 const resources = {
@@ -87,6 +99,10 @@ const resources = {
     calendar: enCalendar,
     family: enFamily,
     analytics: enAnalytics,
+    profile: enProfile,
+    help: enHelp,
+    notifications: enNotifications,
+    debug: enDebug,
   },
   es: {
     common: esCommon,
@@ -107,6 +123,10 @@ const resources = {
     calendar: esCalendar,
     family: esFamily,
     analytics: esAnalytics,
+    profile: esProfile,
+    help: esHelp,
+    notifications: esNotifications,
+    debug: esDebug,
   },
   fr: {
     common: frCommon,
@@ -127,6 +147,10 @@ const resources = {
     calendar: frCalendar,
     family: frFamily,
     analytics: frAnalytics,
+    profile: frProfile,
+    help: frHelp,
+    notifications: frNotifications,
+    debug: frDebug,
   },
 };
 
@@ -179,7 +203,7 @@ i18n
 
     // Namespace configuration
     defaultNS: 'common',
-    ns: ['common', 'navigation', 'missions', 'errors', 'settings', 'dashboard', 'auth', 'onboarding', 'budget', 'meals', 'health', 'chat', 'arcade', 'achievements', 'store', 'calendar', 'family', 'analytics'],
+    ns: ['common', 'navigation', 'missions', 'errors', 'settings', 'dashboard', 'auth', 'onboarding', 'budget', 'meals', 'health', 'chat', 'arcade', 'achievements', 'store', 'calendar', 'family', 'analytics', 'profile', 'help', 'notifications', 'debug'],
 
     // Interpolation configuration
     interpolation: {

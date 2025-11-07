@@ -1,0 +1,38 @@
+{
+  "title": "Notifications",
+  "settings": {
+    "title": "Paramètres de Notification",
+    "enable": "Activer les Notifications",
+    "pushNotifications": "Notifications Push",
+    "emailNotifications": "Notifications par E-mail",
+    "smsNotifications": "Notifications SMS",
+    "sound": "Son",
+    "vibration": "Vibration",
+    "preview": "Afficher l'Aperçu"
+  },
+  "categories": {
+    "all": "Toutes les Notifications",
+    "budget": "Alertes Budgétaires",
+    "calendar": "Rappels de Calendrier",
+    "chat": "Messages",
+    "tasks": "Tâches et Missions",
+    "family": "Mises à Jour Familiales",
+    "system": "Notifications Système"
+  },
+  "actions": {
+    "markAsRead": "Marquer comme Lu",
+    "markAllAsRead": "Tout Marquer comme Lu",
+    "delete": "Supprimer",
+    "clearAll": "Tout Effacer"
+  },
+  "empty": {
+    "title": "Aucune Notification",
+    "description": "Vous êtes à jour!"
+  },
+  "permissions": {
+    "title": "Autorisations de Notification",
+    "description": "Activez les notifications pour rester informé",
+    "grant": "Activer les Notifications",
+    "denied": "Les notifications sont désactivées"
+  }
+}
