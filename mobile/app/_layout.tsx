@@ -1,4 +1,6 @@
 import '../global.css'; // Import NativeWind styles
+// Import BackHandler polyfill BEFORE NativeBase to fix deprecated API usage
+import '../src/utils/backHandlerPolyfill';
 import { Slot } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -14,13 +16,31 @@ import { initializeStorage } from '../src/services/storage/storageInitializer';
 import { View, Text, ActivityIndicator, StyleSheet } from 'react-native';
 import { DevMenuContainer } from '../src/components/debug/DevMenu';
 
-// Suppress SSRProvider warning from NativeBase in React 18
+// Suppress known warnings from dependencies
 const originalWarn = console.warn;
+const originalError = console.error;
+
 console.warn = (...args: any[]) => {
   if (typeof args[0] === 'string' && args[0].includes('SSRProvider')) {
     return; // Suppress SSRProvider warning
   }
   originalWarn(...args);
+};
+
+console.error = (...args: any[]) => {
+  const message = typeof args[0] === 'string' ? args[0] : '';
+  
+  // Suppress BackHandler.removeEventListener deprecation error from NativeBase
+  if (message.includes('BackHandler.removeEventListener')) {
+    return;
+  }
+  
+  // Suppress safe-area-context deprecation warning
+  if (message.includes('react-native-safe-area-context')) {
+    return;
+  }
+  
+  originalError(...args);
 };
 
 export default function RootLayout() {

@@ -191,28 +191,22 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   };
 
   const setDisplayMode = (newMode: DisplayMode) => {
-    // Animate transition
+    // Animate transition (300ms total as per requirements)
     Animated.sequence([
-      // Fade out
+      // Fade out (150ms)
       Animated.timing(transitionOpacity, {
         toValue: 0,
         duration: 150,
         useNativeDriver: true,
       }),
-      // Change mode (happens during fade)
-      Animated.timing(transitionOpacity, {
-        toValue: 0,
-        duration: 0,
-        useNativeDriver: true,
-      }),
     ]).start(() => {
-      // Update display mode
+      // Update display mode while faded out
       setDisplayModeState(newMode);
 
-      // Fade in
+      // Fade in (150ms)
       Animated.timing(transitionOpacity, {
         toValue: 1,
-        duration: 300,
+        duration: 150,
         useNativeDriver: true,
       }).start();
     });
