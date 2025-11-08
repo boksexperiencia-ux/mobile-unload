@@ -1,6 +1,8 @@
 import * as ImagePicker from 'expo-image-picker';
 import * as FileSystem from 'expo-file-system';
+import * as ImageManipulator from 'expo-image-manipulator';
 import { Avatar, PresetAvatar, AvatarUploadResponse, CropData } from '@/types/avatar';
+import { performanceMonitoring } from './performance/performanceMonitoring';
 
 // Mock preset avatars (in production, fetch from API/CDN)
 const PRESET_AVATARS: PresetAvatar[] = [
@@ -107,13 +109,54 @@ class AvatarService {
 
   /**
    * Compress and resize image
+   * Target: max 500KB file size, max 512px dimension
    */
-  async compressImage(uri: string, maxWidth: number = 500): Promise<string> {
+  async compressImage(uri: string, maxWidth: number = 512, maxHeight: number = 512): Promise<string> {
     try {
-      // In production, use a proper image manipulation library like expo-image-manipulator
-      // For now, we'll just return the URI as-is
-      // TODO: Implement actual compression with expo-image-manipulator
-      return uri;
+      const startTime = Date.now();
+      
+      // Resize and compress the image
+      const manipulatedImage = await ImageManipulator.manipulateAsync(
+        uri,
+        [
+          {
+            resize: {
+              width: maxWidth,
+              height: maxHeight,
+            },
+          },
+        ],
+        {
+          compress: 0.8, // 80% quality
+          format: ImageManipulator.SaveFormat.JPEG,
+        }
+      );
+
+      // Check file size
+      const fileInfo = await FileSystem.getInfoAsync(manipulatedImage.uri);
+      const fileSizeKB = fileInfo.exists && 'size' in fileInfo ? fileInfo.size / 1024 : 0;
+
+      // If still too large, compress more aggressively
+      if (fileSizeKB > 500) {
+        const secondPass = await ImageManipulator.manipulateAsync(
+          manipulatedImage.uri,
+          [],
+          {
+            compress: 0.6, // 60% quality
+            format: ImageManipulator.SaveFormat.JPEG,
+          }
+        );
+
+        const duration = Date.now() - startTime;
+        console.log(`[AvatarService] Image compressed in ${duration}ms (${fileSizeKB.toFixed(1)}KB -> ${(fileInfo.exists && 'size' in fileInfo ? fileInfo.size / 1024 : 0).toFixed(1)}KB)`);
+        
+        return secondPass.uri;
+      }
+
+      const duration = Date.now() - startTime;
+      console.log(`[AvatarService] Image compressed in ${duration}ms (${fileSizeKB.toFixed(1)}KB)`);
+      
+      return manipulatedImage.uri;
     } catch (error) {
       console.error('Error compressing image:', error);
       throw error;
@@ -124,18 +167,33 @@ class AvatarService {
    * Upload avatar to server
    * @param userId - User ID
    * @param imageUri - Local image URI
+   * @param onProgress - Optional progress callback (0-100)
    * @returns Avatar object with URL
+   * Target: <3s upload time
    */
-  async uploadAvatar(userId: string, imageUri: string): Promise<AvatarUploadResponse> {
+  async uploadAvatar(
+    userId: string, 
+    imageUri: string,
+    onProgress?: (progress: number) => void
+  ): Promise<AvatarUploadResponse> {
     try {
+      const uploadStartTime = Date.now();
+      
+      // Report initial progress
+      onProgress?.(10);
+
       // Compress image first
       const compressedUri = await this.compressImage(imageUri);
+      onProgress?.(40);
 
       // In production, upload to your storage service (S3, Cloudinary, etc.)
-      // For now, we'll simulate an upload
+      // For now, we'll simulate an upload with progress updates
 
-      // Simulate upload delay
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      // Simulate upload with progress
+      for (let progress = 50; progress <= 90; progress += 10) {
+        await new Promise(resolve => setTimeout(resolve, 100));
+        onProgress?.(progress);
+      }
 
       // Mock response - in production, this would be the actual uploaded URL
       const uploadedUrl = compressedUri; // Replace with actual CDN URL
@@ -147,6 +205,19 @@ class AvatarService {
         url: uploadedUrl,
         createdAt: new Date().toISOString(),
       };
+
+      onProgress?.(100);
+
+      const uploadDuration = Date.now() - uploadStartTime;
+      console.log(`[AvatarService] Avatar uploaded in ${uploadDuration}ms`);
+
+      // Record performance metrics
+      performanceMonitoring.recordComponentPerformance('AvatarUpload', uploadDuration);
+
+      // Log warning if upload took too long
+      if (uploadDuration > 3000) {
+        console.warn(`[AvatarService] Avatar upload exceeded 3s target: ${uploadDuration}ms`);
+      }
 
       return {
         avatar,

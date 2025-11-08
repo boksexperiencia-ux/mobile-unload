@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Box,
   VStack,
@@ -27,7 +27,7 @@ import { router } from '@/utils/navigation';
 import { PermissionMatrix } from '@/components/profile/PermissionMatrix';
 import { permissionService } from '@/services/permissionService';
 import type { Permission, Role } from '@/types/permissions';
-import type { Member } from '@/types/family';
+import type { ExtendedFamilyMember } from '@/features/family/store/familySlice';
 
 interface MemberChanges {
   memberId: string;
@@ -69,12 +69,16 @@ export default function RoleManagementScreen() {
   const [memberPermissions, setMemberPermissions] = useState<Map<string, Permission[]>>(
     new Map()
   );
+  const [showTemplateDialog, setShowTemplateDialog] = useState(false);
+  const [templateTargetMember, setTemplateTargetMember] = useState<string | null>(null);
+  const [selectedTemplate, setSelectedTemplate] = useState<Role['name'] | null>(null);
+  const cancelRef = useRef(null);
 
   /**
    * Check if current user is admin
    */
   const isAdmin =
-    currentUser?.role === 'PARENT' || currentUser?.role === 'GUARDIAN';
+    currentUser?.role === 'parent' || currentUser?.role === 'guardian';
 
   /**
    * Load member permissions on mount
@@ -106,7 +110,6 @@ export default function RoleManagementScreen() {
           'profile:roleManagement.parentOnly',
           'Only parents can manage roles'
         ),
-        status: 'error',
       });
       router.replace('/profile');
     }
@@ -139,7 +142,154 @@ export default function RoleManagementScreen() {
   };
 
   /**
-   * Handle permission toggle
+   * Critical permissions that at least one admin must have
+   */
+  const CRITICAL_PERMISSIONS: Permission[] = [
+    'settings.manageRoles',
+    'family.manage',
+    'family.editMembers',
+    'settings.editParentalControls',
+  ];
+
+  /**
+   * Validate permission changes
+   * Ensures at least one parent retains full permissions and critical permissions
+   */
+  const validatePermissionChanges = (
+    proposedChanges: Map<string, MemberChanges>
+  ): { valid: boolean; error?: string; warnings?: string[] } => {
+    const warnings: string[] = [];
+
+    // Get all parent members
+    const parents = familyMembers.filter(
+      (m) => m.role === 'parent'
+    );
+
+    if (parents.length === 0) {
+      return {
+        valid: false,
+        error: t(
+          'profile:roleManagement.errors.noParents',
+          'No parent members found in family'
+        ),
+      };
+    }
+
+    // Check if at least one parent retains full permissions
+    const hasFullAccessParent = parents.some((parent) => {
+      const memberChange = proposedChanges.get(parent.id);
+      
+      // If no changes, check current permissions
+      if (!memberChange) {
+        const currentPerms = memberPermissions.get(parent.id) || [];
+        const parentRole = permissionService.getRoleDefinition('parent');
+        return parentRole && currentPerms.length >= parentRole.permissions.length;
+      }
+
+      // If role is being changed to non-parent, this parent loses full access
+      if (memberChange.role && memberChange.role !== 'parent') {
+        return false;
+      }
+
+      // If custom permissions are set, check if they include all parent permissions
+      if (memberChange.customPermissions) {
+        const parentRole = permissionService.getRoleDefinition('parent');
+        if (!parentRole) return false;
+        
+        // Check if all parent permissions are included
+        return parentRole.permissions.every((perm) =>
+          memberChange.customPermissions!.includes(perm)
+        );
+      }
+
+      // No changes to this parent, they retain their permissions
+      return true;
+    });
+
+    if (!hasFullAccessParent) {
+      return {
+        valid: false,
+        error: t(
+          'profile:roleManagement.errors.noFullAccessParent',
+          'At least one parent must retain full permissions'
+        ),
+      };
+    }
+
+    // Check if at least one admin retains critical permissions
+    const hasCriticalPermissionsAdmin = parents.some((parent) => {
+      const memberChange = proposedChanges.get(parent.id);
+      
+      // Get effective permissions for this parent
+      let effectivePerms: Permission[];
+      if (memberChange?.customPermissions) {
+        effectivePerms = memberChange.customPermissions;
+      } else if (memberChange?.role) {
+        const role = permissionService.getRoleDefinition(memberChange.role as Role['name']);
+        effectivePerms = role?.permissions || [];
+      } else {
+        effectivePerms = memberPermissions.get(parent.id) || [];
+      }
+
+      // Check if all critical permissions are present
+      return CRITICAL_PERMISSIONS.every((perm) => effectivePerms.includes(perm));
+    });
+
+    if (!hasCriticalPermissionsAdmin) {
+      return {
+        valid: false,
+        error: t(
+          'profile:roleManagement.errors.noCriticalPermissions',
+          'At least one parent must retain critical management permissions'
+        ),
+      };
+    }
+
+    // Check for potentially dangerous changes (warnings only)
+    for (const [memberId, memberChange] of proposedChanges.entries()) {
+      const member = familyMembers.find((m) => m.id === memberId);
+      if (!member) continue;
+
+      // Warn if removing permissions from a parent
+      if (member.role === 'parent' && memberChange.customPermissions) {
+        const parentRole = permissionService.getRoleDefinition('parent');
+        if (parentRole) {
+          const removedPerms = parentRole.permissions.filter(
+            (perm) => !memberChange.customPermissions!.includes(perm)
+          );
+          if (removedPerms.length > 0) {
+            warnings.push(
+              t(
+                'profile:roleManagement.warnings.removingParentPermissions',
+                'Removing {{count}} permission(s) from parent {{name}}',
+                { count: removedPerms.length, name: member.name }
+              )
+            );
+          }
+        }
+      }
+
+      // Warn if changing a parent to a non-parent role
+      if (
+        member.role === 'parent' &&
+        memberChange.role &&
+        memberChange.role !== 'parent'
+      ) {
+        warnings.push(
+          t(
+            'profile:roleManagement.warnings.changingParentRole',
+            'Changing {{name}} from parent to {{newRole}}',
+            { name: member.name, newRole: memberChange.role }
+          )
+        );
+      }
+    }
+
+    return { valid: true, warnings: warnings.length > 0 ? warnings : undefined };
+  };
+
+  /**
+   * Handle permission toggle with validation
    */
   const handlePermissionToggle = (
     memberId: string,
@@ -159,6 +309,18 @@ export default function RoleManagementScreen() {
     existing.customPermissions = newPerms;
     const newChanges = new Map(changes);
     newChanges.set(memberId, existing);
+
+    // Validate the changes
+    const validation = validatePermissionChanges(newChanges);
+    if (!validation.valid) {
+      toast.show({
+        title: t('common:errors.validationFailed', 'Validation Failed'),
+        description: validation.error,
+        duration: 4000,
+      });
+      return;
+    }
+
     setChanges(newChanges);
 
     // Update local permission map for immediate UI feedback
@@ -168,91 +330,173 @@ export default function RoleManagementScreen() {
   };
 
   /**
-   * Apply role template
+   * Show template selection dialog
    */
-  const handleApplyTemplate = (memberId: string) => {
+  const handleShowTemplateDialog = (memberId: string) => {
     const member = familyMembers.find((m) => m.id === memberId);
     if (!member) return;
 
-    // Get default role permissions
-    const role = permissionService.getRoleDefinition(member.role);
-    if (role) {
-      handleRestrictionChange(memberId, 'spendingLimit', role.spendingLimit);
-      handleRestrictionChange(memberId, 'screenTimeLimit', role.screenTimeLimit);
-      handleRestrictionChange(memberId, 'customPermissions', role.permissions);
-
-      // Update local permission map
-      const newPermMap = new Map(memberPermissions);
-      newPermMap.set(memberId, role.permissions);
-      setMemberPermissions(newPermMap);
-
-      toast.show({
-        title: t('profile:roleManagement.templateApplied', 'Template Applied'),
-        status: 'success',
-      });
-    }
+    setTemplateTargetMember(memberId);
+    setSelectedTemplate(member.role as Role['name']);
+    setShowTemplateDialog(true);
   };
 
   /**
-   * Save all changes
+   * Apply role template with confirmation
+   */
+  const handleApplyTemplate = () => {
+    if (!templateTargetMember || !selectedTemplate) return;
+
+    const member = familyMembers.find((m) => m.id === templateTargetMember);
+    if (!member) return;
+
+    // Get role definition for selected template
+    const role = permissionService.getRoleDefinition(selectedTemplate);
+    if (!role) {
+      toast.show({
+        title: t('common:errors.invalidRole', 'Invalid Role'),
+        description: t('common:errors.roleNotFound', 'Role template not found'),
+      });
+      return;
+    }
+
+    // Apply template to changes
+    const existing = changes.get(templateTargetMember) || { memberId: templateTargetMember };
+    existing.role = selectedTemplate;
+    existing.spendingLimit = role.spendingLimit;
+    existing.screenTimeLimit = role.screenTimeLimit;
+    existing.customPermissions = role.permissions;
+
+    const newChanges = new Map(changes);
+    newChanges.set(templateTargetMember, existing);
+
+    // Validate the changes
+    const validation = validatePermissionChanges(newChanges);
+    if (!validation.valid) {
+      toast.show({
+        title: t('common:errors.validationFailed', 'Validation Failed'),
+        description: validation.error,
+        duration: 4000,
+      });
+      setShowTemplateDialog(false);
+      return;
+    }
+
+    setChanges(newChanges);
+
+    // Update local permission map for immediate UI feedback
+    const newPermMap = new Map(memberPermissions);
+    newPermMap.set(templateTargetMember, role.permissions);
+    setMemberPermissions(newPermMap);
+
+    toast.show({
+      title: t('profile:roleManagement.templateApplied', 'Template Applied'),
+      description: t(
+        'profile:roleManagement.templateAppliedDescription',
+        'Role template "{{role}}" applied to {{name}}',
+        { role: role.displayName, name: member.name }
+      ),
+      duration: 3000,
+    });
+
+    setShowTemplateDialog(false);
+    setTemplateTargetMember(null);
+    setSelectedTemplate(null);
+  };
+
+  /**
+   * Save all changes with validation
    */
   const handleSave = async () => {
     if (!currentUser) return;
 
+    // Final validation before save
+    const validation = validatePermissionChanges(changes);
+    if (!validation.valid) {
+      toast.show({
+        title: t('common:errors.validationFailed', 'Validation Failed'),
+        description: validation.error,
+        duration: 4000,
+      });
+      return;
+    }
+
     setIsSaving(true);
+    const errors: string[] = [];
+
     try {
       for (const [memberId, memberChanges] of changes.entries()) {
-        // Update role
-        if (memberChanges.role) {
-          await permissionService.updateMemberRole(
-            currentUser.id,
-            memberId,
-            memberChanges.role
-          );
-        }
+        try {
+          // Update role
+          if (memberChanges.role) {
+            await permissionService.updateMemberRole(
+              currentUser.id,
+              memberId,
+              memberChanges.role as Role['name']
+            );
+          }
 
-        // Update custom permissions
-        if (memberChanges.customPermissions) {
-          await permissionService.setCustomPermissions(
-            currentUser.id,
-            memberId,
-            memberChanges.customPermissions
-          );
-        }
+          // Update custom permissions
+          if (memberChanges.customPermissions) {
+            await permissionService.setCustomPermissions(
+              currentUser.id,
+              memberId,
+              memberChanges.customPermissions
+            );
+          }
 
-        // Update content filter
-        if (memberChanges.contentFilter) {
-          await permissionService.setContentFilter(
-            currentUser.id,
-            memberId,
-            memberChanges.contentFilter
-          );
-        }
+          // Update content filter
+          if (memberChanges.contentFilter) {
+            await permissionService.setContentFilter(
+              currentUser.id,
+              memberId,
+              memberChanges.contentFilter
+            );
+          }
 
-        // TODO: Update spending and screen time limits via API
+          // TODO: Update spending and screen time limits via API
+        } catch (memberError) {
+          const member = familyMembers.find((m) => m.id === memberId);
+          const memberName = member?.name || 'Unknown member';
+          errors.push(`${memberName}: ${(memberError as Error).message}`);
+          console.error(`Failed to save changes for ${memberName}:`, memberError);
+        }
       }
 
-      toast.show({
-        title: t('profile:roleManagement.savedSuccessfully', 'Changes Saved'),
-        description: t(
-          'profile:roleManagement.savedDescription',
-          'All changes have been applied'
-        ),
-        status: 'success',
-      });
+      if (errors.length === 0) {
+        toast.show({
+          title: t('profile:roleManagement.savedSuccessfully', 'Changes Saved'),
+          description: t(
+            'profile:roleManagement.savedDescription',
+            'All changes have been applied successfully'
+          ),
+          duration: 3000,
+        });
 
-      // Clear changes
-      setChanges(new Map());
-      setShowSaveDialog(false);
+        // Clear changes
+        setChanges(new Map());
+        setShowSaveDialog(false);
 
-      // Reload permissions
-      await loadMemberPermissions();
+        // Reload permissions
+        await loadMemberPermissions();
+      } else {
+        // Partial success
+        toast.show({
+          title: t('profile:roleManagement.partialSuccess', 'Partial Success'),
+          description: t(
+            'profile:roleManagement.someChangesFailed',
+            'Some changes failed: {{errors}}',
+            { errors: errors.join(', ') }
+          ),
+          duration: 5000,
+        });
+      }
     } catch (error) {
       console.error('Failed to save role changes:', error);
       toast.show({
         title: t('common:errors.saveFailed', 'Save Failed'),
-        description: t('common:errors.tryAgain', 'Please try again'),
-        status: 'error',
+        description: (error as Error).message || t('common:errors.tryAgain', 'Please try again'),
+        duration: 4000,
       });
     } finally {
       setIsSaving(false);
@@ -262,7 +506,7 @@ export default function RoleManagementScreen() {
   /**
    * Render member card
    */
-  const renderMemberCard = (member: Member) => {
+  const renderMemberCard = (member: ExtendedFamilyMember) => {
     const isExpanded = expandedMember === member.id;
     const memberChanges = changes.get(member.id);
     const hasChanges = !!memberChanges;
@@ -362,7 +606,7 @@ export default function RoleManagementScreen() {
                 {t('profile:restrictions.spendingLimit', 'Spending Limit (tickets/week)')}
               </FormControl.Label>
               <Input
-                type="number"
+                keyboardType="numeric"
                 value={String(memberChanges?.spendingLimit || 0)}
                 onChangeText={(value) =>
                   handleRestrictionChange(member.id, 'spendingLimit', parseInt(value) || 0)
@@ -376,7 +620,7 @@ export default function RoleManagementScreen() {
                 {t('profile:restrictions.screenTimeLimit', 'Screen Time Limit (minutes/day)')}
               </FormControl.Label>
               <Input
-                type="number"
+                keyboardType="numeric"
                 value={String(memberChanges?.screenTimeLimit || 0)}
                 onChangeText={(value) =>
                   handleRestrictionChange(member.id, 'screenTimeLimit', parseInt(value) || 0)
@@ -409,7 +653,7 @@ export default function RoleManagementScreen() {
             {/* Apply template button */}
             <Button
               variant="outline"
-              onPress={() => handleApplyTemplate(member.id)}
+              onPress={() => handleShowTemplateDialog(member.id)}
               leftIcon={<Icon as={MaterialIcons} name="content-copy" />}
             >
               {t('profile:roleManagement.applyTemplate', 'Apply Role Template')}
@@ -450,7 +694,7 @@ export default function RoleManagementScreen() {
 
           {/* Permission Matrix */}
           <PermissionMatrix
-            familyMembers={familyMembers}
+            familyMembers={familyMembers as any}
             permissions={permissionService.getAllPermissions()}
             memberPermissions={memberPermissions}
             onPermissionToggle={handlePermissionToggle}
@@ -474,22 +718,50 @@ export default function RoleManagementScreen() {
       </ScrollView>
 
       {/* Save confirmation dialog */}
-      <AlertDialog isOpen={showSaveDialog} onClose={() => setShowSaveDialog(false)}>
+      <AlertDialog leastDestructiveRef={cancelRef} isOpen={showSaveDialog} onClose={() => setShowSaveDialog(false)}>
         <AlertDialog.Content>
           <AlertDialog.CloseButton />
           <AlertDialog.Header>
             {t('profile:roleManagement.confirmSave', 'Confirm Changes')}
           </AlertDialog.Header>
           <AlertDialog.Body>
-            {t(
-              'profile:roleManagement.confirmSaveDescription',
-              'Are you sure you want to save all changes? This will affect {{count}} member(s).',
-              { count: changes.size }
-            )}
+            <VStack space={3}>
+              <Text>
+                {t(
+                  'profile:roleManagement.confirmSaveDescription',
+                  'Are you sure you want to save all changes? This will affect {{count}} member(s).',
+                  { count: changes.size }
+                )}
+              </Text>
+              {(() => {
+                const validation = validatePermissionChanges(changes);
+                if (validation.warnings && validation.warnings.length > 0) {
+                  return (
+                    <Box bg="orange.50" p={3} borderRadius={8} borderWidth={1} borderColor="orange.200">
+                      <HStack space={2} alignItems="flex-start">
+                        <Icon as={MaterialIcons} name="warning" color="orange.600" size="sm" mt={0.5} />
+                        <VStack flex={1} space={1}>
+                          <Text fontSize="sm" fontWeight="600" color="orange.800">
+                            {t('profile:roleManagement.warnings.title', 'Warnings')}
+                          </Text>
+                          {validation.warnings.map((warning, index) => (
+                            <Text key={index} fontSize="xs" color="orange.700">
+                              • {warning}
+                            </Text>
+                          ))}
+                        </VStack>
+                      </HStack>
+                    </Box>
+                  );
+                }
+                return null;
+              })()}
+            </VStack>
           </AlertDialog.Body>
           <AlertDialog.Footer>
             <Button.Group space={2}>
               <Button
+                ref={cancelRef}
                 variant="ghost"
                 onPress={() => setShowSaveDialog(false)}
                 isDisabled={isSaving}
@@ -502,6 +774,98 @@ export default function RoleManagementScreen() {
                 isLoading={isSaving}
               >
                 {t('common:buttons.save', 'Save')}
+              </Button>
+            </Button.Group>
+          </AlertDialog.Footer>
+        </AlertDialog.Content>
+      </AlertDialog>
+
+      {/* Template selection dialog */}
+      <AlertDialog
+        leastDestructiveRef={cancelRef}
+        isOpen={showTemplateDialog}
+        onClose={() => {
+          setShowTemplateDialog(false);
+          setTemplateTargetMember(null);
+          setSelectedTemplate(null);
+        }}
+      >
+        <AlertDialog.Content>
+          <AlertDialog.CloseButton />
+          <AlertDialog.Header>
+            {t('profile:roleManagement.selectTemplate', 'Select Role Template')}
+          </AlertDialog.Header>
+          <AlertDialog.Body>
+            <VStack space={3}>
+              <Text fontSize="sm" color="gray.600">
+                {t(
+                  'profile:roleManagement.selectTemplateDescription',
+                  'Choose a role template to apply default permissions and restrictions'
+                )}
+              </Text>
+              <FormControl>
+                <FormControl.Label>
+                  {t('profile:roleManagement.roleTemplate', 'Role Template')}
+                </FormControl.Label>
+                <Select
+                  selectedValue={selectedTemplate || undefined}
+                  onValueChange={(value) => setSelectedTemplate(value as Role['name'])}
+                  _selectedItem={{
+                    bg: 'primary.100',
+                    endIcon: <CheckIcon size="5" />,
+                  }}
+                >
+                  <Select.Item
+                    label={t('profile:roles.parent', 'Parent')}
+                    value="parent"
+                  />
+                  <Select.Item
+                    label={t('profile:roles.guardian', 'Guardian')}
+                    value="guardian"
+                  />
+                  <Select.Item
+                    label={t('profile:roles.child', 'Child')}
+                    value="child"
+                  />
+                  <Select.Item
+                    label={t('profile:roles.helper', 'Helper')}
+                    value="helper"
+                  />
+                  <Select.Item
+                    label={t('profile:roles.guest', 'Guest')}
+                    value="guest"
+                  />
+                </Select>
+              </FormControl>
+              {selectedTemplate && (
+                <Box bg="blue.50" p={3} borderRadius={8}>
+                  <Text fontSize="xs" color="blue.800">
+                    {permissionService.getRoleDefinition(selectedTemplate)?.description ||
+                      t('profile:roleManagement.noDescription', 'No description available')}
+                  </Text>
+                </Box>
+              )}
+            </VStack>
+          </AlertDialog.Body>
+          <AlertDialog.Footer>
+            <Button.Group space={2}>
+              <Button
+                ref={cancelRef}
+                variant="ghost"
+                onPress={() => {
+                  setShowTemplateDialog(false);
+                  setTemplateTargetMember(null);
+                  setSelectedTemplate(null);
+                }}
+              >
+                {t('common:buttons.cancel', 'Cancel')}
+              </Button>
+              <Button
+                colorScheme="primary"
+                onPress={handleApplyTemplate}
+                isDisabled={!selectedTemplate}
+              >
+                {t('common:buttons.apply', 'Apply')}
               </Button>
             </Button.Group>
           </AlertDialog.Footer>

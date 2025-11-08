@@ -4,9 +4,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 // Get cache directory
 const getCacheDirectory = (): string => {
-  // Use a simple relative path for image caching
-  // Using legacy FileSystem API for compatibility
-  return 'images/';
+  // Use the proper cache directory path for Expo FileSystem
+  // This returns an absolute file:// URI that FileSystem can work with
+  return `${FileSystem.cacheDirectory}images/`;
 };
 
 // Image cache configuration

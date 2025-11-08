@@ -24,7 +24,11 @@ import {
   PermissionAuditLog,
   ROLE_DEFINITIONS,
   ContentFilterLevel,
+  PERMISSION_GROUPS,
 } from '@/types/permissions';
+
+// Re-export for convenience
+export { PERMISSION_GROUPS };
 
 const STORAGE_KEYS = {
   MEMBER_PERMISSIONS: '@permissions:member_overrides',
@@ -222,6 +226,19 @@ class PermissionService {
    */
   getAllRoles(): Role[] {
     return Object.values(ROLE_DEFINITIONS);
+  }
+
+  /**
+   * Get all available permissions
+   *
+   * @returns Array of all permissions
+   */
+  getAllPermissions(): Permission[] {
+    const allPermissions: Permission[] = [];
+    Object.values(PERMISSION_GROUPS).forEach(group => {
+      allPermissions.push(...group.permissions);
+    });
+    return [...new Set(allPermissions)]; // Remove duplicates
   }
 
   /**

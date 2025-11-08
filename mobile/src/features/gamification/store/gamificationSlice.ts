@@ -70,6 +70,20 @@ export interface Streak {
   bonusMultiplier: number;
 }
 
+export interface LevelUpEvent {
+  fromLevel: number;
+  toLevel: number;
+  xpGained: number;
+  rewards: {
+    tickets: number;
+    unlockedAvatars?: string[];
+    unlockedFeatures?: string[];
+    unlockedAccessories?: string[];
+  };
+  timestamp: string;
+  celebrated: boolean;
+}
+
 export interface GamificationState {
   userStats: { [userId: string]: UserStats };
   leaderboard: LeaderboardEntry[];
@@ -78,6 +92,7 @@ export interface GamificationState {
   streaks: { [userId: string]: Streak };
   xpHistory: { [userId: string]: { date: string; xp: number; source: string }[] };
   avatarEvolution: { [userId: string]: AvatarEvolutionState };
+  levelUpQueue: LevelUpEvent[];
   isLoading: boolean;
   error: string | null;
 }
@@ -90,6 +105,7 @@ const initialState: GamificationState = {
   streaks: {},
   xpHistory: {},
   avatarEvolution: {},
+  levelUpQueue: [],
   isLoading: false,
   error: null,
 };
@@ -323,6 +339,23 @@ const gamificationSlice = createSlice({
     clearError: (state) => {
       state.error = null;
     },
+
+    // Level Up Queue
+    queueLevelUp: (state, action: PayloadAction<LevelUpEvent>) => {
+      state.levelUpQueue.push(action.payload);
+    },
+
+    celebrateLevelUp: (state, action: PayloadAction<number>) => {
+      const level = action.payload;
+      const event = state.levelUpQueue.find(e => e.toLevel === level && !e.celebrated);
+      if (event) {
+        event.celebrated = true;
+      }
+    },
+
+    clearCelebratedLevelUps: (state) => {
+      state.levelUpQueue = state.levelUpQueue.filter(e => !e.celebrated);
+    },
   },
 });
 
@@ -354,6 +387,9 @@ export const {
   recordEvolution,
   setError,
   clearError,
+  queueLevelUp,
+  celebrateLevelUp,
+  clearCelebratedLevelUps,
 } = gamificationSlice.actions;
 
 export default gamificationSlice.reducer;
@@ -373,3 +409,4 @@ export const selectAvatarEvolution = (userId: string) => (state: { gamification:
   state.gamification.avatarEvolution[userId];
 export const selectGamificationLoading = (state: { gamification: GamificationState }) => state.gamification.isLoading;
 export const selectGamificationError = (state: { gamification: GamificationState }) => state.gamification.error;
+export const selectLevelUpQueue = (state: { gamification: GamificationState }) => state.gamification.levelUpQueue;
