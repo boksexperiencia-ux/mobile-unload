@@ -252,7 +252,78 @@ Access via dev menu (shake device in development mode).
 
 ## Resources
 
+### 📚 Documentation Index
+
+For a comprehensive guide to all documentation, see [DOCUMENTATION_INDEX.md](./DOCUMENTATION_INDEX.md).
+
+The documentation index provides:
+- Quick reference by role (PM, Developer, QA, Designer, Support)
+- Reading order for new team members
+- Topic-based navigation
+- Question-based navigation
+
 ### Documentation
+
+#### Spec Documents
+- [requirements.md](./requirements.md) - EARS-compliant requirements with acceptance criteria
+- [design.md](./design.md) - Technical design and architecture
+- [tasks.md](./tasks.md) - Actionable implementation tasks
+
+#### User Documentation
+- [USER_GUIDE.md](./USER_GUIDE.md) - Comprehensive user guide covering:
+  - Profile completion walkthrough
+  - Avatar customization guide
+  - Pro/Play mode selection guide
+  - Permission management guide (for parents)
+  - Frequently asked questions
+
+#### Developer Documentation
+- [DEV_MENU_GUIDE.md](./DEV_MENU_GUIDE.md) - Dev menu usage and test scenarios:
+  - Accessing the dev menu
+  - Four test scenarios (Complete Profile, New User, Child User, Parent Pro)
+  - Scenario switching and data injection
+  - Development workflow and best practices
+  
+- [PRO_PLAY_MODE_COMPARISON.md](./PRO_PLAY_MODE_COMPARISON.md) - Detailed mode comparison:
+  - Design philosophy for each mode
+  - Visual comparison (colors, typography, spacing, animations)
+  - Component-by-component comparison
+  - Implementation guidelines and code examples
+  
+- [TROUBLESHOOTING_GUIDE.md](./TROUBLESHOOTING_GUIDE.md) - Common issues and solutions:
+  - Profile display issues
+  - Avatar upload issues
+  - Level and XP issues
+  - Permission issues
+  - Sync and offline issues
+  - Performance issues
+  - Dev menu issues
+  - Testing issues
+  
+- [API_DOCUMENTATION.md](./API_DOCUMENTATION.md) - REST API reference:
+  - Profile endpoints
+  - Avatar endpoints
+  - Achievement endpoints
+  - Permission endpoints
+  - Statistics endpoints
+  - Sync endpoints
+  - Error responses and rate limiting
+
+#### Completion Summaries
+- [OFFLINE_SYNC_USER_GUIDE.md](./OFFLINE_SYNC_USER_GUIDE.md) - Offline functionality guide
+- [TASK_14_COMPLETION_SUMMARY.md](./TASK_14_COMPLETION_SUMMARY.md) - Task 14 completion details
+- [TASK_12_COMPLETION_SUMMARY.md](./TASK_12_COMPLETION_SUMMARY.md) - Task 12 completion details
+- [TASK_7_COMPLETION_SUMMARY.md](./TASK_7_COMPLETION_SUMMARY.md) - Task 7 completion details
+- [TASK_6_COMPLETION_SUMMARY.md](./TASK_6_COMPLETION_SUMMARY.md) - Task 6 completion details
+- [TASK_4_COMPLETION_SUMMARY.md](./TASK_4_COMPLETION_SUMMARY.md) - Task 4 completion details
+
+#### Audit Reports
+- [ACCESSIBILITY_AUDIT_SUMMARY.md](./ACCESSIBILITY_AUDIT_SUMMARY.md) - Accessibility compliance audit
+- [COLOR_CONTRAST_AUDIT.md](./COLOR_CONTRAST_AUDIT.md) - Color contrast analysis
+- [TOUCH_TARGET_AUDIT.md](./TOUCH_TARGET_AUDIT.md) - Touch target size verification
+- [REDUCE_MOTION_AUDIT.md](./REDUCE_MOTION_AUDIT.md) - Reduce motion support audit
+
+#### Original Planning Documents
 - [PLANPROFILEFEATURE.md](../../../mobile/PLANPROFILEFEATURE.md) - Original comprehensive plan
 - [PLANFEATUREPROFILETESTING.md](../../../mobile/PLANFEATUREPROFILETESTING.md) - Testing plan
 
