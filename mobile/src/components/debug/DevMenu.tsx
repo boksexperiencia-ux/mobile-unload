@@ -14,7 +14,7 @@ import {
   StyleSheet,
   ScrollView,
   Platform,
-  DeviceEventEmitter,
+  Alert,
 } from 'react-native';
 import { useAppDispatch, useAppSelector } from '@/store';
 import { selectCurrentUser } from '@/features/auth/store/authSlice';
@@ -26,6 +26,9 @@ import {
   TEST_SCENARIOS,
   type TestScenario,
 } from '@/utils/devTools/injectMockData';
+import { addXP } from '@/features/gamification/store/gamificationSlice';
+import { updateUser } from '@/features/auth/store/authSlice';
+import { useToast } from 'native-base';
 
 interface DevMenuProps {
   visible: boolean;
@@ -34,17 +37,113 @@ interface DevMenuProps {
 
 export function DevMenu({ visible, onClose }: DevMenuProps) {
   const dispatch = useAppDispatch();
+  const toast = useToast();
   const currentUser = useAppSelector(selectCurrentUser);
   const currentScenario = getCurrentScenario(currentUser?.id);
 
   const handleScenarioSelect = (scenario: TestScenario) => {
-    switchScenario(dispatch, scenario);
-    onClose();
+    try {
+      switchScenario(dispatch, scenario);
+      const scenarioName = TEST_SCENARIOS[scenario].name;
+      
+      // Show toast notification
+      toast.show({
+        title: '✅ Scenario Changed',
+        description: `Switched to: ${scenarioName}`,
+        placement: 'top',
+        duration: 3000,
+      });
+      
+      onClose();
+    } catch (error) {
+      console.error('[DevMenu] Error switching scenario:', error);
+      toast.show({
+        title: '❌ Error',
+        description: 'Failed to switch scenario. Please try again.',
+        placement: 'top',
+        duration: 3000,
+        status: 'error',
+      });
+    }
   };
 
   const handleClearData = () => {
-    clearMockData(dispatch);
-    onClose();
+    Alert.alert(
+      'Clear All Data',
+      'This will log you out and clear all data. Are you sure?',
+      [
+        {
+          text: 'Cancel',
+          style: 'cancel',
+        },
+        {
+          text: 'Clear',
+          style: 'destructive',
+          onPress: () => {
+            try {
+              clearMockData(dispatch);
+              toast.show({
+                title: '🗑️ Data Cleared',
+                description: 'All mock data has been cleared',
+                placement: 'top',
+                duration: 3000,
+              });
+              onClose();
+            } catch (error) {
+              console.error('[DevMenu] Error clearing data:', error);
+              toast.show({
+                title: '❌ Error',
+                description: 'Failed to clear data. Please try again.',
+                placement: 'top',
+                duration: 3000,
+                status: 'error',
+              });
+            }
+          },
+        },
+      ]
+    );
+  };
+
+  const handleAddXP = (amount: number) => {
+    if (!currentUser) {
+      toast.show({
+        title: '❌ Error',
+        description: 'No user logged in',
+        placement: 'top',
+        duration: 2000,
+        status: 'error',
+      });
+      return;
+    }
+
+    try {
+      // Add XP to gamification store
+      dispatch(addXP({ userId: currentUser.id, xp: amount, source: 'dev_menu_test' }));
+
+      // Calculate new level based on XP
+      const newXP = currentUser.xp + amount;
+      const newLevel = Math.floor(newXP / 100) + 1;
+
+      // Update user in auth store
+      dispatch(updateUser({ xp: newXP, level: newLevel }));
+
+      toast.show({
+        title: '✨ XP Added',
+        description: `+${amount} XP (Level ${newLevel})`,
+        placement: 'top',
+        duration: 2000,
+      });
+    } catch (error) {
+      console.error('[DevMenu] Error adding XP:', error);
+      toast.show({
+        title: '❌ Error',
+        description: 'Failed to add XP. Please try again.',
+        placement: 'top',
+        duration: 2000,
+        status: 'error',
+      });
+    }
   };
 
   return (
@@ -133,6 +232,33 @@ export function DevMenu({ visible, onClose }: DevMenuProps) {
 
           {/* Actions */}
           <View style={styles.actionsSection}>
+            {/* XP Testing Buttons */}
+            {currentUser && (
+              <View style={styles.xpTestSection}>
+                <Text style={styles.sectionTitle}>Test Level-Up</Text>
+                <View style={styles.xpButtonsRow}>
+                  <TouchableOpacity
+                    style={styles.xpButton}
+                    onPress={() => handleAddXP(50)}
+                  >
+                    <Text style={styles.xpButtonText}>+50 XP</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={styles.xpButton}
+                    onPress={() => handleAddXP(100)}
+                  >
+                    <Text style={styles.xpButtonText}>+100 XP</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={styles.xpButton}
+                    onPress={() => handleAddXP(500)}
+                  >
+                    <Text style={styles.xpButtonText}>+500 XP</Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            )}
+
             <TouchableOpacity
               style={styles.clearButton}
               onPress={handleClearData}
@@ -147,10 +273,72 @@ export function DevMenu({ visible, onClose }: DevMenuProps) {
 }
 
 /**
- * DevMenu Container with floating button
+ * DevMenu Container with shake gesture and floating button
  */
 export function DevMenuContainer() {
   const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    if (!__DEV__) return;
+
+    // Set up shake gesture listener
+    let shakeSubscription: any;
+
+    const setupShakeListener = async () => {
+      try {
+        // Import expo-sensors for shake detection
+        const { DeviceMotion } = await import('expo-sensors');
+        
+        // Set update interval to 100ms for responsive shake detection
+        DeviceMotion.setUpdateInterval(100);
+
+        // Variables for shake detection
+        let lastX = 0;
+        let lastY = 0;
+        let lastZ = 0;
+        let lastUpdate = 0;
+        const SHAKE_THRESHOLD = 800; // Sensitivity threshold
+
+        shakeSubscription = DeviceMotion.addListener((data) => {
+          const { acceleration } = data;
+          if (!acceleration) return;
+
+          const currentTime = Date.now();
+          if (currentTime - lastUpdate > 100) {
+            const diffTime = currentTime - lastUpdate;
+            lastUpdate = currentTime;
+
+            const { x = 0, y = 0, z = 0 } = acceleration;
+            const speed =
+              (Math.abs(x + y + z - lastX - lastY - lastZ) / diffTime) * 10000;
+
+            if (speed > SHAKE_THRESHOLD) {
+              console.log('[DevMenu] Shake detected! Opening dev menu...');
+              setVisible(true);
+            }
+
+            lastX = x;
+            lastY = y;
+            lastZ = z;
+          }
+        });
+
+        console.log('[DevMenu] Shake gesture listener initialized');
+      } catch (error) {
+        console.warn('[DevMenu] Could not initialize shake detection:', error);
+        console.log('[DevMenu] Falling back to floating button only');
+      }
+    };
+
+    setupShakeListener();
+
+    return () => {
+      if (shakeSubscription) {
+        shakeSubscription.remove();
+        console.log('[DevMenu] Shake gesture listener removed');
+      }
+    };
+  }, []);
 
   if (!__DEV__) return null;
 
@@ -306,6 +494,25 @@ const styles = StyleSheet.create({
     padding: 20,
     borderTopWidth: 1,
     borderTopColor: '#333',
+  },
+  xpTestSection: {
+    marginBottom: 16,
+  },
+  xpButtonsRow: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  xpButton: {
+    flex: 1,
+    backgroundColor: '#8b5cf6',
+    borderRadius: 8,
+    padding: 12,
+    alignItems: 'center',
+  },
+  xpButtonText: {
+    color: '#fff',
+    fontSize: 14,
+    fontWeight: '600',
   },
   clearButton: {
     backgroundColor: '#ef4444',
