@@ -15,9 +15,11 @@ import { useAppSelector } from '../../../store/hooks';
 import { EventSharingService, EventInvitation } from '../services/eventSharingService';
 import { CalendarApi } from '../services/calendarApi';
 import { CalendarEvent } from '../types/calendar';
+import { useI18n } from '@/i18n/hooks';
 
 export const EventInvitationsScreen: React.FC = () => {
   const { colors } = useTheme();
+  const { t } = useI18n();
   const { user } = useAppSelector(state => state.auth);
   const { members } = useAppSelector(state => state.family);
 
@@ -54,7 +56,7 @@ export const EventInvitationsScreen: React.FC = () => {
       setEvents(eventDetails);
     } catch (error) {
       console.error('Failed to load invitations:', error);
-      Alert.alert('Error', 'Failed to load invitations. Please try again.');
+      Alert.alert(t('common:error', 'Error'), t('calendar:invitations.screen.errorLoad', 'Failed to load invitations. Please try again.'));
     } finally {
       setIsLoading(false);
     }
@@ -78,11 +80,13 @@ export const EventInvitationsScreen: React.FC = () => {
       // Remove the invitation from the list
       setInvitations(prev => prev.filter(inv => inv.id !== invitationId));
       
-      const responseText = response === 'accepted' ? 'accepted' : 'declined';
-      Alert.alert('Response Sent', `You have ${responseText} the invitation.`);
+      const responseText = response === 'accepted' 
+        ? t('calendar:invitations.screen.responseAccepted', 'You have accepted the invitation.')
+        : t('calendar:invitations.screen.responseDeclined', 'You have declined the invitation.');
+      Alert.alert(t('calendar:invitations.screen.responseSent', 'Response Sent'), responseText);
     } catch (error) {
       console.error('Failed to respond to invitation:', error);
-      Alert.alert('Error', 'Failed to respond to invitation. Please try again.');
+      Alert.alert(t('common:error', 'Error'), t('calendar:invitations.screen.errorRespond', 'Failed to respond to invitation. Please try again.'));
     } finally {
       setRespondingTo(null);
     }
@@ -90,7 +94,7 @@ export const EventInvitationsScreen: React.FC = () => {
 
   const getInviterName = (inviterId: string) => {
     const member = members.find(m => m.id === inviterId);
-    return member?.name || 'Unknown';
+    return member?.name || t('common:unknown', 'Unknown');
   };
 
   const formatEventDateTime = (event: CalendarEvent) => {
@@ -98,47 +102,61 @@ export const EventInvitationsScreen: React.FC = () => {
     const endDate = new Date(event.endDate);
 
     if (event.isAllDay) {
-      return `All day on ${startDate.toLocaleDateString('en-US', {
-        weekday: 'long',
-        month: 'long',
-        day: 'numeric',
-        year: 'numeric',
-      })}`;
+      return t('calendar:invitations.screen.allDay', {
+        date: startDate.toLocaleDateString(undefined, {
+          weekday: 'long',
+          month: 'long',
+          day: 'numeric',
+          year: 'numeric',
+        }),
+        defaultValue: `All day on ${startDate.toLocaleDateString()}`
+      });
     }
 
     if (startDate.toDateString() === endDate.toDateString()) {
-      return `${startDate.toLocaleDateString('en-US', {
-        weekday: 'long',
-        month: 'long',
-        day: 'numeric',
-        year: 'numeric',
-      })} from ${startDate.toLocaleTimeString('en-US', {
-        hour: 'numeric',
-        minute: '2-digit',
-        hour12: true,
-      })} to ${endDate.toLocaleTimeString('en-US', {
-        hour: 'numeric',
-        minute: '2-digit',
-        hour12: true,
-      })}`;
+      return t('calendar:invitations.screen.sameDay', {
+        date: startDate.toLocaleDateString(undefined, {
+          weekday: 'long',
+          month: 'long',
+          day: 'numeric',
+          year: 'numeric',
+        }),
+        startTime: startDate.toLocaleTimeString(undefined, {
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true,
+        }),
+        endTime: endDate.toLocaleTimeString(undefined, {
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true,
+        }),
+        defaultValue: `${startDate.toLocaleDateString()} from ${startDate.toLocaleTimeString()} to ${endDate.toLocaleTimeString()}`
+      });
     }
 
-    return `From ${startDate.toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-    })} ${startDate.toLocaleTimeString('en-US', {
-      hour: 'numeric',
-      minute: '2-digit',
-      hour12: true,
-    })} to ${endDate.toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
-    })} ${endDate.toLocaleTimeString('en-US', {
-      hour: 'numeric',
-      minute: '2-digit',
-      hour12: true,
-    })}`;
+    return t('calendar:invitations.screen.multiDay', {
+      startDate: startDate.toLocaleDateString(undefined, {
+        month: 'short',
+        day: 'numeric',
+      }),
+      startTime: startDate.toLocaleTimeString(undefined, {
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true,
+      }),
+      endDate: endDate.toLocaleDateString(undefined, {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+      }),
+      endTime: endDate.toLocaleTimeString(undefined, {
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true,
+      }),
+      defaultValue: `From ${startDate.toLocaleDateString()} to ${endDate.toLocaleDateString()}`
+    });
   };
 
   const renderInvitation = (invitation: EventInvitation) => {
@@ -149,7 +167,7 @@ export const EventInvitationsScreen: React.FC = () => {
       return (
         <View key={invitation.id} style={[styles.invitationCard, { borderColor: colors.border }]}>
           <Text style={[styles.loadingText, { color: colors.mutedForeground }]}>
-            Loading event details...
+            {t('calendar:invitations.screen.loadingEventDetails', 'Loading event details...')}
           </Text>
         </View>
       );
@@ -160,7 +178,7 @@ export const EventInvitationsScreen: React.FC = () => {
         {/* Header */}
         <View style={styles.invitationHeader}>
           <Text style={[styles.inviterText, { color: colors.mutedForeground }]}>
-            {getInviterName(invitation.inviterId)} invited you to:
+            {t('calendar:invitations.screen.invitedBy', { name: getInviterName(invitation.inviterId), defaultValue: `${getInviterName(invitation.inviterId)} invited you to:` })}
           </Text>
           <Text style={[styles.sentDate, { color: colors.mutedForeground }]}>
             {new Date(invitation.sentAt).toLocaleDateString()}
@@ -188,7 +206,7 @@ export const EventInvitationsScreen: React.FC = () => {
         {/* Custom Message */}
         {invitation.message && (
           <View style={[styles.messageContainer, { backgroundColor: colors.muted }]}>
-            <Text style={[styles.messageLabel, { color: colors.foreground }]}>Message:</Text>
+            <Text style={[styles.messageLabel, { color: colors.foreground }]}>{t('calendar:invitations.screen.message', 'Message:')}</Text>
             <Text style={[styles.messageText, { color: colors.mutedForeground }]}>
               "{invitation.message}"
             </Text>
@@ -206,7 +224,7 @@ export const EventInvitationsScreen: React.FC = () => {
               <ActivityIndicator size="small" color={colors.destructive} />
             ) : (
               <Text style={[styles.declineButtonText, { color: colors.destructive }]}>
-                Decline
+                {t('calendar:invitations.screen.decline', 'Decline')}
               </Text>
             )}
           </TouchableOpacity>
@@ -220,7 +238,7 @@ export const EventInvitationsScreen: React.FC = () => {
               <ActivityIndicator size="small" color={colors.primaryForeground} />
             ) : (
               <Text style={[styles.acceptButtonText, { color: colors.primaryForeground }]}>
-                Accept
+                {t('calendar:invitations.screen.accept', 'Accept')}
               </Text>
             )}
           </TouchableOpacity>
@@ -235,7 +253,7 @@ export const EventInvitationsScreen: React.FC = () => {
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="large" color={colors.primary} />
           <Text style={[styles.loadingText, { color: colors.mutedForeground }]}>
-            Loading invitations...
+            {t('calendar:invitations.screen.loadingInvitations', 'Loading invitations...')}
           </Text>
         </View>
       </SafeAreaView>
@@ -245,9 +263,9 @@ export const EventInvitationsScreen: React.FC = () => {
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={styles.header}>
-        <Text style={[styles.headerTitle, { color: colors.foreground }]}>Event Invitations</Text>
+        <Text style={[styles.headerTitle, { color: colors.foreground }]}>{t('calendar:invitations.screen.title', 'Event Invitations')}</Text>
         <Text style={[styles.headerSubtitle, { color: colors.mutedForeground }]}>
-          {invitations.length} pending invitation{invitations.length !== 1 ? 's' : ''}
+          {t('calendar:invitations.screen.subtitle', { count: invitations.length, defaultValue: `${invitations.length} pending invitation` })}
         </Text>
       </View>
 
@@ -262,10 +280,10 @@ export const EventInvitationsScreen: React.FC = () => {
           <View style={styles.emptyState}>
             <Text style={styles.emptyIcon}>📅</Text>
             <Text style={[styles.emptyTitle, { color: colors.foreground }]}>
-              No Pending Invitations
+              {t('calendar:invitations.screen.empty.title', 'No Pending Invitations')}
             </Text>
             <Text style={[styles.emptyDescription, { color: colors.mutedForeground }]}>
-              You don't have any pending event invitations at the moment.
+              {t('calendar:invitations.screen.empty.description', "You don't have any pending event invitations at the moment.")}
             </Text>
           </View>
         ) : (

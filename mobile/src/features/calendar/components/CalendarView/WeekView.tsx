@@ -9,6 +9,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
 import { CalendarViewProps, CalendarEvent } from '../../types/calendar';
+import { useI18n } from '@/i18n/hooks';
 
 const { width } = Dimensions.get('window');
 const DAY_WIDTH = width / 7;
@@ -22,6 +23,7 @@ export const WeekView: React.FC<CalendarViewProps> = ({
   onEventCreate,
 }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
   const [currentWeekStart, setCurrentWeekStart] = useState(() => {
     const date = new Date(selectedDate);
     const day = date.getDay();

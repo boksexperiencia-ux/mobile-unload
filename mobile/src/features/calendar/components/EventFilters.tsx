@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-nati
 import { useTheme } from '../../../../app/contexts/ThemeContext';
 import { EventFilters as EventFiltersType } from '../types/calendar';
 import { useAppSelector } from '../../../store/hooks';
+import { useI18n } from '@/i18n/hooks';
 
 interface EventFiltersProps {
   filters: EventFiltersType;
@@ -16,6 +17,7 @@ export const EventFilters: React.FC<EventFiltersProps> = ({
   onClose,
 }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
   const { categories } = useAppSelector(state => state.calendar);
   const { members } = useAppSelector(state => state.family);
 
@@ -75,7 +77,9 @@ export const EventFilters: React.FC<EventFiltersProps> = ({
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={styles.header}>
-        <Text style={[styles.title, { color: colors.foreground }]}>Filter Events</Text>
+        <Text style={[styles.title, { color: colors.foreground }]}>
+          {t('calendar:views.filterEvents', 'Filter Events')}
+        </Text>
         <TouchableOpacity onPress={onClose}>
           <Text style={[styles.closeButton, { color: colors.primary }]}>✕</Text>
         </TouchableOpacity>
@@ -84,7 +88,9 @@ export const EventFilters: React.FC<EventFiltersProps> = ({
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
         {/* Categories Filter */}
         <View style={styles.section}>
-          <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Categories</Text>
+          <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+            {t('calendar:views.categories', 'Categories')}
+          </Text>
           <View style={styles.filterGrid}>
             {categories.map(category => (
               <TouchableOpacity
@@ -125,7 +131,9 @@ export const EventFilters: React.FC<EventFiltersProps> = ({
 
         {/* Family Members Filter */}
         <View style={styles.section}>
-          <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Family Members</Text>
+          <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+            {t('calendar:views.familyMembers', 'Family Members')}
+          </Text>
           <View style={styles.filterGrid}>
             {members.map(member => (
               <TouchableOpacity
@@ -170,7 +178,7 @@ export const EventFilters: React.FC<EventFiltersProps> = ({
           onPress={clearFilters}
         >
           <Text style={[styles.actionButtonText, { color: colors.foreground }]}>
-            Clear All
+            {t('calendar:views.clearAll', 'Clear All')}
           </Text>
         </TouchableOpacity>
         
@@ -179,7 +187,7 @@ export const EventFilters: React.FC<EventFiltersProps> = ({
           onPress={applyFilters}
         >
           <Text style={[styles.actionButtonText, { color: colors.primaryForeground }]}>
-            Apply Filters
+            {t('calendar:views.applyFilters', 'Apply Filters')}
           </Text>
         </TouchableOpacity>
       </View>

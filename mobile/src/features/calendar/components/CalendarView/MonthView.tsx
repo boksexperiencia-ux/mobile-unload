@@ -10,6 +10,7 @@ import Animated, {
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
 import { CalendarGrid } from './CalendarGrid';
 import { CalendarViewProps } from '../../types/calendar';
+import { useI18n } from '@/i18n/hooks';
 // import * as Haptics from 'expo-haptics';
 
 export const MonthView: React.FC<CalendarViewProps> = ({
@@ -20,6 +21,7 @@ export const MonthView: React.FC<CalendarViewProps> = ({
   onEventCreate,
 }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
   const [currentDate, setCurrentDate] = useState(selectedDate);
   const translateX = useSharedValue(0);
 
@@ -115,7 +117,7 @@ export const MonthView: React.FC<CalendarViewProps> = ({
         }}
       >
         <Text style={[styles.todayButtonText, { color: colors.primaryForeground }]}>
-          Today
+          {t('calendar:views.today', 'Today')}
         </Text>
       </TouchableOpacity>
     </View>

@@ -2,36 +2,41 @@ import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Switch, Alert } from 'react-native';
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
 import { Reminder } from '../../types/calendar';
+import { useI18n } from '@/i18n/hooks';
 
 interface ReminderManagerProps {
   reminders: Reminder[];
   onRemindersChange: (reminders: Reminder[]) => void;
 }
 
-const PRESET_REMINDERS = [
-  { label: 'At event time', minutes: 0 },
-  { label: '5 minutes before', minutes: 5 },
-  { label: '15 minutes before', minutes: 15 },
-  { label: '30 minutes before', minutes: 30 },
-  { label: '1 hour before', minutes: 60 },
-  { label: '2 hours before', minutes: 120 },
-  { label: '1 day before', minutes: 1440 },
-  { label: '2 days before', minutes: 2880 },
-  { label: '1 week before', minutes: 10080 },
-];
-
 export const ReminderManager: React.FC<ReminderManagerProps> = ({
   reminders,
   onRemindersChange,
 }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
   const [showCustomReminder, setShowCustomReminder] = useState(false);
+
+  const PRESET_REMINDERS = [
+    { label: t('calendar:reminders.manager.atEventTime', 'At event time'), minutes: 0 },
+    { label: t('calendar:reminder.5min', '5 minutes before'), minutes: 5 },
+    { label: t('calendar:reminder.15min', '15 minutes before'), minutes: 15 },
+    { label: t('calendar:reminder.30min', '30 minutes before'), minutes: 30 },
+    { label: t('calendar:reminder.1hour', '1 hour before'), minutes: 60 },
+    { label: t('calendar:reminder.2hours', '2 hours before'), minutes: 120 },
+    { label: t('calendar:reminder.1day', '1 day before'), minutes: 1440 },
+    { label: t('calendar:reminder.2days', '2 days before'), minutes: 2880 },
+    { label: t('calendar:reminder.1week', '1 week before'), minutes: 10080 },
+  ];
 
   const addReminder = (minutesBefore: number) => {
     // Check if reminder already exists
     const existingReminder = reminders.find(r => r.minutesBefore === minutesBefore);
     if (existingReminder) {
-      Alert.alert('Reminder exists', 'A reminder for this time already exists.');
+      Alert.alert(
+        t('calendar:reminders.manager.reminderExists', 'Reminder exists'),
+        t('calendar:reminders.manager.reminderExistsMessage', 'A reminder for this time already exists.')
+      );
       return;
     }
 
@@ -59,14 +64,25 @@ export const ReminderManager: React.FC<ReminderManagerProps> = ({
   };
 
   const formatReminderTime = (minutes: number) => {
-    if (minutes === 0) return 'At event time';
-    if (minutes < 60) return `${minutes} minute${minutes > 1 ? 's' : ''} before`;
+    if (minutes === 0) return t('calendar:reminders.manager.atEventTime', 'At event time');
+    if (minutes < 60) {
+      return t('calendar:reminders.manager.minutesBefore', {
+        count: minutes,
+        defaultValue: `${minutes} minute${minutes > 1 ? 's' : ''} before`
+      });
+    }
     if (minutes < 1440) {
       const hours = Math.floor(minutes / 60);
-      return `${hours} hour${hours > 1 ? 's' : ''} before`;
+      return t('calendar:reminders.manager.hoursBefore', {
+        count: hours,
+        defaultValue: `${hours} hour${hours > 1 ? 's' : ''} before`
+      });
     }
     const days = Math.floor(minutes / 1440);
-    return `${days} day${days > 1 ? 's' : ''} before`;
+    return t('calendar:reminders.manager.daysBefore', {
+      count: days,
+      defaultValue: `${days} day${days > 1 ? 's' : ''} before`
+    });
   };
 
   const getReminderIcon = (type: Reminder['type']) => {
@@ -84,12 +100,16 @@ export const ReminderManager: React.FC<ReminderManagerProps> = ({
 
   return (
     <View style={styles.container}>
-      <Text style={[styles.title, { color: colors.foreground }]}>Reminders</Text>
+      <Text style={[styles.title, { color: colors.foreground }]}>
+        {t('calendar:reminders.manager.title', 'Reminders')}
+      </Text>
 
       {/* Active Reminders */}
       {reminders.length > 0 && (
         <View style={styles.activeReminders}>
-          <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Active Reminders</Text>
+          <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+            {t('calendar:reminders.manager.activeReminders', 'Active Reminders')}
+          </Text>
           {reminders.map(reminder => (
             <View key={reminder.id} style={[styles.reminderItem, { borderColor: colors.border }]}>
               <View style={styles.reminderInfo}>
@@ -119,7 +139,9 @@ export const ReminderManager: React.FC<ReminderManagerProps> = ({
 
       {/* Preset Reminders */}
       <View style={styles.presetReminders}>
-        <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Add Reminder</Text>
+        <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+          {t('calendar:reminders.manager.addReminder', 'Add Reminder')}
+        </Text>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.presetScroll}>
           {PRESET_REMINDERS.map(preset => {
             const isActive = reminders.some(r => r.minutesBefore === preset.minutes);
@@ -148,29 +170,33 @@ export const ReminderManager: React.FC<ReminderManagerProps> = ({
 
       {/* Reminder Types */}
       <View style={styles.reminderTypes}>
-        <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Notification Types</Text>
-        <Text style={[styles.typeDescription, { color: colors.mutedForeground }]}>
-          📱 Push notifications will be sent to your device
+        <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+          {t('calendar:reminders.manager.notificationTypes', 'Notification Types')}
         </Text>
         <Text style={[styles.typeDescription, { color: colors.mutedForeground }]}>
-          📧 Email reminders (coming soon)
+          {t('calendar:reminders.manager.pushNotifications', '📱 Push notifications will be sent to your device')}
         </Text>
         <Text style={[styles.typeDescription, { color: colors.mutedForeground }]}>
-          📱 SMS reminders (coming soon)
+          {t('calendar:reminders.manager.emailReminders', '📧 Email reminders (coming soon)')}
+        </Text>
+        <Text style={[styles.typeDescription, { color: colors.mutedForeground }]}>
+          {t('calendar:reminders.manager.smsReminders', '📱 SMS reminders (coming soon)')}
         </Text>
       </View>
 
       {/* Tips */}
       <View style={styles.tips}>
-        <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Tips</Text>
-        <Text style={[styles.tipText, { color: colors.mutedForeground }]}>
-          • Reminders will respect your device's notification settings
+        <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+          {t('calendar:reminders.manager.tips', 'Tips')}
         </Text>
         <Text style={[styles.tipText, { color: colors.mutedForeground }]}>
-          • For recurring events, reminders will be set for each occurrence
+          {t('calendar:reminders.manager.tip1', "• Reminders will respect your device's notification settings")}
         </Text>
         <Text style={[styles.tipText, { color: colors.mutedForeground }]}>
-          • You can snooze reminders for 5 minutes when they appear
+          {t('calendar:reminders.manager.tip2', '• For recurring events, reminders will be set for each occurrence')}
+        </Text>
+        <Text style={[styles.tipText, { color: colors.mutedForeground }]}>
+          {t('calendar:reminders.manager.tip3', '• You can snooze reminders for 5 minutes when they appear')}
         </Text>
       </View>
     </View>

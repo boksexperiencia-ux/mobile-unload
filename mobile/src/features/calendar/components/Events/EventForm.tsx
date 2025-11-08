@@ -6,6 +6,7 @@ import { useAppSelector, useAppDispatch } from '../../../../store/hooks';
 import { CalendarEvent, RecurrenceRule, Reminder } from '../../types/calendar';
 import { addEvent, updateEvent } from '../../store/calendarSlice';
 import { ReminderManager } from './ReminderManager';
+import { useI18n } from '@/i18n/hooks';
 
 interface EventFormProps {
   event?: CalendarEvent;
@@ -21,6 +22,7 @@ export const EventForm: React.FC<EventFormProps> = ({
   onCancel,
 }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
   const dispatch = useAppDispatch();
   const { categories } = useAppSelector(state => state.calendar);
   const { members, currentFamily } = useAppSelector(state => state.family);
@@ -59,12 +61,18 @@ export const EventForm: React.FC<EventFormProps> = ({
 
   const handleSave = () => {
     if (!formData.title.trim()) {
-      Alert.alert('Error', 'Please enter an event title');
+      Alert.alert(
+        t('calendar:events.form.errorTitle', 'Error'),
+        t('calendar:events.form.errorEnterTitle', 'Please enter an event title')
+      );
       return;
     }
 
     if (formData.endDate <= formData.startDate) {
-      Alert.alert('Error', 'End time must be after start time');
+      Alert.alert(
+        t('calendar:events.form.errorTitle', 'Error'),
+        t('calendar:events.form.errorEndTime', 'End time must be after start time')
+      );
       return;
     }
 
@@ -137,37 +145,48 @@ export const EventForm: React.FC<EventFormProps> = ({
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={styles.header}>
         <TouchableOpacity onPress={onCancel}>
-          <Text style={[styles.cancelButton, { color: colors.mutedForeground }]}>Cancel</Text>
+          <Text style={[styles.cancelButton, { color: colors.mutedForeground }]}>
+            {t('calendar:events.form.cancel', 'Cancel')}
+          </Text>
         </TouchableOpacity>
         <Text style={[styles.title, { color: colors.foreground }]}>
-          {event ? 'Edit Event' : 'New Event'}
+          {event 
+            ? t('calendar:events.form.editEvent', 'Edit Event')
+            : t('calendar:events.form.newEvent', 'New Event')
+          }
         </Text>
         <TouchableOpacity onPress={handleSave}>
-          <Text style={[styles.saveButton, { color: colors.primary }]}>Save</Text>
+          <Text style={[styles.saveButton, { color: colors.primary }]}>
+            {t('calendar:events.form.save', 'Save')}
+          </Text>
         </TouchableOpacity>
       </View>
 
       <ScrollView style={styles.form} showsVerticalScrollIndicator={false}>
         {/* Title */}
         <View style={styles.field}>
-          <Text style={[styles.label, { color: colors.foreground }]}>Title *</Text>
+          <Text style={[styles.label, { color: colors.foreground }]}>
+            {t('calendar:events.form.titleLabel', 'Title *')}
+          </Text>
           <TextInput
             style={[styles.input, { color: colors.foreground, borderColor: colors.border }]}
             value={formData.title}
             onChangeText={(text) => setFormData(prev => ({ ...prev, title: text }))}
-            placeholder="Event title"
+            placeholder={t('calendar:events.form.titlePlaceholder', 'Event title')}
             placeholderTextColor={colors.mutedForeground}
           />
         </View>
 
         {/* Description */}
         <View style={styles.field}>
-          <Text style={[styles.label, { color: colors.foreground }]}>Description</Text>
+          <Text style={[styles.label, { color: colors.foreground }]}>
+            {t('calendar:events.form.descriptionLabel', 'Description')}
+          </Text>
           <TextInput
             style={[styles.textArea, { color: colors.foreground, borderColor: colors.border }]}
             value={formData.description}
             onChangeText={(text) => setFormData(prev => ({ ...prev, description: text }))}
-            placeholder="Event description"
+            placeholder={t('calendar:events.form.descriptionPlaceholder', 'Event description')}
             placeholderTextColor={colors.mutedForeground}
             multiline
             numberOfLines={3}
@@ -176,19 +195,23 @@ export const EventForm: React.FC<EventFormProps> = ({
 
         {/* Location */}
         <View style={styles.field}>
-          <Text style={[styles.label, { color: colors.foreground }]}>Location</Text>
+          <Text style={[styles.label, { color: colors.foreground }]}>
+            {t('calendar:events.form.locationLabel', 'Location')}
+          </Text>
           <TextInput
             style={[styles.input, { color: colors.foreground, borderColor: colors.border }]}
             value={formData.location}
             onChangeText={(text) => setFormData(prev => ({ ...prev, location: text }))}
-            placeholder="Event location"
+            placeholder={t('calendar:events.form.locationPlaceholder', 'Event location')}
             placeholderTextColor={colors.mutedForeground}
           />
         </View>
 
         {/* Category */}
         <View style={styles.field}>
-          <Text style={[styles.label, { color: colors.foreground }]}>Category</Text>
+          <Text style={[styles.label, { color: colors.foreground }]}>
+            {t('calendar:events.form.categoryLabel', 'Category')}
+          </Text>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.categoryScroll}>
             {categories.map(category => (
               <TouchableOpacity
@@ -224,7 +247,9 @@ export const EventForm: React.FC<EventFormProps> = ({
         {/* All Day Toggle */}
         <View style={styles.field}>
           <View style={styles.switchRow}>
-            <Text style={[styles.label, { color: colors.foreground }]}>All Day</Text>
+            <Text style={[styles.label, { color: colors.foreground }]}>
+              {t('calendar:events.form.allDay', 'All Day')}
+            </Text>
             <Switch
               value={formData.isAllDay}
               onValueChange={(value) => setFormData(prev => ({ ...prev, isAllDay: value }))}
@@ -236,7 +261,9 @@ export const EventForm: React.FC<EventFormProps> = ({
 
         {/* Start Date/Time */}
         <View style={styles.field}>
-          <Text style={[styles.label, { color: colors.foreground }]}>Starts</Text>
+          <Text style={[styles.label, { color: colors.foreground }]}>
+            {t('calendar:events.form.starts', 'Starts')}
+          </Text>
           <TouchableOpacity
             style={[styles.dateTimeButton, { borderColor: colors.border }]}
             onPress={() => setShowStartDatePicker(true)}
@@ -249,7 +276,9 @@ export const EventForm: React.FC<EventFormProps> = ({
 
         {/* End Date/Time */}
         <View style={styles.field}>
-          <Text style={[styles.label, { color: colors.foreground }]}>Ends</Text>
+          <Text style={[styles.label, { color: colors.foreground }]}>
+            {t('calendar:events.form.ends', 'Ends')}
+          </Text>
           <TouchableOpacity
             style={[styles.dateTimeButton, { borderColor: colors.border }]}
             onPress={() => setShowEndDatePicker(true)}
@@ -262,7 +291,9 @@ export const EventForm: React.FC<EventFormProps> = ({
 
         {/* Attendees */}
         <View style={styles.field}>
-          <Text style={[styles.label, { color: colors.foreground }]}>Attendees</Text>
+          <Text style={[styles.label, { color: colors.foreground }]}>
+            {t('calendar:events.form.attendeesLabel', 'Attendees')}
+          </Text>
           <View style={styles.attendeesGrid}>
             {members.map(member => (
               <TouchableOpacity
@@ -302,7 +333,9 @@ export const EventForm: React.FC<EventFormProps> = ({
         {/* Recurring Toggle */}
         <View style={styles.field}>
           <View style={styles.switchRow}>
-            <Text style={[styles.label, { color: colors.foreground }]}>Recurring Event</Text>
+            <Text style={[styles.label, { color: colors.foreground }]}>
+              {t('calendar:events.form.recurringEvent', 'Recurring Event')}
+            </Text>
             <Switch
               value={formData.isRecurring}
               onValueChange={(value) => setFormData(prev => ({ ...prev, isRecurring: value }))}
@@ -315,7 +348,9 @@ export const EventForm: React.FC<EventFormProps> = ({
         {/* Recurrence Options */}
         {formData.isRecurring && (
           <View style={styles.field}>
-            <Text style={[styles.label, { color: colors.foreground }]}>Repeat</Text>
+            <Text style={[styles.label, { color: colors.foreground }]}>
+              {t('calendar:events.form.repeat', 'Repeat')}
+            </Text>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.categoryScroll}>
               {['daily', 'weekly', 'monthly', 'yearly'].map(frequency => (
                 <TouchableOpacity
@@ -343,7 +378,7 @@ export const EventForm: React.FC<EventFormProps> = ({
                       },
                     ]}
                   >
-                    {frequency.charAt(0).toUpperCase() + frequency.slice(1)}
+                    {t(`calendar:events.form.${frequency}`, frequency.charAt(0).toUpperCase() + frequency.slice(1))}
                   </Text>
                 </TouchableOpacity>
               ))}

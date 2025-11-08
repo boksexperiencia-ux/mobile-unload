@@ -10,6 +10,7 @@ import {
   Switch,
 } from 'react-native';
 import { useCalendarReminders } from '../hooks/useCalendarReminders';
+import { useI18n } from '@/i18n/hooks';
 
 const styles = StyleSheet.create({
   container: {
@@ -205,6 +206,7 @@ const styles = StyleSheet.create({
 });
 
 export function RemindersScreen() {
+  const { t } = useI18n();
   const [activeTab, setActiveTab] = useState<
     'notifications' | 'upcoming' | 'settings'
   >('notifications');
@@ -245,10 +247,10 @@ export function RemindersScreen() {
     const diffMins = Math.floor(diffMs / 60000);
     const diffHours = Math.floor(diffMs / 3600000);
 
-    if (diffMins < 1) return 'Justo ahora';
-    if (diffMins < 60) return `Hace ${diffMins} min`;
-    if (diffHours < 24) return `Hace ${diffHours}h`;
-    return date.toLocaleDateString('es-ES');
+    if (diffMins < 1) return t('calendar:reminders.screen.justNow', 'Just now');
+    if (diffMins < 60) return t('calendar:reminders.screen.minutesAgo', { count: diffMins, defaultValue: `${diffMins} min ago` });
+    if (diffHours < 24) return t('calendar:reminders.screen.hoursAgo', { count: diffHours, defaultValue: `${diffHours}h ago` });
+    return date.toLocaleDateString();
   };
 
   const formatTimeUntil = (scheduledFor: string): string => {
@@ -258,10 +260,10 @@ export function RemindersScreen() {
     const diffMins = Math.floor(diffMs / 60000);
     const diffHours = Math.floor(diffMs / 3600000);
 
-    if (diffMins < 1) return 'En segundos';
-    if (diffMins < 60) return `En ${diffMins} min`;
-    if (diffHours < 24) return `En ${diffHours}h`;
-    return `En ${Math.floor(diffMs / 86400000)} días`;
+    if (diffMins < 1) return t('calendar:reminders.screen.inSeconds', 'In seconds');
+    if (diffMins < 60) return t('calendar:reminders.screen.inMinutes', { count: diffMins, defaultValue: `In ${diffMins} min` });
+    if (diffHours < 24) return t('calendar:reminders.screen.inHours', { count: diffHours, defaultValue: `In ${diffHours}h` });
+    return t('calendar:reminders.screen.inDays', { count: Math.floor(diffMs / 86400000), defaultValue: `In ${Math.floor(diffMs / 86400000)} days` });
   };
 
   const renderNotificationsTab = () => (
@@ -270,7 +272,7 @@ export function RemindersScreen() {
         <View style={styles.emptyState}>
           <Text style={styles.emptyStateIcon}>🔔</Text>
           <Text style={styles.emptyStateText}>
-            No tienes notificaciones aún
+            {t('calendar:reminders.screen.empty.notifications', "You don't have any notifications yet")}
           </Text>
         </View>
       ) : (
@@ -281,7 +283,7 @@ export function RemindersScreen() {
                 style={styles.primaryButton}
                 onPress={markAllAsRead}
               >
-                <Text style={styles.buttonText}>Marcar todas como leídas</Text>
+                <Text style={styles.buttonText}>{t('calendar:reminders.screen.markAllRead', 'Mark all as read')}</Text>
               </TouchableOpacity>
             </View>
           )}
@@ -321,7 +323,7 @@ export function RemindersScreen() {
         <View style={styles.emptyState}>
           <Text style={styles.emptyStateIcon}>✅</Text>
           <Text style={styles.emptyStateText}>
-            No hay recordatorios próximos
+            {t('calendar:reminders.screen.empty.upcoming', 'No upcoming reminders')}
           </Text>
         </View>
       ) : (
@@ -330,10 +332,10 @@ export function RemindersScreen() {
             <View key={reminder.id} style={styles.upcomingCard}>
               <Text style={styles.upcomingTitle}>{reminder.eventTitle}</Text>
               <Text style={styles.upcomingTime}>
-                {getEventTypeIcon(reminder.type || 'other')} Recordatorio en{' '}
-                {reminder.minutesBefore === 1440
-                  ? '1 día'
-                  : `${reminder.minutesBefore} minutos`}
+                {getEventTypeIcon(reminder.type || 'other')} {t('calendar:reminders.screen.reminderIn', { 
+                  time: reminder.minutesBefore === 1440 ? '1 día' : `${reminder.minutesBefore} minutos`,
+                  defaultValue: `Reminder in ${reminder.minutesBefore === 1440 ? '1 day' : `${reminder.minutesBefore} minutes`}`
+                })}
               </Text>
               <Text style={styles.upcomingMeta}>
                 ⏰ {formatTimeUntil(reminder.scheduledFor)}
@@ -345,7 +347,7 @@ export function RemindersScreen() {
               <Text
                 style={{ fontSize: 12, color: '#999', textAlign: 'center' }}
               >
-                +{upcomingReminders.length - 10} más recordatorios
+                {t('calendar:reminders.screen.moreReminders', { count: upcomingReminders.length - 10, defaultValue: `+${upcomingReminders.length - 10} more reminders` })}
               </Text>
             </View>
           )}
@@ -365,7 +367,7 @@ export function RemindersScreen() {
     <ScrollView style={styles.content}>
       <View style={styles.preferencesSection}>
         <Text style={styles.preferencesTitle}>
-          Preferencias de recordatorios
+          {t('calendar:reminders.screen.preferencesTitle', 'Reminder Preferences')}
         </Text>
         {preferencesArray.map((pref: any) => (
           <View key={pref.eventType} style={styles.preferenceItem}>
@@ -455,7 +457,7 @@ export function RemindersScreen() {
                         flex: 1,
                       }}
                     >
-                      Horas silenciosas
+                      {t('calendar:reminders.screen.quietHours', 'Quiet Hours')}
                     </Text>
                   </View>
                 )}
@@ -472,11 +474,11 @@ export function RemindersScreen() {
     <SafeAreaView style={styles.container}>
       {/* Header */}
       <View style={styles.header}>
-        <Text style={styles.headerTitle}>Recordatorios</Text>
+        <Text style={styles.headerTitle}>{t('calendar:reminders.screen.title', 'Reminders')}</Text>
         <Text style={styles.headerSubtitle}>
           {unreadCount > 0
-            ? `${unreadCount} notificaciones nuevas`
-            : 'Todo al día'}
+            ? t('calendar:reminders.screen.subtitle', { count: unreadCount, defaultValue: `${unreadCount} new notifications` })
+            : t('calendar:reminders.screen.subtitleAllClear', 'All caught up')}
         </Text>
       </View>
 
@@ -495,10 +497,10 @@ export function RemindersScreen() {
               ]}
             >
               {tab === 'notifications'
-                ? `Notificaciones ${unreadCount > 0 ? `(${unreadCount})` : ''}`
-                : tab === 'upcoming'
-                  ? 'Próximos'
-                  : 'Configurar'}
+                ? (unreadCount > 0 
+                    ? t('calendar:reminders.screen.tabs.notificationsWithCount', { count: unreadCount, defaultValue: `Notifications (${unreadCount})` })
+                    : t('calendar:reminders.screen.tabs.notifications', 'Notifications'))
+                : t(`calendar:reminders.screen.tabs.${tab}`, tab === 'upcoming' ? 'Upcoming' : 'Settings')}
             </Text>
           </TouchableOpacity>
         ))}

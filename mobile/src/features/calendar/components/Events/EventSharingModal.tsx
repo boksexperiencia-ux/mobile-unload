@@ -15,6 +15,7 @@ import { useTheme } from '../../../../../app/contexts/ThemeContext';
 import { useAppSelector } from '../../../../store/hooks';
 import { CalendarEvent } from '../../types/calendar';
 import { EventSharingService, ShareEventOptions } from '../../services/eventSharingService';
+import { useI18n } from '@/i18n/hooks';
 
 interface EventSharingModalProps {
   visible: boolean;
@@ -28,6 +29,7 @@ export const EventSharingModal: React.FC<EventSharingModalProps> = ({
   onClose,
 }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
   const { members } = useAppSelector(state => state.family);
   const { user } = useAppSelector(state => state.auth);
 
@@ -56,7 +58,10 @@ export const EventSharingModal: React.FC<EventSharingModalProps> = ({
 
   const shareWithFamily = async () => {
     if (selectedMembers.length === 0) {
-      Alert.alert('No recipients', 'Please select at least one family member to share with.');
+      Alert.alert(
+        t('calendar:sharing.noRecipients', 'No recipients'),
+        t('calendar:sharing.selectAtLeastOne', 'Please select at least one family member to share with.')
+      );
       return;
     }
 
@@ -66,12 +71,18 @@ export const EventSharingModal: React.FC<EventSharingModalProps> = ({
       await EventSharingService.shareEventWithFamily(event, selectedMembers, options);
       
       Alert.alert(
-        'Event Shared!',
-        `Event has been shared with ${selectedMembers.length} family member${selectedMembers.length > 1 ? 's' : ''}.`,
+        t('calendar:sharing.eventShared', 'Event Shared!'),
+        t('calendar:sharing.eventSharedMessage', {
+          count: selectedMembers.length,
+          defaultValue: `Event has been shared with ${selectedMembers.length} family member${selectedMembers.length > 1 ? 's' : ''}.`
+        }),
         [{ text: 'OK', onPress: onClose }]
       );
     } catch (error) {
-      Alert.alert('Sharing Failed', 'Failed to share the event. Please try again.');
+      Alert.alert(
+        t('calendar:sharing.sharingFailed', 'Sharing Failed'),
+        t('calendar:sharing.sharingFailedMessage', 'Failed to share the event. Please try again.')
+      );
     } finally {
       setIsSharing(false);
     }
@@ -86,24 +97,30 @@ export const EventSharingModal: React.FC<EventSharingModalProps> = ({
         let message = '';
         switch (method) {
           case 'email':
-            message = 'Email app opened with event details.';
+            message = t('calendar:sharing.emailOpened', 'Email app opened with event details.');
             break;
           case 'sms':
-            message = 'Messages app opened with event details.';
+            message = t('calendar:sharing.smsOpened', 'Messages app opened with event details.');
             break;
           case 'copy':
-            message = 'Event details copied to clipboard.';
+            message = t('calendar:sharing.copiedToClipboard', 'Event details copied to clipboard.');
             break;
           case 'calendar':
-            message = 'Calendar file generated successfully.';
+            message = t('calendar:sharing.calendarFileGenerated', 'Calendar file generated successfully.');
             break;
         }
-        Alert.alert('Success', message);
+        Alert.alert(t('calendar:sharing.success', 'Success'), message);
       } else {
-        Alert.alert('Failed', 'Failed to share event. Please try again.');
+        Alert.alert(
+          t('calendar:sharing.failed', 'Failed'),
+          t('calendar:sharing.failedMessage', 'Failed to share event. Please try again.')
+        );
       }
     } catch (error) {
-      Alert.alert('Sharing Failed', 'Failed to share the event. Please try again.');
+      Alert.alert(
+        t('calendar:sharing.sharingFailed', 'Sharing Failed'),
+        t('calendar:sharing.sharingFailedMessage', 'Failed to share the event. Please try again.')
+      );
     } finally {
       setIsSharing(false);
     }
@@ -115,16 +132,19 @@ export const EventSharingModal: React.FC<EventSharingModalProps> = ({
       const shareUrl = await EventSharingService.createShareableLink(event.id, shareOptions);
       // In a real app, you'd copy this to clipboard or share it
       Alert.alert(
-        'Share Link Created',
-        'A shareable link has been created for this event.',
+        t('calendar:sharing.shareLinkCreated', 'Share Link Created'),
+        t('calendar:sharing.shareLinkCreatedMessage', 'A shareable link has been created for this event.'),
         [
-          { text: 'Copy Link', onPress: () => {/* Copy to clipboard */} },
-          { text: 'Share Link', onPress: () => {/* Open share sheet */} },
-          { text: 'Close', style: 'cancel' },
+          { text: t('calendar:sharing.copyLink', 'Copy Link'), onPress: () => {/* Copy to clipboard */} },
+          { text: t('calendar:sharing.shareLink', 'Share Link'), onPress: () => {/* Open share sheet */} },
+          { text: t('calendar:sharing.close', 'Close'), style: 'cancel' },
         ]
       );
     } catch (error) {
-      Alert.alert('Failed', 'Failed to create share link. Please try again.');
+      Alert.alert(
+        t('calendar:sharing.failed', 'Failed'),
+        t('calendar:sharing.failedToCreateLink', 'Failed to create share link. Please try again.')
+      );
     } finally {
       setIsSharing(false);
     }
@@ -136,9 +156,13 @@ export const EventSharingModal: React.FC<EventSharingModalProps> = ({
         {/* Header */}
         <View style={styles.header}>
           <TouchableOpacity onPress={onClose}>
-            <Text style={[styles.cancelButton, { color: colors.mutedForeground }]}>Cancel</Text>
+            <Text style={[styles.cancelButton, { color: colors.mutedForeground }]}>
+              {t('calendar:sharing.cancel', 'Cancel')}
+            </Text>
           </TouchableOpacity>
-          <Text style={[styles.title, { color: colors.foreground }]}>Share Event</Text>
+          <Text style={[styles.title, { color: colors.foreground }]}>
+            {t('calendar:sharing.title', 'Share Event')}
+          </Text>
           <View style={styles.placeholder} />
         </View>
 
@@ -163,10 +187,14 @@ export const EventSharingModal: React.FC<EventSharingModalProps> = ({
 
           {/* Share Options */}
           <View style={styles.section}>
-            <Text style={[styles.sectionTitle, { color: colors.foreground }]}>What to Include</Text>
+            <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+              {t('calendar:sharing.whatToInclude', 'What to Include')}
+            </Text>
             
             <View style={styles.optionRow}>
-              <Text style={[styles.optionLabel, { color: colors.foreground }]}>Description</Text>
+              <Text style={[styles.optionLabel, { color: colors.foreground }]}>
+                {t('calendar:sharing.description', 'Description')}
+              </Text>
               <Switch
                 value={shareOptions.includeDescription}
                 onValueChange={(value) => setShareOptions(prev => ({ ...prev, includeDescription: value }))}
@@ -176,7 +204,9 @@ export const EventSharingModal: React.FC<EventSharingModalProps> = ({
             </View>
 
             <View style={styles.optionRow}>
-              <Text style={[styles.optionLabel, { color: colors.foreground }]}>Location</Text>
+              <Text style={[styles.optionLabel, { color: colors.foreground }]}>
+                {t('calendar:sharing.location', 'Location')}
+              </Text>
               <Switch
                 value={shareOptions.includeLocation}
                 onValueChange={(value) => setShareOptions(prev => ({ ...prev, includeLocation: value }))}
@@ -186,7 +216,9 @@ export const EventSharingModal: React.FC<EventSharingModalProps> = ({
             </View>
 
             <View style={styles.optionRow}>
-              <Text style={[styles.optionLabel, { color: colors.foreground }]}>Attendee List</Text>
+              <Text style={[styles.optionLabel, { color: colors.foreground }]}>
+                {t('calendar:sharing.attendeeList', 'Attendee List')}
+              </Text>
               <Switch
                 value={shareOptions.includeAttendees}
                 onValueChange={(value) => setShareOptions(prev => ({ ...prev, includeAttendees: value }))}
@@ -196,7 +228,9 @@ export const EventSharingModal: React.FC<EventSharingModalProps> = ({
             </View>
 
             <View style={styles.optionRow}>
-              <Text style={[styles.optionLabel, { color: colors.foreground }]}>Allow RSVP</Text>
+              <Text style={[styles.optionLabel, { color: colors.foreground }]}>
+                {t('calendar:sharing.allowRSVP', 'Allow RSVP')}
+              </Text>
               <Switch
                 value={shareOptions.allowRSVP}
                 onValueChange={(value) => setShareOptions(prev => ({ ...prev, allowRSVP: value }))}
@@ -209,7 +243,9 @@ export const EventSharingModal: React.FC<EventSharingModalProps> = ({
           {/* Family Members */}
           {availableMembers.length > 0 && (
             <View style={styles.section}>
-              <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Share with Family</Text>
+              <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+                {t('calendar:sharing.shareWithFamily', 'Share with Family')}
+              </Text>
               <View style={styles.membersGrid}>
                 {availableMembers.map(member => (
                   <TouchableOpacity
@@ -248,13 +284,13 @@ export const EventSharingModal: React.FC<EventSharingModalProps> = ({
               {/* Custom Message */}
               <View style={styles.messageSection}>
                 <Text style={[styles.messageLabel, { color: colors.foreground }]}>
-                  Add a message (optional)
+                  {t('calendar:sharing.addMessage', 'Add a message (optional)')}
                 </Text>
                 <TextInput
                   style={[styles.messageInput, { color: colors.foreground, borderColor: colors.border }]}
                   value={customMessage}
                   onChangeText={setCustomMessage}
-                  placeholder="Hey everyone, don't forget about..."
+                  placeholder={t('calendar:sharing.messagePlaceholder', "Hey everyone, don't forget about...")}
                   placeholderTextColor={colors.mutedForeground}
                   multiline
                   numberOfLines={3}
@@ -270,7 +306,10 @@ export const EventSharingModal: React.FC<EventSharingModalProps> = ({
                   <ActivityIndicator color={colors.primaryForeground} />
                 ) : (
                   <Text style={[styles.shareButtonText, { color: colors.primaryForeground }]}>
-                    Share with Selected ({selectedMembers.length})
+                    {t('calendar:sharing.shareWithSelected', {
+                      count: selectedMembers.length,
+                      defaultValue: `Share with Selected (${selectedMembers.length})`
+                    })}
                   </Text>
                 )}
               </TouchableOpacity>
@@ -279,7 +318,9 @@ export const EventSharingModal: React.FC<EventSharingModalProps> = ({
 
           {/* External Sharing */}
           <View style={styles.section}>
-            <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Share Externally</Text>
+            <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+              {t('calendar:sharing.shareExternally', 'Share Externally')}
+            </Text>
             <View style={styles.externalOptions}>
               <TouchableOpacity
                 style={[styles.externalButton, { borderColor: colors.border }]}
@@ -287,7 +328,9 @@ export const EventSharingModal: React.FC<EventSharingModalProps> = ({
                 disabled={isSharing}
               >
                 <Text style={styles.externalIcon}>📧</Text>
-                <Text style={[styles.externalText, { color: colors.foreground }]}>Email</Text>
+                <Text style={[styles.externalText, { color: colors.foreground }]}>
+                  {t('calendar:sharing.email', 'Email')}
+                </Text>
               </TouchableOpacity>
 
               <TouchableOpacity
@@ -296,7 +339,9 @@ export const EventSharingModal: React.FC<EventSharingModalProps> = ({
                 disabled={isSharing}
               >
                 <Text style={styles.externalIcon}>💬</Text>
-                <Text style={[styles.externalText, { color: colors.foreground }]}>Message</Text>
+                <Text style={[styles.externalText, { color: colors.foreground }]}>
+                  {t('calendar:sharing.message', 'Message')}
+                </Text>
               </TouchableOpacity>
 
               <TouchableOpacity
@@ -305,7 +350,9 @@ export const EventSharingModal: React.FC<EventSharingModalProps> = ({
                 disabled={isSharing}
               >
                 <Text style={styles.externalIcon}>📋</Text>
-                <Text style={[styles.externalText, { color: colors.foreground }]}>Copy</Text>
+                <Text style={[styles.externalText, { color: colors.foreground }]}>
+                  {t('calendar:sharing.copy', 'Copy')}
+                </Text>
               </TouchableOpacity>
 
               <TouchableOpacity
@@ -314,7 +361,9 @@ export const EventSharingModal: React.FC<EventSharingModalProps> = ({
                 disabled={isSharing}
               >
                 <Text style={styles.externalIcon}>📅</Text>
-                <Text style={[styles.externalText, { color: colors.foreground }]}>Calendar</Text>
+                <Text style={[styles.externalText, { color: colors.foreground }]}>
+                  {t('calendar:sharing.calendar', 'Calendar')}
+                </Text>
               </TouchableOpacity>
             </View>
 
@@ -324,7 +373,9 @@ export const EventSharingModal: React.FC<EventSharingModalProps> = ({
               disabled={isSharing}
             >
               <Text style={styles.linkIcon}>🔗</Text>
-              <Text style={[styles.linkText, { color: colors.foreground }]}>Create Shareable Link</Text>
+              <Text style={[styles.linkText, { color: colors.foreground }]}>
+                {t('calendar:sharing.createShareableLink', 'Create Shareable Link')}
+              </Text>
             </TouchableOpacity>
           </View>
         </ScrollView>

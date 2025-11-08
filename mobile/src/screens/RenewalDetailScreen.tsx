@@ -86,7 +86,7 @@ export default function RenewalDetailScreen(): React.ReactElement {
         });
       }
     } catch (error) {
-      Alert.alert(t('budget:createGoal.errorTitle'), t('budget:renewal.loadError'));
+      Alert.alert(t('common:errors.error', 'Error'), t('calendar:renewals.detail.loadError', 'Failed to load renewal details'));
     } finally {
       setIsLoading(false);
     }
@@ -101,21 +101,21 @@ export default function RenewalDetailScreen(): React.ReactElement {
         setRenewal(result.data);
         await updateCalendarEvent(result.data.id, result.data);
         setIsEditing(false);
-        Alert.alert(t('budget:createGoal.successTitle'), t('budget:renewal.updateSuccess'));
+        Alert.alert(t('common:success', 'Success'), t('calendar:renewals.detail.updateSuccess', 'Renewal updated successfully'));
       }
     } catch (error) {
-      Alert.alert(t('budget:createGoal.errorTitle'), t('budget:renewal.updateError'));
+      Alert.alert(t('common:errors.error', 'Error'), t('calendar:renewals.detail.updateError', 'Failed to update renewal'));
     }
   };
 
   const handleDelete = () => {
     Alert.alert(
-      t('budget:renewal.deleteConfirm'),
-      t('budget:renewal.deleteConfirmMessage'),
+      t('calendar:renewals.detail.deleteConfirm', 'Delete Renewal'),
+      t('calendar:renewals.detail.deleteConfirmMessage', 'Are you sure you want to delete this renewal? This action cannot be undone.'),
       [
-        { text: t('budget:createGoal.cancel'), style: 'cancel' },
+        { text: t('common:actions.cancel', 'Cancel'), style: 'cancel' },
         {
-          text: t('budget:renewal.deleteButton'),
+          text: t('calendar:renewals.detail.deleteButton', 'Delete'),
           onPress: async () => {
             const result = await deleteRenewal(renewalId);
             if (result.success) {
@@ -132,7 +132,7 @@ export default function RenewalDetailScreen(): React.ReactElement {
     const result = await markAsPaid(renewalId);
     if (result.success && result.data) {
       setRenewal(result.data);
-      Alert.alert(t('budget:createGoal.successTitle'), t('budget:renewal.markedAsPaid'));
+      Alert.alert(t('common:success', 'Success'), t('calendar:renewals.detail.markedAsPaid', 'Renewal marked as paid'));
     }
   };
 
@@ -189,12 +189,12 @@ export default function RenewalDetailScreen(): React.ReactElement {
             ]}
           >
             <Text style={styles.statusText}>
-              {t(`budget:renewal.status.${renewal.status}`)}
+              {t(`calendar:renewals.detail.status.${renewal.status}`, renewal.status)}
             </Text>
           </View>
           {daysUntilDue > 0 && renewal.status !== 'expired' && (
             <Text style={styles.daysText}>
-              {t('budget:renewal.daysUntilDue', { count: daysUntilDue })}
+              {t('calendar:renewals.detail.daysUntilDue', '{{count}} days until due', { count: daysUntilDue })}
             </Text>
           )}
         </View>
@@ -202,10 +202,10 @@ export default function RenewalDetailScreen(): React.ReactElement {
         {/* Basic Info */}
         {isEditing ? (
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>{t('budget:renewal.basicInfo')}</Text>
+            <Text style={styles.sectionTitle}>{t('calendar:renewals.detail.basicInfo', 'Basic Information')}</Text>
 
             <View style={styles.inputGroup}>
-              <Text style={styles.label}>{t('budget:renewal.title_label')}</Text>
+              <Text style={styles.label}>{t('calendar:renewals.detail.title_label', 'Title')}</Text>
               <TextInput
                 style={styles.input}
                 value={editedRenewal?.title}
@@ -217,7 +217,7 @@ export default function RenewalDetailScreen(): React.ReactElement {
             </View>
 
             <View style={styles.inputGroup}>
-              <Text style={styles.label}>{t('budget:renewal.provider_label')}</Text>
+              <Text style={styles.label}>{t('calendar:renewals.detail.provider_label', 'Provider')}</Text>
               <TextInput
                 style={styles.input}
                 value={editedRenewal?.provider}
@@ -229,7 +229,7 @@ export default function RenewalDetailScreen(): React.ReactElement {
             </View>
 
             <View style={styles.inputGroup}>
-              <Text style={styles.label}>{t('budget:renewal.amount_label')}</Text>
+              <Text style={styles.label}>{t('calendar:renewals.detail.amount_label', 'Amount')}</Text>
               <TextInput
                 style={styles.input}
                 value={editedRenewal?.amount?.toString()}
@@ -245,7 +245,7 @@ export default function RenewalDetailScreen(): React.ReactElement {
             </View>
 
             <View style={styles.inputGroup}>
-              <Text style={styles.label}>{t('budget:renewal.description_label')}</Text>
+              <Text style={styles.label}>{t('calendar:renewals.detail.description_label', 'Description')}</Text>
               <TextInput
                 style={[styles.input, { minHeight: 80 }]}
                 value={editedRenewal?.description}
@@ -263,20 +263,20 @@ export default function RenewalDetailScreen(): React.ReactElement {
                 onPress={handleSave}
               >
                 <Save size={20} color="white" />
-                <Text style={styles.saveButtonText}>{t('budget:renewal.saveChanges')}</Text>
+                <Text style={styles.saveButtonText}>{t('calendar:renewals.detail.saveChanges', 'Save Changes')}</Text>
               </TouchableOpacity>
             </View>
           </View>
         ) : (
           <View style={styles.section}>
             <View style={styles.infoRow}>
-              <Text style={styles.infoLabel}>{t('budget:renewal.provider')}</Text>
+              <Text style={styles.infoLabel}>{t('calendar:renewals.detail.provider', 'Provider')}</Text>
               <Text style={styles.infoValue}>{renewal.provider}</Text>
             </View>
             <View style={styles.infoRow}>
-              <Text style={styles.infoLabel}>{t('budget:renewal.description')}</Text>
+              <Text style={styles.infoLabel}>{t('calendar:renewals.detail.description', 'Description')}</Text>
               <Text style={styles.infoValue}>
-                {renewal.description || t('budget:renewal.notAvailable')}
+                {renewal.description || t('calendar:renewals.detail.notAvailable', 'Not available')}
               </Text>
             </View>
           </View>
@@ -288,7 +288,7 @@ export default function RenewalDetailScreen(): React.ReactElement {
             <View style={styles.infoItem}>
               <DollarSign size={20} color={colors.primary} />
               <View style={styles.infoTextContainer}>
-                <Text style={styles.infoLabel}>{t('budget:renewal.amount')}</Text>
+                <Text style={styles.infoLabel}>{t('calendar:renewals.detail.amount', 'Amount')}</Text>
                 <Text style={styles.infoValue}>
                   {renewal.currency} {renewal.amount.toFixed(2)}
                 </Text>
@@ -300,7 +300,7 @@ export default function RenewalDetailScreen(): React.ReactElement {
             <View style={styles.infoItem}>
               <Calendar size={20} color={colors.warning} />
               <View style={styles.infoTextContainer}>
-                <Text style={styles.infoLabel}>{t('budget:renewal.dueDate')}</Text>
+                <Text style={styles.infoLabel}>{t('calendar:renewals.detail.dueDate', 'Due Date')}</Text>
                 <Text style={styles.infoValue}>
                   {new Date(renewal.dueDate).toLocaleDateString()}
                 </Text>
@@ -312,7 +312,7 @@ export default function RenewalDetailScreen(): React.ReactElement {
             <View style={styles.infoItem}>
               <RotateCw size={20} color={colors.secondary} />
               <View style={styles.infoTextContainer}>
-                <Text style={styles.infoLabel}>{t('budget:renewal.recurrence')}</Text>
+                <Text style={styles.infoLabel}>{t('calendar:renewals.detail.recurrence', 'Recurrence')}</Text>
                 <Text style={styles.infoValue}>{renewal.recurrence}</Text>
               </View>
             </View>
@@ -321,13 +321,13 @@ export default function RenewalDetailScreen(): React.ReactElement {
 
         {/* Alerts */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>{t('budget:renewal.alerts')}</Text>
+          <Text style={styles.sectionTitle}>{t('calendar:renewals.detail.alerts', 'Alerts')}</Text>
           <View style={styles.alertsList}>
             {renewal.alertDaysBefore.map(days => (
               <View key={days} style={styles.alertItem}>
                 <Bell size={16} color={colors.primary} />
                 <Text style={styles.alertText}>
-                  {t('budget:renewal.alertDaysBefore', { count: days })}
+                  {t('calendar:renewals.detail.alertDaysBefore', '{{count}} days before', { count: days })}
                 </Text>
               </View>
             ))}
@@ -338,9 +338,9 @@ export default function RenewalDetailScreen(): React.ReactElement {
         <View style={styles.section}>
           <View style={styles.autoRenewRow}>
             <View>
-              <Text style={styles.sectionTitle}>{t('budget:renewal.autoRenew')}</Text>
+              <Text style={styles.sectionTitle}>{t('calendar:renewals.detail.autoRenew', 'Auto-Renew')}</Text>
               <Text style={styles.autoRenewDesc}>
-                {renewal.autoRenew ? t('budget:renewal.enabled') : t('budget:renewal.disabled')}
+                {renewal.autoRenew ? t('calendar:renewals.detail.enabled', 'Enabled') : t('calendar:renewals.detail.disabled', 'Disabled')}
               </Text>
             </View>
             <Switch
@@ -359,13 +359,13 @@ export default function RenewalDetailScreen(): React.ReactElement {
             style={styles.markPaidButton}
             onPress={handleMarkPaid}
           >
-            <Text style={styles.markPaidText}>{t('budget:renewal.markAsPaid')}</Text>
+            <Text style={styles.markPaidText}>{t('calendar:renewals.detail.markAsPaid', 'Mark as Paid')}</Text>
           </TouchableOpacity>
         )}
 
         <TouchableOpacity style={styles.deleteButton} onPress={handleDelete}>
           <Delete size={20} color="white" />
-          <Text style={styles.deleteButtonText}>{t('budget:renewal.deleteRenewal')}</Text>
+          <Text style={styles.deleteButtonText}>{t('calendar:renewals.detail.deleteRenewal', 'Delete Renewal')}</Text>
         </TouchableOpacity>
       </ScrollView>
     </SafeAreaView>

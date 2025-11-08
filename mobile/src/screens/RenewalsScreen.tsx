@@ -28,6 +28,7 @@ import {
   getRenewalStats,
 } from '@/services/renewalService';
 import type { Renewal, RenewalStats } from '../types/renewal';
+import { useI18n } from '@/i18n/hooks';
 
 const colors = {
   background: '#0f172a',
@@ -42,6 +43,7 @@ const colors = {
 
 export default function RenewalsScreen(): React.ReactElement {
   const navigation = useNavigation();
+  const { t } = useI18n();
   const [renewals, setRenewals] = useState<Renewal[]>([]);
   const [stats, setStats] = useState<RenewalStats | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -73,7 +75,7 @@ export default function RenewalsScreen(): React.ReactElement {
         setStats(statsResult.data);
       }
     } catch (error) {
-      Alert.alert('Error', 'Failed to load renewals');
+      Alert.alert(t('common:error', 'Error'), t('calendar:renewals.screen.errorLoad', 'Failed to load renewals'));
     } finally {
       setIsLoading(false);
     }
@@ -87,17 +89,17 @@ export default function RenewalsScreen(): React.ReactElement {
 
   const handleDelete = async (renewalId: string) => {
     Alert.alert(
-      'Delete Renewal',
-      'Are you sure you want to delete this renewal?',
+      t('calendar:renewals.screen.deleteConfirm', 'Delete Renewal'),
+      t('calendar:renewals.screen.deleteConfirmMessage', 'Are you sure you want to delete this renewal?'),
       [
-        { text: 'Cancel', onPress: () => {}, style: 'cancel' },
+        { text: t('common:cancel', 'Cancel'), onPress: () => {}, style: 'cancel' },
         {
-          text: 'Delete',
+          text: t('common:delete', 'Delete'),
           onPress: async () => {
             const result = await deleteRenewal(renewalId);
             if (result.success) {
               setRenewals(renewals.filter(r => r.id !== renewalId));
-              Alert.alert('Success', 'Renewal deleted');
+              Alert.alert(t('common:success', 'Success'), t('calendar:renewals.screen.deleteSuccess', 'Renewal deleted'));
             }
           },
           style: 'destructive',
@@ -110,7 +112,7 @@ export default function RenewalsScreen(): React.ReactElement {
     const result = await markAsPaid(renewalId);
     if (result.success && result.data) {
       setRenewals(renewals.map(r => (r.id === renewalId ? result.data! : r)));
-      Alert.alert('Success', 'Marked as paid');
+      Alert.alert(t('common:success', 'Success'), t('calendar:renewals.screen.markPaidSuccess', 'Marked as paid'));
     }
   };
 
@@ -197,7 +199,7 @@ export default function RenewalsScreen(): React.ReactElement {
             <View style={styles.detailItem}>
               <AlertCircle size={16} color={colors.warning} />
               <Text style={[styles.detailText, { color: colors.warning }]}>
-                Vence en {daysUntilDue} día{daysUntilDue > 1 ? 's' : ''}
+                {t('calendar:renewals.screen.dueIn', { count: daysUntilDue, defaultValue: `Due in ${daysUntilDue} day` })}
               </Text>
             </View>
           )}
@@ -209,7 +211,7 @@ export default function RenewalsScreen(): React.ReactElement {
             onPress={() => handleMarkPaid(renewal.id)}
           >
             <CheckCircle size={16} color="white" />
-            <Text style={styles.markPaidText}>Marcar como pagado</Text>
+            <Text style={styles.markPaidText}>{t('calendar:renewals.screen.markAsPaid', 'Mark as paid')}</Text>
           </TouchableOpacity>
         )}
 
@@ -248,9 +250,9 @@ export default function RenewalsScreen(): React.ReactElement {
       >
         <View style={styles.headerContent}>
           <View>
-            <Text style={styles.headerTitle}>Renovaciones</Text>
+            <Text style={styles.headerTitle}>{t('calendar:renewals.screen.title', 'Renewals')}</Text>
             <Text style={styles.headerSubtitle}>
-              Gestiona tus pagos recurrentes
+              {t('calendar:renewals.screen.subtitle', 'Manage your recurring payments')}
             </Text>
           </View>
           <TouchableOpacity
@@ -271,17 +273,17 @@ export default function RenewalsScreen(): React.ReactElement {
           contentContainerStyle={styles.statsContent}
         >
           <View style={styles.statCard}>
-            <Text style={styles.statLabel}>Total Mensual</Text>
+            <Text style={styles.statLabel}>{t('calendar:renewals.screen.totalMonthly', 'Total Monthly')}</Text>
             <Text style={styles.statValue}>
               {stats.countByStatus['upcoming'] || 0}
             </Text>
           </View>
           <View style={styles.statCard}>
-            <Text style={styles.statLabel}>Próximas</Text>
+            <Text style={styles.statLabel}>{t('calendar:renewals.screen.upcoming', 'Upcoming')}</Text>
             <Text style={styles.statValue}>{stats.upcomingCount}</Text>
           </View>
           <View style={styles.statCard}>
-            <Text style={styles.statLabel}>Vencidas</Text>
+            <Text style={styles.statLabel}>{t('calendar:renewals.screen.expired', 'Expired')}</Text>
             <Text style={styles.statValue}>{stats.expiredCount}</Text>
           </View>
         </ScrollView>
@@ -301,11 +303,7 @@ export default function RenewalsScreen(): React.ReactElement {
                 activeTab === tab && styles.activeTabText,
               ]}
             >
-              {tab === 'upcoming'
-                ? 'Próximas'
-                : tab === 'active'
-                  ? 'Activas'
-                  : 'Vencidas'}
+              {t(`calendar:renewals.screen.tabs.${tab}`, tab === 'upcoming' ? 'Upcoming' : tab === 'active' ? 'Active' : 'Expired')}
             </Text>
           </TouchableOpacity>
         ))}
@@ -323,9 +321,9 @@ export default function RenewalsScreen(): React.ReactElement {
         ListEmptyComponent={
           <View style={styles.emptyState}>
             <Calendar size={48} color={colors.textSecondary} />
-            <Text style={styles.emptyTitle}>No hay renovaciones</Text>
+            <Text style={styles.emptyTitle}>{t('calendar:renewals.screen.empty.title', 'No renewals')}</Text>
             <Text style={styles.emptyText}>
-              Agrega tu primera renovación para comenzar
+              {t('calendar:renewals.screen.empty.description', 'Add your first renewal to get started')}
             </Text>
           </View>
         }

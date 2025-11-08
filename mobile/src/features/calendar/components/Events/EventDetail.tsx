@@ -5,6 +5,7 @@ import { useAppSelector, useAppDispatch } from '../../../../store/hooks';
 import { CalendarEvent } from '../../types/calendar';
 import { removeEvent } from '../../store/calendarSlice';
 import { EventSharingModal } from './EventSharingModal';
+import { useI18n } from '@/i18n/hooks';
 
 interface EventDetailProps {
   event: CalendarEvent;
@@ -18,18 +19,19 @@ export const EventDetail: React.FC<EventDetailProps> = ({
   onClose,
 }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
   const dispatch = useAppDispatch();
   const { members } = useAppSelector(state => state.family);
   const [showSharingModal, setShowSharingModal] = useState(false);
 
   const handleDelete = () => {
     Alert.alert(
-      'Delete Event',
-      'Are you sure you want to delete this event?',
+      t('calendar:events.detail.deleteConfirm', 'Delete Event'),
+      t('calendar:events.detail.deleteConfirmMessage', 'Are you sure you want to delete this event?'),
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t('calendar:actions.cancel', 'Cancel'), style: 'cancel' },
         {
-          text: 'Delete',
+          text: t('calendar:events.detail.delete', 'Delete'),
           style: 'destructive',
           onPress: () => {
             dispatch(removeEvent(event.id));
@@ -129,19 +131,36 @@ export const EventDetail: React.FC<EventDetailProps> = ({
     if (!event.isRecurring || !event.recurrenceRule) return null;
     
     const { frequency, interval } = event.recurrenceRule;
-    const intervalText = interval === 1 ? '' : `every ${interval} `;
+    const intervalText = interval === 1 ? '' : `${interval} `;
+    const plural = interval > 1 ? 's' : '';
     
     switch (frequency) {
       case 'daily':
-        return `Repeats ${intervalText}day${interval > 1 ? 's' : ''}`;
+        return t('calendar:events.detail.repeatsDaily', {
+          interval: intervalText,
+          plural,
+          defaultValue: `Repeats ${intervalText}day${plural}`
+        });
       case 'weekly':
-        return `Repeats ${intervalText}week${interval > 1 ? 's' : ''}`;
+        return t('calendar:events.detail.repeatsWeekly', {
+          interval: intervalText,
+          plural,
+          defaultValue: `Repeats ${intervalText}week${plural}`
+        });
       case 'monthly':
-        return `Repeats ${intervalText}month${interval > 1 ? 's' : ''}`;
+        return t('calendar:events.detail.repeatsMonthly', {
+          interval: intervalText,
+          plural,
+          defaultValue: `Repeats ${intervalText}month${plural}`
+        });
       case 'yearly':
-        return `Repeats ${intervalText}year${interval > 1 ? 's' : ''}`;
+        return t('calendar:events.detail.repeatsYearly', {
+          interval: intervalText,
+          plural,
+          defaultValue: `Repeats ${intervalText}year${plural}`
+        });
       default:
-        return 'Repeats';
+        return t('calendar:events.detail.repeats', 'Repeats');
     }
   };
 
@@ -154,13 +173,19 @@ export const EventDetail: React.FC<EventDetailProps> = ({
         </TouchableOpacity>
         <View style={styles.headerActions}>
           <TouchableOpacity onPress={() => setShowSharingModal(true)} style={styles.actionButton}>
-            <Text style={[styles.actionButtonText, { color: colors.primary }]}>Share</Text>
+            <Text style={[styles.actionButtonText, { color: colors.primary }]}>
+              {t('calendar:events.detail.share', 'Share')}
+            </Text>
           </TouchableOpacity>
           <TouchableOpacity onPress={onEdit} style={styles.actionButton}>
-            <Text style={[styles.actionButtonText, { color: colors.primary }]}>Edit</Text>
+            <Text style={[styles.actionButtonText, { color: colors.primary }]}>
+              {t('calendar:events.detail.edit', 'Edit')}
+            </Text>
           </TouchableOpacity>
           <TouchableOpacity onPress={handleDelete} style={styles.actionButton}>
-            <Text style={[styles.actionButtonText, { color: colors.destructive }]}>Delete</Text>
+            <Text style={[styles.actionButtonText, { color: colors.destructive }]}>
+              {t('calendar:events.detail.delete', 'Delete')}
+            </Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -181,7 +206,9 @@ export const EventDetail: React.FC<EventDetailProps> = ({
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionIcon}>📅</Text>
-            <Text style={[styles.sectionTitle, { color: colors.foreground }]}>When</Text>
+            <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+              {t('calendar:events.detail.when', 'When')}
+            </Text>
           </View>
           <Text style={[styles.sectionContent, { color: colors.mutedForeground }]}>
             {formatTimeRange()}
@@ -198,7 +225,9 @@ export const EventDetail: React.FC<EventDetailProps> = ({
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
               <Text style={styles.sectionIcon}>📍</Text>
-              <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Location</Text>
+              <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+                {t('calendar:event.location', 'Location')}
+              </Text>
             </View>
             <Text style={[styles.sectionContent, { color: colors.mutedForeground }]}>
               {event.location}
@@ -211,7 +240,9 @@ export const EventDetail: React.FC<EventDetailProps> = ({
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
               <Text style={styles.sectionIcon}>📝</Text>
-              <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Description</Text>
+              <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+                {t('calendar:event.description', 'Description')}
+              </Text>
             </View>
             <Text style={[styles.sectionContent, { color: colors.mutedForeground }]}>
               {event.description}
@@ -223,7 +254,9 @@ export const EventDetail: React.FC<EventDetailProps> = ({
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionIcon}>🏷️</Text>
-            <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Category</Text>
+            <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+              {t('calendar:events.detail.category', 'Category')}
+            </Text>
           </View>
           <View style={styles.categoryContainer}>
             <View
@@ -242,7 +275,9 @@ export const EventDetail: React.FC<EventDetailProps> = ({
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
               <Text style={styles.sectionIcon}>👥</Text>
-              <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Attendees</Text>
+              <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+                {t('calendar:events.detail.attendees', 'Attendees')}
+              </Text>
             </View>
             <View style={styles.attendeesContainer}>
               {event.attendees.map(attendeeId => {
@@ -271,18 +306,29 @@ export const EventDetail: React.FC<EventDetailProps> = ({
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
               <Text style={styles.sectionIcon}>🔔</Text>
-              <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Reminders</Text>
+              <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+                {t('calendar:events.detail.reminders', 'Reminders')}
+              </Text>
             </View>
             {event.reminders.map(reminder => (
               <View key={reminder.id} style={styles.reminderItem}>
                 <Text style={[styles.reminderText, { color: colors.mutedForeground }]}>
                   {reminder.minutesBefore === 0
-                    ? 'At event time'
+                    ? t('calendar:events.detail.atEventTime', 'At event time')
                     : reminder.minutesBefore < 60
-                    ? `${reminder.minutesBefore} minutes before`
+                    ? t('calendar:events.detail.minutesBefore', {
+                        count: reminder.minutesBefore,
+                        defaultValue: `${reminder.minutesBefore} minutes before`
+                      })
                     : reminder.minutesBefore < 1440
-                    ? `${Math.floor(reminder.minutesBefore / 60)} hours before`
-                    : `${Math.floor(reminder.minutesBefore / 1440)} days before`}
+                    ? t('calendar:events.detail.hoursBefore', {
+                        count: Math.floor(reminder.minutesBefore / 60),
+                        defaultValue: `${Math.floor(reminder.minutesBefore / 60)} hours before`
+                      })
+                    : t('calendar:events.detail.daysBefore', {
+                        count: Math.floor(reminder.minutesBefore / 1440),
+                        defaultValue: `${Math.floor(reminder.minutesBefore / 1440)} days before`
+                      })}
                 </Text>
               </View>
             ))}
@@ -293,7 +339,9 @@ export const EventDetail: React.FC<EventDetailProps> = ({
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionIcon}>👤</Text>
-            <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Created by</Text>
+            <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+              {t('calendar:events.detail.createdBy', 'Created by')}
+            </Text>
           </View>
           <Text style={[styles.sectionContent, { color: colors.mutedForeground }]}>
             {getCreatorName()}

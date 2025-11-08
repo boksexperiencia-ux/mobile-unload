@@ -20,6 +20,7 @@ import {
   updateEvent,
   deleteEvent,
 } from '../features/calendar/services/calendarService';
+import { useI18n } from '../i18n/hooks';
 
 const styles = StyleSheet.create({
   container: {
@@ -264,22 +265,6 @@ const EVENT_TYPE_ICONS: Record<EventType, string> = {
   other: '📌',
 };
 
-const RECURRENCE_OPTIONS = [
-  { label: 'Una sola vez', value: 'once' },
-  { label: 'Diariamente', value: 'daily' },
-  { label: 'Semanalmente', value: 'weekly' },
-  { label: 'Mensualmente', value: 'monthly' },
-  { label: 'Anualmente', value: 'yearly' },
-];
-
-const NOTIFICATION_TIMES = [
-  { label: '5 minutos', value: 5 },
-  { label: '15 minutos', value: 15 },
-  { label: '30 minutos', value: 30 },
-  { label: '1 hora', value: 60 },
-  { label: '1 día', value: 1440 },
-];
-
 export function CreateEventScreen({
   visible,
   event,
@@ -288,6 +273,23 @@ export function CreateEventScreen({
   onEventUpdated,
   onEventDeleted,
 }: CreateEventScreenProps) {
+  const { t } = useI18n();
+  
+  const RECURRENCE_OPTIONS = [
+    { label: t('calendar:events.create.recurrenceOptions.once', 'Once'), value: 'once' },
+    { label: t('calendar:events.create.recurrenceOptions.daily', 'Daily'), value: 'daily' },
+    { label: t('calendar:events.create.recurrenceOptions.weekly', 'Weekly'), value: 'weekly' },
+    { label: t('calendar:events.create.recurrenceOptions.monthly', 'Monthly'), value: 'monthly' },
+    { label: t('calendar:events.create.recurrenceOptions.yearly', 'Yearly'), value: 'yearly' },
+  ];
+
+  const NOTIFICATION_TIMES = [
+    { label: t('calendar:events.create.notificationTimes.5min', '5 minutes'), value: 5 },
+    { label: t('calendar:events.create.notificationTimes.15min', '15 minutes'), value: 15 },
+    { label: t('calendar:events.create.notificationTimes.30min', '30 minutes'), value: 30 },
+    { label: t('calendar:events.create.notificationTimes.1hour', '1 hour'), value: 60 },
+    { label: t('calendar:events.create.notificationTimes.1day', '1 day'), value: 1440 },
+  ];
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [eventType, setEventType] = useState<EventType>('other');
@@ -358,7 +360,10 @@ export function CreateEventScreen({
 
   const handleSave = async () => {
     if (!title.trim()) {
-      Alert.alert('Error', 'El título del evento es requerido');
+      Alert.alert(
+        t('calendar:events.create.errorTitle', 'Error'),
+        t('calendar:events.create.errorRequired', 'Event title is required')
+      );
       return;
     }
 
@@ -397,19 +402,28 @@ export function CreateEventScreen({
         const result = await updateEvent(event.id, eventData);
         if (result.success && result.data) {
           onEventUpdated?.(result.data as any);
-          Alert.alert('Éxito', 'Evento actualizado');
+          Alert.alert(
+            t('calendar:events.create.successTitle', 'Success'),
+            t('calendar:events.create.successUpdated', 'Event updated')
+          );
         }
       } else {
         const result = await createEvent(eventData, 'household_1', 'user_1');
         if (result.success && result.data) {
           onEventCreated?.(result.data as any);
-          Alert.alert('Éxito', 'Evento creado');
+          Alert.alert(
+            t('calendar:events.create.successTitle', 'Success'),
+            t('calendar:events.create.successCreated', 'Event created')
+          );
         }
       }
 
       onClose();
     } catch (error) {
-      Alert.alert('Error', 'No se pudo guardar el evento');
+      Alert.alert(
+        t('calendar:events.create.errorTitle', 'Error'),
+        t('calendar:events.create.errorSave', 'Could not save event')
+      );
       console.error('Error saving event:', error);
     } finally {
       setIsSaving(false);
@@ -420,23 +434,29 @@ export function CreateEventScreen({
     if (!event) return;
 
     Alert.alert(
-      'Eliminar evento',
-      '¿Estás seguro de que quieres eliminar este evento?',
+      t('calendar:events.create.deleteConfirmTitle', 'Delete Event'),
+      t('calendar:events.create.deleteConfirmMessage', 'Are you sure you want to delete this event?'),
       [
-        { text: 'Cancelar', style: 'cancel' },
+        { text: t('calendar:events.create.cancelButton', 'Cancel'), style: 'cancel' },
         {
-          text: 'Eliminar',
+          text: t('calendar:events.create.deleteButton', 'Delete'),
           style: 'destructive',
           onPress: async () => {
             try {
               const result = await deleteEvent(event.id);
               if (result.success) {
                 onEventDeleted?.(event.id);
-                Alert.alert('Éxito', 'Evento eliminado');
+                Alert.alert(
+                  t('calendar:events.create.successTitle', 'Success'),
+                  t('calendar:events.create.successDeleted', 'Event deleted')
+                );
                 onClose();
               }
             } catch (error) {
-              Alert.alert('Error', 'No se pudo eliminar el evento');
+              Alert.alert(
+                t('calendar:events.create.errorTitle', 'Error'),
+                t('calendar:events.create.errorDelete', 'Could not delete event')
+              );
             }
           },
         },
@@ -451,7 +471,10 @@ export function CreateEventScreen({
       {/* Header */}
       <View style={styles.header}>
         <Text style={styles.headerTitle}>
-          {event ? 'Editar evento' : 'Nuevo evento'}
+          {event 
+            ? t('calendar:events.create.editTitle', 'Edit Event')
+            : t('calendar:events.create.title', 'New Event')
+          }
         </Text>
         <TouchableOpacity style={styles.closeButton} onPress={onClose}>
           <Ionicons name="close" size={24} color="#666" />
@@ -462,10 +485,10 @@ export function CreateEventScreen({
       <ScrollView style={styles.content}>
         {/* Title */}
         <View style={styles.section}>
-          <Text style={styles.sectionLabel}>Título *</Text>
+          <Text style={styles.sectionLabel}>{t('calendar:events.create.titleLabel', 'Title *')}</Text>
           <TextInput
             style={styles.input}
-            placeholder="Nombre del evento"
+            placeholder={t('calendar:events.create.titlePlaceholder', 'Event name')}
             value={title}
             onChangeText={setTitle}
             placeholderTextColor="#999"
@@ -474,10 +497,10 @@ export function CreateEventScreen({
 
         {/* Description */}
         <View style={styles.section}>
-          <Text style={styles.sectionLabel}>Descripción</Text>
+          <Text style={styles.sectionLabel}>{t('calendar:events.create.descriptionLabel', 'Description')}</Text>
           <TextInput
             style={[styles.input, styles.inputLarge]}
-            placeholder="Detalles del evento"
+            placeholder={t('calendar:events.create.descriptionPlaceholder', 'Event details')}
             value={description}
             onChangeText={setDescription}
             multiline
@@ -488,7 +511,7 @@ export function CreateEventScreen({
 
         {/* Type */}
         <View style={styles.section}>
-          <Text style={styles.sectionLabel}>Tipo de evento</Text>
+          <Text style={styles.sectionLabel}>{t('calendar:events.create.typeLabel', 'Event Type')}</Text>
           <View style={styles.typeGrid}>
             {EVENT_TYPES.map(type => (
               <TouchableOpacity
@@ -524,7 +547,7 @@ export function CreateEventScreen({
               alignItems: 'center',
             }}
           >
-            <Text style={styles.sectionLabel}>Todo el día</Text>
+            <Text style={styles.sectionLabel}>{t('calendar:events.create.allDayLabel', 'All Day')}</Text>
             <Switch
               value={allDay}
               onValueChange={setAllDay}
@@ -536,15 +559,15 @@ export function CreateEventScreen({
 
         {/* Date & Time */}
         <View style={styles.section}>
-          <Text style={styles.sectionLabel}>Fecha y hora</Text>
+          <Text style={styles.sectionLabel}>{t('calendar:events.create.dateTimeLabel', 'Date and Time')}</Text>
           <TouchableOpacity
             style={styles.dateTimeInput}
             onPress={() => setShowStartDatePicker(true)}
           >
             <Text style={styles.dateTimeText}>
-              Inicio: {startDate.toLocaleDateString('es-ES')}
-              {!allDay &&
-                ` ${startDate.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}`}
+              {t('calendar:events.create.startLabel', 'Start: {{date}}', {
+                date: startDate.toLocaleDateString() + (!allDay ? ` ${startDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : '')
+              })}
             </Text>
           </TouchableOpacity>
 
@@ -564,9 +587,9 @@ export function CreateEventScreen({
             onPress={() => setShowEndDatePicker(true)}
           >
             <Text style={styles.dateTimeText}>
-              Fin: {endDate.toLocaleDateString('es-ES')}
-              {!allDay &&
-                ` ${endDate.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}`}
+              {t('calendar:events.create.endLabel', 'End: {{date}}', {
+                date: endDate.toLocaleDateString() + (!allDay ? ` ${endDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : '')
+              })}
             </Text>
           </TouchableOpacity>
 
@@ -584,10 +607,10 @@ export function CreateEventScreen({
 
         {/* Location */}
         <View style={styles.section}>
-          <Text style={styles.sectionLabel}>Ubicación</Text>
+          <Text style={styles.sectionLabel}>{t('calendar:events.create.locationLabel', 'Location')}</Text>
           <TextInput
             style={styles.input}
-            placeholder="Dirección o enlace de videoconferencia"
+            placeholder={t('calendar:events.create.locationPlaceholder', 'Address or video conference link')}
             value={location}
             onChangeText={setLocation}
             placeholderTextColor="#999"
@@ -596,7 +619,7 @@ export function CreateEventScreen({
 
         {/* Recurrence */}
         <View style={styles.section}>
-          <Text style={styles.sectionLabel}>Recurrencia</Text>
+          <Text style={styles.sectionLabel}>{t('calendar:events.create.recurrenceLabel', 'Recurrence')}</Text>
           <TouchableOpacity
             style={[
               styles.recurrenceButton,
@@ -611,7 +634,7 @@ export function CreateEventScreen({
               ]}
             >
               {RECURRENCE_OPTIONS.find(o => o.value === recurrence)?.label ||
-                'Una sola vez'}
+                t('calendar:events.create.recurrenceOptions.once', 'Once')}
             </Text>
             <Ionicons
               name={showRecurrencePicker ? 'chevron-up' : 'chevron-down'}
@@ -640,7 +663,7 @@ export function CreateEventScreen({
 
         {/* Notifications */}
         <View style={styles.notificationSection}>
-          <Text style={styles.sectionLabel}>Recordatorios</Text>
+          <Text style={styles.sectionLabel}>{t('calendar:events.create.notificationsLabel', 'Reminders')}</Text>
           {NOTIFICATION_TIMES.map(time => (
             <View key={time.value} style={styles.notificationItem}>
               <Text style={styles.notificationLabel}>{time.label}</Text>
@@ -664,7 +687,7 @@ export function CreateEventScreen({
             style={[styles.button, styles.dangerButton]}
             onPress={handleDelete}
           >
-            <Text style={styles.buttonText}>Eliminar</Text>
+            <Text style={styles.buttonText}>{t('calendar:events.create.deleteButton', 'Delete')}</Text>
           </TouchableOpacity>
         )}
         <TouchableOpacity
@@ -672,7 +695,7 @@ export function CreateEventScreen({
           onPress={onClose}
           disabled={isSaving}
         >
-          <Text style={styles.secondaryButtonText}>Cancelar</Text>
+          <Text style={styles.secondaryButtonText}>{t('calendar:events.create.cancelButton', 'Cancel')}</Text>
         </TouchableOpacity>
         <TouchableOpacity
           style={[styles.button, styles.primaryButton]}
@@ -680,7 +703,10 @@ export function CreateEventScreen({
           disabled={isSaving}
         >
           <Text style={styles.buttonText}>
-            {isSaving ? 'Guardando...' : 'Guardar'}
+            {isSaving 
+              ? t('calendar:events.create.savingButton', 'Saving...')
+              : t('calendar:events.create.saveButton', 'Save')
+            }
           </Text>
         </TouchableOpacity>
       </View>

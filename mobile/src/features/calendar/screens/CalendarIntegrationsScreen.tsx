@@ -6,8 +6,10 @@ import { useAppSelector } from '../../../store/hooks';
 import { GoogleCalendarService, MobileCalendarService } from '../services';
 import { CalendarIntegrationService, CalendarSource, BackupInfo } from '../services/calendarIntegrationService';
 import { CalendarSharingService } from '../services/calendarSharingService';
+import { useI18n } from '../../../i18n/hooks';
 
 export const CalendarIntegrationsScreen: React.FC = () => {
+  const { t } = useI18n();
   const { colors } = useTheme();
   const { currentFamily } = useAppSelector(state => state.family);
   const { user } = useAppSelector(state => state.auth);
@@ -72,18 +74,30 @@ export const CalendarIntegrationsScreen: React.FC = () => {
     try {
       if (isConnected) {
         await CalendarIntegrationService.disconnectSource(sourceId);
-        Alert.alert('Disconnected', `${sourceId} has been disconnected.`);
+        Alert.alert(
+          t('calendar:integrations.alerts.disconnected', 'Disconnected'),
+          t('calendar:integrations.alerts.disconnectedMessage', '{{source}} has been disconnected.', { source: sourceId })
+        );
       } else {
         const result = await CalendarIntegrationService.connectSource(sourceId);
         if (result.success) {
-          Alert.alert('Connected', `${sourceId} has been connected successfully!`);
+          Alert.alert(
+            t('calendar:integrations.alerts.connected', 'Connected'),
+            t('calendar:integrations.alerts.connectedMessage', '{{source}} has been connected successfully!', { source: sourceId })
+          );
         } else {
-          Alert.alert('Connection Failed', result.error || `Failed to connect to ${sourceId}`);
+          Alert.alert(
+            t('calendar:integrations.alerts.connectionFailed', 'Connection Failed'),
+            result.error || t('calendar:integrations.alerts.connectionFailedMessage', 'Failed to connect to {{source}}', { source: sourceId })
+          );
         }
       }
       await loadAvailableSources();
     } catch (error) {
-      Alert.alert('Error', error instanceof Error ? error.message : 'Unknown error occurred');
+      Alert.alert(
+        t('calendar:integrations.alerts.error', 'Error'),
+        error instanceof Error ? error.message : t('calendar:integrations.alerts.errorMessage', 'Unknown error occurred')
+      );
     } finally {
       setLoading(false);
     }
@@ -91,17 +105,20 @@ export const CalendarIntegrationsScreen: React.FC = () => {
 
   const handleImportFromSource = async (sourceId: string) => {
     if (!currentFamily || !user) {
-      Alert.alert('Error', 'Please ensure you are logged in and have a family selected');
+      Alert.alert(
+        t('calendar:integrations.alerts.error', 'Error'),
+        t('calendar:integrations.alerts.loginRequired', 'Please ensure you are logged in and have a family selected')
+      );
       return;
     }
 
     Alert.alert(
-      'Import Events',
-      `Import events from ${sourceId}? This may take a few moments.`,
+      t('calendar:integrations.alerts.importTitle', 'Import Events'),
+      t('calendar:integrations.alerts.importMessage', 'Import events from {{source}}? This may take a few moments.', { source: sourceId }),
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t('calendar:integrations.alerts.cancel', 'Cancel'), style: 'cancel' },
         {
-          text: 'Import',
+          text: t('calendar:integrations.alerts.import', 'Import'),
           onPress: async () => {
             setLoading(true);
             try {
@@ -112,16 +129,23 @@ export const CalendarIntegrationsScreen: React.FC = () => {
                 { skipDuplicates: true }
               );
               
+              let message = t('calendar:integrations.alerts.importCompleteMessage', 'Successfully imported {{count}} events.', { count: result.eventsImported });
+              if (result.duplicatesSkipped > 0) {
+                message += ' ' + t('calendar:integrations.alerts.duplicatesSkipped', 'Skipped {{count}} duplicates.', { count: result.duplicatesSkipped });
+              }
+              if (result.eventsFailed > 0) {
+                message += ' ' + t('calendar:integrations.alerts.eventsFailed', '{{count}} events failed to import.', { count: result.eventsFailed });
+              }
+              
               Alert.alert(
-                'Import Complete',
-                `Successfully imported ${result.eventsImported} events.${
-                  result.duplicatesSkipped > 0 ? ` Skipped ${result.duplicatesSkipped} duplicates.` : ''
-                }${
-                  result.eventsFailed > 0 ? ` ${result.eventsFailed} events failed to import.` : ''
-                }`
+                t('calendar:integrations.alerts.importComplete', 'Import Complete'),
+                message
               );
             } catch (error) {
-              Alert.alert('Import Failed', error instanceof Error ? error.message : 'Unknown error occurred');
+              Alert.alert(
+                t('calendar:integrations.alerts.importFailed', 'Import Failed'),
+                error instanceof Error ? error.message : t('calendar:integrations.alerts.errorMessage', 'Unknown error occurred')
+              );
             } finally {
               setLoading(false);
             }
@@ -133,25 +157,31 @@ export const CalendarIntegrationsScreen: React.FC = () => {
 
   const handleExportToSource = async (sourceId: string) => {
     Alert.alert(
-      'Export Events',
-      `Export all family events to ${sourceId}? This will create copies of your events.`,
+      t('calendar:integrations.alerts.exportTitle', 'Export Events'),
+      t('calendar:integrations.alerts.exportMessage', 'Export all family events to {{source}}? This will create copies of your events.', { source: sourceId }),
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t('calendar:integrations.alerts.cancel', 'Cancel'), style: 'cancel' },
         {
-          text: 'Export',
+          text: t('calendar:integrations.alerts.export', 'Export'),
           onPress: async () => {
             setLoading(true);
             try {
               const result = await CalendarIntegrationService.exportToSource(sourceId, events);
               
+              let message = t('calendar:integrations.alerts.exportCompleteMessage', 'Successfully exported {{count}} events.', { count: result.eventsExported });
+              if (result.eventsFailed > 0) {
+                message += ' ' + t('calendar:integrations.alerts.exportEventsFailed', '{{count}} events failed to export.', { count: result.eventsFailed });
+              }
+              
               Alert.alert(
-                'Export Complete',
-                `Successfully exported ${result.eventsExported} events.${
-                  result.eventsFailed > 0 ? ` ${result.eventsFailed} events failed to export.` : ''
-                }`
+                t('calendar:integrations.alerts.exportComplete', 'Export Complete'),
+                message
               );
             } catch (error) {
-              Alert.alert('Export Failed', error instanceof Error ? error.message : 'Unknown error occurred');
+              Alert.alert(
+                t('calendar:integrations.alerts.exportFailed', 'Export Failed'),
+                error instanceof Error ? error.message : t('calendar:integrations.alerts.errorMessage', 'Unknown error occurred')
+              );
             } finally {
               setLoading(false);
             }
@@ -163,30 +193,39 @@ export const CalendarIntegrationsScreen: React.FC = () => {
 
   const handleMobileExport = async () => {
     if (!selectedMobileCalendar) {
-      Alert.alert('Error', 'Please select a mobile calendar first');
+      Alert.alert(
+        t('calendar:integrations.alerts.error', 'Error'),
+        t('calendar:integrations.alerts.selectCalendarFirst', 'Please select a mobile calendar first')
+      );
       return;
     }
 
     Alert.alert(
-      'Export Events',
-      'This will export all your family events to your mobile calendar. Continue?',
+      t('calendar:integrations.alerts.exportTitle', 'Export Events'),
+      t('calendar:integrations.alerts.mobileExportMessage', 'This will export all your family events to your mobile calendar. Continue?'),
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t('calendar:integrations.alerts.cancel', 'Cancel'), style: 'cancel' },
         {
-          text: 'Export',
+          text: t('calendar:integrations.alerts.export', 'Export'),
           onPress: async () => {
             setLoading(true);
             try {
               const result = await MobileCalendarService.exportEvents(events, selectedMobileCalendar);
               
+              let message = t('calendar:integrations.alerts.mobileExportComplete', 'Successfully exported {{count}} events to your mobile calendar.', { count: result.success });
+              if (result.failed > 0) {
+                message += ' ' + t('calendar:integrations.alerts.mobileExportFailed', '{{count}} events failed to export.', { count: result.failed });
+              }
+              
               Alert.alert(
-                'Export Complete',
-                `Successfully exported ${result.success} events to your mobile calendar.${
-                  result.failed > 0 ? ` ${result.failed} events failed to export.` : ''
-                }`
+                t('calendar:integrations.alerts.exportComplete', 'Export Complete'),
+                message
               );
             } catch (error) {
-              Alert.alert('Export Failed', error instanceof Error ? error.message : 'Unknown error occurred');
+              Alert.alert(
+                t('calendar:integrations.alerts.exportFailed', 'Export Failed'),
+                error instanceof Error ? error.message : t('calendar:integrations.alerts.errorMessage', 'Unknown error occurred')
+              );
             } finally {
               setLoading(false);
             }
@@ -198,7 +237,10 @@ export const CalendarIntegrationsScreen: React.FC = () => {
 
   const handleCreateBackup = async () => {
     if (!currentFamily) {
-      Alert.alert('Error', 'No family selected');
+      Alert.alert(
+        t('calendar:integrations.alerts.error', 'Error'),
+        t('calendar:integrations.alerts.noFamilySelected', 'No family selected')
+      );
       return;
     }
 
@@ -207,13 +249,22 @@ export const CalendarIntegrationsScreen: React.FC = () => {
       const result = await CalendarIntegrationService.createBackup(currentFamily.id);
       
       if (result.success) {
-        Alert.alert('Backup Created', 'Your calendar has been backed up successfully.');
+        Alert.alert(
+          t('calendar:integrations.alerts.backupCreated', 'Backup Created'),
+          t('calendar:integrations.alerts.backupCreatedMessage', 'Your calendar has been backed up successfully.')
+        );
         await loadBackups();
       } else {
-        Alert.alert('Backup Failed', result.error || 'Unknown error occurred');
+        Alert.alert(
+          t('calendar:integrations.alerts.backupFailed', 'Backup Failed'),
+          result.error || t('calendar:integrations.alerts.errorMessage', 'Unknown error occurred')
+        );
       }
     } catch (error) {
-      Alert.alert('Backup Failed', error instanceof Error ? error.message : 'Unknown error occurred');
+      Alert.alert(
+        t('calendar:integrations.alerts.backupFailed', 'Backup Failed'),
+        error instanceof Error ? error.message : t('calendar:integrations.alerts.errorMessage', 'Unknown error occurred')
+      );
     } finally {
       setLoading(false);
     }
@@ -221,12 +272,12 @@ export const CalendarIntegrationsScreen: React.FC = () => {
 
   const handleRestoreBackup = async (backupId: string) => {
     Alert.alert(
-      'Restore Backup',
-      'This will restore events from the backup. Existing events will not be affected unless they conflict.',
+      t('calendar:integrations.alerts.restoreTitle', 'Restore Backup'),
+      t('calendar:integrations.alerts.restoreMessage', 'This will restore events from the backup. Existing events will not be affected unless they conflict.'),
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t('calendar:integrations.alerts.cancel', 'Cancel'), style: 'cancel' },
         {
-          text: 'Restore',
+          text: t('calendar:integrations.alerts.restore', 'Restore'),
           onPress: async () => {
             setLoading(true);
             try {
@@ -234,14 +285,20 @@ export const CalendarIntegrationsScreen: React.FC = () => {
               
               if (result.success) {
                 Alert.alert(
-                  'Restore Complete',
-                  `Successfully restored ${result.eventsRestored || 0} events from backup.`
+                  t('calendar:integrations.alerts.restoreComplete', 'Restore Complete'),
+                  t('calendar:integrations.alerts.restoreCompleteMessage', 'Successfully restored {{count}} events from backup.', { count: result.eventsRestored || 0 })
                 );
               } else {
-                Alert.alert('Restore Failed', result.error || 'Unknown error occurred');
+                Alert.alert(
+                  t('calendar:integrations.alerts.restoreFailed', 'Restore Failed'),
+                  result.error || t('calendar:integrations.alerts.errorMessage', 'Unknown error occurred')
+                );
               }
             } catch (error) {
-              Alert.alert('Restore Failed', error instanceof Error ? error.message : 'Unknown error occurred');
+              Alert.alert(
+                t('calendar:integrations.alerts.restoreFailed', 'Restore Failed'),
+                error instanceof Error ? error.message : t('calendar:integrations.alerts.errorMessage', 'Unknown error occurred')
+              );
             } finally {
               setLoading(false);
             }
@@ -253,17 +310,20 @@ export const CalendarIntegrationsScreen: React.FC = () => {
 
   const handleShareCalendar = async () => {
     if (!currentFamily) {
-      Alert.alert('Error', 'No family selected');
+      Alert.alert(
+        t('calendar:integrations.alerts.error', 'Error'),
+        t('calendar:integrations.alerts.noFamilySelected', 'No family selected')
+      );
       return;
     }
 
     Alert.prompt(
-      'Share Calendar',
-      'Enter email address to share calendar with:',
+      t('calendar:integrations.alerts.shareTitle', 'Share Calendar'),
+      t('calendar:integrations.alerts.sharePrompt', 'Enter email address to share calendar with:'),
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t('calendar:integrations.alerts.cancel', 'Cancel'), style: 'cancel' },
         {
-          text: 'Share',
+          text: t('calendar:integrations.alerts.share', 'Share'),
           onPress: async (email?: string) => {
             if (!email) return;
             
@@ -277,14 +337,20 @@ export const CalendarIntegrationsScreen: React.FC = () => {
               
               if (result.success) {
                 Alert.alert(
-                  'Calendar Shared',
-                  `Calendar subscription link has been created for ${email}.`
+                  t('calendar:integrations.alerts.calendarShared', 'Calendar Shared'),
+                  t('calendar:integrations.alerts.calendarSharedMessage', 'Calendar subscription link has been created for {{email}}.', { email })
                 );
               } else {
-                Alert.alert('Sharing Failed', result.error || 'Unknown error occurred');
+                Alert.alert(
+                  t('calendar:integrations.alerts.sharingFailed', 'Sharing Failed'),
+                  result.error || t('calendar:integrations.alerts.errorMessage', 'Unknown error occurred')
+                );
               }
             } catch (error) {
-              Alert.alert('Sharing Failed', error instanceof Error ? error.message : 'Unknown error occurred');
+              Alert.alert(
+                t('calendar:integrations.alerts.sharingFailed', 'Sharing Failed'),
+                error instanceof Error ? error.message : t('calendar:integrations.alerts.errorMessage', 'Unknown error occurred')
+              );
             } finally {
               setLoading(false);
             }
@@ -321,10 +387,10 @@ export const CalendarIntegrationsScreen: React.FC = () => {
   const renderSourcesTab = () => (
     <View>
       <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-        Calendar Sources
+        {t('calendar:integrations.sources.title', 'Calendar Sources')}
       </Text>
       <Text style={[styles.sectionDescription, { color: colors.mutedForeground }]}>
-        Connect and sync with external calendar services
+        {t('calendar:integrations.sources.description', 'Connect and sync with external calendar services')}
       </Text>
       
       {availableSources.map(source => (
@@ -337,8 +403,11 @@ export const CalendarIntegrationsScreen: React.FC = () => {
               <Text style={[styles.integrationStatus, { 
                 color: source.isConnected ? colors.primary : colors.mutedForeground 
               }]}>
-                {source.isConnected ? 'Connected' : 'Not connected'}
-                {source.lastSync && ` • Last sync: ${source.lastSync.toLocaleDateString()}`}
+                {source.isConnected 
+                  ? t('calendar:integrations.sources.connected', 'Connected')
+                  : t('calendar:integrations.sources.notConnected', 'Not connected')
+                }
+                {source.lastSync && ` • ${t('calendar:integrations.sources.lastSync', 'Last sync: {{date}}', { date: source.lastSync.toLocaleDateString() })}`}
               </Text>
             </View>
             <Switch
@@ -358,7 +427,7 @@ export const CalendarIntegrationsScreen: React.FC = () => {
                 disabled={loading}
               >
                 <Text style={[styles.actionButtonText, { color: colors.primaryForeground }]}>
-                  Import
+                  {t('calendar:integrations.sources.import', 'Import')}
                 </Text>
               </TouchableOpacity>
               <TouchableOpacity
@@ -367,7 +436,7 @@ export const CalendarIntegrationsScreen: React.FC = () => {
                 disabled={loading}
               >
                 <Text style={[styles.actionButtonText, { color: colors.secondaryForeground }]}>
-                  Export
+                  {t('calendar:integrations.sources.export', 'Export')}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -380,15 +449,15 @@ export const CalendarIntegrationsScreen: React.FC = () => {
   const renderExportTab = () => (
     <View>
       <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-        Mobile Calendar Export
+        {t('calendar:integrations.mobileExport.title', 'Mobile Calendar Export')}
       </Text>
       <Text style={[styles.sectionDescription, { color: colors.mutedForeground }]}>
-        Export your family events to your device's calendar app
+        {t('calendar:integrations.mobileExport.description', 'Export your family events to your device\'s calendar app')}
       </Text>
       
       <View style={[styles.integrationCard, { backgroundColor: colors.card }]}>
         <Text style={[styles.integrationTitle, { color: colors.foreground }]}>
-          Select Calendar
+          {t('calendar:integrations.mobileExport.selectCalendar', 'Select Calendar')}
         </Text>
         
         {mobileCalendars.map(calendar => (
@@ -436,7 +505,7 @@ export const CalendarIntegrationsScreen: React.FC = () => {
             {calendar.isPrimary && (
               <View style={[styles.primaryBadge, { backgroundColor: colors.accent }]}>
                 <Text style={[styles.primaryBadgeText, { color: colors.accentForeground }]}>
-                  Primary
+                  {t('calendar:integrations.mobileExport.primary', 'Primary')}
                 </Text>
               </View>
             )}
@@ -449,7 +518,7 @@ export const CalendarIntegrationsScreen: React.FC = () => {
           disabled={loading || !selectedMobileCalendar}
         >
           <Text style={[styles.actionButtonText, { color: colors.primaryForeground }]}>
-            Export to Mobile Calendar
+            {t('calendar:integrations.mobileExport.exportButton', 'Export to Mobile Calendar')}
           </Text>
         </TouchableOpacity>
       </View>
@@ -459,10 +528,10 @@ export const CalendarIntegrationsScreen: React.FC = () => {
   const renderBackupTab = () => (
     <View>
       <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-        Backup & Restore
+        {t('calendar:integrations.backup.title', 'Backup & Restore')}
       </Text>
       <Text style={[styles.sectionDescription, { color: colors.mutedForeground }]}>
-        Create and manage backups of your family calendar data
+        {t('calendar:integrations.backup.description', 'Create and manage backups of your family calendar data')}
       </Text>
       
       <View style={[styles.integrationCard, { backgroundColor: colors.card }]}>
@@ -472,7 +541,7 @@ export const CalendarIntegrationsScreen: React.FC = () => {
           disabled={loading}
         >
           <Text style={[styles.actionButtonText, { color: colors.primaryForeground }]}>
-            Create New Backup
+            {t('calendar:integrations.backup.createButton', 'Create New Backup')}
           </Text>
         </TouchableOpacity>
       </View>
@@ -480,7 +549,7 @@ export const CalendarIntegrationsScreen: React.FC = () => {
       {backups.length > 0 && (
         <View style={[styles.integrationCard, { backgroundColor: colors.card }]}>
           <Text style={[styles.integrationTitle, { color: colors.foreground }]}>
-            Available Backups
+            {t('calendar:integrations.backup.availableBackups', 'Available Backups')}
           </Text>
           
           {backups.map(backup => (
@@ -490,7 +559,7 @@ export const CalendarIntegrationsScreen: React.FC = () => {
                   {backup.name}
                 </Text>
                 <Text style={[styles.backupDetails, { color: colors.mutedForeground }]}>
-                  {backup.createdAt.toLocaleDateString()} • {backup.eventCount} events
+                  {backup.createdAt.toLocaleDateString()} • {t('calendar:integrations.backup.events', '{{count}} events', { count: backup.eventCount })}
                 </Text>
               </View>
               <TouchableOpacity
@@ -499,7 +568,7 @@ export const CalendarIntegrationsScreen: React.FC = () => {
                 disabled={loading}
               >
                 <Text style={[styles.restoreButtonText, { color: colors.secondaryForeground }]}>
-                  Restore
+                  {t('calendar:integrations.backup.restore', 'Restore')}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -512,10 +581,10 @@ export const CalendarIntegrationsScreen: React.FC = () => {
   const renderSharingTab = () => (
     <View>
       <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-        Calendar Sharing
+        {t('calendar:integrations.sharing.title', 'Calendar Sharing')}
       </Text>
       <Text style={[styles.sectionDescription, { color: colors.mutedForeground }]}>
-        Share your family calendar with external members
+        {t('calendar:integrations.sharing.description', 'Share your family calendar with external members')}
       </Text>
       
       <View style={[styles.integrationCard, { backgroundColor: colors.card }]}>
@@ -525,12 +594,12 @@ export const CalendarIntegrationsScreen: React.FC = () => {
           disabled={loading}
         >
           <Text style={[styles.actionButtonText, { color: colors.primaryForeground }]}>
-            Share Calendar
+            {t('calendar:integrations.sharing.shareButton', 'Share Calendar')}
           </Text>
         </TouchableOpacity>
         
         <Text style={[styles.sharingNote, { color: colors.mutedForeground }]}>
-          Create a subscription link that external family members can use to view your calendar in their preferred calendar app.
+          {t('calendar:integrations.sharing.note', 'Create a subscription link that external family members can use to view your calendar in their preferred calendar app.')}
         </Text>
       </View>
     </View>
@@ -541,10 +610,10 @@ export const CalendarIntegrationsScreen: React.FC = () => {
       {/* Tab Navigation */}
       <View style={styles.tabContainer}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.tabScrollView}>
-          {renderTabButton('sources', 'Sources')}
-          {renderTabButton('export', 'Export')}
-          {renderTabButton('backup', 'Backup')}
-          {renderTabButton('sharing', 'Sharing')}
+          {renderTabButton('sources', t('calendar:integrations.tabs.sources', 'Sources'))}
+          {renderTabButton('export', t('calendar:integrations.tabs.export', 'Export'))}
+          {renderTabButton('backup', t('calendar:integrations.tabs.backup', 'Backup'))}
+          {renderTabButton('sharing', t('calendar:integrations.tabs.sharing', 'Sharing'))}
         </ScrollView>
       </View>
 

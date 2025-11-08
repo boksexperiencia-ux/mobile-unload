@@ -9,6 +9,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
 import { CalendarViewProps, CalendarEvent } from '../../types/calendar';
+import { useI18n } from '@/i18n/hooks';
 
 const HOUR_HEIGHT = 80;
 
@@ -20,6 +21,7 @@ export const DayView: React.FC<CalendarViewProps> = ({
   onEventCreate,
 }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
   const [currentDate, setCurrentDate] = useState(selectedDate);
   const translateX = useSharedValue(0);
 
@@ -122,7 +124,7 @@ export const DayView: React.FC<CalendarViewProps> = ({
           {isToday() && (
             <View style={[styles.todayIndicator, { backgroundColor: colors.primary }]}>
               <Text style={[styles.todayText, { color: colors.primaryForeground }]}>
-                Today
+                {t('calendar:views.today', 'Today')}
               </Text>
             </View>
           )}
@@ -140,7 +142,7 @@ export const DayView: React.FC<CalendarViewProps> = ({
       {dayEvents.filter(event => event.isAllDay).length > 0 && (
         <View style={[styles.allDaySection, { borderBottomColor: colors.border }]}>
           <Text style={[styles.allDayTitle, { color: colors.mutedForeground }]}>
-            All Day
+            {t('calendar:views.allDay', 'All Day')}
           </Text>
           {dayEvents.filter(event => event.isAllDay).map(event => (
             <TouchableOpacity
