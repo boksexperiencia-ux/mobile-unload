@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import { BudgetStats, BudgetGoal, CategoryBreakdown } from '../../types';
 import { BudgetService } from '../../services';
+import { useI18n } from '@/i18n/hooks';
 
 interface SpendingInsightsProps {
   stats: BudgetStats;
@@ -20,6 +21,7 @@ export const SpendingInsights: React.FC<SpendingInsightsProps> = ({
   stats,
   goals,
 }) => {
+  const { t } = useI18n();
   const financialHealth = BudgetService.calculateFinancialHealth(stats, goals);
 
   const getHealthColor = (score: number) => {
@@ -61,7 +63,7 @@ export const SpendingInsights: React.FC<SpendingInsightsProps> = ({
       <View style={styles.healthHeader}>
         <Text style={styles.healthIcon}>{getHealthIcon(financialHealth.score)}</Text>
         <View style={styles.healthInfo}>
-          <Text style={styles.healthTitle}>Financial Health Score</Text>
+          <Text style={styles.healthTitle}>{t('budget:ai.spendingInsights.healthScore.title', 'Financial Health Score')}</Text>
           <Text style={[styles.healthScore, { color: getHealthColor(financialHealth.score) }]}>
             {financialHealth.score}/100
           </Text>
@@ -82,7 +84,7 @@ export const SpendingInsights: React.FC<SpendingInsightsProps> = ({
 
   const renderSpendingBreakdown = () => (
     <View style={styles.breakdownCard}>
-      <Text style={styles.cardTitle}>Top Spending Categories</Text>
+      <Text style={styles.cardTitle}>{t('budget:ai.spendingInsights.breakdown.title', 'Top Spending Categories')}</Text>
       {getTopSpendingCategories().map((category, index) => (
         <View key={category.category} style={styles.categoryRow}>
           <View style={styles.categoryInfo}>
@@ -112,9 +114,9 @@ export const SpendingInsights: React.FC<SpendingInsightsProps> = ({
     
     return (
       <View style={styles.savingsCard}>
-        <Text style={styles.cardTitle}>Savings Analysis</Text>
+        <Text style={styles.cardTitle}>{t('budget:ai.spendingInsights.savings.title', 'Savings Analysis')}</Text>
         <View style={styles.savingsRow}>
-          <Text style={styles.savingsLabel}>Savings Rate</Text>
+          <Text style={styles.savingsLabel}>{t('budget:ai.spendingInsights.savings.rate', 'Savings Rate')}</Text>
           <Text style={[
             styles.savingsValue,
             { color: savingsRate >= 20 ? '#10b981' : savingsRate >= 10 ? '#f59e0b' : '#ef4444' }
@@ -123,7 +125,7 @@ export const SpendingInsights: React.FC<SpendingInsightsProps> = ({
           </Text>
         </View>
         <View style={styles.savingsRow}>
-          <Text style={styles.savingsLabel}>Monthly Savings</Text>
+          <Text style={styles.savingsLabel}>{t('budget:ai.spendingInsights.savings.monthly', 'Monthly Savings')}</Text>
           <Text style={[
             styles.savingsValue,
             { color: savingsAmount >= 0 ? '#10b981' : '#ef4444' }
@@ -133,12 +135,12 @@ export const SpendingInsights: React.FC<SpendingInsightsProps> = ({
         </View>
         <Text style={styles.savingsInsight}>
           {savingsRate >= 20
-            ? 'Excellent! You\'re saving over 20% of your income.'
+            ? t('budget:ai.spendingInsights.savings.excellent', 'Excellent! You\'re saving over 20% of your income.')
             : savingsRate >= 10
-            ? 'Good savings rate. Consider increasing to 20% if possible.'
+            ? t('budget:ai.spendingInsights.savings.good', 'Good savings rate. Consider increasing to 20% if possible.')
             : savingsRate >= 0
-            ? 'Try to save at least 10% of your income each month.'
-            : 'You\'re spending more than you earn. Review your expenses.'}
+            ? t('budget:ai.spendingInsights.savings.tryMore', 'Try to save at least 10% of your income each month.')
+            : t('budget:ai.spendingInsights.savings.overspending', 'You\'re spending more than you earn. Review your expenses.')}
         </Text>
       </View>
     );
@@ -164,7 +166,7 @@ export const SpendingInsights: React.FC<SpendingInsightsProps> = ({
 
     return (
       <View style={styles.trendCard}>
-        <Text style={styles.cardTitle}>Spending Trend</Text>
+        <Text style={styles.cardTitle}>{t('budget:ai.spendingInsights.trend.title', 'Spending Trend')}</Text>
         <View style={styles.trendRow}>
           <Text style={styles.trendIcon}>
             {trendDirection === 'increasing' ? '📈' : trendDirection === 'decreasing' ? '📉' : '➡️'}
@@ -172,13 +174,13 @@ export const SpendingInsights: React.FC<SpendingInsightsProps> = ({
           <View style={styles.trendInfo}>
             <Text style={styles.trendText}>
               {trendDirection === 'increasing'
-                ? `Spending increased by ${Math.abs(trendPercentage).toFixed(1)}%`
+                ? t('budget:ai.spendingInsights.trend.increased', 'Spending increased by {{percentage}}%', { percentage: Math.abs(trendPercentage).toFixed(1) })
                 : trendDirection === 'decreasing'
-                ? `Spending decreased by ${Math.abs(trendPercentage).toFixed(1)}%`
-                : 'Spending is stable'}
+                ? t('budget:ai.spendingInsights.trend.decreased', 'Spending decreased by {{percentage}}%', { percentage: Math.abs(trendPercentage).toFixed(1) })
+                : t('budget:ai.spendingInsights.trend.stable', 'Spending is stable')}
             </Text>
             <Text style={styles.trendSubtext}>
-              Compared to previous period
+              {t('budget:ai.spendingInsights.trend.comparedTo', 'Compared to previous period')}
             </Text>
           </View>
         </View>
@@ -189,7 +191,7 @@ export const SpendingInsights: React.FC<SpendingInsightsProps> = ({
   return (
     <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
       <View style={styles.content}>
-        <Text style={styles.title}>Spending Insights</Text>
+        <Text style={styles.title}>{t('budget:ai.spendingInsights.title', 'Spending Insights')}</Text>
         
         {renderHealthScore()}
         {renderSpendingBreakdown()}

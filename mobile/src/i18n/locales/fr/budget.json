@@ -269,6 +269,34 @@
       },
       "unknownUser": "Utilisateur Inconnu"
     },
+    "dashboard": {
+      "title": "Portefeuilles Partagés",
+      "loading": "Chargement des portefeuilles partagés...",
+      "status": {
+        "overdrawn": "À Découvert",
+        "empty": "Vide",
+        "low": "Faible",
+        "healthy": "Sain"
+      },
+      "labels": {
+        "balance": "Solde",
+        "participants": "Participants",
+        "rules": "Règles"
+      },
+      "buttons": {
+        "createWallet": "Créer un Portefeuille",
+        "createFirstWallet": "Créer Votre Premier Portefeuille",
+        "tryAgain": "Réessayer"
+      },
+      "emptyState": {
+        "title": "Aucun Portefeuille Partagé",
+        "message": "Créez votre premier portefeuille partagé pour commencer à gérer les finances familiales ensemble."
+      },
+      "errors": {
+        "loadWalletsFailed": "Échec du Chargement des Portefeuilles",
+        "loadFailed": "Échec du chargement des détails du portefeuille. Veuillez réessayer."
+      }
+    },
     "parentalControlsManager": {
       "title": "Contrôles Parentaux",
       "createControl": "Créer un Contrôle Parental",
@@ -391,6 +419,54 @@
     "attention": "Attention",
     "excellent": "Excellent",
     "information": "Information",
+    "spendingInsights": {
+      "title": "Analyse des Dépenses",
+      "healthScore": {
+        "title": "Score de Santé Financière"
+      },
+      "breakdown": {
+        "title": "Principales Catégories de Dépenses"
+      },
+      "savings": {
+        "title": "Analyse de l'Épargne",
+        "rate": "Taux d'Épargne",
+        "monthly": "Épargne Mensuelle",
+        "excellent": "Excellent ! Vous épargnez plus de 20% de vos revenus.",
+        "good": "Bon taux d'épargne. Envisagez d'augmenter à 20% si possible.",
+        "tryMore": "Essayez d'épargner au moins 10% de vos revenus chaque mois.",
+        "overspending": "Vous dépensez plus que vous ne gagnez. Révisez vos dépenses."
+      },
+      "trend": {
+        "title": "Tendance des Dépenses",
+        "increased": "Les dépenses ont augmenté de {{percentage}}%",
+        "decreased": "Les dépenses ont diminué de {{percentage}}%",
+        "stable": "Les dépenses sont stables",
+        "comparedTo": "Par rapport à la période précédente"
+      }
+    },
+    "widget": {
+      "title": "Analyses IA",
+      "viewAll": "Voir Tout",
+      "analyzing": "Analyse de vos dépenses...",
+      "noRecommendations": "Excellent travail ! Aucune recommandation urgente pour le moment. Continuez vos bonnes habitudes financières !"
+    },
+    "card": {
+      "highImpact": "Impact Élevé",
+      "mediumImpact": "Impact Moyen",
+      "lowImpact": "Faible Impact",
+      "suggestedActions": "Actions Suggérées :"
+    },
+    "list": {
+      "title": "Analyses et Recommandations IA",
+      "subtitle": "Suggestions personnalisées pour améliorer votre santé financière",
+      "loading": "Analyse de vos habitudes de dépenses...",
+      "noRecommendations": "Aucune Recommandation",
+      "noRecommendationsMessage": "Excellent travail ! Vous gérez bien votre budget. Revenez plus tard pour de nouvelles analyses.",
+      "dismissTitle": "Ignorer la Recommandation",
+      "dismissMessage": "Êtes-vous sûr de vouloir ignorer cette recommandation ?",
+      "cancel": "Annuler",
+      "dismiss": "Ignorer"
+    },
     "predictiveAnalytics": {
       "title": "Analyse Prédictive",
       "budgetOverrun": {
@@ -528,6 +604,68 @@
     "cancel": "Annuler",
     "selectFileError": "Veuillez sélectionner un fichier à importer.",
     "filePickError": "Échec de la sélection du fichier. Veuillez réessayer."
+  },
+  "transactionFilters": {
+    "filters": "Filtres",
+    "filterTransactions": "Filtrer les Transactions",
+    "clear": "Effacer",
+    "dateRange": "Plage de Dates",
+    "from": "De",
+    "to": "À",
+    "transactionType": "Type de Transaction",
+    "all": "Toutes",
+    "income": "Revenu",
+    "expense": "Dépense",
+    "category": "Catégorie",
+    "allCategories": "Toutes les catégories",
+    "amountRange": "Plage de Montant",
+    "minAmount": "Montant Minimum",
+    "maxAmount": "Montant Maximum",
+    "tags": "Étiquettes",
+    "separateTagsComma": "Séparez les étiquettes par des virgules",
+    "sortBy": "Trier Par",
+    "date": "Date",
+    "amount": "Montant",
+    "description": "Description",
+    "newestFirst": "Plus Récentes d'Abord",
+    "oldestFirst": "Plus Anciennes d'Abord",
+    "cancel": "Annuler",
+    "applyFilters": "Appliquer les Filtres"
+  },
+  "transactionForm": {
+    "errors": {
+      "amountGreaterThanZero": "Le montant doit être supérieur à 0",
+      "descriptionRequired": "La description est requise",
+      "categoryRequired": "La catégorie est requise",
+      "dateRequired": "La date est requise"
+    },
+    "suggestions": "Suggestions",
+    "transactionType": "Type de Transaction",
+    "expense": "Dépense",
+    "income": "Revenu",
+    "amount": "Montant",
+    "description": "Description",
+    "descriptionPlaceholder": "À quoi servait cette transaction ?",
+    "category": "Catégorie",
+    "date": "Date",
+    "additionalDetails": "Détails Supplémentaires (Optionnel)",
+    "tags": "Étiquettes",
+    "tagsPlaceholder": "courses, famille, hebdomadaire",
+    "separateTagsComma": "Séparez les étiquettes par des virgules",
+    "notes": "Notes",
+    "notesPlaceholder": "Notes supplémentaires sur cette transaction",
+    "location": "Emplacement",
+    "locationPlaceholder": "Nom du magasin ou emplacement",
+    "cancel": "Annuler",
+    "update": "Mettre à Jour",
+    "create": "Créer"
+  },
+  "categoryPicker": {
+    "selectCategory": "Sélectionner une catégorie",
+    "selectCategoryTitle": "Sélectionner une Catégorie",
+    "searchPlaceholder": "Rechercher des catégories...",
+    "createNewCategory": "Créer une Nouvelle Catégorie",
+    "categoryNamePlaceholder": "Nom de la catégorie"
   },
   "renewal": {
     "title": "Détail du Renouvellement",
@@ -680,5 +818,58 @@
     "alertsReactivated": "Alertes réactivées",
     "days": "{{count}} jour",
     "days_plural": "{{count}} jours"
+  },
+  "dashboard": {
+    "statsCard": {
+      "title": "Aperçu du Budget",
+      "viewDetails": "Voir les Détails",
+      "loading": "Chargement des statistiques du budget...",
+      "income": "Revenus",
+      "expenses": "Dépenses",
+      "balance": "Solde",
+      "savingsRate": "Taux d'Épargne",
+      "thisMonth": "Ce mois-ci",
+      "surplus": "Excédent",
+      "deficit": "Déficit",
+      "excellent": "Excellent",
+      "good": "Bon",
+      "improve": "À améliorer"
+    },
+    "spendingChart": {
+      "title": "Répartition des Dépenses",
+      "subtitle": "Distribution par catégorie",
+      "loading": "Chargement des données de dépenses...",
+      "noData": "Aucune donnée de dépenses disponible",
+      "ofIncomeSpent": "{{percentage}}% des revenus dépensés",
+      "overBudget": "Hors budget !",
+      "withinBudget": "Dans le budget",
+      "foodDining": "Alimentation et Restaurants",
+      "transportation": "Transport",
+      "shopping": "Achats",
+      "billsUtilities": "Factures et Services",
+      "entertainment": "Divertissement",
+      "other": "Autres"
+    },
+    "quickActions": {
+      "title": "Actions Rapides",
+      "addTransaction": "Ajouter une Transaction",
+      "createGoal": "Créer un Objectif",
+      "viewTransactions": "Voir les Transactions",
+      "viewGoals": "Voir les Objectifs"
+    },
+    "goalsList": {
+      "emptyTitle": "Aucun Objectif de Budget Pour le Moment",
+      "emptyDescription": "Créez votre premier objectif de budget pour commencer à suivre vos progrès financiers"
+    },
+    "goalCard": {
+      "of": "de",
+      "overdue": "En retard de {{count}} jour",
+      "overdue_plural": "En retard de {{count}} jours",
+      "dueToday": "Échéance aujourd'hui",
+      "daysLeft": "{{count}} jour restant",
+      "daysLeft_plural": "{{count}} jours restants",
+      "progress": "Progrès",
+      "milestones": "Jalons"
+    }
   }
 }

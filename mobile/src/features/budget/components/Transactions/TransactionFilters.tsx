@@ -8,6 +8,7 @@ import {
   ScrollView,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useI18n } from '@/i18n/hooks';
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
 import { TransactionSearchFilters, TransactionCategory } from '../../types/transaction';
 import { Input } from '../../../../components/ui/Input';
@@ -28,6 +29,7 @@ export function TransactionFilters({
   onFiltersChange,
   onClearFilters,
 }: TransactionFiltersProps) {
+  const { t } = useI18n();
   const { colors } = useTheme();
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [tempFilters, setTempFilters] = useState<TransactionSearchFilters>(filters);
@@ -66,7 +68,7 @@ export function TransactionFilters({
       >
         <Ionicons name="filter" size={20} color={colors.foreground} />
         <Text style={[styles.filterButtonText, { color: colors.foreground }]}>
-          Filters
+          {t('budget:transactionFilters.filters', 'Filters')}
         </Text>
         {activeFiltersCount > 0 && (
           <View style={[styles.filterBadge, { backgroundColor: colors.primary }]}>
@@ -93,14 +95,14 @@ export function TransactionFilters({
               <Ionicons name="close" size={24} color={colors.foreground} />
             </TouchableOpacity>
             <Text style={[styles.modalTitle, { color: colors.foreground }]}>
-              Filter Transactions
+              {t('budget:transactionFilters.filterTransactions', 'Filter Transactions')}
             </Text>
             <TouchableOpacity
               onPress={handleClearFilters}
               style={styles.clearButton}
             >
               <Text style={[styles.clearButtonText, { color: colors.primary }]}>
-                Clear
+                {t('budget:transactionFilters.clear', 'Clear')}
               </Text>
             </TouchableOpacity>
           </View>
@@ -109,11 +111,11 @@ export function TransactionFilters({
             {/* Date Range */}
             <Card style={styles.filterSection}>
               <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-                Date Range
+                {t('budget:transactionFilters.dateRange', 'Date Range')}
               </Text>
               <View style={styles.dateRow}>
                 <Input
-                  label="From"
+                  label={t('budget:transactionFilters.from', 'From')}
                   value={tempFilters.startDate || ''}
                   onChangeText={(value) =>
                     setTempFilters(prev => ({ ...prev, startDate: value || undefined }))
@@ -122,7 +124,7 @@ export function TransactionFilters({
                   containerStyle={styles.dateInput}
                 />
                 <Input
-                  label="To"
+                  label={t('budget:transactionFilters.to', 'To')}
                   value={tempFilters.endDate || ''}
                   onChangeText={(value) =>
                     setTempFilters(prev => ({ ...prev, endDate: value || undefined }))
@@ -136,13 +138,13 @@ export function TransactionFilters({
             {/* Transaction Type */}
             <Card style={styles.filterSection}>
               <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-                Transaction Type
+                {t('budget:transactionFilters.transactionType', 'Transaction Type')}
               </Text>
               <View style={styles.typeButtons}>
                 {[
-                  { value: undefined, label: 'All' },
-                  { value: 'income' as const, label: 'Income' },
-                  { value: 'expense' as const, label: 'Expense' },
+                  { value: undefined, label: t('budget:transactionFilters.all', 'All') },
+                  { value: 'income' as const, label: t('budget:transactionFilters.income', 'Income') },
+                  { value: 'expense' as const, label: t('budget:transactionFilters.expense', 'Expense') },
                 ].map((option) => (
                   <TouchableOpacity
                     key={option.label}
@@ -175,7 +177,7 @@ export function TransactionFilters({
             {/* Category */}
             <Card style={styles.filterSection}>
               <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-                Category
+                {t('budget:transactionFilters.category', 'Category')}
               </Text>
               <CategoryPicker
                 categories={categories}
@@ -187,18 +189,18 @@ export function TransactionFilters({
                     category: categoryId === prev.category ? undefined : categoryId
                   }))
                 }
-                placeholder="All categories"
+                placeholder={t('budget:transactionFilters.allCategories', 'All categories')}
               />
             </Card>
 
             {/* Amount Range */}
             <Card style={styles.filterSection}>
               <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-                Amount Range
+                {t('budget:transactionFilters.amountRange', 'Amount Range')}
               </Text>
               <View style={styles.amountRow}>
                 <Input
-                  label="Min Amount"
+                  label={t('budget:transactionFilters.minAmount', 'Min Amount')}
                   value={tempFilters.minAmount?.toString() || ''}
                   onChangeText={(value) =>
                     setTempFilters(prev => ({
@@ -211,7 +213,7 @@ export function TransactionFilters({
                   containerStyle={styles.amountInput}
                 />
                 <Input
-                  label="Max Amount"
+                  label={t('budget:transactionFilters.maxAmount', 'Max Amount')}
                   value={tempFilters.maxAmount?.toString() || ''}
                   onChangeText={(value) =>
                     setTempFilters(prev => ({
@@ -229,7 +231,7 @@ export function TransactionFilters({
             {/* Tags */}
             <Card style={styles.filterSection}>
               <Input
-                label="Tags"
+                label={t('budget:transactionFilters.tags', 'Tags')}
                 value={tempFilters.tags?.join(', ') || ''}
                 onChangeText={(value) =>
                   setTempFilters(prev => ({
@@ -238,21 +240,21 @@ export function TransactionFilters({
                   }))
                 }
                 placeholder="tag1, tag2, tag3"
-                helperText="Separate tags with commas"
+                helperText={t('budget:transactionFilters.separateTagsComma', 'Separate tags with commas')}
               />
             </Card>
 
             {/* Sort Options */}
             <Card style={styles.filterSection}>
               <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-                Sort By
+                {t('budget:transactionFilters.sortBy', 'Sort By')}
               </Text>
               <View style={styles.sortButtons}>
                 {[
-                  { value: 'date', label: 'Date' },
-                  { value: 'amount', label: 'Amount' },
-                  { value: 'category', label: 'Category' },
-                  { value: 'description', label: 'Description' },
+                  { value: 'date', label: t('budget:transactionFilters.date', 'Date') },
+                  { value: 'amount', label: t('budget:transactionFilters.amount', 'Amount') },
+                  { value: 'category', label: t('budget:transactionFilters.category', 'Category') },
+                  { value: 'description', label: t('budget:transactionFilters.description', 'Description') },
                 ].map((option) => (
                   <TouchableOpacity
                     key={option.value}
@@ -283,8 +285,8 @@ export function TransactionFilters({
 
               <View style={styles.orderButtons}>
                 {[
-                  { value: 'desc', label: 'Newest First', icon: 'arrow-down' },
-                  { value: 'asc', label: 'Oldest First', icon: 'arrow-up' },
+                  { value: 'desc', label: t('budget:transactionFilters.newestFirst', 'Newest First'), icon: 'arrow-down' },
+                  { value: 'asc', label: t('budget:transactionFilters.oldestFirst', 'Oldest First'), icon: 'arrow-up' },
                 ].map((option) => (
                   <TouchableOpacity
                     key={option.value}
@@ -324,13 +326,13 @@ export function TransactionFilters({
           {/* Actions */}
           <View style={[styles.modalActions, { borderTopColor: colors.border }]}>
             <Button
-              title="Cancel"
+              title={t('budget:transactionFilters.cancel', 'Cancel')}
               variant="outline"
               onPress={() => setIsModalVisible(false)}
               style={styles.actionButton}
             />
             <Button
-              title="Apply Filters"
+              title={t('budget:transactionFilters.applyFilters', 'Apply Filters')}
               onPress={handleApplyFilters}
               style={styles.actionButton}
             />

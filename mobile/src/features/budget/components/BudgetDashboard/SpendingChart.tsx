@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, Dimensions } from 'react-native';
 import { Card } from '../../../../components/ui';
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
 import { BudgetStats } from '../../types/budget';
+import { useI18n } from '@/i18n/hooks';
 
 const { width } = Dimensions.get('window');
 
@@ -13,6 +14,7 @@ export interface SpendingChartProps {
 
 export function SpendingChart({ stats, isLoading }: SpendingChartProps) {
   const { colors } = useTheme();
+  const { t } = useI18n();
 
   const styles = StyleSheet.create({
     container: {
@@ -106,12 +108,15 @@ export function SpendingChart({ stats, isLoading }: SpendingChartProps) {
     return (
       <Card style={styles.container}>
         <View style={styles.header}>
-          <Text style={styles.title}>Spending Breakdown</Text>
-          <Text style={styles.subtitle}>Category distribution</Text>
+          <Text style={styles.title}>{t('budget:dashboard.spendingChart.title', 'Spending Breakdown')}</Text>
+          <Text style={styles.subtitle}>{t('budget:dashboard.spendingChart.subtitle', 'Category distribution')}</Text>
         </View>
         <View style={styles.emptyState}>
           <Text style={styles.emptyText}>
-            {isLoading ? 'Loading spending data...' : 'No spending data available'}
+            {isLoading 
+              ? t('budget:dashboard.spendingChart.loading', 'Loading spending data...')
+              : t('budget:dashboard.spendingChart.noData', 'No spending data available')
+            }
           </Text>
         </View>
       </Card>
@@ -124,20 +129,22 @@ export function SpendingChart({ stats, isLoading }: SpendingChartProps) {
 
   // Mock category data - in real implementation, this would come from stats
   const categories = [
-    { name: 'Food & Dining', amount: stats.totalExpenses * 0.3, color: '#EF4444' },
-    { name: 'Transportation', amount: stats.totalExpenses * 0.2, color: '#F59E0B' },
-    { name: 'Shopping', amount: stats.totalExpenses * 0.15, color: '#8B5CF6' },
-    { name: 'Bills & Utilities', amount: stats.totalExpenses * 0.2, color: '#10B981' },
-    { name: 'Entertainment', amount: stats.totalExpenses * 0.1, color: '#3B82F6' },
-    { name: 'Other', amount: stats.totalExpenses * 0.05, color: '#6B7280' },
+    { name: t('budget:dashboard.spendingChart.foodDining', 'Food & Dining'), amount: stats.totalExpenses * 0.3, color: '#EF4444' },
+    { name: t('budget:dashboard.spendingChart.transportation', 'Transportation'), amount: stats.totalExpenses * 0.2, color: '#F59E0B' },
+    { name: t('budget:dashboard.spendingChart.shopping', 'Shopping'), amount: stats.totalExpenses * 0.15, color: '#8B5CF6' },
+    { name: t('budget:dashboard.spendingChart.billsUtilities', 'Bills & Utilities'), amount: stats.totalExpenses * 0.2, color: '#10B981' },
+    { name: t('budget:dashboard.spendingChart.entertainment', 'Entertainment'), amount: stats.totalExpenses * 0.1, color: '#3B82F6' },
+    { name: t('budget:dashboard.spendingChart.other', 'Other'), amount: stats.totalExpenses * 0.05, color: '#6B7280' },
   ].filter(cat => cat.amount > 0);
 
   return (
     <Card style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.title}>Spending Breakdown</Text>
+        <Text style={styles.title}>{t('budget:dashboard.spendingChart.title', 'Spending Breakdown')}</Text>
         <Text style={styles.subtitle}>
-          {expensePercentage.toFixed(1)}% of income spent
+          {t('budget:dashboard.spendingChart.ofIncomeSpent', '{{percentage}}% of income spent', { 
+            percentage: expensePercentage.toFixed(1) 
+          })}
         </Text>
       </View>
 
@@ -157,7 +164,10 @@ export function SpendingChart({ stats, isLoading }: SpendingChartProps) {
         <View style={styles.chartLabels}>
           <Text style={styles.chartLabel}>0%</Text>
           <Text style={styles.chartLabel}>
-            {expensePercentage > 100 ? 'Over budget!' : 'Within budget'}
+            {expensePercentage > 100 
+              ? t('budget:dashboard.spendingChart.overBudget', 'Over budget!')
+              : t('budget:dashboard.spendingChart.withinBudget', 'Within budget')
+            }
           </Text>
           <Text style={styles.chartLabel}>100%</Text>
         </View>

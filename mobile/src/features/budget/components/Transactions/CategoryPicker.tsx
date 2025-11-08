@@ -9,6 +9,7 @@ import {
   Modal,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useI18n } from '@/i18n/hooks';
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
 import { TransactionCategory } from '../../types/transaction';
 import { Card } from '../../../../components/ui/Card';
@@ -34,6 +35,7 @@ export function CategoryPicker({
   placeholder = 'Select category',
   disabled = false,
 }: CategoryPickerProps) {
+  const { t } = useI18n();
   const { colors } = useTheme();
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -160,7 +162,7 @@ export function CategoryPicker({
               <Ionicons name="close" size={24} color={colors.foreground} />
             </TouchableOpacity>
             <Text style={[styles.modalTitle, { color: colors.foreground }]}>
-              Select Category
+              {t('budget:categoryPicker.selectCategoryTitle', 'Select Category')}
             </Text>
             {onCreateCategory && (
               <TouchableOpacity
@@ -179,7 +181,7 @@ export function CategoryPicker({
               <TextInput
                 value={searchQuery}
                 onChangeText={setSearchQuery}
-                placeholder="Search categories..."
+                placeholder={t('budget:categoryPicker.searchPlaceholder', 'Search categories...')}
                 placeholderTextColor={colors.mutedForeground}
                 style={[styles.searchText, { color: colors.foreground }]}
               />
@@ -190,12 +192,12 @@ export function CategoryPicker({
           {isCreatingCategory && (
             <Card style={styles.createForm}>
               <Text style={[styles.createTitle, { color: colors.foreground }]}>
-                Create New Category
+                {t('budget:categoryPicker.createNewCategory', 'Create New Category')}
               </Text>
               <TextInput
                 value={newCategoryName}
                 onChangeText={setNewCategoryName}
-                placeholder="Category name"
+                placeholder={t('budget:categoryPicker.categoryNamePlaceholder', 'Category name')}
                 placeholderTextColor={colors.mutedForeground}
                 style={[
                   styles.createInput,
@@ -209,7 +211,7 @@ export function CategoryPicker({
               />
               <View style={styles.createActions}>
                 <Button
-                  title="Cancel"
+                  title={t('budget:transactionForm.cancel', 'Cancel')}
                   variant="outline"
                   onPress={() => {
                     setIsCreatingCategory(false);
@@ -218,7 +220,7 @@ export function CategoryPicker({
                   style={styles.createButton}
                 />
                 <Button
-                  title="Create"
+                  title={t('budget:transactionForm.create', 'Create')}
                   onPress={handleCreateCategory}
                   disabled={!newCategoryName.trim()}
                   style={styles.createButton}

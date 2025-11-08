@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import { AIRecommendation } from '../../types';
 import { AIRecommendationCard } from './AIRecommendationCard';
+import { useI18n } from '@/i18n/hooks';
 
 interface AIRecommendationsListProps {
   recommendations: AIRecommendation[];
@@ -22,17 +23,19 @@ export const AIRecommendationsList: React.FC<AIRecommendationsListProps> = ({
   onActionPress,
   isLoading = false,
 }) => {
+  const { t } = useI18n();
+  
   const handleDismiss = (recommendation: AIRecommendation) => {
     Alert.alert(
-      'Dismiss Recommendation',
-      'Are you sure you want to dismiss this recommendation?',
+      t('budget:ai.list.dismissTitle', 'Dismiss Recommendation'),
+      t('budget:ai.list.dismissMessage', 'Are you sure you want to dismiss this recommendation?'),
       [
         {
-          text: 'Cancel',
+          text: t('budget:ai.list.cancel', 'Cancel'),
           style: 'cancel',
         },
         {
-          text: 'Dismiss',
+          text: t('budget:ai.list.dismiss', 'Dismiss'),
           style: 'destructive',
           onPress: () => onDismiss(recommendation.id),
         },
@@ -50,18 +53,18 @@ export const AIRecommendationsList: React.FC<AIRecommendationsListProps> = ({
 
   const renderEmpty = () => (
     <View style={styles.emptyContainer}>
-      <Text style={styles.emptyTitle}>No Recommendations</Text>
+      <Text style={styles.emptyTitle}>{t('budget:ai.list.noRecommendations', 'No Recommendations')}</Text>
       <Text style={styles.emptyDescription}>
-        Great job! You're managing your budget well. Check back later for new insights.
+        {t('budget:ai.list.noRecommendationsMessage', 'Great job! You\'re managing your budget well. Check back later for new insights.')}
       </Text>
     </View>
   );
 
   const renderHeader = () => (
     <View style={styles.header}>
-      <Text style={styles.headerTitle}>AI Insights & Recommendations</Text>
+      <Text style={styles.headerTitle}>{t('budget:ai.list.title', 'AI Insights & Recommendations')}</Text>
       <Text style={styles.headerSubtitle}>
-        Personalized suggestions to improve your financial health
+        {t('budget:ai.list.subtitle', 'Personalized suggestions to improve your financial health')}
       </Text>
     </View>
   );
@@ -69,7 +72,7 @@ export const AIRecommendationsList: React.FC<AIRecommendationsListProps> = ({
   if (isLoading) {
     return (
       <View style={styles.loadingContainer}>
-        <Text style={styles.loadingText}>Analyzing your spending patterns...</Text>
+        <Text style={styles.loadingText}>{t('budget:ai.list.loading', 'Analyzing your spending patterns...')}</Text>
       </View>
     );
   }

@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import { Ionicons } from '@expo/vector-icons';
+import { useI18n } from '@/i18n/hooks';
 import { RootState, AppDispatch } from '../../../../store';
 import {
   fetchSharedWallets,
@@ -30,6 +31,7 @@ export const SharedWalletDashboard: React.FC<SharedWalletDashboardProps> = ({
   onWalletSelect,
   onCreateWallet,
 }) => {
+  const { t } = useI18n();
   const dispatch = useDispatch<AppDispatch>();
   const { wallets, isLoadingWallets, error } = useSelector(
     (state: RootState) => state.sharedWallet
@@ -62,7 +64,10 @@ export const SharedWalletDashboard: React.FC<SharedWalletDashboardProps> = ({
       onWalletSelect(wallet);
     } catch (error) {
       console.error('Failed to select wallet:', error);
-      Alert.alert('Error', 'Failed to load wallet details. Please try again.');
+      Alert.alert(
+        t('common:errors.error', 'Error'),
+        t('budget:sharedWallet.dashboard.errors.loadFailed', 'Failed to load wallet details. Please try again.')
+      );
     }
   };
 
@@ -73,10 +78,10 @@ export const SharedWalletDashboard: React.FC<SharedWalletDashboardProps> = ({
   };
 
   const getWalletHealthStatus = (wallet: SharedWallet) => {
-    if (wallet.balance < 0) return 'Overdrawn';
-    if (wallet.balance === 0) return 'Empty';
-    if (wallet.balance < 100) return 'Low';
-    return 'Healthy';
+    if (wallet.balance < 0) return t('budget:sharedWallet.dashboard.status.overdrawn', 'Overdrawn');
+    if (wallet.balance === 0) return t('budget:sharedWallet.dashboard.status.empty', 'Empty');
+    if (wallet.balance < 100) return t('budget:sharedWallet.dashboard.status.low', 'Low');
+    return t('budget:sharedWallet.dashboard.status.healthy', 'Healthy');
   };
 
   const renderWalletCard = (wallet: SharedWallet) => {
@@ -108,19 +113,19 @@ export const SharedWalletDashboard: React.FC<SharedWalletDashboardProps> = ({
 
         <View style={styles.walletStats}>
           <View style={styles.statItem}>
-            <Text style={styles.statLabel}>Balance</Text>
+            <Text style={styles.statLabel}>{t('budget:sharedWallet.dashboard.labels.balance', 'Balance')}</Text>
             <Text style={[styles.statValue, { color: healthColor }]}>
               {SharedWalletService.formatCurrency(wallet.balance, wallet.currency)}
             </Text>
           </View>
           <View style={styles.statItem}>
-            <Text style={styles.statLabel}>Participants</Text>
+            <Text style={styles.statLabel}>{t('budget:sharedWallet.dashboard.labels.participants', 'Participants')}</Text>
             <Text style={styles.statValue}>
               {activeParticipants}/{wallet.participants.length}
             </Text>
           </View>
           <View style={styles.statItem}>
-            <Text style={styles.statLabel}>Rules</Text>
+            <Text style={styles.statLabel}>{t('budget:sharedWallet.dashboard.labels.rules', 'Rules')}</Text>
             <Text style={styles.statValue}>
               {wallet.rules.filter(r => r.active).length}
             </Text>
@@ -156,10 +161,10 @@ export const SharedWalletDashboard: React.FC<SharedWalletDashboardProps> = ({
     return (
       <View style={styles.errorContainer}>
         <Ionicons name="alert-circle" size={48} color="#ef4444" />
-        <Text style={styles.errorTitle}>Failed to Load Wallets</Text>
+        <Text style={styles.errorTitle}>{t('budget:sharedWallet.dashboard.errors.loadWalletsFailed', 'Failed to Load Wallets')}</Text>
         <Text style={styles.errorMessage}>{error}</Text>
         <TouchableOpacity style={styles.retryButton} onPress={loadWallets}>
-          <Text style={styles.retryButtonText}>Try Again</Text>
+          <Text style={styles.retryButtonText}>{t('budget:sharedWallet.dashboard.buttons.tryAgain', 'Try Again')}</Text>
         </TouchableOpacity>
       </View>
     );
@@ -173,26 +178,26 @@ export const SharedWalletDashboard: React.FC<SharedWalletDashboardProps> = ({
       }
     >
       <View style={styles.header}>
-        <Text style={styles.title}>Shared Wallets</Text>
+        <Text style={styles.title}>{t('budget:sharedWallet.dashboard.title', 'Shared Wallets')}</Text>
         <TouchableOpacity style={styles.createButton} onPress={onCreateWallet}>
           <Ionicons name="add" size={24} color="#ffffff" />
-          <Text style={styles.createButtonText}>Create Wallet</Text>
+          <Text style={styles.createButtonText}>{t('budget:sharedWallet.dashboard.buttons.createWallet', 'Create Wallet')}</Text>
         </TouchableOpacity>
       </View>
 
       {isLoadingWallets && wallets.length === 0 ? (
         <View style={styles.loadingContainer}>
-          <Text style={styles.loadingText}>Loading shared wallets...</Text>
+          <Text style={styles.loadingText}>{t('budget:sharedWallet.dashboard.loading', 'Loading shared wallets...')}</Text>
         </View>
       ) : wallets.length === 0 ? (
         <View style={styles.emptyContainer}>
           <Ionicons name="wallet-outline" size={64} color="#9ca3af" />
-          <Text style={styles.emptyTitle}>No Shared Wallets</Text>
+          <Text style={styles.emptyTitle}>{t('budget:sharedWallet.dashboard.emptyState.title', 'No Shared Wallets')}</Text>
           <Text style={styles.emptyMessage}>
-            Create your first shared wallet to start managing family finances together.
+            {t('budget:sharedWallet.dashboard.emptyState.message', 'Create your first shared wallet to start managing family finances together.')}
           </Text>
           <TouchableOpacity style={styles.createFirstButton} onPress={onCreateWallet}>
-            <Text style={styles.createFirstButtonText}>Create Your First Wallet</Text>
+            <Text style={styles.createFirstButtonText}>{t('budget:sharedWallet.dashboard.buttons.createFirstWallet', 'Create Your First Wallet')}</Text>
           </TouchableOpacity>
         </View>
       ) : (

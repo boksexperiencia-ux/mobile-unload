@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Card } from '../../../../components/ui';
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 export interface QuickActionsProps {
   onAddTransaction: () => void;
@@ -18,6 +19,7 @@ export function QuickActions({
   onViewGoals,
 }: QuickActionsProps) {
   const { colors } = useTheme();
+  const { t } = useI18n();
 
   const styles = StyleSheet.create({
     container: {
@@ -77,28 +79,28 @@ export function QuickActions({
   const actions = [
     {
       id: 'add-transaction',
-      title: 'Add Transaction',
+      title: t('budget:dashboard.quickActions.addTransaction', 'Add Transaction'),
       icon: 'plus-circle',
       onPress: onAddTransaction,
       isPrimary: true,
     },
     {
       id: 'create-goal',
-      title: 'Create Goal',
+      title: t('budget:dashboard.quickActions.createGoal', 'Create Goal'),
       icon: 'target',
       onPress: onCreateGoal,
       isPrimary: false,
     },
     {
       id: 'view-transactions',
-      title: 'View Transactions',
+      title: t('budget:dashboard.quickActions.viewTransactions', 'View Transactions'),
       icon: 'format-list-bulleted',
       onPress: onViewTransactions,
       isPrimary: false,
     },
     {
       id: 'view-goals',
-      title: 'View Goals',
+      title: t('budget:dashboard.quickActions.viewGoals', 'View Goals'),
       icon: 'trophy',
       onPress: onViewGoals,
       isPrimary: false,
@@ -107,7 +109,7 @@ export function QuickActions({
 
   return (
     <Card style={styles.container}>
-      <Text style={styles.title}>Quick Actions</Text>
+      <Text style={styles.title}>{t('budget:dashboard.quickActions.title', 'Quick Actions')}</Text>
       <View style={styles.actionsGrid}>
         {actions.map((action) => (
           <View key={action.id} style={styles.actionItem}>

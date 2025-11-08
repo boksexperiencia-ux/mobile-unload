@@ -269,6 +269,34 @@
       },
       "unknownUser": "Unknown User"
     },
+    "dashboard": {
+      "title": "Shared Wallets",
+      "loading": "Loading shared wallets...",
+      "status": {
+        "overdrawn": "Overdrawn",
+        "empty": "Empty",
+        "low": "Low",
+        "healthy": "Healthy"
+      },
+      "labels": {
+        "balance": "Balance",
+        "participants": "Participants",
+        "rules": "Rules"
+      },
+      "buttons": {
+        "createWallet": "Create Wallet",
+        "createFirstWallet": "Create Your First Wallet",
+        "tryAgain": "Try Again"
+      },
+      "emptyState": {
+        "title": "No Shared Wallets",
+        "message": "Create your first shared wallet to start managing family finances together."
+      },
+      "errors": {
+        "loadWalletsFailed": "Failed to Load Wallets",
+        "loadFailed": "Failed to load wallet details. Please try again."
+      }
+    },
     "parentalControlsManager": {
       "title": "Parental Controls",
       "createControl": "Create Parental Control",
@@ -391,6 +419,54 @@
     "attention": "Attention",
     "excellent": "Excellent",
     "information": "Information",
+    "spendingInsights": {
+      "title": "Spending Insights",
+      "healthScore": {
+        "title": "Financial Health Score"
+      },
+      "breakdown": {
+        "title": "Top Spending Categories"
+      },
+      "savings": {
+        "title": "Savings Analysis",
+        "rate": "Savings Rate",
+        "monthly": "Monthly Savings",
+        "excellent": "Excellent! You're saving over 20% of your income.",
+        "good": "Good savings rate. Consider increasing to 20% if possible.",
+        "tryMore": "Try to save at least 10% of your income each month.",
+        "overspending": "You're spending more than you earn. Review your expenses."
+      },
+      "trend": {
+        "title": "Spending Trend",
+        "increased": "Spending increased by {{percentage}}%",
+        "decreased": "Spending decreased by {{percentage}}%",
+        "stable": "Spending is stable",
+        "comparedTo": "Compared to previous period"
+      }
+    },
+    "widget": {
+      "title": "AI Insights",
+      "viewAll": "View All",
+      "analyzing": "Analyzing your spending...",
+      "noRecommendations": "Great job! No urgent recommendations at the moment. Keep up the good financial habits!"
+    },
+    "card": {
+      "highImpact": "High Impact",
+      "mediumImpact": "Medium Impact",
+      "lowImpact": "Low Impact",
+      "suggestedActions": "Suggested Actions:"
+    },
+    "list": {
+      "title": "AI Insights & Recommendations",
+      "subtitle": "Personalized suggestions to improve your financial health",
+      "loading": "Analyzing your spending patterns...",
+      "noRecommendations": "No Recommendations",
+      "noRecommendationsMessage": "Great job! You're managing your budget well. Check back later for new insights.",
+      "dismissTitle": "Dismiss Recommendation",
+      "dismissMessage": "Are you sure you want to dismiss this recommendation?",
+      "cancel": "Cancel",
+      "dismiss": "Dismiss"
+    },
     "predictiveAnalytics": {
       "title": "Predictive Analytics",
       "budgetOverrun": {
@@ -528,6 +604,68 @@
     "cancel": "Cancel",
     "selectFileError": "Please select a file to import.",
     "filePickError": "Failed to pick file. Please try again."
+  },
+  "transactionFilters": {
+    "filters": "Filters",
+    "filterTransactions": "Filter Transactions",
+    "clear": "Clear",
+    "dateRange": "Date Range",
+    "from": "From",
+    "to": "To",
+    "transactionType": "Transaction Type",
+    "all": "All",
+    "income": "Income",
+    "expense": "Expense",
+    "category": "Category",
+    "allCategories": "All categories",
+    "amountRange": "Amount Range",
+    "minAmount": "Min Amount",
+    "maxAmount": "Max Amount",
+    "tags": "Tags",
+    "separateTagsComma": "Separate tags with commas",
+    "sortBy": "Sort By",
+    "date": "Date",
+    "amount": "Amount",
+    "description": "Description",
+    "newestFirst": "Newest First",
+    "oldestFirst": "Oldest First",
+    "cancel": "Cancel",
+    "applyFilters": "Apply Filters"
+  },
+  "transactionForm": {
+    "errors": {
+      "amountGreaterThanZero": "Amount must be greater than 0",
+      "descriptionRequired": "Description is required",
+      "categoryRequired": "Category is required",
+      "dateRequired": "Date is required"
+    },
+    "suggestions": "Suggestions",
+    "transactionType": "Transaction Type",
+    "expense": "Expense",
+    "income": "Income",
+    "amount": "Amount",
+    "description": "Description",
+    "descriptionPlaceholder": "What was this transaction for?",
+    "category": "Category",
+    "date": "Date",
+    "additionalDetails": "Additional Details (Optional)",
+    "tags": "Tags",
+    "tagsPlaceholder": "groceries, family, weekly",
+    "separateTagsComma": "Separate tags with commas",
+    "notes": "Notes",
+    "notesPlaceholder": "Additional notes about this transaction",
+    "location": "Location",
+    "locationPlaceholder": "Store name or location",
+    "cancel": "Cancel",
+    "update": "Update",
+    "create": "Create"
+  },
+  "categoryPicker": {
+    "selectCategory": "Select category",
+    "selectCategoryTitle": "Select Category",
+    "searchPlaceholder": "Search categories...",
+    "createNewCategory": "Create New Category",
+    "categoryNamePlaceholder": "Category name"
   },
   "renewal": {
     "title": "Renewal Detail",
@@ -680,5 +818,58 @@
     "alertsReactivated": "Alerts reactivated",
     "days": "{{count}} day",
     "days_plural": "{{count}} days"
+  },
+  "dashboard": {
+    "statsCard": {
+      "title": "Budget Overview",
+      "viewDetails": "View Details",
+      "loading": "Loading budget stats...",
+      "income": "Income",
+      "expenses": "Expenses",
+      "balance": "Balance",
+      "savingsRate": "Savings Rate",
+      "thisMonth": "This month",
+      "surplus": "Surplus",
+      "deficit": "Deficit",
+      "excellent": "Excellent",
+      "good": "Good",
+      "improve": "Improve"
+    },
+    "spendingChart": {
+      "title": "Spending Breakdown",
+      "subtitle": "Category distribution",
+      "loading": "Loading spending data...",
+      "noData": "No spending data available",
+      "ofIncomeSpent": "{{percentage}}% of income spent",
+      "overBudget": "Over budget!",
+      "withinBudget": "Within budget",
+      "foodDining": "Food & Dining",
+      "transportation": "Transportation",
+      "shopping": "Shopping",
+      "billsUtilities": "Bills & Utilities",
+      "entertainment": "Entertainment",
+      "other": "Other"
+    },
+    "quickActions": {
+      "title": "Quick Actions",
+      "addTransaction": "Add Transaction",
+      "createGoal": "Create Goal",
+      "viewTransactions": "View Transactions",
+      "viewGoals": "View Goals"
+    },
+    "goalsList": {
+      "emptyTitle": "No Budget Goals Yet",
+      "emptyDescription": "Create your first budget goal to start tracking your financial progress"
+    },
+    "goalCard": {
+      "of": "of",
+      "overdue": "Overdue by {{count}} day",
+      "overdue_plural": "Overdue by {{count}} days",
+      "dueToday": "Due today",
+      "daysLeft": "{{count}} day left",
+      "daysLeft_plural": "{{count}} days left",
+      "progress": "Progress",
+      "milestones": "Milestones"
+    }
   }
 }

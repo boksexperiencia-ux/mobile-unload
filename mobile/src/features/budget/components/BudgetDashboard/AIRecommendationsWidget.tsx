@@ -12,6 +12,7 @@ import { RootState } from '../../../../store';
 import { BudgetService } from '../../services';
 import { AIRecommendation } from '../../types';
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 interface AIRecommendationsWidgetProps {
   onViewAll: () => void;
@@ -22,6 +23,7 @@ export const AIRecommendationsWidget: React.FC<AIRecommendationsWidgetProps> = (
   onViewAll,
   onDismiss,
 }) => {
+  const { t } = useI18n();
   const { colors } = useTheme();
   const [localRecommendations, setLocalRecommendations] = useState<AIRecommendation[]>([]);
   const [isGenerating, setIsGenerating] = useState(false);
@@ -232,22 +234,21 @@ export const AIRecommendationsWidget: React.FC<AIRecommendationsWidgetProps> = (
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.title}>AI Insights</Text>
+        <Text style={styles.title}>{t('budget:ai.widget.title', 'AI Insights')}</Text>
         <TouchableOpacity style={styles.viewAllButton} onPress={onViewAll}>
-          <Text style={styles.viewAllText}>View All</Text>
+          <Text style={styles.viewAllText}>{t('budget:ai.widget.viewAll', 'View All')}</Text>
         </TouchableOpacity>
       </View>
 
       {isGenerating ? (
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="small" color={colors.primary} />
-          <Text style={styles.loadingText}>Analyzing your spending...</Text>
+          <Text style={styles.loadingText}>{t('budget:ai.widget.analyzing', 'Analyzing your spending...')}</Text>
         </View>
       ) : allRecommendations.length === 0 ? (
         <View style={styles.emptyContainer}>
           <Text style={styles.emptyText}>
-            Great job! No urgent recommendations at the moment. 
-            Keep up the good financial habits!
+            {t('budget:ai.widget.noRecommendations', 'Great job! No urgent recommendations at the moment. Keep up the good financial habits!')}
           </Text>
         </View>
       ) : (

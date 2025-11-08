@@ -12,7 +12,7 @@ interface StatsCardProps {
   subtitleKey?: string;
 }
 
-export function StatsCard({ title, value, subtitle, color, titleKey, subtitleKey }: StatsCardProps) {
+export const StatsCard = React.memo(({ title, value, subtitle, color, titleKey, subtitleKey }: StatsCardProps) => {
   const { t } = useI18n();
 
   // Use translation keys if provided, otherwise use the direct strings
@@ -26,7 +26,9 @@ export function StatsCard({ title, value, subtitle, color, titleKey, subtitleKey
       <Text style={styles.subtitle}>{displaySubtitle}</Text>
     </View>
   );
-}
+});
+
+StatsCard.displayName = 'StatsCard';
 
 const styles = StyleSheet.create({
   container: {

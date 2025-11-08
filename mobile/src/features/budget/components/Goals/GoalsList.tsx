@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import { BudgetGoal } from '../../types';
 import { GoalCard } from './GoalCard';
+import { useI18n } from '@/i18n/hooks';
 
 interface GoalsListProps {
   goals: BudgetGoal[];
@@ -27,6 +28,8 @@ export const GoalsList: React.FC<GoalsListProps> = ({
   onEditGoal,
   onDeleteGoal,
 }) => {
+  const { t } = useI18n();
+
   const renderGoalItem = ({ item }: { item: BudgetGoal }) => (
     <GoalCard
       goal={item}
@@ -38,9 +41,11 @@ export const GoalsList: React.FC<GoalsListProps> = ({
 
   const renderEmptyState = () => (
     <View style={styles.emptyState}>
-      <Text style={styles.emptyTitle}>No Budget Goals Yet</Text>
+      <Text style={styles.emptyTitle}>
+        {t('budget:dashboard.goalsList.emptyTitle', 'No Budget Goals Yet')}
+      </Text>
       <Text style={styles.emptyDescription}>
-        Create your first budget goal to start tracking your financial progress
+        {t('budget:dashboard.goalsList.emptyDescription', 'Create your first budget goal to start tracking your financial progress')}
       </Text>
     </View>
   );

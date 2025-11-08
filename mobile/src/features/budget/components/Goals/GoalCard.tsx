@@ -10,6 +10,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Card } from '../../../../components/ui';
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
 import { BudgetGoal } from '../../types/budget';
+import { useI18n } from '@/i18n/hooks';
 
 export interface GoalCardProps {
     goal: BudgetGoal;
@@ -27,6 +28,7 @@ export function GoalCard({
     showActions = true,
 }: GoalCardProps) {
     const { colors } = useTheme();
+    const { t } = useI18n();
 
     const progress = goal.targetAmount > 0 ? goal.currentAmount / goal.targetAmount : 0;
     const progressPercentage = Math.min(progress * 100, 100);
@@ -88,11 +90,15 @@ export function GoalCard({
         const days = daysUntilDeadline();
 
         if (days < 0) {
-            return `Overdue by ${Math.abs(days)} day${Math.abs(days) !== 1 ? 's' : ''}`;
+            return t('budget:dashboard.goalCard.overdue', 'Overdue by {{count}} day', { 
+                count: Math.abs(days) 
+            });
         } else if (days === 0) {
-            return 'Due today';
+            return t('budget:dashboard.goalCard.dueToday', 'Due today');
         } else if (days <= 30) {
-            return `${days} day${days !== 1 ? 's' : ''} left`;
+            return t('budget:dashboard.goalCard.daysLeft', '{{count}} day left', { 
+                count: days 
+            });
         } else {
             return deadline.toLocaleDateString('en-US', {
                 month: 'short',
@@ -286,7 +292,7 @@ export function GoalCard({
                             {formatCurrency(goal.currentAmount)}
                         </Text>
                         <Text style={styles.targetAmount}>
-                            of {formatCurrency(goal.targetAmount)}
+                            {t('budget:dashboard.goalCard.of', 'of')} {formatCurrency(goal.targetAmount)}
                         </Text>
                     </View>
 
@@ -299,7 +305,9 @@ export function GoalCard({
 
                 <View style={styles.progressSection}>
                     <View style={styles.progressHeader}>
-                        <Text style={styles.progressText}>Progress</Text>
+                        <Text style={styles.progressText}>
+                            {t('budget:dashboard.goalCard.progress', 'Progress')}
+                        </Text>
                         <Text style={styles.progressPercentage}>
                             {progressPercentage.toFixed(1)}%
                         </Text>
@@ -320,7 +328,9 @@ export function GoalCard({
 
                 {goal.milestones && goal.milestones.length > 0 && (
                     <View style={styles.milestonesContainer}>
-                        <Text style={styles.milestonesTitle}>Milestones</Text>
+                        <Text style={styles.milestonesTitle}>
+                            {t('budget:dashboard.goalCard.milestones', 'Milestones')}
+                        </Text>
                         {goal.milestones.slice(0, 3).map((milestone) => (
                             <View key={milestone.id} style={styles.milestone}>
                                 <MaterialCommunityIcons

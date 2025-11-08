@@ -8,6 +8,7 @@ import {
   Alert,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useI18n } from '@/i18n/hooks';
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
 import {
   Transaction,
@@ -45,6 +46,7 @@ export function TransactionForm({
   onReceiptUpload,
   onSuggestionsRequest,
 }: TransactionFormProps) {
+  const { t } = useI18n();
   const { colors } = useTheme();
   const isEditing = !!transaction;
 
@@ -82,19 +84,19 @@ export function TransactionForm({
     const newErrors: Record<string, string> = {};
 
     if (!formData.amount || parseFloat(formData.amount) <= 0) {
-      newErrors.amount = 'Amount must be greater than 0';
+      newErrors.amount = t('budget:transactionForm.errors.amountGreaterThanZero', 'Amount must be greater than 0');
     }
 
     if (!formData.description.trim()) {
-      newErrors.description = 'Description is required';
+      newErrors.description = t('budget:transactionForm.errors.descriptionRequired', 'Description is required');
     }
 
     if (!formData.category) {
-      newErrors.category = 'Category is required';
+      newErrors.category = t('budget:transactionForm.errors.categoryRequired', 'Category is required');
     }
 
     if (!formData.date) {
-      newErrors.date = 'Date is required';
+      newErrors.date = t('budget:transactionForm.errors.dateRequired', 'Date is required');
     }
 
     setErrors(newErrors);
@@ -142,7 +144,7 @@ export function TransactionForm({
     return (
       <Card style={styles.suggestionsCard}>
         <Text style={[styles.suggestionsTitle, { color: colors.foreground }]}>
-          Suggestions
+          {t('budget:transactionForm.suggestions', 'Suggestions')}
         </Text>
         {suggestions.map((suggestion, index) => (
           <TouchableOpacity
@@ -174,7 +176,7 @@ export function TransactionForm({
       {/* Type Toggle */}
       <Card style={styles.typeCard}>
         <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-          Transaction Type
+          {t('budget:transactionForm.transactionType', 'Transaction Type')}
         </Text>
         <View style={styles.typeToggle}>
           <TouchableOpacity
@@ -197,7 +199,7 @@ export function TransactionForm({
               styles.typeButtonText,
               { color: formData.type === 'expense' ? 'white' : colors.destructive }
             ]}>
-              Expense
+              {t('budget:transactionForm.expense', 'Expense')}
             </Text>
           </TouchableOpacity>
 
@@ -221,7 +223,7 @@ export function TransactionForm({
               styles.typeButtonText,
               { color: formData.type === 'income' ? 'white' : colors.success }
             ]}>
-              Income
+              {t('budget:transactionForm.income', 'Income')}
             </Text>
           </TouchableOpacity>
         </View>
@@ -230,7 +232,7 @@ export function TransactionForm({
       {/* Amount */}
       <Card style={styles.formCard}>
         <Input
-          label="Amount"
+          label={t('budget:transactionForm.amount', 'Amount')}
           value={formData.amount}
           onChangeText={(value) => setFormData(prev => ({ ...prev, amount: value }))}
           keyboardType="decimal-pad"
@@ -243,10 +245,10 @@ export function TransactionForm({
       {/* Description */}
       <Card style={styles.formCard}>
         <Input
-          label="Description"
+          label={t('budget:transactionForm.description', 'Description')}
           value={formData.description}
           onChangeText={(value) => setFormData(prev => ({ ...prev, description: value }))}
-          placeholder="What was this transaction for?"
+          placeholder={t('budget:transactionForm.descriptionPlaceholder', 'What was this transaction for?')}
           error={errors.description}
           multiline
           numberOfLines={2}
@@ -257,7 +259,7 @@ export function TransactionForm({
       {/* Category */}
       <Card style={styles.formCard}>
         <Text style={[styles.fieldLabel, { color: colors.foreground }]}>
-          Category
+          {t('budget:transactionForm.category', 'Category')}
         </Text>
         <CategoryPicker
           categories={categories}
@@ -278,7 +280,7 @@ export function TransactionForm({
       {/* Date */}
       <Card style={styles.formCard}>
         <Input
-          label="Date"
+          label={t('budget:transactionForm.date', 'Date')}
           value={formData.date}
           onChangeText={(value) => setFormData(prev => ({ ...prev, date: value }))}
           placeholder="YYYY-MM-DD"
@@ -289,33 +291,33 @@ export function TransactionForm({
       {/* Optional Fields */}
       <Card style={styles.formCard}>
         <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-          Additional Details (Optional)
+          {t('budget:transactionForm.additionalDetails', 'Additional Details (Optional)')}
         </Text>
 
         <Input
-          label="Tags"
+          label={t('budget:transactionForm.tags', 'Tags')}
           value={formData.tags}
           onChangeText={(value) => setFormData(prev => ({ ...prev, tags: value }))}
-          placeholder="groceries, family, weekly"
-          helperText="Separate tags with commas"
+          placeholder={t('budget:transactionForm.tagsPlaceholder', 'groceries, family, weekly')}
+          helperText={t('budget:transactionForm.separateTagsComma', 'Separate tags with commas')}
           containerStyle={styles.fieldContainer}
         />
 
         <Input
-          label="Notes"
+          label={t('budget:transactionForm.notes', 'Notes')}
           value={formData.notes}
           onChangeText={(value) => setFormData(prev => ({ ...prev, notes: value }))}
-          placeholder="Additional notes about this transaction"
+          placeholder={t('budget:transactionForm.notesPlaceholder', 'Additional notes about this transaction')}
           multiline
           numberOfLines={3}
           containerStyle={styles.fieldContainer}
         />
 
         <Input
-          label="Location"
+          label={t('budget:transactionForm.location', 'Location')}
           value={formData.location}
           onChangeText={(value) => setFormData(prev => ({ ...prev, location: value }))}
-          placeholder="Store name or location"
+          placeholder={t('budget:transactionForm.locationPlaceholder', 'Store name or location')}
           containerStyle={styles.fieldContainer}
         />
       </Card>
@@ -333,13 +335,13 @@ export function TransactionForm({
       {/* Actions */}
       <View style={styles.actions}>
         <Button
-          title="Cancel"
+          title={t('budget:transactionForm.cancel', 'Cancel')}
           variant="outline"
           onPress={onCancel}
           style={styles.actionButton}
         />
         <Button
-          title={isEditing ? 'Update' : 'Create'}
+          title={isEditing ? t('budget:transactionForm.update', 'Update') : t('budget:transactionForm.create', 'Create')}
           onPress={handleSubmit}
           loading={isLoading}
           style={styles.actionButton}

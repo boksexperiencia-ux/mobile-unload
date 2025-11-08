@@ -7,6 +7,7 @@ import {
   Dimensions,
 } from 'react-native';
 import { AIRecommendation } from '../../types';
+import { useI18n } from '@/i18n/hooks';
 
 interface AIRecommendationCardProps {
   recommendation: AIRecommendation;
@@ -21,6 +22,7 @@ export const AIRecommendationCard: React.FC<AIRecommendationCardProps> = ({
   onDismiss,
   onActionPress,
 }) => {
+  const { t } = useI18n();
   const getTypeIcon = (type: string) => {
     switch (type) {
       case 'saving':
@@ -61,9 +63,9 @@ export const AIRecommendationCard: React.FC<AIRecommendationCardProps> = ({
   };
 
   const formatImpact = (impact: number) => {
-    if (impact >= 80) return 'High Impact';
-    if (impact >= 50) return 'Medium Impact';
-    return 'Low Impact';
+    if (impact >= 80) return t('budget:ai.card.highImpact', 'High Impact');
+    if (impact >= 50) return t('budget:ai.card.mediumImpact', 'Medium Impact');
+    return t('budget:ai.card.lowImpact', 'Low Impact');
   };
 
   return (
@@ -96,7 +98,7 @@ export const AIRecommendationCard: React.FC<AIRecommendationCardProps> = ({
 
       {recommendation.actionable && recommendation.actions && recommendation.actions.length > 0 && (
         <View style={styles.actionsContainer}>
-          <Text style={styles.actionsTitle}>Suggested Actions:</Text>
+          <Text style={styles.actionsTitle}>{t('budget:ai.card.suggestedActions', 'Suggested Actions:')}</Text>
           {recommendation.actions.map((action) => (
             <TouchableOpacity
               key={action.id}

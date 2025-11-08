@@ -4,6 +4,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Card } from '../../../../components/ui';
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
 import { BudgetStats } from '../../types/budget';
+import { useI18n } from '@/i18n/hooks';
 
 export interface StatsCardProps {
   stats: BudgetStats | null;
@@ -13,6 +14,7 @@ export interface StatsCardProps {
 
 export function StatsCard({ stats, isLoading, onViewDetails }: StatsCardProps) {
   const { colors } = useTheme();
+  const { t } = useI18n();
 
   const styles = StyleSheet.create({
     container: {
@@ -111,7 +113,7 @@ export function StatsCard({ stats, isLoading, onViewDetails }: StatsCardProps) {
       <Card style={styles.loadingContainer}>
         <ActivityIndicator size="large" color={colors.primary} />
         <Text style={{ color: colors.mutedForeground, marginTop: 8 }}>
-          Loading budget stats...
+          {t('budget:dashboard.statsCard.loading', 'Loading budget stats...')}
         </Text>
       </Card>
     );
@@ -125,10 +127,10 @@ export function StatsCard({ stats, isLoading, onViewDetails }: StatsCardProps) {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.title}>Budget Overview</Text>
+        <Text style={styles.title}>{t('budget:dashboard.statsCard.title', 'Budget Overview')}</Text>
         <TouchableOpacity style={styles.viewButton} onPress={onViewDetails}>
           <MaterialCommunityIcons name="chart-line" size={14} color={colors.primaryForeground} />
-          <Text style={styles.viewButtonText}>View Details</Text>
+          <Text style={styles.viewButtonText}>{t('budget:dashboard.statsCard.viewDetails', 'View Details')}</Text>
         </TouchableOpacity>
       </View>
 
@@ -136,12 +138,14 @@ export function StatsCard({ stats, isLoading, onViewDetails }: StatsCardProps) {
         {/* Income */}
         <View style={styles.statItem}>
           <View style={[styles.statCard, styles.incomeCard]}>
-            <Text style={[styles.statLabel, { color: '#FFFFFF' }]}>Income</Text>
+            <Text style={[styles.statLabel, { color: '#FFFFFF' }]}>
+              {t('budget:dashboard.statsCard.income', 'Income')}
+            </Text>
             <Text style={[styles.statValue, styles.incomeValue]}>
               ${stats?.totalIncome.toLocaleString() || '0'}
             </Text>
             <Text style={[styles.statChange, { color: '#FFFFFF' }]}>
-              This month
+              {t('budget:dashboard.statsCard.thisMonth', 'This month')}
             </Text>
           </View>
         </View>
@@ -149,12 +153,14 @@ export function StatsCard({ stats, isLoading, onViewDetails }: StatsCardProps) {
         {/* Expenses */}
         <View style={styles.statItem}>
           <View style={[styles.statCard, styles.expenseCard]}>
-            <Text style={[styles.statLabel, { color: '#FFFFFF' }]}>Expenses</Text>
+            <Text style={[styles.statLabel, { color: '#FFFFFF' }]}>
+              {t('budget:dashboard.statsCard.expenses', 'Expenses')}
+            </Text>
             <Text style={[styles.statValue, styles.expenseValue]}>
               ${stats?.totalExpenses.toLocaleString() || '0'}
             </Text>
             <Text style={[styles.statChange, { color: '#FFFFFF' }]}>
-              This month
+              {t('budget:dashboard.statsCard.thisMonth', 'This month')}
             </Text>
           </View>
         </View>
@@ -162,7 +168,9 @@ export function StatsCard({ stats, isLoading, onViewDetails }: StatsCardProps) {
         {/* Balance */}
         <View style={styles.statItem}>
           <View style={[styles.statCard, styles.balanceCard]}>
-            <Text style={styles.statLabel}>Balance</Text>
+            <Text style={styles.statLabel}>
+              {t('budget:dashboard.statsCard.balance', 'Balance')}
+            </Text>
             <Text style={[
               styles.statValue, 
               styles.balanceValue,
@@ -171,7 +179,10 @@ export function StatsCard({ stats, isLoading, onViewDetails }: StatsCardProps) {
               ${balance.toLocaleString()}
             </Text>
             <Text style={[styles.statChange, { color: colors.mutedForeground }]}>
-              {balance >= 0 ? 'Surplus' : 'Deficit'}
+              {balance >= 0 
+                ? t('budget:dashboard.statsCard.surplus', 'Surplus')
+                : t('budget:dashboard.statsCard.deficit', 'Deficit')
+              }
             </Text>
           </View>
         </View>
@@ -179,12 +190,19 @@ export function StatsCard({ stats, isLoading, onViewDetails }: StatsCardProps) {
         {/* Savings Rate */}
         <View style={styles.statItem}>
           <View style={[styles.statCard, styles.savingsCard]}>
-            <Text style={[styles.statLabel, { color: '#FFFFFF' }]}>Savings Rate</Text>
+            <Text style={[styles.statLabel, { color: '#FFFFFF' }]}>
+              {t('budget:dashboard.statsCard.savingsRate', 'Savings Rate')}
+            </Text>
             <Text style={[styles.statValue, styles.savingsValue]}>
               {savingsRate.toFixed(1)}%
             </Text>
             <Text style={[styles.statChange, { color: '#FFFFFF' }]}>
-              {savingsRate >= 20 ? 'Excellent' : savingsRate >= 10 ? 'Good' : 'Improve'}
+              {savingsRate >= 20 
+                ? t('budget:dashboard.statsCard.excellent', 'Excellent')
+                : savingsRate >= 10 
+                  ? t('budget:dashboard.statsCard.good', 'Good')
+                  : t('budget:dashboard.statsCard.improve', 'Improve')
+              }
             </Text>
           </View>
         </View>
