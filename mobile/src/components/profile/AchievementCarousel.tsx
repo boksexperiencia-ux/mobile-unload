@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 import {
   View,
   Text,
@@ -32,7 +32,7 @@ interface AchievementCarouselProps {
   mode?: 'pro' | 'play';
 }
 
-export const AchievementCarousel: React.FC<AchievementCarouselProps> = ({
+export const AchievementCarousel: React.FC<AchievementCarouselProps> = React.memo(({
   achievements,
   maxVisible = 6,
   onAchievementPress,
@@ -74,7 +74,7 @@ export const AchievementCarousel: React.FC<AchievementCarouselProps> = ({
 
   const theme = colors[mode];
 
-  const getRarityColor = (rarity?: string) => {
+  const getRarityColor = useCallback((rarity?: string) => {
     switch (rarity) {
       case 'rare':
         return theme.rarityRare;
@@ -85,9 +85,9 @@ export const AchievementCarousel: React.FC<AchievementCarouselProps> = ({
       default:
         return theme.rarityCommon;
     }
-  };
+  }, [theme]);
 
-  const renderAchievement = ({ item }: { item: Achievement }) => {
+  const renderAchievement = useCallback(({ item }: { item: Achievement }) => {
     const isUnlocked = !!item.unlockedAt;
     const rarityColor = getRarityColor(item.rarity);
 
@@ -156,15 +156,15 @@ export const AchievementCarousel: React.FC<AchievementCarouselProps> = ({
         )}
       </TouchableOpacity>
     );
-  };
+  }, [theme, onAchievementPress, getRarityColor]);
 
-  const isRecentlyUnlocked = (unlockedAt?: string) => {
+  const isRecentlyUnlocked = useCallback((unlockedAt?: string) => {
     if (!unlockedAt) return false;
     const unlockDate = new Date(unlockedAt);
     const now = new Date();
     const daysDiff = (now.getTime() - unlockDate.getTime()) / (1000 * 60 * 60 * 24);
     return daysDiff < 7; // New if unlocked within last 7 days
-  };
+  }, []);
 
   if (displayedAchievements.length === 0) {
     return (
@@ -209,6 +209,15 @@ export const AchievementCarousel: React.FC<AchievementCarouselProps> = ({
         contentContainerStyle={styles.listContent}
         snapToInterval={ITEM_WIDTH + ITEM_SPACING}
         decelerationRate="fast"
+        getItemLayout={(data, index) => ({
+          length: ITEM_WIDTH + ITEM_SPACING,
+          offset: (ITEM_WIDTH + ITEM_SPACING) * index,
+          index,
+        })}
+        windowSize={5}
+        maxToRenderPerBatch={6}
+        initialNumToRender={6}
+        removeClippedSubviews={true}
       />
 
       {/* View All Button */}
@@ -228,7 +237,9 @@ export const AchievementCarousel: React.FC<AchievementCarouselProps> = ({
       </TouchableOpacity>
     </View>
   );
-};
+});
+
+AchievementCarousel.displayName = 'AchievementCarousel';
 
 const styles = StyleSheet.create({
   container: {

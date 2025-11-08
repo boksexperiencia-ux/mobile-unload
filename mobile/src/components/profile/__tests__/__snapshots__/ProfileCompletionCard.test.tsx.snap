@@ -1,0 +1,3188 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`ProfileCompletionCard Snapshot Tests should match snapshot for 0% completion 1`] = `
+<View
+  style={
+    [
+      {
+        "borderRadius": 12,
+        "borderWidth": 1,
+        "elevation": 3,
+        "marginHorizontal": 16,
+        "marginVertical": 12,
+        "shadowColor": "#000",
+        "shadowOffset": {
+          "height": 2,
+          "width": 0,
+        },
+        "shadowOpacity": 0.1,
+        "shadowRadius": 4,
+      },
+      {
+        "backgroundColor": "#FFFFFF",
+        "borderColor": "#C7D2FE",
+      },
+    ]
+  }
+>
+  <View
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onClick={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "alignItems": "center",
+        "flexDirection": "row",
+        "opacity": 1,
+        "padding": 16,
+      }
+    }
+  >
+    <View
+      style={
+        {
+          "flex": 1,
+        }
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "fontSize": 16,
+              "fontWeight": "600",
+              "marginBottom": 4,
+            },
+            {
+              "color": "#1F2937",
+            },
+          ]
+        }
+      >
+        Complete Your Profile
+      </Text>
+      <Text
+        style={
+          [
+            {
+              "fontSize": 14,
+            },
+            {
+              "color": "#6B7280",
+            },
+          ]
+        }
+      >
+        0
+        % 
+        complete
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "marginRight": 12,
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "alignItems": "center",
+              "borderRadius": 24,
+              "height": 48,
+              "justifyContent": "center",
+              "width": 48,
+            },
+            {
+              "borderColor": "#8B5CF6",
+              "borderWidth": 4,
+            },
+          ]
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "fontSize": 14,
+                "fontWeight": "700",
+              },
+              {
+                "color": "#8B5CF6",
+              },
+            ]
+          }
+        >
+          0
+          %
+        </Text>
+      </View>
+    </View>
+    <Text
+      allowFontScaling={false}
+      selectable={false}
+      style={
+        [
+          {
+            "color": "#6B7280",
+            "fontSize": 24,
+          },
+          undefined,
+          {
+            "fontFamily": "ionicons",
+            "fontStyle": "normal",
+            "fontWeight": "normal",
+          },
+          {},
+        ]
+      }
+    >
+      
+    </Text>
+  </View>
+  <View
+    style={
+      {
+        "paddingBottom": 16,
+        "paddingHorizontal": 16,
+      }
+    }
+  >
+    <View
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": false,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "borderBottomColor": "#F3F4F6",
+          "borderBottomWidth": 1,
+          "flexDirection": "row",
+          "opacity": 1,
+          "paddingVertical": 12,
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "alignItems": "center",
+              "borderRadius": 12,
+              "borderWidth": 2,
+              "height": 24,
+              "justifyContent": "center",
+              "marginRight": 12,
+              "width": 24,
+            },
+            {
+              "backgroundColor": "transparent",
+              "borderColor": "#C7D2FE",
+            },
+          ]
+        }
+      />
+      <Text
+        allowFontScaling={false}
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#8B5CF6",
+              "fontSize": 20,
+            },
+            {
+              "marginRight": 8,
+            },
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+      <Text
+        style={
+          [
+            {
+              "flex": 1,
+              "fontSize": 14,
+            },
+            {
+              "color": "#1F2937",
+              "textDecorationLine": "none",
+            },
+          ]
+        }
+      >
+        Set Avatar
+      </Text>
+      <View
+        style={
+          [
+            {
+              "borderRadius": 12,
+              "marginRight": 8,
+              "paddingHorizontal": 8,
+              "paddingVertical": 4,
+            },
+            {
+              "backgroundColor": "#FEF3C7",
+            },
+          ]
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "fontSize": 12,
+                "fontWeight": "600",
+              },
+              {
+                "color": "#F59E0B",
+              },
+            ]
+          }
+        >
+          +
+          50
+           XP
+        </Text>
+      </View>
+      <Text
+        allowFontScaling={false}
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#6B7280",
+              "fontSize": 20,
+            },
+            {
+              "marginLeft": 4,
+            },
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+    </View>
+    <View
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": false,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "borderBottomColor": "#F3F4F6",
+          "borderBottomWidth": 1,
+          "flexDirection": "row",
+          "opacity": 1,
+          "paddingVertical": 12,
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "alignItems": "center",
+              "borderRadius": 12,
+              "borderWidth": 2,
+              "height": 24,
+              "justifyContent": "center",
+              "marginRight": 12,
+              "width": 24,
+            },
+            {
+              "backgroundColor": "transparent",
+              "borderColor": "#C7D2FE",
+            },
+          ]
+        }
+      />
+      <Text
+        allowFontScaling={false}
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#8B5CF6",
+              "fontSize": 20,
+            },
+            {
+              "marginRight": 8,
+            },
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+      <Text
+        style={
+          [
+            {
+              "flex": 1,
+              "fontSize": 14,
+            },
+            {
+              "color": "#1F2937",
+              "textDecorationLine": "none",
+            },
+          ]
+        }
+      >
+        Write Bio
+      </Text>
+      <View
+        style={
+          [
+            {
+              "borderRadius": 12,
+              "marginRight": 8,
+              "paddingHorizontal": 8,
+              "paddingVertical": 4,
+            },
+            {
+              "backgroundColor": "#FEF3C7",
+            },
+          ]
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "fontSize": 12,
+                "fontWeight": "600",
+              },
+              {
+                "color": "#F59E0B",
+              },
+            ]
+          }
+        >
+          +
+          30
+           XP
+        </Text>
+      </View>
+      <Text
+        allowFontScaling={false}
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#6B7280",
+              "fontSize": 20,
+            },
+            {
+              "marginLeft": 4,
+            },
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+    </View>
+    <View
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": false,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "borderBottomColor": "#F3F4F6",
+          "borderBottomWidth": 1,
+          "flexDirection": "row",
+          "opacity": 1,
+          "paddingVertical": 12,
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "alignItems": "center",
+              "borderRadius": 12,
+              "borderWidth": 2,
+              "height": 24,
+              "justifyContent": "center",
+              "marginRight": 12,
+              "width": 24,
+            },
+            {
+              "backgroundColor": "transparent",
+              "borderColor": "#C7D2FE",
+            },
+          ]
+        }
+      />
+      <Text
+        allowFontScaling={false}
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#8B5CF6",
+              "fontSize": 20,
+            },
+            {
+              "marginRight": 8,
+            },
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+      <Text
+        style={
+          [
+            {
+              "flex": 1,
+              "fontSize": 14,
+            },
+            {
+              "color": "#1F2937",
+              "textDecorationLine": "none",
+            },
+          ]
+        }
+      >
+        Set Preferences
+      </Text>
+      <View
+        style={
+          [
+            {
+              "borderRadius": 12,
+              "marginRight": 8,
+              "paddingHorizontal": 8,
+              "paddingVertical": 4,
+            },
+            {
+              "backgroundColor": "#FEF3C7",
+            },
+          ]
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "fontSize": 12,
+                "fontWeight": "600",
+              },
+              {
+                "color": "#F59E0B",
+              },
+            ]
+          }
+        >
+          +
+          20
+           XP
+        </Text>
+      </View>
+      <Text
+        allowFontScaling={false}
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#6B7280",
+              "fontSize": 20,
+            },
+            {
+              "marginLeft": 4,
+            },
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+    </View>
+    <View
+      style={
+        [
+          {
+            "alignItems": "center",
+            "borderRadius": 8,
+            "marginTop": 12,
+            "padding": 12,
+          },
+          {
+            "backgroundColor": "#EDE9FE",
+          },
+        ]
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "fontSize": 14,
+              "fontWeight": "500",
+            },
+            {
+              "color": "#1F2937",
+            },
+          ]
+        }
+      >
+        Keep going! 💪
+      </Text>
+    </View>
+  </View>
+</View>
+`;
+
+exports[`ProfileCompletionCard Snapshot Tests should match snapshot for 33% completion 1`] = `
+<View
+  style={
+    [
+      {
+        "borderRadius": 12,
+        "borderWidth": 1,
+        "elevation": 3,
+        "marginHorizontal": 16,
+        "marginVertical": 12,
+        "shadowColor": "#000",
+        "shadowOffset": {
+          "height": 2,
+          "width": 0,
+        },
+        "shadowOpacity": 0.1,
+        "shadowRadius": 4,
+      },
+      {
+        "backgroundColor": "#FFFFFF",
+        "borderColor": "#C7D2FE",
+      },
+    ]
+  }
+>
+  <View
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onClick={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "alignItems": "center",
+        "flexDirection": "row",
+        "opacity": 1,
+        "padding": 16,
+      }
+    }
+  >
+    <View
+      style={
+        {
+          "flex": 1,
+        }
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "fontSize": 16,
+              "fontWeight": "600",
+              "marginBottom": 4,
+            },
+            {
+              "color": "#1F2937",
+            },
+          ]
+        }
+      >
+        Complete Your Profile
+      </Text>
+      <Text
+        style={
+          [
+            {
+              "fontSize": 14,
+            },
+            {
+              "color": "#6B7280",
+            },
+          ]
+        }
+      >
+        67
+        % 
+        complete
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "marginRight": 12,
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "alignItems": "center",
+              "borderRadius": 24,
+              "height": 48,
+              "justifyContent": "center",
+              "width": 48,
+            },
+            {
+              "borderColor": "#8B5CF6",
+              "borderWidth": 4,
+            },
+          ]
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "fontSize": 14,
+                "fontWeight": "700",
+              },
+              {
+                "color": "#8B5CF6",
+              },
+            ]
+          }
+        >
+          67
+          %
+        </Text>
+      </View>
+    </View>
+    <Text
+      allowFontScaling={false}
+      selectable={false}
+      style={
+        [
+          {
+            "color": "#6B7280",
+            "fontSize": 24,
+          },
+          undefined,
+          {
+            "fontFamily": "ionicons",
+            "fontStyle": "normal",
+            "fontWeight": "normal",
+          },
+          {},
+        ]
+      }
+    >
+      
+    </Text>
+  </View>
+  <View
+    style={
+      {
+        "paddingBottom": 16,
+        "paddingHorizontal": 16,
+      }
+    }
+  >
+    <View
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": true,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={false}
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "borderBottomColor": "#F3F4F6",
+          "borderBottomWidth": 1,
+          "flexDirection": "row",
+          "opacity": 1,
+          "paddingVertical": 12,
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "alignItems": "center",
+              "borderRadius": 12,
+              "borderWidth": 2,
+              "height": 24,
+              "justifyContent": "center",
+              "marginRight": 12,
+              "width": 24,
+            },
+            {
+              "backgroundColor": "#10B981",
+              "borderColor": "#10B981",
+            },
+          ]
+        }
+      >
+        <Text
+          allowFontScaling={false}
+          selectable={false}
+          style={
+            [
+              {
+                "color": "#FFFFFF",
+                "fontSize": 16,
+              },
+              undefined,
+              {
+                "fontFamily": "ionicons",
+                "fontStyle": "normal",
+                "fontWeight": "normal",
+              },
+              {},
+            ]
+          }
+        >
+          
+        </Text>
+      </View>
+      <Text
+        allowFontScaling={false}
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#6B7280",
+              "fontSize": 20,
+            },
+            {
+              "marginRight": 8,
+            },
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+      <Text
+        style={
+          [
+            {
+              "flex": 1,
+              "fontSize": 14,
+            },
+            {
+              "color": "#6B7280",
+              "textDecorationLine": "line-through",
+            },
+          ]
+        }
+      >
+        Set Avatar
+      </Text>
+    </View>
+    <View
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": false,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "borderBottomColor": "#F3F4F6",
+          "borderBottomWidth": 1,
+          "flexDirection": "row",
+          "opacity": 1,
+          "paddingVertical": 12,
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "alignItems": "center",
+              "borderRadius": 12,
+              "borderWidth": 2,
+              "height": 24,
+              "justifyContent": "center",
+              "marginRight": 12,
+              "width": 24,
+            },
+            {
+              "backgroundColor": "transparent",
+              "borderColor": "#C7D2FE",
+            },
+          ]
+        }
+      />
+      <Text
+        allowFontScaling={false}
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#8B5CF6",
+              "fontSize": 20,
+            },
+            {
+              "marginRight": 8,
+            },
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+      <Text
+        style={
+          [
+            {
+              "flex": 1,
+              "fontSize": 14,
+            },
+            {
+              "color": "#1F2937",
+              "textDecorationLine": "none",
+            },
+          ]
+        }
+      >
+        Write Bio
+      </Text>
+      <View
+        style={
+          [
+            {
+              "borderRadius": 12,
+              "marginRight": 8,
+              "paddingHorizontal": 8,
+              "paddingVertical": 4,
+            },
+            {
+              "backgroundColor": "#FEF3C7",
+            },
+          ]
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "fontSize": 12,
+                "fontWeight": "600",
+              },
+              {
+                "color": "#F59E0B",
+              },
+            ]
+          }
+        >
+          +
+          30
+           XP
+        </Text>
+      </View>
+      <Text
+        allowFontScaling={false}
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#6B7280",
+              "fontSize": 20,
+            },
+            {
+              "marginLeft": 4,
+            },
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+    </View>
+    <View
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": true,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={false}
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "borderBottomColor": "#F3F4F6",
+          "borderBottomWidth": 1,
+          "flexDirection": "row",
+          "opacity": 1,
+          "paddingVertical": 12,
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "alignItems": "center",
+              "borderRadius": 12,
+              "borderWidth": 2,
+              "height": 24,
+              "justifyContent": "center",
+              "marginRight": 12,
+              "width": 24,
+            },
+            {
+              "backgroundColor": "#10B981",
+              "borderColor": "#10B981",
+            },
+          ]
+        }
+      >
+        <Text
+          allowFontScaling={false}
+          selectable={false}
+          style={
+            [
+              {
+                "color": "#FFFFFF",
+                "fontSize": 16,
+              },
+              undefined,
+              {
+                "fontFamily": "ionicons",
+                "fontStyle": "normal",
+                "fontWeight": "normal",
+              },
+              {},
+            ]
+          }
+        >
+          
+        </Text>
+      </View>
+      <Text
+        allowFontScaling={false}
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#6B7280",
+              "fontSize": 20,
+            },
+            {
+              "marginRight": 8,
+            },
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+      <Text
+        style={
+          [
+            {
+              "flex": 1,
+              "fontSize": 14,
+            },
+            {
+              "color": "#6B7280",
+              "textDecorationLine": "line-through",
+            },
+          ]
+        }
+      >
+        Set Preferences
+      </Text>
+    </View>
+    <View
+      style={
+        [
+          {
+            "alignItems": "center",
+            "borderRadius": 8,
+            "marginTop": 12,
+            "padding": 12,
+          },
+          {
+            "backgroundColor": "#EDE9FE",
+          },
+        ]
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "fontSize": 14,
+              "fontWeight": "500",
+            },
+            {
+              "color": "#1F2937",
+            },
+          ]
+        }
+      >
+        You're almost there! 🎉
+      </Text>
+    </View>
+  </View>
+</View>
+`;
+
+exports[`ProfileCompletionCard Snapshot Tests should match snapshot for 67% completion 1`] = `null`;
+
+exports[`ProfileCompletionCard Snapshot Tests should match snapshot in play mode 1`] = `
+<View
+  style={
+    [
+      {
+        "borderRadius": 12,
+        "borderWidth": 1,
+        "elevation": 3,
+        "marginHorizontal": 16,
+        "marginVertical": 12,
+        "shadowColor": "#000",
+        "shadowOffset": {
+          "height": 2,
+          "width": 0,
+        },
+        "shadowOpacity": 0.1,
+        "shadowRadius": 4,
+      },
+      {
+        "backgroundColor": "#FFFFFF",
+        "borderColor": "#C7D2FE",
+      },
+    ]
+  }
+>
+  <View
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onClick={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "alignItems": "center",
+        "flexDirection": "row",
+        "opacity": 1,
+        "padding": 16,
+      }
+    }
+  >
+    <View
+      style={
+        {
+          "flex": 1,
+        }
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "fontSize": 16,
+              "fontWeight": "600",
+              "marginBottom": 4,
+            },
+            {
+              "color": "#1F2937",
+            },
+          ]
+        }
+      >
+        Complete Your Profile
+      </Text>
+      <Text
+        style={
+          [
+            {
+              "fontSize": 14,
+            },
+            {
+              "color": "#6B7280",
+            },
+          ]
+        }
+      >
+        33
+        % 
+        complete
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "marginRight": 12,
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "alignItems": "center",
+              "borderRadius": 24,
+              "height": 48,
+              "justifyContent": "center",
+              "width": 48,
+            },
+            {
+              "borderColor": "#8B5CF6",
+              "borderWidth": 4,
+            },
+          ]
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "fontSize": 14,
+                "fontWeight": "700",
+              },
+              {
+                "color": "#8B5CF6",
+              },
+            ]
+          }
+        >
+          33
+          %
+        </Text>
+      </View>
+    </View>
+    <Text
+      allowFontScaling={false}
+      selectable={false}
+      style={
+        [
+          {
+            "color": "#6B7280",
+            "fontSize": 24,
+          },
+          undefined,
+          {
+            "fontFamily": "ionicons",
+            "fontStyle": "normal",
+            "fontWeight": "normal",
+          },
+          {},
+        ]
+      }
+    >
+      
+    </Text>
+  </View>
+  <View
+    style={
+      {
+        "paddingBottom": 16,
+        "paddingHorizontal": 16,
+      }
+    }
+  >
+    <View
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": false,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "borderBottomColor": "#F3F4F6",
+          "borderBottomWidth": 1,
+          "flexDirection": "row",
+          "opacity": 1,
+          "paddingVertical": 12,
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "alignItems": "center",
+              "borderRadius": 12,
+              "borderWidth": 2,
+              "height": 24,
+              "justifyContent": "center",
+              "marginRight": 12,
+              "width": 24,
+            },
+            {
+              "backgroundColor": "transparent",
+              "borderColor": "#C7D2FE",
+            },
+          ]
+        }
+      />
+      <Text
+        allowFontScaling={false}
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#8B5CF6",
+              "fontSize": 20,
+            },
+            {
+              "marginRight": 8,
+            },
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+      <Text
+        style={
+          [
+            {
+              "flex": 1,
+              "fontSize": 14,
+            },
+            {
+              "color": "#1F2937",
+              "textDecorationLine": "none",
+            },
+          ]
+        }
+      >
+        Set Avatar
+      </Text>
+      <View
+        style={
+          [
+            {
+              "borderRadius": 12,
+              "marginRight": 8,
+              "paddingHorizontal": 8,
+              "paddingVertical": 4,
+            },
+            {
+              "backgroundColor": "#FEF3C7",
+            },
+          ]
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "fontSize": 12,
+                "fontWeight": "600",
+              },
+              {
+                "color": "#F59E0B",
+              },
+            ]
+          }
+        >
+          +
+          50
+           XP
+        </Text>
+      </View>
+      <Text
+        allowFontScaling={false}
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#6B7280",
+              "fontSize": 20,
+            },
+            {
+              "marginLeft": 4,
+            },
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+    </View>
+    <View
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": false,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "borderBottomColor": "#F3F4F6",
+          "borderBottomWidth": 1,
+          "flexDirection": "row",
+          "opacity": 1,
+          "paddingVertical": 12,
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "alignItems": "center",
+              "borderRadius": 12,
+              "borderWidth": 2,
+              "height": 24,
+              "justifyContent": "center",
+              "marginRight": 12,
+              "width": 24,
+            },
+            {
+              "backgroundColor": "transparent",
+              "borderColor": "#C7D2FE",
+            },
+          ]
+        }
+      />
+      <Text
+        allowFontScaling={false}
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#8B5CF6",
+              "fontSize": 20,
+            },
+            {
+              "marginRight": 8,
+            },
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+      <Text
+        style={
+          [
+            {
+              "flex": 1,
+              "fontSize": 14,
+            },
+            {
+              "color": "#1F2937",
+              "textDecorationLine": "none",
+            },
+          ]
+        }
+      >
+        Write Bio
+      </Text>
+      <View
+        style={
+          [
+            {
+              "borderRadius": 12,
+              "marginRight": 8,
+              "paddingHorizontal": 8,
+              "paddingVertical": 4,
+            },
+            {
+              "backgroundColor": "#FEF3C7",
+            },
+          ]
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "fontSize": 12,
+                "fontWeight": "600",
+              },
+              {
+                "color": "#F59E0B",
+              },
+            ]
+          }
+        >
+          +
+          30
+           XP
+        </Text>
+      </View>
+      <Text
+        allowFontScaling={false}
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#6B7280",
+              "fontSize": 20,
+            },
+            {
+              "marginLeft": 4,
+            },
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+    </View>
+    <View
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": true,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={false}
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "borderBottomColor": "#F3F4F6",
+          "borderBottomWidth": 1,
+          "flexDirection": "row",
+          "opacity": 1,
+          "paddingVertical": 12,
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "alignItems": "center",
+              "borderRadius": 12,
+              "borderWidth": 2,
+              "height": 24,
+              "justifyContent": "center",
+              "marginRight": 12,
+              "width": 24,
+            },
+            {
+              "backgroundColor": "#10B981",
+              "borderColor": "#10B981",
+            },
+          ]
+        }
+      >
+        <Text
+          allowFontScaling={false}
+          selectable={false}
+          style={
+            [
+              {
+                "color": "#FFFFFF",
+                "fontSize": 16,
+              },
+              undefined,
+              {
+                "fontFamily": "ionicons",
+                "fontStyle": "normal",
+                "fontWeight": "normal",
+              },
+              {},
+            ]
+          }
+        >
+          
+        </Text>
+      </View>
+      <Text
+        allowFontScaling={false}
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#6B7280",
+              "fontSize": 20,
+            },
+            {
+              "marginRight": 8,
+            },
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+      <Text
+        style={
+          [
+            {
+              "flex": 1,
+              "fontSize": 14,
+            },
+            {
+              "color": "#6B7280",
+              "textDecorationLine": "line-through",
+            },
+          ]
+        }
+      >
+        Set Preferences
+      </Text>
+    </View>
+    <View
+      style={
+        [
+          {
+            "alignItems": "center",
+            "borderRadius": 8,
+            "marginTop": 12,
+            "padding": 12,
+          },
+          {
+            "backgroundColor": "#EDE9FE",
+          },
+        ]
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "fontSize": 14,
+              "fontWeight": "500",
+            },
+            {
+              "color": "#1F2937",
+            },
+          ]
+        }
+      >
+        Keep going! 💪
+      </Text>
+    </View>
+  </View>
+</View>
+`;
+
+exports[`ProfileCompletionCard Snapshot Tests should match snapshot in pro mode 1`] = `
+<View
+  style={
+    [
+      {
+        "borderRadius": 12,
+        "borderWidth": 1,
+        "elevation": 3,
+        "marginHorizontal": 16,
+        "marginVertical": 12,
+        "shadowColor": "#000",
+        "shadowOffset": {
+          "height": 2,
+          "width": 0,
+        },
+        "shadowOpacity": 0.1,
+        "shadowRadius": 4,
+      },
+      {
+        "backgroundColor": "#FFFFFF",
+        "borderColor": "#E5E7EB",
+      },
+    ]
+  }
+>
+  <View
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onClick={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "alignItems": "center",
+        "flexDirection": "row",
+        "opacity": 1,
+        "padding": 16,
+      }
+    }
+  >
+    <View
+      style={
+        {
+          "flex": 1,
+        }
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "fontSize": 16,
+              "fontWeight": "600",
+              "marginBottom": 4,
+            },
+            {
+              "color": "#1F2937",
+            },
+          ]
+        }
+      >
+        Complete Your Profile
+      </Text>
+      <Text
+        style={
+          [
+            {
+              "fontSize": 14,
+            },
+            {
+              "color": "#6B7280",
+            },
+          ]
+        }
+      >
+        33
+        % 
+        complete
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "marginRight": 12,
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "alignItems": "center",
+              "borderRadius": 24,
+              "height": 48,
+              "justifyContent": "center",
+              "width": 48,
+            },
+            {
+              "borderColor": "#3B82F6",
+              "borderWidth": 4,
+            },
+          ]
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "fontSize": 14,
+                "fontWeight": "700",
+              },
+              {
+                "color": "#3B82F6",
+              },
+            ]
+          }
+        >
+          33
+          %
+        </Text>
+      </View>
+    </View>
+    <Text
+      allowFontScaling={false}
+      selectable={false}
+      style={
+        [
+          {
+            "color": "#6B7280",
+            "fontSize": 24,
+          },
+          undefined,
+          {
+            "fontFamily": "ionicons",
+            "fontStyle": "normal",
+            "fontWeight": "normal",
+          },
+          {},
+        ]
+      }
+    >
+      
+    </Text>
+  </View>
+  <View
+    style={
+      {
+        "paddingBottom": 16,
+        "paddingHorizontal": 16,
+      }
+    }
+  >
+    <View
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": false,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "borderBottomColor": "#F3F4F6",
+          "borderBottomWidth": 1,
+          "flexDirection": "row",
+          "opacity": 1,
+          "paddingVertical": 12,
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "alignItems": "center",
+              "borderRadius": 12,
+              "borderWidth": 2,
+              "height": 24,
+              "justifyContent": "center",
+              "marginRight": 12,
+              "width": 24,
+            },
+            {
+              "backgroundColor": "transparent",
+              "borderColor": "#E5E7EB",
+            },
+          ]
+        }
+      />
+      <Text
+        allowFontScaling={false}
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#3B82F6",
+              "fontSize": 20,
+            },
+            {
+              "marginRight": 8,
+            },
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+      <Text
+        style={
+          [
+            {
+              "flex": 1,
+              "fontSize": 14,
+            },
+            {
+              "color": "#1F2937",
+              "textDecorationLine": "none",
+            },
+          ]
+        }
+      >
+        Set Avatar
+      </Text>
+      <View
+        style={
+          [
+            {
+              "borderRadius": 12,
+              "marginRight": 8,
+              "paddingHorizontal": 8,
+              "paddingVertical": 4,
+            },
+            {
+              "backgroundColor": "#F3F4F6",
+            },
+          ]
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "fontSize": 12,
+                "fontWeight": "600",
+              },
+              {
+                "color": "#6B7280",
+              },
+            ]
+          }
+        >
+          +
+          50
+           XP
+        </Text>
+      </View>
+      <Text
+        allowFontScaling={false}
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#6B7280",
+              "fontSize": 20,
+            },
+            {
+              "marginLeft": 4,
+            },
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+    </View>
+    <View
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": false,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "borderBottomColor": "#F3F4F6",
+          "borderBottomWidth": 1,
+          "flexDirection": "row",
+          "opacity": 1,
+          "paddingVertical": 12,
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "alignItems": "center",
+              "borderRadius": 12,
+              "borderWidth": 2,
+              "height": 24,
+              "justifyContent": "center",
+              "marginRight": 12,
+              "width": 24,
+            },
+            {
+              "backgroundColor": "transparent",
+              "borderColor": "#E5E7EB",
+            },
+          ]
+        }
+      />
+      <Text
+        allowFontScaling={false}
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#3B82F6",
+              "fontSize": 20,
+            },
+            {
+              "marginRight": 8,
+            },
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+      <Text
+        style={
+          [
+            {
+              "flex": 1,
+              "fontSize": 14,
+            },
+            {
+              "color": "#1F2937",
+              "textDecorationLine": "none",
+            },
+          ]
+        }
+      >
+        Write Bio
+      </Text>
+      <View
+        style={
+          [
+            {
+              "borderRadius": 12,
+              "marginRight": 8,
+              "paddingHorizontal": 8,
+              "paddingVertical": 4,
+            },
+            {
+              "backgroundColor": "#F3F4F6",
+            },
+          ]
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "fontSize": 12,
+                "fontWeight": "600",
+              },
+              {
+                "color": "#6B7280",
+              },
+            ]
+          }
+        >
+          +
+          30
+           XP
+        </Text>
+      </View>
+      <Text
+        allowFontScaling={false}
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#6B7280",
+              "fontSize": 20,
+            },
+            {
+              "marginLeft": 4,
+            },
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+    </View>
+    <View
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": true,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={false}
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "borderBottomColor": "#F3F4F6",
+          "borderBottomWidth": 1,
+          "flexDirection": "row",
+          "opacity": 1,
+          "paddingVertical": 12,
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "alignItems": "center",
+              "borderRadius": 12,
+              "borderWidth": 2,
+              "height": 24,
+              "justifyContent": "center",
+              "marginRight": 12,
+              "width": 24,
+            },
+            {
+              "backgroundColor": "#10B981",
+              "borderColor": "#10B981",
+            },
+          ]
+        }
+      >
+        <Text
+          allowFontScaling={false}
+          selectable={false}
+          style={
+            [
+              {
+                "color": "#FFFFFF",
+                "fontSize": 16,
+              },
+              undefined,
+              {
+                "fontFamily": "ionicons",
+                "fontStyle": "normal",
+                "fontWeight": "normal",
+              },
+              {},
+            ]
+          }
+        >
+          
+        </Text>
+      </View>
+      <Text
+        allowFontScaling={false}
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#6B7280",
+              "fontSize": 20,
+            },
+            {
+              "marginRight": 8,
+            },
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+      <Text
+        style={
+          [
+            {
+              "flex": 1,
+              "fontSize": 14,
+            },
+            {
+              "color": "#6B7280",
+              "textDecorationLine": "line-through",
+            },
+          ]
+        }
+      >
+        Set Preferences
+      </Text>
+    </View>
+    <View
+      style={
+        [
+          {
+            "alignItems": "center",
+            "borderRadius": 8,
+            "marginTop": 12,
+            "padding": 12,
+          },
+          {
+            "backgroundColor": "#F3F4F6",
+          },
+        ]
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "fontSize": 14,
+              "fontWeight": "500",
+            },
+            {
+              "color": "#1F2937",
+            },
+          ]
+        }
+      >
+        Keep going! 💪
+      </Text>
+    </View>
+  </View>
+</View>
+`;
+
+exports[`ProfileCompletionCard Snapshot Tests should match snapshot when collapsed 1`] = `
+<View
+  style={
+    [
+      {
+        "borderRadius": 12,
+        "borderWidth": 1,
+        "elevation": 3,
+        "marginHorizontal": 16,
+        "marginVertical": 12,
+        "shadowColor": "#000",
+        "shadowOffset": {
+          "height": 2,
+          "width": 0,
+        },
+        "shadowOpacity": 0.1,
+        "shadowRadius": 4,
+      },
+      {
+        "backgroundColor": "#FFFFFF",
+        "borderColor": "#C7D2FE",
+      },
+    ]
+  }
+>
+  <View
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onClick={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "alignItems": "center",
+        "flexDirection": "row",
+        "opacity": 1,
+        "padding": 16,
+      }
+    }
+  >
+    <View
+      style={
+        {
+          "flex": 1,
+        }
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "fontSize": 16,
+              "fontWeight": "600",
+              "marginBottom": 4,
+            },
+            {
+              "color": "#1F2937",
+            },
+          ]
+        }
+      >
+        Complete Your Profile
+      </Text>
+      <Text
+        style={
+          [
+            {
+              "fontSize": 14,
+            },
+            {
+              "color": "#6B7280",
+            },
+          ]
+        }
+      >
+        33
+        % 
+        complete
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "marginRight": 12,
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "alignItems": "center",
+              "borderRadius": 24,
+              "height": 48,
+              "justifyContent": "center",
+              "width": 48,
+            },
+            {
+              "borderColor": "#8B5CF6",
+              "borderWidth": 4,
+            },
+          ]
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "fontSize": 14,
+                "fontWeight": "700",
+              },
+              {
+                "color": "#8B5CF6",
+              },
+            ]
+          }
+        >
+          33
+          %
+        </Text>
+      </View>
+    </View>
+    <Text
+      allowFontScaling={false}
+      selectable={false}
+      style={
+        [
+          {
+            "color": "#6B7280",
+            "fontSize": 24,
+          },
+          undefined,
+          {
+            "fontFamily": "ionicons",
+            "fontStyle": "normal",
+            "fontWeight": "normal",
+          },
+          {},
+        ]
+      }
+    >
+      
+    </Text>
+  </View>
+  <View
+    style={
+      {
+        "paddingBottom": 16,
+        "paddingHorizontal": 16,
+      }
+    }
+  >
+    <View
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": false,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "borderBottomColor": "#F3F4F6",
+          "borderBottomWidth": 1,
+          "flexDirection": "row",
+          "opacity": 1,
+          "paddingVertical": 12,
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "alignItems": "center",
+              "borderRadius": 12,
+              "borderWidth": 2,
+              "height": 24,
+              "justifyContent": "center",
+              "marginRight": 12,
+              "width": 24,
+            },
+            {
+              "backgroundColor": "transparent",
+              "borderColor": "#C7D2FE",
+            },
+          ]
+        }
+      />
+      <Text
+        allowFontScaling={false}
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#8B5CF6",
+              "fontSize": 20,
+            },
+            {
+              "marginRight": 8,
+            },
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+      <Text
+        style={
+          [
+            {
+              "flex": 1,
+              "fontSize": 14,
+            },
+            {
+              "color": "#1F2937",
+              "textDecorationLine": "none",
+            },
+          ]
+        }
+      >
+        Set Avatar
+      </Text>
+      <View
+        style={
+          [
+            {
+              "borderRadius": 12,
+              "marginRight": 8,
+              "paddingHorizontal": 8,
+              "paddingVertical": 4,
+            },
+            {
+              "backgroundColor": "#FEF3C7",
+            },
+          ]
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "fontSize": 12,
+                "fontWeight": "600",
+              },
+              {
+                "color": "#F59E0B",
+              },
+            ]
+          }
+        >
+          +
+          50
+           XP
+        </Text>
+      </View>
+      <Text
+        allowFontScaling={false}
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#6B7280",
+              "fontSize": 20,
+            },
+            {
+              "marginLeft": 4,
+            },
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+    </View>
+    <View
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": false,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "borderBottomColor": "#F3F4F6",
+          "borderBottomWidth": 1,
+          "flexDirection": "row",
+          "opacity": 1,
+          "paddingVertical": 12,
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "alignItems": "center",
+              "borderRadius": 12,
+              "borderWidth": 2,
+              "height": 24,
+              "justifyContent": "center",
+              "marginRight": 12,
+              "width": 24,
+            },
+            {
+              "backgroundColor": "transparent",
+              "borderColor": "#C7D2FE",
+            },
+          ]
+        }
+      />
+      <Text
+        allowFontScaling={false}
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#8B5CF6",
+              "fontSize": 20,
+            },
+            {
+              "marginRight": 8,
+            },
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+      <Text
+        style={
+          [
+            {
+              "flex": 1,
+              "fontSize": 14,
+            },
+            {
+              "color": "#1F2937",
+              "textDecorationLine": "none",
+            },
+          ]
+        }
+      >
+        Write Bio
+      </Text>
+      <View
+        style={
+          [
+            {
+              "borderRadius": 12,
+              "marginRight": 8,
+              "paddingHorizontal": 8,
+              "paddingVertical": 4,
+            },
+            {
+              "backgroundColor": "#FEF3C7",
+            },
+          ]
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "fontSize": 12,
+                "fontWeight": "600",
+              },
+              {
+                "color": "#F59E0B",
+              },
+            ]
+          }
+        >
+          +
+          30
+           XP
+        </Text>
+      </View>
+      <Text
+        allowFontScaling={false}
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#6B7280",
+              "fontSize": 20,
+            },
+            {
+              "marginLeft": 4,
+            },
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+    </View>
+    <View
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": true,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={false}
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "alignItems": "center",
+          "borderBottomColor": "#F3F4F6",
+          "borderBottomWidth": 1,
+          "flexDirection": "row",
+          "opacity": 1,
+          "paddingVertical": 12,
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "alignItems": "center",
+              "borderRadius": 12,
+              "borderWidth": 2,
+              "height": 24,
+              "justifyContent": "center",
+              "marginRight": 12,
+              "width": 24,
+            },
+            {
+              "backgroundColor": "#10B981",
+              "borderColor": "#10B981",
+            },
+          ]
+        }
+      >
+        <Text
+          allowFontScaling={false}
+          selectable={false}
+          style={
+            [
+              {
+                "color": "#FFFFFF",
+                "fontSize": 16,
+              },
+              undefined,
+              {
+                "fontFamily": "ionicons",
+                "fontStyle": "normal",
+                "fontWeight": "normal",
+              },
+              {},
+            ]
+          }
+        >
+          
+        </Text>
+      </View>
+      <Text
+        allowFontScaling={false}
+        selectable={false}
+        style={
+          [
+            {
+              "color": "#6B7280",
+              "fontSize": 20,
+            },
+            {
+              "marginRight": 8,
+            },
+            {
+              "fontFamily": "ionicons",
+              "fontStyle": "normal",
+              "fontWeight": "normal",
+            },
+            {},
+          ]
+        }
+      >
+        
+      </Text>
+      <Text
+        style={
+          [
+            {
+              "flex": 1,
+              "fontSize": 14,
+            },
+            {
+              "color": "#6B7280",
+              "textDecorationLine": "line-through",
+            },
+          ]
+        }
+      >
+        Set Preferences
+      </Text>
+    </View>
+    <View
+      style={
+        [
+          {
+            "alignItems": "center",
+            "borderRadius": 8,
+            "marginTop": 12,
+            "padding": 12,
+          },
+          {
+            "backgroundColor": "#EDE9FE",
+          },
+        ]
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "fontSize": 14,
+              "fontWeight": "500",
+            },
+            {
+              "color": "#1F2937",
+            },
+          ]
+        }
+      >
+        Keep going! 💪
+      </Text>
+    </View>
+  </View>
+</View>
+`;

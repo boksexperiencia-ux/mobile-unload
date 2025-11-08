@@ -21,7 +21,7 @@ export interface StatCardProps {
   style?: ViewStyle;
 }
 
-export const StatCard: React.FC<StatCardProps> = ({
+export const StatCard: React.FC<StatCardProps> = React.memo(({
   label,
   value,
   icon,
@@ -74,7 +74,9 @@ export const StatCard: React.FC<StatCardProps> = ({
       </View>
     </View>
   );
-};
+});
+
+StatCard.displayName = 'StatCard';
 
 const styles = StyleSheet.create({
   container: {

@@ -16,8 +16,11 @@ import { useI18n } from '@/i18n/hooks';
 import { useAppDispatch, useAppSelector } from '@/store';
 import { selectCurrentUser, updateUser, updateAvatar, updatePreferences } from '@/features/auth/store/authSlice';
 import { AvatarPicker } from '@/components/profile/AvatarPicker';
+import { SyncStatusIndicator } from '@/components/profile/SyncStatusIndicator';
 import { router } from '@/utils/navigation';
 import { useTheme } from '../../app/contexts/ThemeContext';
+import { profileSyncService } from '@/services/profileSyncService';
+import { useProfileSync } from '@/hooks/useProfileSync';
 
 const COLORS = ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#EC4899', '#6B7280'];
 
@@ -25,7 +28,8 @@ export default function EditProfileScreen() {
   const { t, changeLanguage, currentLanguage } = useI18n();
   const dispatch = useAppDispatch();
   const user = useAppSelector(selectCurrentUser);
-  const { displayMode, displayTheme } = useTheme();
+  const { displayMode, displayTheme, setDisplayMode } = useTheme();
+  const { isOnline } = useProfileSync();
 
   const [name, setName] = useState(user?.name || '');
   const [username, setUsername] = useState(user?.username || '');
@@ -46,13 +50,89 @@ export default function EditProfileScreen() {
   const [quietHoursEnabled, setQuietHoursEnabled] = useState(
     user?.preferences?.notifications.quietHours?.enabled ?? false
   );
+  const [quietHoursStart, setQuietHoursStart] = useState(
+    user?.preferences?.notifications.quietHours?.start || '22:00'
+  );
+  const [quietHoursEnd, setQuietHoursEnd] = useState(
+    user?.preferences?.notifications.quietHours?.end || '07:00'
+  );
+
+  // Notification categories
+  const [notificationCategories, setNotificationCategories] = useState({
+    tasks: user?.preferences?.notifications.categories?.tasks ?? true,
+    calendar: user?.preferences?.notifications.categories?.calendar ?? true,
+    budget: user?.preferences?.notifications.categories?.budget ?? true,
+    health: user?.preferences?.notifications.categories?.health ?? true,
+    chat: user?.preferences?.notifications.categories?.chat ?? true,
+    achievements: user?.preferences?.notifications.categories?.achievements ?? true,
+    family: user?.preferences?.notifications.categories?.family ?? true,
+  });
 
   const [isAvatarPickerVisible, setIsAvatarPickerVisible] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const [saveSuccess, setSaveSuccess] = useState(false);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
+
+  // Validation errors
+  const [nameError, setNameError] = useState<string | null>(null);
+  const [usernameError, setUsernameError] = useState<string | null>(null);
+  const [bioError, setBioError] = useState<string | null>(null);
 
   // Auto-save debounce
   const saveTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const saveSuccessTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Validation functions
+  const validateName = (value: string): string | null => {
+    if (!value || value.trim().length === 0) {
+      return t('profile:validation.nameRequired', 'Name is required');
+    }
+    if (value.length < 2) {
+      return t('profile:validation.nameMinLength', 'Name must be at least 2 characters');
+    }
+    if (value.length > 50) {
+      return t('profile:validation.nameMaxLength', 'Name must be at most 50 characters');
+    }
+    if (!/^[a-zA-Z\s]+$/.test(value)) {
+      return t('profile:validation.namePattern', 'Name must contain only letters and spaces');
+    }
+    return null;
+  };
+
+  const validateUsername = (value: string): string | null => {
+    if (!value || value.trim().length === 0) {
+      return null; // Username is optional
+    }
+    if (value.length < 3) {
+      return t('profile:validation.usernameMinLength', 'Username must be at least 3 characters');
+    }
+    if (value.length > 20) {
+      return t('profile:validation.usernameMaxLength', 'Username must be at most 20 characters');
+    }
+    if (!/^[a-zA-Z0-9_]+$/.test(value)) {
+      return t('profile:validation.usernamePattern', 'Username must contain only letters, numbers, and underscores');
+    }
+    return null;
+  };
+
+  const validateBio = (value: string): string | null => {
+    if (value.length > 200) {
+      return t('profile:validation.bioMaxLength', 'Bio must be at most 200 characters');
+    }
+    return null;
+  };
+
+  const validateAllFields = (): boolean => {
+    const nameErr = validateName(name);
+    const usernameErr = validateUsername(username);
+    const bioErr = validateBio(bio);
+
+    setNameError(nameErr);
+    setUsernameError(usernameErr);
+    setBioError(bioErr);
+
+    return !nameErr && !usernameErr && !bioErr;
+  };
 
   // Track changes
   useEffect(() => {
@@ -63,7 +143,12 @@ export default function EditProfileScreen() {
       favoriteColor !== (user?.favoriteColor || COLORS[0]) ||
       mode !== (user?.preferences?.mode || 'play') ||
       theme !== (user?.preferences?.theme || 'system') ||
-      language !== (user?.preferences?.language || currentLanguage);
+      language !== (user?.preferences?.language || currentLanguage) ||
+      notificationsEnabled !== (user?.preferences?.notifications.enabled ?? true) ||
+      pushEnabled !== (user?.preferences?.notifications.push ?? true) ||
+      soundEnabled !== (user?.preferences?.notifications.sound ?? true) ||
+      quietHoursEnabled !== (user?.preferences?.notifications.quietHours?.enabled ?? false) ||
+      JSON.stringify(notificationCategories) !== JSON.stringify(user?.preferences?.notifications.categories || {});
 
     setHasUnsavedChanges(hasChanges);
 
@@ -82,52 +167,69 @@ export default function EditProfileScreen() {
         clearTimeout(saveTimeoutRef.current);
       }
     };
-  }, [name, username, bio, favoriteColor, mode, theme, language]);
+  }, [name, username, bio, favoriteColor, mode, theme, language, notificationsEnabled, pushEnabled, soundEnabled, quietHoursEnabled, notificationCategories]);
+
+  // Validate fields on change
+  useEffect(() => {
+    if (name !== (user?.name || '')) {
+      setNameError(validateName(name));
+    }
+  }, [name]);
+
+  useEffect(() => {
+    if (username !== (user?.username || '')) {
+      setUsernameError(validateUsername(username));
+    }
+  }, [username]);
+
+  useEffect(() => {
+    if (bio !== (user?.bio || '')) {
+      setBioError(validateBio(bio));
+    }
+  }, [bio]);
 
   const handleSave = async () => {
+    // Validate all fields before saving
+    if (!validateAllFields()) {
+      return;
+    }
+
     try {
       setIsSaving(true);
+      setSaveSuccess(false);
 
-      // Update user profile
-      dispatch(
-        updateUser({
-          name,
-          username: username || undefined,
-          bio: bio || undefined,
-          favoriteColor,
-        })
-      );
+      if (!user?.id) {
+        throw new Error('User ID not found');
+      }
 
-      // Update preferences
-      dispatch(
-        updatePreferences({
-          mode,
-          theme: theme as 'light' | 'dark' | 'system',
-          language: language as 'en' | 'es' | 'fr',
-          notifications: {
-            enabled: notificationsEnabled,
-            push: pushEnabled,
-            sound: soundEnabled,
-            vibration: true,
-            categories: user?.preferences?.notifications.categories || {
-              tasks: true,
-              calendar: true,
-              budget: true,
-              health: true,
-              chat: true,
-              achievements: true,
-              family: true,
-            },
-            quietHours: quietHoursEnabled
-              ? {
-                  enabled: true,
-                  start: '22:00',
-                  end: '07:00',
-                }
-              : undefined,
-          },
-        })
-      );
+      // Queue profile update for offline sync
+      await profileSyncService.queueProfileUpdate(user.id, {
+        name,
+        username: username || undefined,
+        bio: bio || undefined,
+        favoriteColor,
+      });
+
+      // Queue preferences update for offline sync
+      await profileSyncService.queuePreferencesUpdate(user.id, {
+        mode,
+        theme: theme as 'light' | 'dark' | 'system',
+        language: language as 'en' | 'es' | 'fr',
+        notifications: {
+          enabled: notificationsEnabled,
+          push: pushEnabled,
+          sound: soundEnabled,
+          vibration: true,
+          categories: notificationCategories,
+          quietHours: quietHoursEnabled
+            ? {
+                enabled: true,
+                start: quietHoursStart,
+                end: quietHoursEnd,
+              }
+            : undefined,
+        },
+      });
 
       // Update language if changed
       if (language !== currentLanguage) {
@@ -135,22 +237,50 @@ export default function EditProfileScreen() {
       }
 
       setHasUnsavedChanges(false);
-      // Show subtle success feedback
-      // TODO: Add toast notification
+      setSaveSuccess(true);
+
+      // Clear success message after 2 seconds
+      if (saveSuccessTimeoutRef.current) {
+        clearTimeout(saveSuccessTimeoutRef.current);
+      }
+      saveSuccessTimeoutRef.current = setTimeout(() => {
+        setSaveSuccess(false);
+      }, 2000);
     } catch (error) {
       console.error('Error saving profile:', error);
       Alert.alert(
         t('profile:messages.errorUpdating', 'Error'),
-        t('profile:messages.errorUpdatingDescription', 'Failed to update profile')
+        isOnline
+          ? t('profile:messages.errorUpdatingDescription', 'Failed to update profile')
+          : t('profile:messages.offlineQueuedDescription', 'Changes saved locally and will sync when online')
       );
     } finally {
       setIsSaving(false);
     }
   };
 
-  const handleAvatarSelected = (avatarUrl: string, avatarType: 'upload' | 'preset' | 'ai') => {
-    dispatch(updateAvatar({ avatar: avatarUrl, avatarType }));
-    setIsAvatarPickerVisible(false);
+  const handleAvatarSelected = async (avatarUrl: string, avatarType: 'upload' | 'preset' | 'ai') => {
+    try {
+      if (!user?.id) {
+        throw new Error('User ID not found');
+      }
+
+      // Queue avatar update for offline sync
+      await profileSyncService.queueAvatarUpdate(user.id, {
+        avatar: avatarUrl,
+        avatarType,
+      });
+
+      setIsAvatarPickerVisible(false);
+    } catch (error) {
+      console.error('Error updating avatar:', error);
+      Alert.alert(
+        t('profile:messages.errorUpdating', 'Error'),
+        isOnline
+          ? t('profile:messages.errorUpdatingAvatar', 'Failed to update avatar')
+          : t('profile:messages.offlineQueuedDescription', 'Changes saved locally and will sync when online')
+      );
+    }
   };
 
   const handleBack = () => {
@@ -186,99 +316,268 @@ export default function EditProfileScreen() {
   return (
     <View style={[styles.container, { backgroundColor: displayTheme.colors.background }]}>
       {/* Header */}
-      <View style={[styles.header, { backgroundColor: displayTheme.colors.surface, borderBottomColor: displayTheme.colors.border }]}>
-        <TouchableOpacity onPress={handleBack} style={styles.backButton}>
-          <Ionicons name="arrow-back" size={24} color={displayTheme.colors.textPrimary} />
+      <View style={[
+        styles.header,
+        {
+          backgroundColor: displayTheme.colors.surface,
+          borderBottomColor: displayTheme.colors.border,
+          paddingHorizontal: displayTheme.spacing.screenPadding,
+          paddingVertical: displayTheme.spacing.md,
+        }
+      ]}>
+        <TouchableOpacity 
+          onPress={handleBack} 
+          style={styles.backButton}
+          accessible={true}
+          accessibilityRole="button"
+          accessibilityLabel={t('common:buttons.back', 'Back')}
+          accessibilityHint={t('profile:edit.backHint', 'Double tap to go back, will prompt to save if there are unsaved changes')}
+        >
+          <Ionicons 
+            name="arrow-back" 
+            size={displayTheme.components.icon.size.large} 
+            color={displayTheme.colors.textPrimary} 
+          />
         </TouchableOpacity>
-        <Text style={[styles.headerTitle, { color: displayTheme.colors.textPrimary, fontSize: isPro ? 16 : 18 }]}>
+        <Text style={[
+          styles.headerTitle,
+          {
+            color: displayTheme.colors.textPrimary,
+            fontSize: displayTheme.typography.headings.h3.fontSize,
+            fontWeight: displayTheme.typography.headings.h3.fontWeight,
+          }
+        ]}>
           {t('profile:editProfile', 'Edit Profile')}
         </Text>
-        <TouchableOpacity
-          onPress={handleSave}
-          style={[
-            styles.saveButton,
-            { borderRadius: isPro ? 6 : 8 },
-            hasUnsavedChanges && { backgroundColor: displayTheme.colors.primary },
-          ]}
-          disabled={isSaving || !hasUnsavedChanges}
-        >
-          {isSaving ? (
-            <ActivityIndicator size="small" color={displayTheme.colors.primary} />
-          ) : (
-            <Text style={[styles.saveButtonText, hasUnsavedChanges && { color: '#FFFFFF' }, { color: hasUnsavedChanges ? '#FFFFFF' : displayTheme.colors.textSecondary }]}>
-              {t('common:buttons.save', 'Save')}
-            </Text>
+        <View style={styles.saveContainer}>
+          {isSaving && (
+            <View style={[styles.savingIndicator, { gap: displayTheme.spacing.xs }]}>
+              <ActivityIndicator size="small" color={displayTheme.colors.primary} />
+              <Text style={[
+                styles.savingText,
+                {
+                  color: displayTheme.colors.textSecondary,
+                  fontSize: displayTheme.typography.body.small.fontSize,
+                }
+              ]}>
+                {t('profile:messages.saving', 'Saving...')}
+              </Text>
+            </View>
           )}
-        </TouchableOpacity>
+          {saveSuccess && !isSaving && (
+            <SyncStatusIndicator variant="compact" showRetryButton={false} />
+          )}
+          {!isSaving && !saveSuccess && (
+            <TouchableOpacity
+              onPress={handleSave}
+              style={[
+                styles.saveButton,
+                {
+                  borderRadius: displayTheme.borderRadius.md,
+                  paddingHorizontal: displayTheme.spacing.md,
+                  paddingVertical: displayTheme.spacing.sm,
+                },
+                hasUnsavedChanges && { backgroundColor: displayTheme.colors.primary },
+              ]}
+              disabled={!hasUnsavedChanges}
+              accessible={true}
+              accessibilityRole="button"
+              accessibilityLabel={t('common:buttons.save', 'Save')}
+              accessibilityHint={hasUnsavedChanges ? t('profile:edit.saveHint', 'Double tap to save your changes') : t('profile:edit.noChangesHint', 'No changes to save')}
+              accessibilityState={{ disabled: !hasUnsavedChanges }}
+            >
+              <Text style={[
+                styles.saveButtonText,
+                {
+                  color: hasUnsavedChanges ? '#FFFFFF' : displayTheme.colors.textSecondary,
+                  fontSize: displayTheme.typography.body.regular.fontSize,
+                  fontWeight: displayTheme.typography.weights.semibold,
+                }
+              ]}>
+                {t('common:buttons.save', 'Save')}
+              </Text>
+            </TouchableOpacity>
+          )}
+        </View>
       </View>
 
-      <ScrollView style={styles.content} contentContainerStyle={styles.contentContainer}>
+      <ScrollView 
+        style={styles.content} 
+        contentContainerStyle={[
+          styles.contentContainer,
+          { paddingBottom: displayTheme.spacing.screenPadding * 2 }
+        ]}
+      >
         {/* Avatar Section */}
-        <View style={[styles.section, { backgroundColor: displayTheme.colors.surface, padding: isPro ? 16 : 20, borderRadius: isPro ? 8 : 12 }]}>
+        <View style={[
+          styles.section,
+          {
+            backgroundColor: displayTheme.colors.surface,
+            padding: displayTheme.components.card.padding,
+            borderRadius: displayTheme.borderRadius.lg,
+            marginTop: displayTheme.spacing.sectionSpacing,
+            ...displayTheme.shadows.sm,
+          }
+        ]}>
           <TouchableOpacity
             style={styles.avatarContainer}
             onPress={() => setIsAvatarPickerVisible(true)}
             activeOpacity={0.7}
+            accessible={true}
+            accessibilityRole="imagebutton"
+            accessibilityLabel={t('profile:avatar.label', 'Profile avatar for {{name}}', { name: user?.name || 'user' })}
+            accessibilityHint={t('profile:avatar.changeHint', 'Double tap to change your avatar')}
           >
             {user?.avatar ? (
-              <Image source={{ uri: user.avatar }} style={[styles.avatar, { width: isPro ? 100 : 120, height: isPro ? 100 : 120, borderRadius: isPro ? 50 : 60 }]} />
+              <Image 
+                source={{ uri: user.avatar }} 
+                style={[
+                  styles.avatar,
+                  {
+                    width: displayTheme.components.avatar.size.large,
+                    height: displayTheme.components.avatar.size.large,
+                    borderRadius: displayTheme.components.avatar.size.large / 2,
+                  }
+                ]} 
+              />
             ) : (
-              <View style={[styles.avatarPlaceholder, { backgroundColor: displayTheme.colors.muted, width: isPro ? 100 : 120, height: isPro ? 100 : 120, borderRadius: isPro ? 50 : 60 }]}>
-                <Ionicons name="person" size={isPro ? 40 : 48} color={displayTheme.colors.textSecondary} />
+              <View style={[
+                styles.avatarPlaceholder,
+                {
+                  backgroundColor: displayTheme.colors.border,
+                  width: displayTheme.components.avatar.size.large,
+                  height: displayTheme.components.avatar.size.large,
+                  borderRadius: displayTheme.components.avatar.size.large / 2,
+                }
+              ]}>
+                <Ionicons 
+                  name="person" 
+                  size={displayTheme.components.avatar.size.large / 2.5} 
+                  color={displayTheme.colors.textSecondary} 
+                />
               </View>
             )}
-            <View style={[styles.avatarEditBadge, { backgroundColor: displayTheme.colors.primary }]}>
-              <Ionicons name="camera" size={16} color="#FFFFFF" />
+            <View style={[
+              styles.avatarEditBadge,
+              {
+                backgroundColor: displayTheme.colors.primary,
+                width: displayTheme.components.avatar.size.medium,
+                height: displayTheme.components.avatar.size.medium,
+                borderRadius: displayTheme.components.avatar.size.medium / 2,
+              }
+            ]}>
+              <Ionicons 
+                name="camera" 
+                size={displayTheme.components.icon.size.small} 
+                color="#FFFFFF" 
+              />
             </View>
           </TouchableOpacity>
-          <Text style={[styles.avatarLabel, { color: displayTheme.colors.textSecondary, fontSize: isPro ? 12 : 14 }]}>
+          <Text style={[
+            styles.avatarLabel,
+            {
+              color: displayTheme.colors.textSecondary,
+              fontSize: displayTheme.typography.body.small.fontSize,
+              marginTop: displayTheme.spacing.sm,
+            }
+          ]}>
             {t('profile:actions.tapToChange', 'Tap to change avatar')}
           </Text>
         </View>
 
         {/* Basic Info */}
-        <View style={[styles.section, { backgroundColor: displayTheme.colors.surface, padding: isPro ? 16 : 20, borderRadius: isPro ? 8 : 12 }]}>
-          <Text style={[styles.sectionTitle, { color: displayTheme.colors.textPrimary, fontSize: isPro ? 14 : 16 }]}>
+        <View style={[
+          styles.section,
+          {
+            backgroundColor: displayTheme.colors.surface,
+            padding: displayTheme.components.card.padding,
+            borderRadius: displayTheme.borderRadius.lg,
+            marginTop: displayTheme.spacing.sectionSpacing,
+            ...displayTheme.shadows.sm,
+          }
+        ]}>
+          <Text style={[
+            styles.sectionTitle,
+            {
+              color: displayTheme.colors.textPrimary,
+              fontSize: displayTheme.typography.headings.h4.fontSize,
+              fontWeight: displayTheme.typography.headings.h4.fontWeight,
+              marginBottom: displayTheme.spacing.md,
+            }
+          ]}>
             {t('profile:sections.basicInfo', 'Basic Information')}
           </Text>
 
-          <View style={styles.inputGroup}>
-            <Text style={[styles.inputLabel, { color: displayTheme.colors.textPrimary, fontSize: isPro ? 13 : 14 }]}>
+          <View style={[styles.inputGroup, { marginBottom: displayTheme.spacing.lg }]}>
+            <Text style={[
+              styles.inputLabel,
+              {
+                color: displayTheme.colors.textPrimary,
+                fontSize: displayTheme.typography.body.regular.fontSize,
+                fontWeight: displayTheme.typography.weights.semibold,
+                marginBottom: displayTheme.spacing.sm,
+              }
+            ]}>
               {t('profile:fields.name', 'Name')} *
             </Text>
             <TextInput
               style={[
                 styles.input,
                 {
-                  borderColor: displayTheme.colors.border,
+                  borderColor: nameError ? '#EF4444' : displayTheme.colors.border,
                   backgroundColor: displayTheme.colors.background,
                   color: displayTheme.colors.textPrimary,
-                  borderRadius: isPro ? 6 : 8,
-                  padding: isPro ? 10 : 12,
-                  fontSize: isPro ? 14 : 16,
+                  borderRadius: displayTheme.borderRadius.md,
+                  paddingHorizontal: displayTheme.components.input.paddingHorizontal,
+                  height: displayTheme.components.input.height,
+                  fontSize: displayTheme.components.input.fontSize,
                 },
               ]}
               value={name}
               onChangeText={setName}
               placeholder={t('profile:placeholders.enterName', 'Enter your name')}
               placeholderTextColor={displayTheme.colors.textSecondary}
+              accessible={true}
+              accessibilityLabel={t('profile:fields.name', 'Name')}
+              accessibilityHint={t('profile:edit.nameHint', 'Enter your full name, required field')}
+              accessibilityValue={{ text: name }}
             />
+            {nameError && (
+              <Text style={[
+                styles.errorText,
+                {
+                  fontSize: displayTheme.typography.body.small.fontSize,
+                  marginTop: displayTheme.spacing.xs,
+                }
+              ]}>
+                {nameError}
+              </Text>
+            )}
           </View>
 
-          <View style={styles.inputGroup}>
-            <Text style={[styles.inputLabel, { color: displayTheme.colors.textPrimary, fontSize: isPro ? 13 : 14 }]}>
+          <View style={[styles.inputGroup, { marginBottom: displayTheme.spacing.lg }]}>
+            <Text style={[
+              styles.inputLabel,
+              {
+                color: displayTheme.colors.textPrimary,
+                fontSize: displayTheme.typography.body.regular.fontSize,
+                fontWeight: displayTheme.typography.weights.semibold,
+                marginBottom: displayTheme.spacing.sm,
+              }
+            ]}>
               {t('profile:fields.username', 'Username')}
             </Text>
             <TextInput
               style={[
                 styles.input,
                 {
-                  borderColor: displayTheme.colors.border,
+                  borderColor: usernameError ? '#EF4444' : displayTheme.colors.border,
                   backgroundColor: displayTheme.colors.background,
                   color: displayTheme.colors.textPrimary,
-                  borderRadius: isPro ? 6 : 8,
-                  padding: isPro ? 10 : 12,
-                  fontSize: isPro ? 14 : 16,
+                  borderRadius: displayTheme.borderRadius.md,
+                  paddingHorizontal: displayTheme.components.input.paddingHorizontal,
+                  height: displayTheme.components.input.height,
+                  fontSize: displayTheme.components.input.fontSize,
                 },
               ]}
               value={username}
@@ -286,24 +585,63 @@ export default function EditProfileScreen() {
               placeholder={t('profile:placeholders.enterUsername', 'Enter username')}
               placeholderTextColor={displayTheme.colors.textSecondary}
               autoCapitalize="none"
+              accessible={true}
+              accessibilityLabel={t('profile:fields.username', 'Username')}
+              accessibilityHint={t('profile:edit.usernameHint', 'Enter a unique username, optional field')}
+              accessibilityValue={{ text: username }}
             />
+            {usernameError && (
+              <Text style={[
+                styles.errorText,
+                {
+                  fontSize: displayTheme.typography.body.small.fontSize,
+                  marginTop: displayTheme.spacing.xs,
+                }
+              ]}>
+                {usernameError}
+              </Text>
+            )}
           </View>
 
-          <View style={styles.inputGroup}>
-            <Text style={[styles.inputLabel, { color: displayTheme.colors.textPrimary, fontSize: isPro ? 13 : 14 }]}>
-              {t('profile:fields.bio', 'Bio')} ({charCount}/{maxChars})
-            </Text>
+          <View style={[styles.inputGroup, { marginBottom: displayTheme.spacing.lg }]}>
+            <View style={[
+              styles.labelRow,
+              {
+                marginBottom: displayTheme.spacing.sm,
+              }
+            ]}>
+              <Text style={[
+                styles.inputLabel,
+                {
+                  color: displayTheme.colors.textPrimary,
+                  fontSize: displayTheme.typography.body.regular.fontSize,
+                  fontWeight: displayTheme.typography.weights.semibold,
+                }
+              ]}>
+                {t('profile:fields.bio', 'Bio')}
+              </Text>
+              <Text style={[
+                styles.charCount,
+                {
+                  color: charCount > maxChars ? '#EF4444' : displayTheme.colors.textSecondary,
+                  fontSize: displayTheme.typography.body.small.fontSize,
+                }
+              ]}>
+                {charCount}/{maxChars}
+              </Text>
+            </View>
             <TextInput
               style={[
                 styles.input,
                 styles.textArea,
                 {
-                  borderColor: displayTheme.colors.border,
+                  borderColor: bioError ? '#EF4444' : displayTheme.colors.border,
                   backgroundColor: displayTheme.colors.background,
                   color: displayTheme.colors.textPrimary,
-                  borderRadius: isPro ? 6 : 8,
-                  padding: isPro ? 10 : 12,
-                  fontSize: isPro ? 14 : 16,
+                  borderRadius: displayTheme.borderRadius.md,
+                  paddingHorizontal: displayTheme.components.input.paddingHorizontal,
+                  paddingVertical: displayTheme.spacing.md,
+                  fontSize: displayTheme.components.input.fontSize,
                   height: isPro ? 80 : 100,
                 },
               ]}
@@ -314,7 +652,22 @@ export default function EditProfileScreen() {
               multiline
               numberOfLines={4}
               maxLength={maxChars}
+              accessible={true}
+              accessibilityLabel={t('profile:fields.bio', 'Bio')}
+              accessibilityHint={t('profile:edit.bioHint', 'Write a short bio about yourself, maximum {{maxChars}} characters', { maxChars })}
+              accessibilityValue={{ text: bio }}
             />
+            {bioError && (
+              <Text style={[
+                styles.errorText,
+                {
+                  fontSize: displayTheme.typography.body.small.fontSize,
+                  marginTop: displayTheme.spacing.xs,
+                }
+              ]}>
+                {bioError}
+              </Text>
+            )}
           </View>
 
           <View style={styles.inputGroup}>
@@ -332,6 +685,11 @@ export default function EditProfileScreen() {
                   ]}
                   onPress={() => setFavoriteColor(color)}
                   activeOpacity={0.7}
+                  accessible={true}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('profile:edit.colorOption', 'Color option {{color}}', { color })}
+                  accessibilityHint={t('profile:edit.selectColorHint', 'Double tap to select this color as your favorite')}
+                  accessibilityState={{ selected: favoriteColor === color }}
                 >
                   {favoriteColor === color && (
                     <Ionicons name="checkmark" size={20} color="#FFFFFF" />
@@ -343,8 +701,25 @@ export default function EditProfileScreen() {
         </View>
 
         {/* Preferences */}
-        <View style={[styles.section, { backgroundColor: displayTheme.colors.surface, padding: isPro ? 16 : 20, borderRadius: isPro ? 8 : 12 }]}>
-          <Text style={[styles.sectionTitle, { color: displayTheme.colors.textPrimary, fontSize: isPro ? 14 : 16 }]}>
+        <View style={[
+          styles.section,
+          {
+            backgroundColor: displayTheme.colors.surface,
+            padding: displayTheme.components.card.padding,
+            borderRadius: displayTheme.borderRadius.lg,
+            marginTop: displayTheme.spacing.sectionSpacing,
+            ...displayTheme.shadows.sm,
+          }
+        ]}>
+          <Text style={[
+            styles.sectionTitle,
+            {
+              color: displayTheme.colors.textPrimary,
+              fontSize: displayTheme.typography.headings.h4.fontSize,
+              fontWeight: displayTheme.typography.headings.h4.fontWeight,
+              marginBottom: displayTheme.spacing.md,
+            }
+          ]}>
             {t('profile:sections.preferences', 'Preferences')}
           </Text>
 
@@ -352,22 +727,60 @@ export default function EditProfileScreen() {
             <Text style={styles.inputLabel}>
               {t('profile:fields.mode', 'Mode')}
             </Text>
-            <View style={styles.modeSelector}>
+            <View style={[styles.modeSelector, { gap: displayTheme.spacing.md }]}>
               <TouchableOpacity
-                style={[styles.modeButton, mode === 'pro' && styles.modeButtonActive]}
-                onPress={() => setMode('pro')}
+                style={[
+                  styles.modeButton,
+                  {
+                    paddingVertical: displayTheme.spacing.md,
+                    borderRadius: displayTheme.borderRadius.md,
+                    borderWidth: 2,
+                    borderColor: mode === 'pro' ? displayTheme.colors.primary : displayTheme.colors.border,
+                    backgroundColor: mode === 'pro' ? displayTheme.colors.primary : 'transparent',
+                  }
+                ]}
+                onPress={() => {
+                  setMode('pro');
+                  setDisplayMode('pro'); // Update ThemeContext immediately
+                }}
                 activeOpacity={0.7}
               >
-                <Text style={[styles.modeButtonText, mode === 'pro' && styles.modeButtonTextActive]}>
+                <Text style={[
+                  styles.modeButtonText,
+                  {
+                    fontSize: displayTheme.typography.body.regular.fontSize,
+                    fontWeight: displayTheme.typography.weights.semibold,
+                    color: mode === 'pro' ? '#FFFFFF' : displayTheme.colors.textSecondary,
+                  }
+                ]}>
                   Pro
                 </Text>
               </TouchableOpacity>
               <TouchableOpacity
-                style={[styles.modeButton, mode === 'play' && styles.modeButtonActive]}
-                onPress={() => setMode('play')}
+                style={[
+                  styles.modeButton,
+                  {
+                    paddingVertical: displayTheme.spacing.md,
+                    borderRadius: displayTheme.borderRadius.md,
+                    borderWidth: 2,
+                    borderColor: mode === 'play' ? displayTheme.colors.primary : displayTheme.colors.border,
+                    backgroundColor: mode === 'play' ? displayTheme.colors.primary : 'transparent',
+                  }
+                ]}
+                onPress={() => {
+                  setMode('play');
+                  setDisplayMode('play'); // Update ThemeContext immediately
+                }}
                 activeOpacity={0.7}
               >
-                <Text style={[styles.modeButtonText, mode === 'play' && styles.modeButtonTextActive]}>
+                <Text style={[
+                  styles.modeButtonText,
+                  {
+                    fontSize: displayTheme.typography.body.regular.fontSize,
+                    fontWeight: displayTheme.typography.weights.semibold,
+                    color: mode === 'play' ? '#FFFFFF' : displayTheme.colors.textSecondary,
+                  }
+                ]}>
                   Play
                 </Text>
               </TouchableOpacity>
@@ -416,8 +829,25 @@ export default function EditProfileScreen() {
         </View>
 
         {/* Notifications */}
-        <View style={[styles.section, { backgroundColor: displayTheme.colors.surface, padding: isPro ? 16 : 20, borderRadius: isPro ? 8 : 12 }]}>
-          <Text style={[styles.sectionTitle, { color: displayTheme.colors.textPrimary, fontSize: isPro ? 14 : 16 }]}>
+        <View style={[
+          styles.section,
+          {
+            backgroundColor: displayTheme.colors.surface,
+            padding: displayTheme.components.card.padding,
+            borderRadius: displayTheme.borderRadius.lg,
+            marginTop: displayTheme.spacing.sectionSpacing,
+            ...displayTheme.shadows.sm,
+          }
+        ]}>
+          <Text style={[
+            styles.sectionTitle,
+            {
+              color: displayTheme.colors.textPrimary,
+              fontSize: displayTheme.typography.headings.h4.fontSize,
+              fontWeight: displayTheme.typography.headings.h4.fontWeight,
+              marginBottom: displayTheme.spacing.md,
+            }
+          ]}>
             {t('profile:sections.notifications', 'Notifications')}
           </Text>
 
@@ -430,6 +860,11 @@ export default function EditProfileScreen() {
               onValueChange={setNotificationsEnabled}
               trackColor={{ false: displayTheme.colors.border, true: displayTheme.colors.primary }}
               thumbColor="#FFFFFF"
+              accessible={true}
+              accessibilityRole="switch"
+              accessibilityLabel={t('settings:notifications.pushNotifications', 'Push Notifications')}
+              accessibilityHint={t('settings:notifications.pushHint', 'Toggle to enable or disable push notifications')}
+              accessibilityState={{ checked: notificationsEnabled }}
             />
           </View>
 
@@ -449,7 +884,7 @@ export default function EditProfileScreen() {
 
               <View style={[styles.settingRow, { borderBottomColor: displayTheme.colors.border }]}>
                 <Text style={[styles.settingLabel, { color: displayTheme.colors.textPrimary, fontSize: isPro ? 14 : 16 }]}>
-                  {t('settings:notifications.quietHours', 'Quiet Hours (10PM-7AM)')}
+                  {t('settings:notifications.quietHours', 'Quiet Hours')}
                 </Text>
                 <Switch
                   value={quietHoursEnabled}
@@ -457,6 +892,124 @@ export default function EditProfileScreen() {
                   trackColor={{ false: displayTheme.colors.border, true: displayTheme.colors.primary }}
                   thumbColor="#FFFFFF"
                 />
+              </View>
+
+              {quietHoursEnabled && (
+                <View style={[styles.quietHoursContainer, { backgroundColor: displayTheme.colors.background, borderRadius: isPro ? 6 : 8 }]}>
+                  <Text style={[styles.quietHoursLabel, { color: displayTheme.colors.textSecondary, fontSize: isPro ? 12 : 13 }]}>
+                    {t('settings:notifications.quietHoursDescription', 'Notifications will be silenced during these hours')}
+                  </Text>
+                  <View style={styles.timePickerRow}>
+                    <View style={styles.timePickerItem}>
+                      <Text style={[styles.timeLabel, { color: displayTheme.colors.textPrimary, fontSize: isPro ? 12 : 13 }]}>
+                        {t('settings:notifications.startTime', 'Start')}
+                      </Text>
+                      <Text style={[styles.timeValue, { color: displayTheme.colors.textPrimary, fontSize: isPro ? 16 : 18 }]}>
+                        {quietHoursStart}
+                      </Text>
+                    </View>
+                    <Text style={[styles.timeSeparator, { color: displayTheme.colors.textSecondary }]}>-</Text>
+                    <View style={styles.timePickerItem}>
+                      <Text style={[styles.timeLabel, { color: displayTheme.colors.textPrimary, fontSize: isPro ? 12 : 13 }]}>
+                        {t('settings:notifications.endTime', 'End')}
+                      </Text>
+                      <Text style={[styles.timeValue, { color: displayTheme.colors.textPrimary, fontSize: isPro ? 16 : 18 }]}>
+                        {quietHoursEnd}
+                      </Text>
+                    </View>
+                  </View>
+                </View>
+              )}
+
+              {/* Notification Categories */}
+              <View style={[styles.categoriesContainer, { marginTop: 16 }]}>
+                <Text style={[styles.categoriesTitle, { color: displayTheme.colors.textPrimary, fontSize: isPro ? 13 : 14, marginBottom: 12 }]}>
+                  {t('settings:notifications.categories', 'Notification Categories')}
+                </Text>
+
+                <View style={[styles.settingRow, { borderBottomColor: displayTheme.colors.border }]}>
+                  <Text style={[styles.settingLabel, { color: displayTheme.colors.textPrimary, fontSize: isPro ? 14 : 16 }]}>
+                    {t('settings:notifications.tasks', 'Tasks & Missions')}
+                  </Text>
+                  <Switch
+                    value={notificationCategories.tasks}
+                    onValueChange={(value) => setNotificationCategories({ ...notificationCategories, tasks: value })}
+                    trackColor={{ false: displayTheme.colors.border, true: displayTheme.colors.primary }}
+                    thumbColor="#FFFFFF"
+                  />
+                </View>
+
+                <View style={[styles.settingRow, { borderBottomColor: displayTheme.colors.border }]}>
+                  <Text style={[styles.settingLabel, { color: displayTheme.colors.textPrimary, fontSize: isPro ? 14 : 16 }]}>
+                    {t('settings:notifications.calendar', 'Calendar Events')}
+                  </Text>
+                  <Switch
+                    value={notificationCategories.calendar}
+                    onValueChange={(value) => setNotificationCategories({ ...notificationCategories, calendar: value })}
+                    trackColor={{ false: displayTheme.colors.border, true: displayTheme.colors.primary }}
+                    thumbColor="#FFFFFF"
+                  />
+                </View>
+
+                <View style={[styles.settingRow, { borderBottomColor: displayTheme.colors.border }]}>
+                  <Text style={[styles.settingLabel, { color: displayTheme.colors.textPrimary, fontSize: isPro ? 14 : 16 }]}>
+                    {t('settings:notifications.budget', 'Budget & Spending')}
+                  </Text>
+                  <Switch
+                    value={notificationCategories.budget}
+                    onValueChange={(value) => setNotificationCategories({ ...notificationCategories, budget: value })}
+                    trackColor={{ false: displayTheme.colors.border, true: displayTheme.colors.primary }}
+                    thumbColor="#FFFFFF"
+                  />
+                </View>
+
+                <View style={[styles.settingRow, { borderBottomColor: displayTheme.colors.border }]}>
+                  <Text style={[styles.settingLabel, { color: displayTheme.colors.textPrimary, fontSize: isPro ? 14 : 16 }]}>
+                    {t('settings:notifications.health', 'Health & Wellness')}
+                  </Text>
+                  <Switch
+                    value={notificationCategories.health}
+                    onValueChange={(value) => setNotificationCategories({ ...notificationCategories, health: value })}
+                    trackColor={{ false: displayTheme.colors.border, true: displayTheme.colors.primary }}
+                    thumbColor="#FFFFFF"
+                  />
+                </View>
+
+                <View style={[styles.settingRow, { borderBottomColor: displayTheme.colors.border }]}>
+                  <Text style={[styles.settingLabel, { color: displayTheme.colors.textPrimary, fontSize: isPro ? 14 : 16 }]}>
+                    {t('settings:notifications.chat', 'Chat Messages')}
+                  </Text>
+                  <Switch
+                    value={notificationCategories.chat}
+                    onValueChange={(value) => setNotificationCategories({ ...notificationCategories, chat: value })}
+                    trackColor={{ false: displayTheme.colors.border, true: displayTheme.colors.primary }}
+                    thumbColor="#FFFFFF"
+                  />
+                </View>
+
+                <View style={[styles.settingRow, { borderBottomColor: displayTheme.colors.border }]}>
+                  <Text style={[styles.settingLabel, { color: displayTheme.colors.textPrimary, fontSize: isPro ? 14 : 16 }]}>
+                    {t('settings:notifications.achievements', 'Achievements & Rewards')}
+                  </Text>
+                  <Switch
+                    value={notificationCategories.achievements}
+                    onValueChange={(value) => setNotificationCategories({ ...notificationCategories, achievements: value })}
+                    trackColor={{ false: displayTheme.colors.border, true: displayTheme.colors.primary }}
+                    thumbColor="#FFFFFF"
+                  />
+                </View>
+
+                <View style={[styles.settingRow, { borderBottomWidth: 0 }]}>
+                  <Text style={[styles.settingLabel, { color: displayTheme.colors.textPrimary, fontSize: isPro ? 14 : 16 }]}>
+                    {t('settings:notifications.family', 'Family Updates')}
+                  </Text>
+                  <Switch
+                    value={notificationCategories.family}
+                    onValueChange={(value) => setNotificationCategories({ ...notificationCategories, family: value })}
+                    trackColor={{ false: displayTheme.colors.border, true: displayTheme.colors.primary }}
+                    thumbColor="#FFFFFF"
+                  />
+                </View>
               </View>
             </>
           )}
@@ -493,8 +1046,8 @@ const styles = StyleSheet.create({
     borderBottomColor: '#E5E7EB',
   },
   backButton: {
-    width: 40,
-    height: 40,
+    width: 44,
+    height: 44,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -601,9 +1154,9 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   colorOption: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -699,5 +1252,87 @@ const styles = StyleSheet.create({
   settingLabel: {
     fontSize: 16,
     color: '#374151',
+  },
+  saveContainer: {
+    minWidth: 80,
+    alignItems: 'flex-end',
+  },
+  savingIndicator: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  savingText: {
+    fontSize: 14,
+    color: '#6B7280',
+  },
+  savedIndicator: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  savedText: {
+    fontSize: 14,
+    color: '#10B981',
+    fontWeight: '600',
+  },
+  errorText: {
+    fontSize: 12,
+    color: '#EF4444',
+    marginTop: 4,
+  },
+  labelRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+  charCount: {
+    fontSize: 12,
+    color: '#6B7280',
+  },
+  quietHoursContainer: {
+    marginTop: 12,
+    padding: 12,
+    backgroundColor: '#F9FAFB',
+    borderRadius: 8,
+  },
+  quietHoursLabel: {
+    fontSize: 13,
+    color: '#6B7280',
+    marginBottom: 12,
+  },
+  timePickerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 16,
+  },
+  timePickerItem: {
+    alignItems: 'center',
+  },
+  timeLabel: {
+    fontSize: 13,
+    color: '#6B7280',
+    marginBottom: 4,
+  },
+  timeValue: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#1F2937',
+  },
+  timeSeparator: {
+    fontSize: 20,
+    color: '#9CA3AF',
+    fontWeight: '600',
+  },
+  categoriesContainer: {
+    marginTop: 16,
+  },
+  categoriesTitle: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#374151',
+    marginBottom: 12,
   },
 });

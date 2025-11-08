@@ -47,6 +47,7 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
   const [presetAvatars, setPresetAvatars] = useState<PresetAvatar[]>([]);
   const [previewUrl, setPreviewUrl] = useState<string | undefined>(currentAvatarUrl);
   const [isLoading, setIsLoading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
 
   // Colors based on mode
   const colors = {
@@ -101,12 +102,15 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
   const handlePickFromCamera = async () => {
     try {
       setIsLoading(true);
+      setUploadProgress(0);
       const imageUri = await avatarService.pickFromCamera();
 
       if (imageUri) {
         setPreviewUrl(imageUri);
-        // Auto-save on selection
-        const result = await avatarService.uploadAvatar(userId, imageUri);
+        // Auto-save on selection with progress tracking
+        const result = await avatarService.uploadAvatar(userId, imageUri, (progress) => {
+          setUploadProgress(progress);
+        });
         onSelect(result.url, 'upload');
       }
     } catch (error: any) {
@@ -114,18 +118,22 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
       Alert.alert('Error', error.message || 'Failed to pick image from camera');
     } finally {
       setIsLoading(false);
+      setUploadProgress(0);
     }
   };
 
   const handlePickFromGallery = async () => {
     try {
       setIsLoading(true);
+      setUploadProgress(0);
       const imageUri = await avatarService.pickFromGallery();
 
       if (imageUri) {
         setPreviewUrl(imageUri);
-        // Auto-save on selection
-        const result = await avatarService.uploadAvatar(userId, imageUri);
+        // Auto-save on selection with progress tracking
+        const result = await avatarService.uploadAvatar(userId, imageUri, (progress) => {
+          setUploadProgress(progress);
+        });
         onSelect(result.url, 'upload');
       }
     } catch (error: any) {
@@ -133,6 +141,7 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
       Alert.alert('Error', error.message || 'Failed to pick image from gallery');
     } finally {
       setIsLoading(false);
+      setUploadProgress(0);
     }
   };
 
@@ -216,6 +225,11 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
           onPress={handlePickFromCamera}
           disabled={isLoading}
           activeOpacity={0.7}
+          accessible={true}
+          accessibilityRole="button"
+          accessibilityLabel={t('common:buttons.camera', 'Camera')}
+          accessibilityHint={t('profile:avatarPicker.cameraHint', 'Double tap to take a photo with camera')}
+          accessibilityState={{ disabled: isLoading }}
         >
           <Ionicons name="camera" size={32} color={theme.primary} />
           <Text style={[styles.uploadButtonText, { color: theme.text }]}>
@@ -228,6 +242,11 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
           onPress={handlePickFromGallery}
           disabled={isLoading}
           activeOpacity={0.7}
+          accessible={true}
+          accessibilityRole="button"
+          accessibilityLabel={t('common:buttons.gallery', 'Gallery')}
+          accessibilityHint={t('profile:avatarPicker.galleryHint', 'Double tap to choose photo from gallery')}
+          accessibilityState={{ disabled: isLoading }}
         >
           <Ionicons name="images" size={32} color={theme.primary} />
           <Text style={[styles.uploadButtonText, { color: theme.text }]}>
@@ -295,6 +314,11 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
                 ]}
                 onPress={() => handleSelectPreset(avatar.id, avatar.url, avatar.isLocked)}
                 activeOpacity={0.7}
+                accessible={true}
+                accessibilityRole="button"
+                accessibilityLabel={avatar.isLocked ? t('profile:avatarPicker.lockedAvatar', 'Locked avatar, requires level {{level}}', { level: avatar.unlockLevel }) : t('profile:avatarPicker.presetAvatar', 'Preset avatar {{rarity}}', { rarity: avatar.rarity || 'common' })}
+                accessibilityHint={avatar.isLocked ? undefined : t('profile:avatarPicker.selectHint', 'Double tap to select this avatar')}
+                accessibilityState={{ disabled: avatar.isLocked, selected: previewUrl === avatar.url }}
               >
                 {avatar.isLocked ? (
                   <View style={[styles.lockedOverlay, { backgroundColor: theme.tabInactive }]}>
@@ -350,11 +374,21 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
       animationType="slide"
       presentationStyle="pageSheet"
       onRequestClose={onClose}
+      accessible={true}
+      accessibilityViewIsModal={true}
+      accessibilityLabel={t('profile:actions.changeAvatar', 'Change Avatar')}
     >
       <View style={[styles.container, { backgroundColor: theme.background }]}>
         {/* Header */}
         <View style={[styles.header, { borderBottomColor: theme.border }]}>
-          <TouchableOpacity onPress={onClose} style={styles.closeButton}>
+          <TouchableOpacity 
+            onPress={onClose} 
+            style={styles.closeButton}
+            accessible={true}
+            accessibilityRole="button"
+            accessibilityLabel={t('common:buttons.close', 'Close')}
+            accessibilityHint={t('profile:avatarPicker.closeHint', 'Double tap to close avatar picker')}
+          >
             <Ionicons name="close" size={28} color={theme.text} />
           </TouchableOpacity>
           <Text style={[styles.headerTitle, { color: theme.text }]}>
@@ -375,13 +409,28 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({
         {activeTab === 'presets' && renderPresetsTab()}
         {activeTab === 'ai' && renderAITab()}
 
-        {/* Loading Overlay */}
+        {/* Loading Overlay with Progress */}
         {isLoading && (
           <View style={styles.loadingOverlay}>
             <ActivityIndicator size="large" color={theme.primary} />
-            <Text style={[styles.loadingText, { color: theme.text }]}>
-              {t('common:status.loading', 'Loading...')}
+            <Text style={[styles.loadingText, { color: '#FFFFFF' }]}>
+              {uploadProgress > 0 
+                ? t('profile:avatarPicker.uploading', 'Uploading... {{progress}}%', { progress: uploadProgress })
+                : t('common:status.loading', 'Loading...')}
             </Text>
+            {uploadProgress > 0 && (
+              <View style={[styles.progressBar, { backgroundColor: 'rgba(255, 255, 255, 0.3)' }]}>
+                <View 
+                  style={[
+                    styles.progressFill, 
+                    { 
+                      width: `${uploadProgress}%`,
+                      backgroundColor: theme.primary 
+                    }
+                  ]} 
+                />
+              </View>
+            )}
           </View>
         )}
       </View>
@@ -403,8 +452,8 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
   },
   closeButton: {
-    width: 40,
-    height: 40,
+    width: 44,
+    height: 44,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -481,7 +530,7 @@ const styles = StyleSheet.create({
   },
   categoryButton: {
     paddingHorizontal: 16,
-    paddingVertical: 8,
+    paddingVertical: 12,
     borderRadius: 16,
     borderWidth: 1,
   },
@@ -559,7 +608,7 @@ const styles = StyleSheet.create({
   },
   loadingOverlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    backgroundColor: 'rgba(0, 0, 0, 0.7)',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -567,5 +616,17 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
     marginTop: 12,
+    color: '#FFFFFF',
+  },
+  progressBar: {
+    width: 200,
+    height: 4,
+    borderRadius: 2,
+    marginTop: 16,
+    overflow: 'hidden',
+  },
+  progressFill: {
+    height: '100%',
+    borderRadius: 2,
   },
 });

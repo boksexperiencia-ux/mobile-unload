@@ -59,9 +59,22 @@
     "profileUpdated": "Perfil actualizado exitosamente",
     "avatarUpdated": "Avatar actualizado exitosamente",
     "errorUpdating": "Error al actualizar perfil",
+    "errorUpdatingDescription": "No se pudo actualizar el perfil",
+    "errorUpdatingAvatar": "No se pudo actualizar el avatar",
+    "offlineQueuedDescription": "Cambios guardados localmente y se sincronizarán cuando esté en línea",
     "unsavedChanges": "Tienes cambios sin guardar. ¿Quieres guardarlos?",
+    "unsavedChangesDescription": "¿Quieres guardar tus cambios?",
     "saving": "Guardando...",
     "saved": "Guardado"
+  },
+  "sync": {
+    "offline": "Sin conexión",
+    "syncing": "Sincronizando...",
+    "synced": "Sincronizado ✓",
+    "failed": "Sincronización fallida",
+    "retry": "Reintentar",
+    "retryHint": "Toca dos veces para reintentar la sincronización",
+    "pendingUpdates": "{{count}} actualización(es) pendiente(s)"
   },
   "roles": {
     "title": "Gestión de Roles",

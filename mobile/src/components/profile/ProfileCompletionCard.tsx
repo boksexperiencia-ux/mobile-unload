@@ -24,7 +24,7 @@ interface ProfileCompletionCardProps {
   mode?: 'pro' | 'play';
 }
 
-export const ProfileCompletionCard: React.FC<ProfileCompletionCardProps> = ({
+export const ProfileCompletionCard: React.FC<ProfileCompletionCardProps> = React.memo(({
   user,
   onActionPress,
   mode = 'play',
@@ -95,6 +95,11 @@ export const ProfileCompletionCard: React.FC<ProfileCompletionCardProps> = ({
         style={styles.header}
         onPress={() => setIsExpanded(!isExpanded)}
         activeOpacity={0.7}
+        accessible={true}
+        accessibilityRole="button"
+        accessibilityLabel={t('profile:completion.title', 'Complete Your Profile')}
+        accessibilityHint={t('profile:completion.expandHint', 'Double tap to expand or collapse profile completion details')}
+        accessibilityState={{ expanded: isExpanded }}
       >
         <View style={styles.headerLeft}>
           <Text style={[styles.title, { color: theme.text }]}>
@@ -106,7 +111,13 @@ export const ProfileCompletionCard: React.FC<ProfileCompletionCardProps> = ({
         </View>
 
         {/* Progress Ring */}
-        <View style={styles.progressRing}>
+        <View 
+          style={styles.progressRing}
+          accessible={true}
+          accessibilityRole="progressbar"
+          accessibilityValue={{ min: 0, max: 100, now: percentage }}
+          accessibilityLabel={t('profile:completion.progress', '{{percentage}} percent complete', { percentage })}
+        >
           <View
             style={[
               styles.progressCircle,
@@ -139,6 +150,11 @@ export const ProfileCompletionCard: React.FC<ProfileCompletionCardProps> = ({
               onPress={() => !section.completed && onActionPress(section.id)}
               disabled={section.completed}
               activeOpacity={0.7}
+              accessible={true}
+              accessibilityRole="button"
+              accessibilityLabel={`${t(section.nameKey, section.nameKey)}${section.completed ? `, ${t('common:status.completed', 'completed')}` : `, ${t('common:status.incomplete', 'incomplete')}, ${section.xpReward} XP reward`}`}
+              accessibilityHint={section.completed ? undefined : t('profile:completion.actionHint', 'Double tap to complete this section')}
+              accessibilityState={{ disabled: section.completed }}
             >
               {/* Checkbox */}
               <View
@@ -211,7 +227,9 @@ export const ProfileCompletionCard: React.FC<ProfileCompletionCardProps> = ({
       )}
     </View>
   );
-};
+});
+
+ProfileCompletionCard.displayName = 'ProfileCompletionCard';
 
 const styles = StyleSheet.create({
   container: {

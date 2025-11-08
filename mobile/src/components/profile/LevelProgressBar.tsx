@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { View, Text, StyleSheet, Animated, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useI18n } from '@/i18n/hooks';
+import { useAnimationDuration } from '@/hooks/useReducedMotion';
 
 interface LevelProgressBarProps {
   currentLevel: number;
@@ -12,7 +13,7 @@ interface LevelProgressBarProps {
   onPress?: () => void;
 }
 
-export const LevelProgressBar: React.FC<LevelProgressBarProps> = ({
+export const LevelProgressBar: React.FC<LevelProgressBarProps> = React.memo(({
   currentLevel,
   currentXP,
   xpToNextLevel,
@@ -22,6 +23,7 @@ export const LevelProgressBar: React.FC<LevelProgressBarProps> = ({
 }) => {
   const { t } = useI18n();
   const animatedWidth = useRef(new Animated.Value(0)).current;
+  const animationDuration = useAnimationDuration(mode === 'play' ? 500 : 300, 0);
 
   const percentage = Math.min(Math.round((currentXP / xpToNextLevel) * 100), 100);
   const isAlmostThere = percentage >= 80;
@@ -50,10 +52,10 @@ export const LevelProgressBar: React.FC<LevelProgressBarProps> = ({
   useEffect(() => {
     Animated.timing(animatedWidth, {
       toValue: percentage,
-      duration: mode === 'play' ? 500 : 300,
+      duration: animationDuration,
       useNativeDriver: false,
     }).start();
-  }, [percentage, mode]);
+  }, [percentage, animationDuration]);
 
   const progressWidth = animatedWidth.interpolate({
     inputRange: [0, 100],
@@ -67,6 +69,10 @@ export const LevelProgressBar: React.FC<LevelProgressBarProps> = ({
         onPress={onPress}
         disabled={!onPress}
         activeOpacity={0.7}
+        accessible={true}
+        accessibilityRole="button"
+        accessibilityLabel={t('profile:stats.levelProgress', 'Level {{level}}, {{currentXP}} of {{xpToNextLevel}} XP, {{percentage}} percent to next level', { level: currentLevel, currentXP, xpToNextLevel, percentage })}
+        accessibilityHint={onPress ? t('profile:stats.viewStatsHint', 'Double tap to view detailed statistics') : undefined}
       >
         <View style={styles.compactHeader}>
           <View style={styles.levelBadgeSmall}>
@@ -79,7 +85,13 @@ export const LevelProgressBar: React.FC<LevelProgressBarProps> = ({
             {currentXP} / {xpToNextLevel} XP ({percentage}%)
           </Text>
         </View>
-        <View style={[styles.progressBarBackground, { backgroundColor: theme.background }]}>
+        <View 
+          style={[styles.progressBarBackground, { backgroundColor: theme.background }]}
+          accessible={true}
+          accessibilityRole="progressbar"
+          accessibilityValue={{ min: 0, max: 100, now: percentage }}
+          accessibilityLabel={t('profile:stats.xpProgress', '{{percentage}} percent progress to next level', { percentage })}
+        >
           <Animated.View
             style={[
               styles.progressBarFill,
@@ -101,6 +113,10 @@ export const LevelProgressBar: React.FC<LevelProgressBarProps> = ({
       onPress={onPress}
       disabled={!onPress}
       activeOpacity={0.7}
+      accessible={true}
+      accessibilityRole="button"
+      accessibilityLabel={t('profile:stats.levelProgress', 'Level {{level}}, {{currentXP}} of {{xpToNextLevel}} XP, {{percentage}} percent to next level', { level: currentLevel, currentXP, xpToNextLevel, percentage })}
+      accessibilityHint={onPress ? t('profile:stats.viewStatsHint', 'Double tap to view detailed statistics') : undefined}
     >
       {/* Header */}
       <View style={styles.detailedHeader}>
@@ -149,7 +165,9 @@ export const LevelProgressBar: React.FC<LevelProgressBarProps> = ({
       </Text>
     </TouchableOpacity>
   );
-};
+});
+
+LevelProgressBar.displayName = 'LevelProgressBar';
 
 const styles = StyleSheet.create({
   // Compact variant

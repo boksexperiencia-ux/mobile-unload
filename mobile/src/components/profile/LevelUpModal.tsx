@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useI18n } from '@/i18n/hooks';
+import { useShouldAnimate } from '@/hooks/useReducedMotion';
 
 const { width, height } = Dimensions.get('window');
 
@@ -57,8 +58,9 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({
   mode = 'play',
 }) => {
   const { t } = useI18n();
-  const scaleAnim = useRef(new Animated.Value(0)).current;
-  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const shouldAnimate = useShouldAnimate();
+  const scaleAnim = useRef(new Animated.Value(shouldAnimate ? 0 : 1)).current;
+  const fadeAnim = useRef(new Animated.Value(shouldAnimate ? 0 : 1)).current;
   const confettiAnim = useRef(new Animated.Value(0)).current;
 
   // Colors based on mode
@@ -83,6 +85,13 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({
 
   useEffect(() => {
     if (isVisible) {
+      if (!shouldAnimate) {
+        // Skip animations if reduce motion is enabled
+        scaleAnim.setValue(1);
+        fadeAnim.setValue(1);
+        return;
+      }
+
       // Animate entrance
       const animations = [
         Animated.spring(scaleAnim, {
@@ -98,8 +107,8 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({
         }),
       ];
 
-      // Add confetti animation for Play mode
-      if (mode === 'play') {
+      // Add confetti animation for Play mode (only if animations enabled)
+      if (mode === 'play' && shouldAnimate) {
         animations.push(
           Animated.loop(
             Animated.sequence([
@@ -121,11 +130,11 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({
       Animated.parallel(animations).start();
     } else {
       // Reset animations
-      scaleAnim.setValue(0);
-      fadeAnim.setValue(0);
+      scaleAnim.setValue(shouldAnimate ? 0 : 1);
+      fadeAnim.setValue(shouldAnimate ? 0 : 1);
       confettiAnim.setValue(0);
     }
-  }, [isVisible, mode, scaleAnim, fadeAnim, confettiAnim]);
+  }, [isVisible, mode, shouldAnimate, scaleAnim, fadeAnim, confettiAnim]);
 
   const getRewardIcon = (type: LevelUpReward['type']) => {
     switch (type) {
@@ -167,6 +176,9 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({
       transparent
       animationType="none"
       onRequestClose={onDismiss}
+      accessible={true}
+      accessibilityViewIsModal={true}
+      accessibilityLabel={t('profile:levelUp.modalLabel', 'Level up celebration')}
     >
       <View style={styles.overlay}>
         <Animated.View
@@ -179,8 +191,8 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({
             },
           ]}
         >
-          {/* Confetti (Play mode only) */}
-          {mode === 'play' && (
+          {/* Confetti (Play mode only, and only if animations enabled) */}
+          {mode === 'play' && shouldAnimate && (
             <View style={styles.confettiContainer}>
               {[...Array(20)].map((_, i) => (
                 <Animated.View
@@ -333,6 +345,10 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({
                   style={[styles.shareButton, { borderColor: theme.primary }]}
                   onPress={onShare}
                   activeOpacity={0.7}
+                  accessible={true}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('common:buttons.share', 'Share')}
+                  accessibilityHint={t('profile:levelUp.shareHint', 'Double tap to share your level up achievement')}
                 >
                   <Ionicons name="share-social" size={20} color={theme.primary} />
                   <Text style={[styles.shareButtonText, { color: theme.primary }]}>
@@ -345,6 +361,10 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({
                 style={[styles.dismissButton, { backgroundColor: theme.primary }]}
                 onPress={onDismiss}
                 activeOpacity={0.7}
+                accessible={true}
+                accessibilityRole="button"
+                accessibilityLabel={t('profile:levelUp.awesome', 'Awesome!')}
+                accessibilityHint={t('profile:levelUp.dismissHint', 'Double tap to close this celebration')}
               >
                 <Text style={styles.dismissButtonText}>
                   {t('profile:levelUp.awesome', 'Awesome!')}
