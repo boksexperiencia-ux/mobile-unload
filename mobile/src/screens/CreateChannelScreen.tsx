@@ -13,6 +13,7 @@ import {
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import type { Channel, ChannelType } from '@/types/chat';
+import { useI18n } from '@/i18n/hooks';
 
 interface CreateChannelScreenProps {
   navigation: any;
@@ -28,6 +29,7 @@ interface ChannelMember {
 export default function CreateChannelScreen({
   navigation,
 }: CreateChannelScreenProps) {
+  const { t } = useI18n();
   const [channelName, setChannelName] = useState('');
   const [description, setDescription] = useState('');
   const [channelType, setChannelType] = useState<ChannelType>('private');
@@ -90,12 +92,12 @@ export default function CreateChannelScreen({
 
   const handleCreateChannel = async () => {
     if (!channelName.trim()) {
-      Alert.alert('Error', 'Por favor, ingresa un nombre para el canal');
+      Alert.alert(t('chat:channels.errorTitle', 'Error'), t('chat:channels.errorNoName', 'Please enter a channel name'));
       return;
     }
 
     if (selectedMembers.length === 0) {
-      Alert.alert('Error', 'Por favor, selecciona al menos un miembro');
+      Alert.alert(t('chat:channels.errorTitle', 'Error'), t('chat:channels.errorNoMembers', 'Please select at least one member'));
       return;
     }
 
@@ -117,14 +119,14 @@ export default function CreateChannelScreen({
       // Simulate API call
       await new Promise(resolve => setTimeout(resolve, 500));
 
-      Alert.alert('Éxito', 'Canal creado exitosamente', [
+      Alert.alert(t('chat:channels.successTitle', 'Success'), t('chat:channels.successMessage', 'Channel created successfully'), [
         {
           text: 'OK',
           onPress: () => navigation.goBack(),
         },
       ]);
     } catch (error) {
-      Alert.alert('Error', 'No se pudo crear el canal');
+      Alert.alert(t('chat:channels.errorTitle', 'Error'), t('chat:channels.errorMessage', 'Could not create channel'));
     } finally {
       setIsCreating(false);
     }
@@ -212,7 +214,7 @@ export default function CreateChannelScreen({
             }}
           >
             <Text style={{ fontSize: 24, fontWeight: '700', color: '#fff' }}>
-              ➕ Nuevo canal
+              ➕ {t('chat:channels.newChannel', 'New Channel')}
             </Text>
             <TouchableOpacity
               onPress={() => navigation.goBack()}

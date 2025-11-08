@@ -2,19 +2,23 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from '../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 const ChatScreen: React.FC = () => {
   const { colors } = useTheme();
+  const { t } = useI18n();
 
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={styles.content}>
-        <Text style={[styles.title, { color: colors.foreground }]}>Family Chat</Text>
+        <Text style={[styles.title, { color: colors.foreground }]}>
+          {t('chat:chatScreen.title', 'Family Chat')}
+        </Text>
         <Text style={[styles.subtitle, { color: colors.mutedForeground }]}>
-          Chat feature coming soon!
+          {t('chat:chatScreen.comingSoon', 'Chat feature coming soon!')}
         </Text>
         <Text style={[styles.description, { color: colors.mutedForeground }]}>
-          This will allow your family to communicate and coordinate on missions.
+          {t('chat:chatScreen.description', 'This will allow your family to communicate and coordinate on missions.')}
         </Text>
       </View>
     </SafeAreaView>

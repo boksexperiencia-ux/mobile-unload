@@ -6,6 +6,11 @@
     "activeChannels": "Active Channels",
     "recentActivity": "Recent Activity"
   },
+  "chatScreen": {
+    "title": "Family Chat",
+    "comingSoon": "Chat feature coming soon!",
+    "description": "This will allow your family to communicate and coordinate on missions."
+  },
   "channels": {
     "title": "Channels",
     "allChannels": "All Channels",
@@ -24,7 +29,39 @@
     "removeMembers": "Remove Members",
     "general": "General",
     "private": "Private",
-    "announcement": "Announcement"
+    "announcement": "Announcement",
+    "newChannel": "New Channel",
+    "channelNameRequired": "Channel name *",
+    "channelNamePlaceholder": "E.g: Household tasks",
+    "descriptionOptional": "Description",
+    "descriptionPlaceholder": "Optional: describe the channel's purpose",
+    "channelTypeLabel": "Channel type",
+    "channelPermissions": "Channel permissions",
+    "allowReactions": "Allow reactions",
+    "allowMedia": "Allow media (images, videos)",
+    "allowVoice": "Allow voice messages",
+    "requireModeration": "Require moderator approval",
+    "membersCount": "Members ({{count}})",
+    "selectMembers": "Select",
+    "done": "Done",
+    "creating": "Creating...",
+    "createChannelButton": "Create channel",
+    "cancel": "Cancel",
+    "errorNoName": "Please enter a channel name",
+    "errorNoMembers": "Please select at least one member",
+    "successTitle": "Success",
+    "successMessage": "Channel created successfully",
+    "errorTitle": "Error",
+    "errorMessage": "Could not create channel",
+    "loadingChannels": "Loading channels...",
+    "searchPlaceholder": "Search channels...",
+    "noChannelsFound": "No channels found",
+    "favoriteChannels": "Favorite channels",
+    "otherChannels": "Other channels",
+    "channelsCount": "{{count}} channels",
+    "channelsCount_one": "{{count}} channel",
+    "backToChat": "Back to chat",
+    "failedToLoad": "Failed to load channels"
   },
   "messages": {
     "title": "Messages",
@@ -90,7 +127,37 @@
     "lastMonth": "Last Month",
     "older": "Older",
     "filter": "Filter",
-    "dateRange": "Date Range"
+    "dateRange": "Date Range",
+    "searchPlaceholder": "Search messages...",
+    "searchButton": "Search",
+    "searchError": "Search Error",
+    "searchErrorMessage": "Failed to search messages. Please try again.",
+    "clearHistory": "Clear Search History",
+    "clearHistoryConfirm": "This will clear all your search history. Are you sure?",
+    "cancel": "Cancel",
+    "clear": "Clear",
+    "recentSearches": "Recent Searches",
+    "searchingMessages": "Searching messages...",
+    "resultsFound": "{{count}} results found",
+    "resultsFound_one": "{{count}} result found",
+    "noMessagesFound": "No messages found",
+    "adjustSearchTerms": "Try adjusting your search terms or filters",
+    "filters": {
+      "hasAttachments": "Has Attachments",
+      "imagesOnly": "Images Only",
+      "filesOnly": "Files Only"
+    },
+    "searchTips": {
+      "title": "Search Tips",
+      "exactPhrase": "Use quotes for exact phrases: \"family dinner\"",
+      "searchByUser": "Search by user: from:username",
+      "searchInChannel": "Search in channel: in:channelname",
+      "findImages": "Find images: has:image",
+      "findFiles": "Find files: has:file",
+      "dateRange": "Date range: after:2024-01-01 before:2024-12-31"
+    },
+    "attachments": "{{count}} attachments",
+    "attachments_one": "{{count}} attachment"
   },
   "settings": {
     "title": "Chat Settings",
@@ -107,7 +174,41 @@
     "dataUsage": "Data Usage",
     "autoDownload": "Auto-download Media",
     "wifiOnly": "WiFi Only",
-    "clearChatHistory": "Clear Chat History"
+    "clearChatHistory": "Clear Chat History",
+    "enableNotifications": "Enable Notifications",
+    "sound": "Sound",
+    "showMessagePreviews": "Show Message Previews",
+    "quietHours": {
+      "title": "Quiet Hours",
+      "enable": "Enable Quiet Hours",
+      "startTime": "Start Time",
+      "endTime": "End Time",
+      "setStartTime": "Set Start Time",
+      "setEndTime": "Set End Time",
+      "timePrompt": "Enter time in HH:MM format (24-hour)",
+      "invalidTime": "Invalid Time",
+      "invalidTimeMessage": "Please enter time in HH:MM format"
+    },
+    "chatBehavior": {
+      "title": "Chat Behavior",
+      "showTypingIndicators": "Show Typing Indicators",
+      "showReadReceipts": "Show Read Receipts",
+      "autoDownloadMedia": "Auto-download Media"
+    },
+    "privacyModeration": {
+      "title": "Privacy & Moderation",
+      "parentalControls": "Parental Controls",
+      "messageHistory": "Message History"
+    },
+    "actions": {
+      "title": "Actions",
+      "clearAllNotifications": "Clear All Notifications",
+      "clearNotificationsConfirm": "This will clear all chat notifications. Are you sure?",
+      "cancel": "Cancel",
+      "clear": "Clear",
+      "success": "Success",
+      "notificationsCleared": "All chat notifications cleared"
+    }
   },
   "parentalControls": {
     "title": "Parental Controls",
@@ -119,7 +220,48 @@
     "allowedContacts": "Allowed Contacts",
     "blockedWords": "Blocked Words",
     "activityLog": "Activity Log",
-    "notificationSettings": "Parent Notifications"
+    "notificationSettings": "Parent Notifications",
+    "selectChild": "Select Child",
+    "years": "{{age}} years",
+    "loading": "Loading...",
+    "ageTemplates": {
+      "title": "Age Templates",
+      "applied": "Template applied",
+      "toddler": {
+        "name": "Toddler",
+        "desc": "0-5 years"
+      },
+      "child": {
+        "name": "Child",
+        "desc": "6-10 years"
+      },
+      "preteen": {
+        "name": "Preteen",
+        "desc": "11-13 years"
+      },
+      "teen": {
+        "name": "Teen",
+        "desc": "14+ years"
+      }
+    },
+    "permissions": {
+      "title": "Permissions",
+      "chat": "Chat",
+      "store": "Store",
+      "ai": "AI",
+      "inAppPurchases": "In-app Purchases"
+    },
+    "screenTime": {
+      "title": "Screen Time",
+      "dailyLimit": "Daily Limit",
+      "minutes": "{{count}} minutes",
+      "minutes_one": "{{count}} minute",
+      "bedtime": "Bedtime"
+    },
+    "errors": {
+      "loadFailed": "Failed to load settings",
+      "applyTemplateFailed": "Failed to apply template"
+    }
   },
   "presence": {
     "online": "Online",

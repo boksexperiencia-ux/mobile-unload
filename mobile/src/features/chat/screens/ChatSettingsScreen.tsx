@@ -11,12 +11,14 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ChatNotificationService, NotificationSettings } from '../services/notificationService';
 import { ChatSettings } from '../types/chat';
+import { useI18n } from '@/i18n/hooks';
 
 interface ChatSettingsScreenProps {
   navigation: any;
 }
 
 export const ChatSettingsScreen: React.FC<ChatSettingsScreenProps> = ({ navigation }) => {
+  const { t } = useI18n();
   const [notificationSettings, setNotificationSettings] = useState<NotificationSettings>({
     enabled: true,
     sound: true,
@@ -47,9 +49,9 @@ export const ChatSettingsScreen: React.FC<ChatSettingsScreenProps> = ({ navigati
 
   useEffect(() => {
     navigation.setOptions({
-      title: 'Chat Settings',
+      title: t('chat:settings.title', 'Chat Settings'),
     });
-  }, [navigation]);
+  }, [navigation, t]);
 
   const updateNotificationSetting = (key: keyof NotificationSettings, value: any) => {
     const newSettings = { ...notificationSettings, [key]: value };
@@ -68,17 +70,20 @@ export const ChatSettingsScreen: React.FC<ChatSettingsScreenProps> = ({ navigati
 
   const showTimePickerAlert = (type: 'start' | 'end') => {
     Alert.prompt(
-      `Set ${type === 'start' ? 'Start' : 'End'} Time`,
-      'Enter time in HH:MM format (24-hour)',
+      t(`chat:settings.quietHours.${type === 'start' ? 'setStartTime' : 'setEndTime'}`, `Set ${type === 'start' ? 'Start' : 'End'} Time`),
+      t('chat:settings.quietHours.timePrompt', 'Enter time in HH:MM format (24-hour)'),
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t('chat:settings.actions.cancel', 'Cancel'), style: 'cancel' },
         {
           text: 'Set',
           onPress: (time?: string) => {
             if (time && /^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/.test(time)) {
               handleQuietHoursChange(type === 'start' ? 'startTime' : 'endTime', time);
             } else {
-              Alert.alert('Invalid Time', 'Please enter time in HH:MM format');
+              Alert.alert(
+                t('chat:settings.quietHours.invalidTime', 'Invalid Time'),
+                t('chat:settings.quietHours.invalidTimeMessage', 'Please enter time in HH:MM format')
+              );
             }
           },
         },
@@ -90,17 +95,20 @@ export const ChatSettingsScreen: React.FC<ChatSettingsScreenProps> = ({ navigati
 
   const clearNotificationHistory = () => {
     Alert.alert(
-      'Clear Notifications',
-      'This will clear all chat notifications. Are you sure?',
+      t('chat:settings.actions.clearAllNotifications', 'Clear Notifications'),
+      t('chat:settings.actions.clearNotificationsConfirm', 'This will clear all chat notifications. Are you sure?'),
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t('chat:settings.actions.cancel', 'Cancel'), style: 'cancel' },
         {
-          text: 'Clear',
+          text: t('chat:settings.actions.clear', 'Clear'),
           style: 'destructive',
           onPress: () => {
             // Clear all channel notifications
             // In a real implementation, you'd loop through all channels
-            Alert.alert('Success', 'All chat notifications cleared');
+            Alert.alert(
+              t('chat:settings.actions.success', 'Success'),
+              t('chat:settings.actions.notificationsCleared', 'All chat notifications cleared')
+            );
           },
         },
       ]
@@ -112,10 +120,10 @@ export const ChatSettingsScreen: React.FC<ChatSettingsScreenProps> = ({ navigati
       <ScrollView style={styles.scrollView}>
         {/* Notification Settings */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Notifications</Text>
+          <Text style={styles.sectionTitle}>{t('chat:settings.notifications', 'Notifications')}</Text>
           
           <View style={styles.settingRow}>
-            <Text style={styles.settingLabel}>Enable Notifications</Text>
+            <Text style={styles.settingLabel}>{t('chat:settings.enableNotifications', 'Enable Notifications')}</Text>
             <Switch
               value={notificationSettings.enabled}
               onValueChange={(value) => updateNotificationSetting('enabled', value)}
@@ -123,7 +131,7 @@ export const ChatSettingsScreen: React.FC<ChatSettingsScreenProps> = ({ navigati
           </View>
 
           <View style={styles.settingRow}>
-            <Text style={styles.settingLabel}>Sound</Text>
+            <Text style={styles.settingLabel}>{t('chat:settings.sound', 'Sound')}</Text>
             <Switch
               value={chatSettings.soundEnabled}
               onValueChange={(value) => updateChatSetting('soundEnabled', value)}
@@ -132,7 +140,7 @@ export const ChatSettingsScreen: React.FC<ChatSettingsScreenProps> = ({ navigati
           </View>
 
           <View style={styles.settingRow}>
-            <Text style={styles.settingLabel}>Vibration</Text>
+            <Text style={styles.settingLabel}>{t('chat:settings.vibration', 'Vibration')}</Text>
             <Switch
               value={chatSettings.vibrationEnabled}
               onValueChange={(value) => updateChatSetting('vibrationEnabled', value)}
@@ -141,7 +149,7 @@ export const ChatSettingsScreen: React.FC<ChatSettingsScreenProps> = ({ navigati
           </View>
 
           <View style={styles.settingRow}>
-            <Text style={styles.settingLabel}>Show Message Previews</Text>
+            <Text style={styles.settingLabel}>{t('chat:settings.showMessagePreviews', 'Show Message Previews')}</Text>
             <Switch
               value={notificationSettings.showPreview}
               onValueChange={(value) => updateNotificationSetting('showPreview', value)}
@@ -152,10 +160,10 @@ export const ChatSettingsScreen: React.FC<ChatSettingsScreenProps> = ({ navigati
 
         {/* Quiet Hours */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Quiet Hours</Text>
+          <Text style={styles.sectionTitle}>{t('chat:settings.quietHours.title', 'Quiet Hours')}</Text>
           
           <View style={styles.settingRow}>
-            <Text style={styles.settingLabel}>Enable Quiet Hours</Text>
+            <Text style={styles.settingLabel}>{t('chat:settings.quietHours.enable', 'Enable Quiet Hours')}</Text>
             <Switch
               value={notificationSettings.quietHours.enabled}
               onValueChange={(value) => handleQuietHoursChange('enabled', value)}
@@ -168,7 +176,7 @@ export const ChatSettingsScreen: React.FC<ChatSettingsScreenProps> = ({ navigati
                 style={styles.timeButton}
                 onPress={() => showTimePickerAlert('start')}
               >
-                <Text style={styles.settingLabel}>Start Time</Text>
+                <Text style={styles.settingLabel}>{t('chat:settings.quietHours.startTime', 'Start Time')}</Text>
                 <Text style={styles.timeValue}>{notificationSettings.quietHours.start}</Text>
               </TouchableOpacity>
 
@@ -176,7 +184,7 @@ export const ChatSettingsScreen: React.FC<ChatSettingsScreenProps> = ({ navigati
                 style={styles.timeButton}
                 onPress={() => showTimePickerAlert('end')}
               >
-                <Text style={styles.settingLabel}>End Time</Text>
+                <Text style={styles.settingLabel}>{t('chat:settings.quietHours.endTime', 'End Time')}</Text>
                 <Text style={styles.timeValue}>{notificationSettings.quietHours.end}</Text>
               </TouchableOpacity>
             </>
@@ -185,10 +193,10 @@ export const ChatSettingsScreen: React.FC<ChatSettingsScreenProps> = ({ navigati
 
         {/* Chat Behavior */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Chat Behavior</Text>
+          <Text style={styles.sectionTitle}>{t('chat:settings.chatBehavior.title', 'Chat Behavior')}</Text>
           
           <View style={styles.settingRow}>
-            <Text style={styles.settingLabel}>Show Typing Indicators</Text>
+            <Text style={styles.settingLabel}>{t('chat:settings.chatBehavior.showTypingIndicators', 'Show Typing Indicators')}</Text>
             <Switch
               value={chatSettings.showTypingIndicators}
               onValueChange={(value) => updateChatSetting('showTypingIndicators', value)}
@@ -196,7 +204,7 @@ export const ChatSettingsScreen: React.FC<ChatSettingsScreenProps> = ({ navigati
           </View>
 
           <View style={styles.settingRow}>
-            <Text style={styles.settingLabel}>Show Read Receipts</Text>
+            <Text style={styles.settingLabel}>{t('chat:settings.chatBehavior.showReadReceipts', 'Show Read Receipts')}</Text>
             <Switch
               value={chatSettings.showReadReceipts}
               onValueChange={(value) => updateChatSetting('showReadReceipts', value)}
@@ -204,7 +212,7 @@ export const ChatSettingsScreen: React.FC<ChatSettingsScreenProps> = ({ navigati
           </View>
 
           <View style={styles.settingRow}>
-            <Text style={styles.settingLabel}>Auto-download Media</Text>
+            <Text style={styles.settingLabel}>{t('chat:settings.chatBehavior.autoDownloadMedia', 'Auto-download Media')}</Text>
             <Switch
               value={chatSettings.autoDownloadMedia}
               onValueChange={(value) => updateChatSetting('autoDownloadMedia', value)}
@@ -214,13 +222,13 @@ export const ChatSettingsScreen: React.FC<ChatSettingsScreenProps> = ({ navigati
 
         {/* Privacy & Moderation */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Privacy & Moderation</Text>
+          <Text style={styles.sectionTitle}>{t('chat:settings.privacyModeration.title', 'Privacy & Moderation')}</Text>
           
           <TouchableOpacity
             style={styles.actionButton}
             onPress={() => navigation.navigate('ParentalControls')}
           >
-            <Text style={styles.actionButtonText}>Parental Controls</Text>
+            <Text style={styles.actionButtonText}>{t('chat:settings.privacyModeration.parentalControls', 'Parental Controls')}</Text>
             <Text style={styles.chevron}>›</Text>
           </TouchableOpacity>
 
@@ -228,7 +236,7 @@ export const ChatSettingsScreen: React.FC<ChatSettingsScreenProps> = ({ navigati
             style={styles.actionButton}
             onPress={() => navigation.navigate('BlockedUsers')}
           >
-            <Text style={styles.actionButtonText}>Blocked Users</Text>
+            <Text style={styles.actionButtonText}>{t('chat:settings.blockedUsers', 'Blocked Users')}</Text>
             <Text style={styles.chevron}>›</Text>
           </TouchableOpacity>
 
@@ -236,21 +244,21 @@ export const ChatSettingsScreen: React.FC<ChatSettingsScreenProps> = ({ navigati
             style={styles.actionButton}
             onPress={() => navigation.navigate('MessageHistory')}
           >
-            <Text style={styles.actionButtonText}>Message History</Text>
+            <Text style={styles.actionButtonText}>{t('chat:settings.privacyModeration.messageHistory', 'Message History')}</Text>
             <Text style={styles.chevron}>›</Text>
           </TouchableOpacity>
         </View>
 
         {/* Actions */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Actions</Text>
+          <Text style={styles.sectionTitle}>{t('chat:settings.actions.title', 'Actions')}</Text>
           
           <TouchableOpacity
             style={[styles.actionButton, styles.destructiveButton]}
             onPress={clearNotificationHistory}
           >
             <Text style={[styles.actionButtonText, styles.destructiveText]}>
-              Clear All Notifications
+              {t('chat:settings.actions.clearAllNotifications', 'Clear All Notifications')}
             </Text>
           </TouchableOpacity>
         </View>

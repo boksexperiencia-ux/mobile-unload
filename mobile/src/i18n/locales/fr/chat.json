@@ -24,7 +24,44 @@
     "removeMembers": "Retirer Membres",
     "general": "Général",
     "private": "Privé",
-    "announcement": "Annonce"
+    "announcement": "Annonce",
+    "newChannel": "Nouveau Canal",
+    "channelNameRequired": "Nom du canal *",
+    "channelNamePlaceholder": "Ex: Tâches ménagères",
+    "descriptionOptional": "Description",
+    "descriptionPlaceholder": "Optionnel: décrivez l'objectif du canal",
+    "channelTypeLabel": "Type de canal",
+    "channelPermissions": "Permissions du canal",
+    "allowReactions": "Autoriser les réactions",
+    "allowMedia": "Autoriser les médias (images, vidéos)",
+    "allowVoice": "Autoriser les messages vocaux",
+    "requireModeration": "Exiger l'approbation du modérateur",
+    "membersCount": "Membres ({{count}})",
+    "selectMembers": "Sélectionner",
+    "done": "Terminé",
+    "creating": "Création...",
+    "createChannelButton": "Créer le canal",
+    "cancel": "Annuler",
+    "errorNoName": "Veuillez entrer un nom pour le canal",
+    "errorNoMembers": "Veuillez sélectionner au moins un membre",
+    "successTitle": "Succès",
+    "successMessage": "Canal créé avec succès",
+    "errorTitle": "Erreur",
+    "errorMessage": "Impossible de créer le canal",
+    "loadingChannels": "Chargement des canaux...",
+    "searchPlaceholder": "Rechercher des canaux...",
+    "noChannelsFound": "Aucun canal trouvé",
+    "favoriteChannels": "Canaux favoris",
+    "otherChannels": "Autres canaux",
+    "channelsCount": "{{count}} canaux",
+    "channelsCount_one": "{{count}} canal",
+    "backToChat": "Retour au chat",
+    "failedToLoad": "Échec du chargement des canaux"
+  },
+  "chatScreen": {
+    "title": "Chat Familial",
+    "comingSoon": "Fonctionnalité de chat bientôt disponible !",
+    "description": "Cela permettra à votre famille de communiquer et de coordonner les missions."
   },
   "messages": {
     "title": "Messages",
@@ -90,7 +127,37 @@
     "lastMonth": "Le Mois Dernier",
     "older": "Plus Ancien",
     "filter": "Filtrer",
-    "dateRange": "Plage de Dates"
+    "dateRange": "Plage de Dates",
+    "searchPlaceholder": "Rechercher des messages...",
+    "searchButton": "Rechercher",
+    "searchError": "Erreur de Recherche",
+    "searchErrorMessage": "Échec de la recherche de messages. Veuillez réessayer.",
+    "clearHistory": "Effacer l'Historique de Recherche",
+    "clearHistoryConfirm": "Cela effacera tout votre historique de recherche. Êtes-vous sûr ?",
+    "cancel": "Annuler",
+    "clear": "Effacer",
+    "recentSearches": "Recherches Récentes",
+    "searchingMessages": "Recherche de messages...",
+    "resultsFound": "{{count}} résultats trouvés",
+    "resultsFound_one": "{{count}} résultat trouvé",
+    "noMessagesFound": "Aucun message trouvé",
+    "adjustSearchTerms": "Essayez d'ajuster vos termes de recherche ou filtres",
+    "filters": {
+      "hasAttachments": "A des Pièces Jointes",
+      "imagesOnly": "Images Uniquement",
+      "filesOnly": "Fichiers Uniquement"
+    },
+    "searchTips": {
+      "title": "Conseils de Recherche",
+      "exactPhrase": "Utilisez des guillemets pour les phrases exactes : \"dîner familial\"",
+      "searchByUser": "Rechercher par utilisateur : from:nomutilisateur",
+      "searchInChannel": "Rechercher dans le canal : in:nomcanal",
+      "findImages": "Trouver des images : has:image",
+      "findFiles": "Trouver des fichiers : has:file",
+      "dateRange": "Plage de dates : after:2024-01-01 before:2024-12-31"
+    },
+    "attachments": "{{count}} pièces jointes",
+    "attachments_one": "{{count}} pièce jointe"
   },
   "settings": {
     "title": "Paramètres de Chat",
@@ -107,7 +174,41 @@
     "dataUsage": "Utilisation des Données",
     "autoDownload": "Téléchargement Auto des Médias",
     "wifiOnly": "WiFi Uniquement",
-    "clearChatHistory": "Effacer l'Historique du Chat"
+    "clearChatHistory": "Effacer l'Historique du Chat",
+    "enableNotifications": "Activer les Notifications",
+    "sound": "Son",
+    "showMessagePreviews": "Afficher l'Aperçu des Messages",
+    "quietHours": {
+      "title": "Heures Silencieuses",
+      "enable": "Activer les Heures Silencieuses",
+      "startTime": "Heure de Début",
+      "endTime": "Heure de Fin",
+      "setStartTime": "Définir l'Heure de Début",
+      "setEndTime": "Définir l'Heure de Fin",
+      "timePrompt": "Entrez l'heure au format HH:MM (24 heures)",
+      "invalidTime": "Heure Invalide",
+      "invalidTimeMessage": "Veuillez entrer l'heure au format HH:MM"
+    },
+    "chatBehavior": {
+      "title": "Comportement du Chat",
+      "showTypingIndicators": "Afficher les Indicateurs de Frappe",
+      "showReadReceipts": "Afficher les Accusés de Lecture",
+      "autoDownloadMedia": "Téléchargement Auto des Médias"
+    },
+    "privacyModeration": {
+      "title": "Confidentialité et Modération",
+      "parentalControls": "Contrôles Parentaux",
+      "messageHistory": "Historique des Messages"
+    },
+    "actions": {
+      "title": "Actions",
+      "clearAllNotifications": "Effacer Toutes les Notifications",
+      "clearNotificationsConfirm": "Cela effacera toutes les notifications de chat. Êtes-vous sûr ?",
+      "cancel": "Annuler",
+      "clear": "Effacer",
+      "success": "Succès",
+      "notificationsCleared": "Toutes les notifications de chat effacées"
+    }
   },
   "parentalControls": {
     "title": "Contrôles Parentaux",
@@ -119,7 +220,48 @@
     "allowedContacts": "Contacts Autorisés",
     "blockedWords": "Mots Bloqués",
     "activityLog": "Journal d'Activité",
-    "notificationSettings": "Notifications Parentales"
+    "notificationSettings": "Notifications Parentales",
+    "selectChild": "Sélectionner Enfant",
+    "years": "{{age}} ans",
+    "loading": "Chargement...",
+    "ageTemplates": {
+      "title": "Modèles d'Âge",
+      "applied": "Modèle appliqué",
+      "toddler": {
+        "name": "Tout-petit",
+        "desc": "0-5 ans"
+      },
+      "child": {
+        "name": "Enfant",
+        "desc": "6-10 ans"
+      },
+      "preteen": {
+        "name": "Préadolescent",
+        "desc": "11-13 ans"
+      },
+      "teen": {
+        "name": "Adolescent",
+        "desc": "14+ ans"
+      }
+    },
+    "permissions": {
+      "title": "Permissions",
+      "chat": "Chat",
+      "store": "Boutique",
+      "ai": "IA",
+      "inAppPurchases": "Achats Intégrés"
+    },
+    "screenTime": {
+      "title": "Temps d'Écran",
+      "dailyLimit": "Limite Quotidienne",
+      "minutes": "{{count}} minutes",
+      "minutes_one": "{{count}} minute",
+      "bedtime": "Heure du Coucher"
+    },
+    "errors": {
+      "loadFailed": "Échec du chargement des paramètres",
+      "applyTemplateFailed": "Échec de l'application du modèle"
+    }
   },
   "presence": {
     "online": "En Ligne",

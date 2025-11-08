@@ -39,29 +39,29 @@ export default function ParentalControlsScreen() {
   const AGE_TEMPLATES = [
     {
       id: 'toddler',
-      name: t('settings:parental.ageTemplates.toddler.name', 'Toddler'),
-      desc: t('settings:parental.ageTemplates.toddler.desc', '0-5 years'),
+      name: t('chat:parentalControls.ageTemplates.toddler.name', 'Toddler'),
+      desc: t('chat:parentalControls.ageTemplates.toddler.desc', '0-5 years'),
       icon: '👶',
       color: 'red',
     },
     {
       id: 'child',
-      name: t('settings:parental.ageTemplates.child.name', 'Child'),
-      desc: t('settings:parental.ageTemplates.child.desc', '6-10 years'),
+      name: t('chat:parentalControls.ageTemplates.child.name', 'Child'),
+      desc: t('chat:parentalControls.ageTemplates.child.desc', '6-10 years'),
       icon: '👧',
       color: 'orange',
     },
     {
       id: 'preteen',
-      name: t('settings:parental.ageTemplates.preteen.name', 'Preteen'),
-      desc: t('settings:parental.ageTemplates.preteen.desc', '11-13 years'),
+      name: t('chat:parentalControls.ageTemplates.preteen.name', 'Preteen'),
+      desc: t('chat:parentalControls.ageTemplates.preteen.desc', '11-13 years'),
       icon: '🧒',
       color: 'yellow',
     },
     {
       id: 'teen',
-      name: t('settings:parental.ageTemplates.teen.name', 'Teen'),
-      desc: t('settings:parental.ageTemplates.teen.desc', '14+ years'),
+      name: t('chat:parentalControls.ageTemplates.teen.name', 'Teen'),
+      desc: t('chat:parentalControls.ageTemplates.teen.desc', '14+ years'),
       icon: '👦',
       color: 'green'
     },
@@ -76,7 +76,7 @@ export default function ParentalControlsScreen() {
         setControls(controlData || null);
       }
     } catch {
-      toast.show({ description: t('settings:parental.errors.loadFailed', 'Failed to load settings') });
+      toast.show({ description: t('chat:parentalControls.errors.loadFailed', 'Failed to load settings') });
     } finally {
       setLoading(false);
     }
@@ -91,10 +91,10 @@ export default function ParentalControlsScreen() {
       const result = await applyAgeTemplate(selectedMember, templateId as any);
       if (result.success && result.data) {
         setControls(result.data);
-        toast.show({ description: t('settings:parental.ageTemplates.applied', 'Template applied'), duration: 2000 });
+        toast.show({ description: t('chat:parentalControls.ageTemplates.applied', 'Template applied'), duration: 2000 });
       }
     } catch {
-      toast.show({ description: t('settings:parental.errors.applyTemplateFailed', 'Failed to apply template') });
+      toast.show({ description: t('chat:parentalControls.errors.applyTemplateFailed', 'Failed to apply template') });
     }
   };
 
@@ -102,7 +102,7 @@ export default function ParentalControlsScreen() {
     return (
       <SafeAreaView style={{ flex: 1, backgroundColor: '#F8FAFC' }}>
         <VStack flex={1} alignItems="center" justifyContent="center">
-          <Text color="gray.600">{t('settings:parental.loading', 'Loading...')}</Text>
+          <Text color="gray.600">{t('chat:parentalControls.loading', 'Loading...')}</Text>
         </VStack>
       </SafeAreaView>
     );
@@ -123,7 +123,7 @@ export default function ParentalControlsScreen() {
             onPress={() => navigation.goBack()}
             leftIcon={<Ionicons name="arrow-back" size={20} color="#8B5CF6" />}
           />
-          <Heading size="lg">{t('settings:parental.title', 'Parental Controls')}</Heading>
+          <Heading size="lg">{t('chat:parentalControls.title', 'Parental Controls')}</Heading>
         </HStack>
       </VStack>
 
@@ -132,7 +132,7 @@ export default function ParentalControlsScreen() {
           {/* Member Selection */}
           <Box>
             <Heading size="sm" mb={3} color="slate.900">
-              {'👨‍👩‍👧‍👦'} {t('settings:parental.selectChild', 'Select Child')}
+              {'👨‍👩‍👧‍👦'} {t('chat:parentalControls.selectChild', 'Select Child')}
             </Heading>
             <HStack space={2}>
               {FAMILY_MEMBERS.map(member => (
@@ -158,7 +158,7 @@ export default function ParentalControlsScreen() {
                         {member.name}
                       </Text>
                       <Text fontSize="xs" color="gray.600">
-                        {t('settings:parental.years', { age: member.age })}
+                        {t('chat:parentalControls.years', { age: member.age })}
                       </Text>
                     </Box>
                   )}
@@ -170,7 +170,7 @@ export default function ParentalControlsScreen() {
           {/* Age Templates */}
           <Box>
             <Heading size="sm" mb={3} color="slate.900">
-              {'📋'} {t('settings:parental.ageTemplates.title', 'Age Templates')}
+              {'📋'} {t('chat:parentalControls.ageTemplates.title', 'Age Templates')}
             </Heading>
             <VStack space={2}>
               {AGE_TEMPLATES.map(template => (
@@ -216,16 +216,16 @@ export default function ParentalControlsScreen() {
           {/* Permissions */}
           <Box>
             <Heading size="sm" mb={3} color="slate.900">
-              {'🔐'} {t('settings:parental.permissions.title', 'Permissions')}
+              {'🔐'} {t('chat:parentalControls.permissions.title', 'Permissions')}
             </Heading>
             <VStack space={2} bg="white" rounded="xl" p={3} shadow={1}>
               {[
-                { key: 'canAccessChat', label: t('settings:parental.permissions.chat', 'Chat'), icon: '💬' },
-                { key: 'canAccessStore', label: t('settings:parental.permissions.store', 'Store'), icon: '🛍️' },
-                { key: 'canAccessAI', label: t('settings:parental.permissions.ai', 'AI'), icon: '🤖' },
+                { key: 'canAccessChat', label: t('chat:parentalControls.permissions.chat', 'Chat'), icon: '💬' },
+                { key: 'canAccessStore', label: t('chat:parentalControls.permissions.store', 'Store'), icon: '🛍️' },
+                { key: 'canAccessAI', label: t('chat:parentalControls.permissions.ai', 'AI'), icon: '🤖' },
                 {
                   key: 'canMakeInAppPurchases',
-                  label: t('settings:parental.permissions.inAppPurchases', 'In-app Purchases'),
+                  label: t('chat:parentalControls.permissions.inAppPurchases', 'In-app Purchases'),
                   icon: '💳',
                 },
               ].map(perm => (
@@ -252,21 +252,21 @@ export default function ParentalControlsScreen() {
           {/* Screen Time */}
           <Box bg="white" rounded="xl" p={4} shadow={1}>
             <Heading size="sm" mb={3} color="slate.900">
-              {'⏰'} {t('settings:parental.screenTime.title', 'Screen Time')}
+              {'⏰'} {t('chat:parentalControls.screenTime.title', 'Screen Time')}
             </Heading>
             <VStack space={2}>
               <HStack justifyContent="space-between">
                 <Text fontWeight="600" color="slate.900">
-                  {t('settings:parental.screenTime.dailyLimit', 'Daily Limit')}
+                  {t('chat:parentalControls.screenTime.dailyLimit', 'Daily Limit')}
                 </Text>
                 <Text fontWeight="bold" color="purple.500">
-                  {t('settings:parental.screenTime.minutes', { count: 120 })}
+                  {t('chat:parentalControls.screenTime.minutes', { count: 120 })}
                 </Text>
               </HStack>
               <Divider />
               <HStack justifyContent="space-between" alignItems="center">
                 <Text fontWeight="600" color="slate.900">
-                  {t('settings:parental.screenTime.bedtime', 'Bedtime')}
+                  {t('chat:parentalControls.screenTime.bedtime', 'Bedtime')}
                 </Text>
                 <Text fontWeight="bold" color="slate.900">
                   {'22:00 - 08:00'}

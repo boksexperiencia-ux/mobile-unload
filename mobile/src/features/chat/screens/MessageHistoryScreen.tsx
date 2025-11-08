@@ -12,12 +12,14 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ChatSearchService } from '../services/chatSearchService';
 import { MessageSearchResult } from '../types/chat';
+import { useI18n } from '@/i18n/hooks';
 
 interface MessageHistoryScreenProps {
   navigation: any;
 }
 
 export const MessageHistoryScreen: React.FC<MessageHistoryScreenProps> = ({ navigation }) => {
+  const { t } = useI18n();
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState<MessageSearchResult[]>([]);
   const [searchHistory, setSearchHistory] = useState<string[]>([]);
@@ -30,10 +32,10 @@ export const MessageHistoryScreen: React.FC<MessageHistoryScreenProps> = ({ navi
 
   useEffect(() => {
     navigation.setOptions({
-      title: 'Message History',
+      title: t('chat:messageHistory.title', 'Message History'),
     });
     loadSearchHistory();
-  }, [navigation]);
+  }, [navigation, t]);
 
   const loadSearchHistory = () => {
     const history = ChatSearchService.getSearchHistory();
@@ -71,7 +73,10 @@ export const MessageHistoryScreen: React.FC<MessageHistoryScreenProps> = ({ navi
       setSearchResults(results);
     } catch (error) {
       console.error('Search failed:', error);
-      Alert.alert('Search Error', 'Failed to search messages. Please try again.');
+      Alert.alert(
+        t('chat:messageHistory.searchError', 'Search Error'),
+        t('chat:messageHistory.searchErrorMessage', 'Failed to search messages. Please try again.')
+      );
     } finally {
       setIsLoading(false);
     }
@@ -88,12 +93,12 @@ export const MessageHistoryScreen: React.FC<MessageHistoryScreenProps> = ({ navi
 
   const clearSearchHistory = () => {
     Alert.alert(
-      'Clear Search History',
-      'This will clear all your search history. Are you sure?',
+      t('chat:messageHistory.clearHistory', 'Clear Search History'),
+      t('chat:messageHistory.clearHistoryConfirm', 'This will clear all your search history. Are you sure?'),
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t('chat:messageHistory.cancel', 'Cancel'), style: 'cancel' },
         {
-          text: 'Clear',
+          text: t('chat:messageHistory.clear', 'Clear'),
           style: 'destructive',
           onPress: () => {
             ChatSearchService.clearSearchHistory();
@@ -112,7 +117,7 @@ export const MessageHistoryScreen: React.FC<MessageHistoryScreenProps> = ({ navi
     if (diffInDays === 0) {
       return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     } else if (diffInDays === 1) {
-      return 'Yesterday';
+      return t('chat:messageHistory.yesterday', 'Yesterday');
     } else if (diffInDays < 7) {
       return date.toLocaleDateString([], { weekday: 'short' });
     } else {
@@ -146,14 +151,14 @@ export const MessageHistoryScreen: React.FC<MessageHistoryScreenProps> = ({ navi
       <View style={styles.searchContainer}>
         <TextInput
           style={styles.searchInput}
-          placeholder="Search messages..."
+          placeholder={t('chat:messageHistory.searchPlaceholder', 'Search messages...')}
           value={searchQuery}
           onChangeText={setSearchQuery}
           onSubmitEditing={handleSearchSubmit}
           returnKeyType="search"
         />
         <TouchableOpacity style={styles.searchButton} onPress={handleSearchSubmit}>
-          <Text style={styles.searchButtonText}>Search</Text>
+          <Text style={styles.searchButtonText}>{t('chat:messageHistory.searchButton', 'Search')}</Text>
         </TouchableOpacity>
       </View>
 
@@ -174,7 +179,7 @@ export const MessageHistoryScreen: React.FC<MessageHistoryScreenProps> = ({ navi
               styles.filterChipText,
               selectedFilters.hasAttachments && styles.filterChipTextActive
             ]}>
-              Has Attachments
+              {t('chat:messageHistory.filters.hasAttachments', 'Has Attachments')}
             </Text>
           </TouchableOpacity>
 
@@ -192,7 +197,7 @@ export const MessageHistoryScreen: React.FC<MessageHistoryScreenProps> = ({ navi
               styles.filterChipText,
               selectedFilters.messageType === 'image' && styles.filterChipTextActive
             ]}>
-              Images Only
+              {t('chat:messageHistory.filters.imagesOnly', 'Images Only')}
             </Text>
           </TouchableOpacity>
 
@@ -210,7 +215,7 @@ export const MessageHistoryScreen: React.FC<MessageHistoryScreenProps> = ({ navi
               styles.filterChipText,
               selectedFilters.messageType === 'file' && styles.filterChipTextActive
             ]}>
-              Files Only
+              {t('chat:messageHistory.filters.filesOnly', 'Files Only')}
             </Text>
           </TouchableOpacity>
         </ScrollView>
@@ -221,9 +226,9 @@ export const MessageHistoryScreen: React.FC<MessageHistoryScreenProps> = ({ navi
         {!searchQuery && searchHistory.length > 0 && (
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
-              <Text style={styles.sectionTitle}>Recent Searches</Text>
+              <Text style={styles.sectionTitle}>{t('chat:messageHistory.recentSearches', 'Recent Searches')}</Text>
               <TouchableOpacity onPress={clearSearchHistory}>
-                <Text style={styles.clearButton}>Clear</Text>
+                <Text style={styles.clearButton}>{t('chat:messageHistory.clear', 'Clear')}</Text>
               </TouchableOpacity>
             </View>
             {searchHistory.map((query, index) => (
@@ -242,7 +247,7 @@ export const MessageHistoryScreen: React.FC<MessageHistoryScreenProps> = ({ navi
         {isLoading && (
           <View style={styles.loadingContainer}>
             <ActivityIndicator size="large" color="#007AFF" />
-            <Text style={styles.loadingText}>Searching messages...</Text>
+            <Text style={styles.loadingText}>{t('chat:messageHistory.searchingMessages', 'Searching messages...')}</Text>
           </View>
         )}
 
@@ -250,7 +255,7 @@ export const MessageHistoryScreen: React.FC<MessageHistoryScreenProps> = ({ navi
         {!isLoading && searchResults.length > 0 && (
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>
-              {searchResults.length} result{searchResults.length !== 1 ? 's' : ''} found
+              {t('chat:messageHistory.resultsFound', { count: searchResults.length })}
             </Text>
             {searchResults.map((result, index) => (
               <TouchableOpacity
@@ -271,7 +276,7 @@ export const MessageHistoryScreen: React.FC<MessageHistoryScreenProps> = ({ navi
                 {result.message.attachments.length > 0 && (
                   <View style={styles.attachmentsIndicator}>
                     <Text style={styles.attachmentsText}>
-                      📎 {result.message.attachments.length} attachment{result.message.attachments.length !== 1 ? 's' : ''}
+                      📎 {t('chat:messageHistory.attachments', { count: result.message.attachments.length })}
                     </Text>
                   </View>
                 )}
@@ -283,9 +288,9 @@ export const MessageHistoryScreen: React.FC<MessageHistoryScreenProps> = ({ navi
         {/* No Results */}
         {!isLoading && searchQuery && searchResults.length === 0 && (
           <View style={styles.noResultsContainer}>
-            <Text style={styles.noResultsText}>No messages found</Text>
+            <Text style={styles.noResultsText}>{t('chat:messageHistory.noMessagesFound', 'No messages found')}</Text>
             <Text style={styles.noResultsSubtext}>
-              Try adjusting your search terms or filters
+              {t('chat:messageHistory.adjustSearchTerms', 'Try adjusting your search terms or filters')}
             </Text>
           </View>
         )}
@@ -293,24 +298,24 @@ export const MessageHistoryScreen: React.FC<MessageHistoryScreenProps> = ({ navi
         {/* Search Tips */}
         {!searchQuery && searchHistory.length === 0 && (
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Search Tips</Text>
+            <Text style={styles.sectionTitle}>{t('chat:messageHistory.searchTips.title', 'Search Tips')}</Text>
             <View style={styles.tipItem}>
-              <Text style={styles.tipText}>• Use quotes for exact phrases: "family dinner"</Text>
+              <Text style={styles.tipText}>• {t('chat:messageHistory.searchTips.exactPhrase', 'Use quotes for exact phrases: "family dinner"')}</Text>
             </View>
             <View style={styles.tipItem}>
-              <Text style={styles.tipText}>• Search by user: from:username</Text>
+              <Text style={styles.tipText}>• {t('chat:messageHistory.searchTips.searchByUser', 'Search by user: from:username')}</Text>
             </View>
             <View style={styles.tipItem}>
-              <Text style={styles.tipText}>• Search in channel: in:channelname</Text>
+              <Text style={styles.tipText}>• {t('chat:messageHistory.searchTips.searchInChannel', 'Search in channel: in:channelname')}</Text>
             </View>
             <View style={styles.tipItem}>
-              <Text style={styles.tipText}>• Find images: has:image</Text>
+              <Text style={styles.tipText}>• {t('chat:messageHistory.searchTips.findImages', 'Find images: has:image')}</Text>
             </View>
             <View style={styles.tipItem}>
-              <Text style={styles.tipText}>• Find files: has:file</Text>
+              <Text style={styles.tipText}>• {t('chat:messageHistory.searchTips.findFiles', 'Find files: has:file')}</Text>
             </View>
             <View style={styles.tipItem}>
-              <Text style={styles.tipText}>• Date range: after:2024-01-01 before:2024-12-31</Text>
+              <Text style={styles.tipText}>• {t('chat:messageHistory.searchTips.dateRange', 'Date range: after:2024-01-01 before:2024-12-31')}</Text>
             </View>
           </View>
         )}

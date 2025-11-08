@@ -13,12 +13,14 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import type { Channel } from '../types/chat';
 import { fetchChannels } from '../features/chat/services/chatService';
+import { useI18n } from '@/i18n/hooks';
 
 interface ChannelScreenProps {
   navigation: any;
 }
 
 export default function ChannelScreen({ navigation }: ChannelScreenProps) {
+  const { t } = useI18n();
   const [channels, setChannels] = useState<Channel[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
@@ -41,7 +43,7 @@ export default function ChannelScreen({ navigation }: ChannelScreenProps) {
         }
       }
     } catch (error) {
-      Alert.alert('Error', 'Failed to load channels');
+      Alert.alert(t('chat:channels.errorTitle', 'Error'), t('chat:channels.failedToLoad', 'Failed to load channels'));
     } finally {
       setIsLoading(false);
     }
@@ -238,7 +240,7 @@ export default function ChannelScreen({ navigation }: ChannelScreenProps) {
       >
         <ActivityIndicator size="large" color="#7c3aed" />
         <Text style={{ color: '#fff', marginTop: 12 }}>
-          Cargando canales...
+          {t('chat:channels.loadingChannels', 'Loading channels...')}
         </Text>
       </SafeAreaView>
     );
@@ -262,7 +264,7 @@ export default function ChannelScreen({ navigation }: ChannelScreenProps) {
           }}
         >
           <Text style={{ fontSize: 20, fontWeight: '700', color: '#fff' }}>
-            💬 Canales
+            💬 {t('chat:channels.title', 'Channels')}
           </Text>
 
           <TouchableOpacity
@@ -305,7 +307,7 @@ export default function ChannelScreen({ navigation }: ChannelScreenProps) {
               color: '#fff',
               fontSize: 14,
             }}
-            placeholder="Buscar canales..."
+            placeholder={t('chat:channels.searchPlaceholder', 'Search channels...')}
             placeholderTextColor="rgba(255, 255, 255, 0.4)"
             value={searchQuery}
             onChangeText={setSearchQuery}
@@ -320,7 +322,7 @@ export default function ChannelScreen({ navigation }: ChannelScreenProps) {
         >
           <Text style={{ fontSize: 28, marginBottom: 12 }}>🔍</Text>
           <Text style={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: 14 }}>
-            No se encontraron canales
+            {t('chat:channels.noChannelsFound', 'No channels found')}
           </Text>
         </View>
       ) : (

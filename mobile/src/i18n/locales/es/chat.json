@@ -24,7 +24,44 @@
     "removeMembers": "Eliminar Miembros",
     "general": "General",
     "private": "Privado",
-    "announcement": "Anuncio"
+    "announcement": "Anuncio",
+    "newChannel": "Nuevo Canal",
+    "channelNameRequired": "Nombre del canal *",
+    "channelNamePlaceholder": "Ej: Tareas del hogar",
+    "descriptionOptional": "Descripción",
+    "descriptionPlaceholder": "Opcional: describe el propósito del canal",
+    "channelTypeLabel": "Tipo de canal",
+    "channelPermissions": "Permisos del canal",
+    "allowReactions": "Permitir reacciones",
+    "allowMedia": "Permitir media (imágenes, videos)",
+    "allowVoice": "Permitir mensajes de voz",
+    "requireModeration": "Requerir aprobación de moderador",
+    "membersCount": "Miembros ({{count}})",
+    "selectMembers": "Seleccionar",
+    "done": "Listo",
+    "creating": "Creando...",
+    "createChannelButton": "Crear canal",
+    "cancel": "Cancelar",
+    "errorNoName": "Por favor, ingresa un nombre para el canal",
+    "errorNoMembers": "Por favor, selecciona al menos un miembro",
+    "successTitle": "Éxito",
+    "successMessage": "Canal creado exitosamente",
+    "errorTitle": "Error",
+    "errorMessage": "No se pudo crear el canal",
+    "loadingChannels": "Cargando canales...",
+    "searchPlaceholder": "Buscar canales...",
+    "noChannelsFound": "No se encontraron canales",
+    "favoriteChannels": "Canales favoritos",
+    "otherChannels": "Otros canales",
+    "channelsCount": "{{count}} canales",
+    "channelsCount_one": "{{count}} canal",
+    "backToChat": "Volver a chat",
+    "failedToLoad": "Error al cargar canales"
+  },
+  "chatScreen": {
+    "title": "Chat Familiar",
+    "comingSoon": "¡Función de chat próximamente!",
+    "description": "Esto permitirá a tu familia comunicarse y coordinar misiones."
   },
   "messages": {
     "title": "Mensajes",
@@ -90,7 +127,37 @@
     "lastMonth": "Último Mes",
     "older": "Anterior",
     "filter": "Filtrar",
-    "dateRange": "Rango de Fechas"
+    "dateRange": "Rango de Fechas",
+    "searchPlaceholder": "Buscar mensajes...",
+    "searchButton": "Buscar",
+    "searchError": "Error de Búsqueda",
+    "searchErrorMessage": "Error al buscar mensajes. Por favor intenta de nuevo.",
+    "clearHistory": "Limpiar Historial de Búsqueda",
+    "clearHistoryConfirm": "Esto limpiará todo tu historial de búsqueda. ¿Estás seguro?",
+    "cancel": "Cancelar",
+    "clear": "Limpiar",
+    "recentSearches": "Búsquedas Recientes",
+    "searchingMessages": "Buscando mensajes...",
+    "resultsFound": "{{count}} resultados encontrados",
+    "resultsFound_one": "{{count}} resultado encontrado",
+    "noMessagesFound": "No se encontraron mensajes",
+    "adjustSearchTerms": "Intenta ajustar tus términos de búsqueda o filtros",
+    "filters": {
+      "hasAttachments": "Tiene Archivos Adjuntos",
+      "imagesOnly": "Solo Imágenes",
+      "filesOnly": "Solo Archivos"
+    },
+    "searchTips": {
+      "title": "Consejos de Búsqueda",
+      "exactPhrase": "Usa comillas para frases exactas: \"cena familiar\"",
+      "searchByUser": "Buscar por usuario: from:nombreusuario",
+      "searchInChannel": "Buscar en canal: in:nombrecanal",
+      "findImages": "Encontrar imágenes: has:image",
+      "findFiles": "Encontrar archivos: has:file",
+      "dateRange": "Rango de fechas: after:2024-01-01 before:2024-12-31"
+    },
+    "attachments": "{{count}} archivos adjuntos",
+    "attachments_one": "{{count}} archivo adjunto"
   },
   "settings": {
     "title": "Configuración de Chat",
@@ -107,7 +174,41 @@
     "dataUsage": "Uso de Datos",
     "autoDownload": "Descarga Automática de Medios",
     "wifiOnly": "Solo WiFi",
-    "clearChatHistory": "Limpiar Historial de Chat"
+    "clearChatHistory": "Limpiar Historial de Chat",
+    "enableNotifications": "Habilitar Notificaciones",
+    "sound": "Sonido",
+    "showMessagePreviews": "Mostrar Vista Previa de Mensajes",
+    "quietHours": {
+      "title": "Horas Silenciosas",
+      "enable": "Habilitar Horas Silenciosas",
+      "startTime": "Hora de Inicio",
+      "endTime": "Hora de Fin",
+      "setStartTime": "Establecer Hora de Inicio",
+      "setEndTime": "Establecer Hora de Fin",
+      "timePrompt": "Ingrese la hora en formato HH:MM (24 horas)",
+      "invalidTime": "Hora Inválida",
+      "invalidTimeMessage": "Por favor ingrese la hora en formato HH:MM"
+    },
+    "chatBehavior": {
+      "title": "Comportamiento del Chat",
+      "showTypingIndicators": "Mostrar Indicadores de Escritura",
+      "showReadReceipts": "Mostrar Confirmaciones de Lectura",
+      "autoDownloadMedia": "Descarga Automática de Medios"
+    },
+    "privacyModeration": {
+      "title": "Privacidad y Moderación",
+      "parentalControls": "Controles Parentales",
+      "messageHistory": "Historial de Mensajes"
+    },
+    "actions": {
+      "title": "Acciones",
+      "clearAllNotifications": "Limpiar Todas las Notificaciones",
+      "clearNotificationsConfirm": "Esto limpiará todas las notificaciones de chat. ¿Estás seguro?",
+      "cancel": "Cancelar",
+      "clear": "Limpiar",
+      "success": "Éxito",
+      "notificationsCleared": "Todas las notificaciones de chat limpiadas"
+    }
   },
   "parentalControls": {
     "title": "Controles Parentales",
@@ -119,7 +220,48 @@
     "allowedContacts": "Contactos Permitidos",
     "blockedWords": "Palabras Bloqueadas",
     "activityLog": "Registro de Actividad",
-    "notificationSettings": "Notificaciones para Padres"
+    "notificationSettings": "Notificaciones para Padres",
+    "selectChild": "Seleccionar Niño",
+    "years": "{{age}} años",
+    "loading": "Cargando...",
+    "ageTemplates": {
+      "title": "Plantillas de Edad",
+      "applied": "Plantilla aplicada",
+      "toddler": {
+        "name": "Bebé",
+        "desc": "0-5 años"
+      },
+      "child": {
+        "name": "Niño",
+        "desc": "6-10 años"
+      },
+      "preteen": {
+        "name": "Preadolescente",
+        "desc": "11-13 años"
+      },
+      "teen": {
+        "name": "Adolescente",
+        "desc": "14+ años"
+      }
+    },
+    "permissions": {
+      "title": "Permisos",
+      "chat": "Chat",
+      "store": "Tienda",
+      "ai": "IA",
+      "inAppPurchases": "Compras en la Aplicación"
+    },
+    "screenTime": {
+      "title": "Tiempo de Pantalla",
+      "dailyLimit": "Límite Diario",
+      "minutes": "{{count}} minutos",
+      "minutes_one": "{{count}} minuto",
+      "bedtime": "Hora de Dormir"
+    },
+    "errors": {
+      "loadFailed": "Error al cargar configuración",
+      "applyTemplateFailed": "Error al aplicar plantilla"
+    }
   },
   "presence": {
     "online": "En Línea",
