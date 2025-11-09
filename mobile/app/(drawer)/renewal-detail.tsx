@@ -1,3 +1,3 @@
-import RenewalDetailScreen from '@/screens/RenewalDetailScreen';
+import RenewalDetailScreen from '@/features/renewal/screens/RenewalDetailScreen';
 
 export default RenewalDetailScreen;

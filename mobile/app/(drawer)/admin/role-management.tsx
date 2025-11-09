@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box, Text } from 'native-base';
-import RoleManagementScreen from '@/screens/RoleManagementScreen';
+import RoleManagementScreen from '@/features/admin/screens/RoleManagementScreen';
 import { useAppSelector } from '@/store';
 import { selectUser } from '@/features/auth/store/authSlice';
 import { router } from '@/utils/navigation';

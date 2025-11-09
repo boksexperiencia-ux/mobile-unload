@@ -1,3 +1,3 @@
-import FeatureFlagsScreen from '@/screens/FeatureFlagsScreen';
+import FeatureFlagsScreen from '@/features/debug/screens/FeatureFlagsScreen';
 
 export default FeatureFlagsScreen;

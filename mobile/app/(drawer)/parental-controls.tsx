@@ -1,3 +1,3 @@
-import ParentalControlsScreen from '@/screens/ParentalControlsScreen';
+import { ParentalControlSettingsScreen as ParentalControlsScreen } from '@/features/settings/screens/ParentalControlSettingsScreen';
 
 export default ParentalControlsScreen;

@@ -1,3 +1,3 @@
-import SetupWizardScreen from '@/screens/SetupWizardScreen';
+import SetupWizardScreen from '@/features/onboarding/screens/SetupWizardScreen';
 
 export default SetupWizardScreen;

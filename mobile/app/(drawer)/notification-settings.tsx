@@ -1,3 +1,3 @@
-import NotificationSettingsScreen from '@/screens/NotificationSettingsScreen';
+import { NotificationSettingsScreen } from '@/features/settings/screens/NotificationSettingsScreen';
 
 export default NotificationSettingsScreen;

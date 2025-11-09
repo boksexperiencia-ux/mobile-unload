@@ -1,3 +1,3 @@
-import NotificationTestScreen from '@/screens/NotificationTestScreen';
+import NotificationTestScreen from '@/features/notifications/screens/NotificationTestScreen';
 
 export default NotificationTestScreen;

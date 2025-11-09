@@ -1,3 +1,3 @@
-import BudgetGoalsScreen from '@/screens/BudgetGoalsScreen';
+import BudgetGoalsScreen from '@/features/budget/screens/BudgetGoalsScreen';
 
 export default BudgetGoalsScreen;

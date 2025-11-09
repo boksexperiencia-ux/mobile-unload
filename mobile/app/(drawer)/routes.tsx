@@ -1,3 +1,3 @@
-import RoutesScreen from '@/screens/RoutesScreen';
+import RoutesScreen from '@/features/debug/screens/RoutesScreen';
 
 export default RoutesScreen;

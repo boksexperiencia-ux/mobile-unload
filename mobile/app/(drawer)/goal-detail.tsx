@@ -1,3 +1,3 @@
-import GoalDetailScreen from '@/screens/GoalDetailScreen';
+import GoalDetailScreen from '@/features/budget/screens/GoalDetailScreen';
 
 export default GoalDetailScreen;

@@ -1,3 +1,3 @@
-import RenewalBudgetScreen from '@/screens/RenewalBudgetScreen';
+import RenewalBudgetScreen from '@/features/renewal/screens/RenewalBudgetScreen';
 
 export default RenewalBudgetScreen;

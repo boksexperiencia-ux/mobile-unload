@@ -1,3 +1,3 @@
-import HouseholdSettingsScreen from '@/screens/HouseholdSettingsScreen';
+import HouseholdSettingsScreen from '@/features/settings/screens/HouseholdSettingsScreen';
 
 export default HouseholdSettingsScreen;

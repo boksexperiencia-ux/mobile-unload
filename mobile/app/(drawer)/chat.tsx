@@ -1,3 +1,3 @@
-import ChatScreen from '@/screens/ChatScreen';
+import { ChatScreen } from '@/features/chat/screens/ChatScreen';
 
 export default ChatScreen;

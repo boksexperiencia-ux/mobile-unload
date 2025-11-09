@@ -1,3 +1,3 @@
-import CreateChannelScreen from '@/screens/CreateChannelScreen';
+import CreateChannelScreen from '@/features/chat/screens/CreateChannelScreen';
 
 export default CreateChannelScreen;

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useLocalSearchParams } from 'expo-router';
-import FamilyMemberProfileScreen from '@/screens/FamilyMemberProfileScreen';
+import FamilyMemberProfileScreen from '@/features/family/screens/FamilyMemberProfileScreen';
 
 /**
  * Family Member Profile Route

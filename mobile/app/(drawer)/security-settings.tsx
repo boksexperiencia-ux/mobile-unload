@@ -1,3 +1,3 @@
-import SecuritySettingsScreen from '@/screens/SecuritySettingsScreen';
+import { SecuritySettingsScreen } from '@/features/settings/screens/SecuritySettingsScreen';
 
 export default SecuritySettingsScreen;

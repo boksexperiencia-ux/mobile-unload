@@ -1,3 +1,3 @@
-import GoalsScreen from '@/screens/GoalsScreen';
+import GoalsScreen from '@/features/gamification/screens/GoalsScreen';
 
 export default GoalsScreen;

@@ -1,3 +1,3 @@
-import StoreScreen from '@/screens/StoreScreen';
+import StoreScreen from '@/features/gamification/screens/StoreScreen';
 
 export default StoreScreen;

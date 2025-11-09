@@ -1,3 +1,3 @@
-import { BudgetHubScreen } from '@/screens/BudgetHubScreen';
+import BudgetHubScreen from '@/features/budget/screens/BudgetHubScreen';
 
 export default BudgetHubScreen;
