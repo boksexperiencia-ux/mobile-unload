@@ -781,6 +781,20 @@
     "addSubgoalError": "Error al agregar submeta",
     "updateSubgoalError": "Error al actualizar submeta"
   },
+  "goalsScreen": {
+    "title": "Metas Familiares",
+    "subtitle": "Rastrea y logra juntos",
+    "active": "Activas",
+    "completed": "Completadas",
+    "all": "Todas",
+    "noGoals": "Aún no hay metas",
+    "createFirstGoal": "Crea tu primera meta",
+    "daysLeft": "{{count}} días restantes",
+    "daysLeft_one": "1 día restante",
+    "error": "Error",
+    "loadError": "Error al cargar las metas",
+    "updateError": "Error al actualizar el estado de la meta"
+  },
   "renewalBudget": {
     "title": "Presupuesto",
     "subtitle": "Análisis de gasto",

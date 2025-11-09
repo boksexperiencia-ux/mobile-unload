@@ -19,17 +19,9 @@ import { Animated, Dimensions, Modal as RNModal, StyleSheet, TouchableOpacity, V
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@/utils/navigation';
 import { LinearGradient } from 'expo-linear-gradient';
+import { useI18n } from '@/i18n/hooks';
 
 const { width: screenWidth } = Dimensions.get('window');
-
-const AREAS = [
-  { id: 'kitchen', label: 'Cocina', emoji: '🍳', color: 'orange' },
-  { id: 'bathroom', label: 'Baño', emoji: '🚿', color: 'blue' },
-  { id: 'living_room', label: 'Sala', emoji: '🛋️', color: 'purple' },
-  { id: 'bedroom', label: 'Dormitorio', emoji: '🛏️', color: 'indigo' },
-  { id: 'laundry', label: 'Lavandería', emoji: '🧺', color: 'green' },
-  { id: 'exterior', label: 'Exterior', emoji: '🌳', color: 'lime' },
-];
 
 interface Chore {
   id: string;
@@ -86,11 +78,21 @@ const MOCK_CHORES: Chore[] = [
 export default function ChoresScreen() {
   const navigation = useNavigation();
   const theme = useTheme();
+  const { t } = useI18n();
   const [chores, setChores] = useState<Chore[]>(MOCK_CHORES);
   const [filteredArea, setFilteredArea] = useState<string | null>(null);
   const [showModal, setShowModal] = useState(false);
   const [selectedChore, setSelectedChore] = useState<Chore | null>(null);
   const fadeAnim = useRef(new Animated.Value(0)).current;
+
+  const AREAS = [
+    { id: 'kitchen', label: t('missions:chores.areas.kitchen', 'Kitchen'), emoji: '🍳', color: 'orange' },
+    { id: 'bathroom', label: t('missions:chores.areas.bathroom', 'Bathroom'), emoji: '🚿', color: 'blue' },
+    { id: 'living_room', label: t('missions:chores.areas.livingRoom', 'Living Room'), emoji: '🛋️', color: 'purple' },
+    { id: 'bedroom', label: t('missions:chores.areas.bedroom', 'Bedroom'), emoji: '🛏️', color: 'indigo' },
+    { id: 'laundry', label: t('missions:chores.areas.laundry', 'Laundry'), emoji: '🧺', color: 'green' },
+    { id: 'exterior', label: t('missions:chores.areas.exterior', 'Exterior'), emoji: '🌳', color: 'lime' },
+  ];
 
   useEffect(() => {
     Animated.timing(fadeAnim, {
@@ -139,11 +141,11 @@ export default function ChoresScreen() {
   const getTypeLabel = (type: string) => {
     switch (type) {
       case 'obligatory':
-        return 'Obligatoria';
+        return t('missions:chores.types.obligatory', 'Obligatory');
       case 'optional':
-        return 'Opcional';
+        return t('missions:chores.types.optional', 'Optional');
       case 'external':
-        return 'Externa';
+        return t('missions:chores.types.external', 'External');
       default:
         return type;
     }
@@ -180,10 +182,10 @@ export default function ChoresScreen() {
         >
           <VStack space={2} px={4} pt={2}>
             <Heading color="white" size="xl" numberOfLines={1}>
-              🏠 Quehaceres
+              🏠 {t('missions:chores.title', 'Chores')}
             </Heading>
             <Text color="white:alpha.80" fontSize="sm">
-              Mantén el hogar organizado y gana recompensas
+              {t('missions:chores.subtitle', 'Keep the home organized and earn rewards')}
             </Text>
           </VStack>
         </LinearGradient>
@@ -195,7 +197,7 @@ export default function ChoresScreen() {
             <Box bg="blue.100" p={4} rounded="lg" shadow={1}>
               <HStack justifyContent="space-between" alignItems="center" mb={2}>
                 <Text fontSize="sm" color="blue.800" fontWeight="bold">
-                  Progreso General
+                  {t('missions:chores.stats.overallProgress', 'Overall Progress')}
                 </Text>
                 <Badge bg="blue.600" rounded="full" px={2}>
                   <Text color="white" fontSize="xs" fontWeight="bold">
@@ -211,7 +213,7 @@ export default function ChoresScreen() {
                 rounded="full"
               />
               <Text fontSize="xs" color="blue.700" mt={2}>
-                {stats.completed} de {stats.total} completadas
+                {t('missions:chores.stats.completedOf', '{{completed}} of {{total}} completed', { completed: stats.completed, total: stats.total })}
               </Text>
             </Box>
 
@@ -219,7 +221,7 @@ export default function ChoresScreen() {
             <HStack space={2}>
               <Box flex={1} bg="red.100" p={3} rounded="lg" shadow={1}>
                 <Text fontSize="xs" color="red.700">
-                  Pendientes
+                  {t('missions:chores.stats.pending', 'Pending')}
                 </Text>
                 <Text fontSize="2xl" fontWeight="bold" color="red.800">
                   {stats.pending}
@@ -227,7 +229,7 @@ export default function ChoresScreen() {
               </Box>
               <Box flex={1} bg="green.100" p={3} rounded="lg" shadow={1}>
                 <Text fontSize="xs" color="green.700">
-                  Completadas
+                  {t('missions:chores.stats.completed', 'Completed')}
                 </Text>
                 <Text fontSize="2xl" fontWeight="bold" color="green.800">
                   {stats.completed}
@@ -235,7 +237,7 @@ export default function ChoresScreen() {
               </Box>
               <Box flex={1} bg="purple.100" p={3} rounded="lg" shadow={1}>
                 <Text fontSize="xs" color="purple.700">
-                  Obligatorias
+                  {t('missions:chores.stats.obligatory', 'Obligatory')}
                 </Text>
                 <Text fontSize="2xl" fontWeight="bold" color="purple.800">
                   {stats.obligatory}
@@ -246,7 +248,7 @@ export default function ChoresScreen() {
             {/* Area Filters */}
             <VStack space={2}>
               <Text fontSize="sm" fontWeight="bold" color="gray.800">
-                Filtrar por Área
+                {t('missions:chores.filters.filterByArea', 'Filter by Area')}
               </Text>
               <HStack space={2} flexWrap="wrap">
                 <Pressable
@@ -261,7 +263,7 @@ export default function ChoresScreen() {
                     fontWeight="bold"
                     color={filteredArea === null ? 'white' : 'gray.700'}
                   >
-                    Todas
+                    {t('missions:chores.areas.all', 'All')}
                   </Text>
                 </Pressable>
 
@@ -290,7 +292,7 @@ export default function ChoresScreen() {
             {pendingChores.length > 0 && (
               <VStack space={2}>
                 <Heading size="md" color="gray.900">
-                  📋 Pendientes ({pendingChores.length})
+                  📋 {t('missions:chores.sections.pending', 'Pending ({{count}})', { count: pendingChores.length })}
                 </Heading>
                 {pendingChores.map(chore => (
                   <Pressable
@@ -399,7 +401,7 @@ export default function ChoresScreen() {
             {completedChores.length > 0 && (
               <VStack space={2}>
                 <Heading size="md" color="gray.900">
-                  ✅ Completadas ({completedChores.length})
+                  ✅ {t('missions:chores.sections.completed', 'Completed ({{count}})', { count: completedChores.length })}
                 </Heading>
                 {completedChores.map(chore => (
                   <Box
@@ -422,7 +424,7 @@ export default function ChoresScreen() {
                           {chore.title}
                         </Text>
                         <Text fontSize="xs" color="green.700">
-                          ✅ Completada
+                          ✅ {t('missions:chores.modal.completed', 'Completed')}
                         </Text>
                       </VStack>
                     </HStack>
@@ -435,7 +437,7 @@ export default function ChoresScreen() {
             {chores.length === 0 && (
               <Center py={12}>
                 <Text fontSize="lg" color="gray.600" textAlign="center">
-                  🎉 Sin tareas pendientes
+                  🎉 {t('missions:chores.empty.noTasks', 'No pending tasks')}
                 </Text>
               </Center>
             )}
@@ -467,7 +469,7 @@ export default function ChoresScreen() {
                   {/* Area Info */}
                   <Box bg="gray.100" p={3} rounded="lg">
                     <Text fontSize="xs" color="gray.600" mb={1}>
-                      Área
+                      {t('missions:chores.modal.area', 'Area')}
                     </Text>
                     <HStack alignItems="center" space={2}>
                       <Text fontSize="2xl">
@@ -482,7 +484,7 @@ export default function ChoresScreen() {
                   {/* Description */}
                   <Box>
                     <Text fontSize="xs" color="gray.600" mb={1}>
-                      Descripción
+                      {t('missions:chores.modal.description', 'Description')}
                     </Text>
                     <Text fontSize="sm" color="gray.800">
                       {selectedChore?.description}
@@ -493,7 +495,7 @@ export default function ChoresScreen() {
                   <HStack space={3}>
                     <Box flex={1} bg="gray.100" p={2} rounded="lg">
                       <Text fontSize="xs" color="gray.600" mb={1}>
-                        Tipo
+                        {t('missions:chores.modal.type', 'Type')}
                       </Text>
                       <Badge bg={getTypeColor(selectedChore?.type || '')}>
                         <Text color="white" fontSize="xs" fontWeight="bold">
@@ -503,7 +505,7 @@ export default function ChoresScreen() {
                     </Box>
                     <Box flex={1} bg="gray.100" p={2} rounded="lg">
                       <Text fontSize="xs" color="gray.600" mb={1}>
-                        Prioridad
+                        {t('missions:chores.modal.priority', 'Priority')}
                       </Text>
                       <Text
                         fontSize="sm"
@@ -517,10 +519,10 @@ export default function ChoresScreen() {
                         }
                       >
                         {selectedChore?.priority === 'high'
-                          ? '🔴 Alta'
+                          ? `🔴 ${t('missions:chores.priority.high', 'High')}`
                           : selectedChore?.priority === 'medium'
-                            ? '🟡 Media'
-                            : '🟢 Baja'}
+                            ? `🟡 ${t('missions:chores.priority.medium', 'Medium')}`
+                            : `🟢 ${t('missions:chores.priority.low', 'Low')}`}
                       </Text>
                     </Box>
                   </HStack>
@@ -543,7 +545,7 @@ export default function ChoresScreen() {
                           fontWeight="bold"
                           mb={2}
                         >
-                          ⭐ Recompensas por completar
+                          ⭐ {t('missions:chores.modal.rewardsForCompleting', 'Rewards for completing')}
                         </Text>
                         <VStack space={1}>
                           {selectedChore.reward.xp > 0 && (
@@ -566,7 +568,7 @@ export default function ChoresScreen() {
                                 color="amber.600"
                                 fontWeight="bold"
                               >
-                                {selectedChore.reward.coins} Monedas
+                                {selectedChore.reward.coins} {t('missions:chores.modal.coins', 'Coins')}
                               </Text>
                             </HStack>
                           )}
@@ -578,7 +580,7 @@ export default function ChoresScreen() {
                                 color="yellow.600"
                                 fontWeight="bold"
                               >
-                                {selectedChore.reward.tickets} Tickets
+                                {selectedChore.reward.tickets} {t('missions:rewards.tickets', 'Tickets')}
                               </Text>
                             </HStack>
                           )}
@@ -596,7 +598,7 @@ export default function ChoresScreen() {
                       variant="ghost"
                       onPress={() => setShowModal(false)}
                     >
-                      Cancelar
+                      {t('missions:chores.modal.cancel', 'Cancel')}
                     </Button>
                     <Button
                       flex={1}
@@ -608,7 +610,7 @@ export default function ChoresScreen() {
                         setShowModal(false);
                       }}
                     >
-                      ✓ Completar
+                      ✓ {t('missions:chores.modal.complete', 'Complete')}
                     </Button>
                   </HStack>
                 ) : (
@@ -617,7 +619,7 @@ export default function ChoresScreen() {
                     variant="ghost"
                     onPress={() => setShowModal(false)}
                   >
-                    Cerrar
+                    {t('missions:chores.modal.close', 'Close')}
                   </Button>
                 )}
               </RNView>

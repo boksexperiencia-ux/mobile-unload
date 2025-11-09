@@ -1,1 +1,70 @@
-{}
+{
+  "performance": {
+    "title": "Performance Dashboard",
+    "memory": {
+      "title": "Memory Usage"
+    },
+    "cache": {
+      "title": "Cache Status",
+      "imageCache": "Image Cache",
+      "appState": "App State",
+      "memoryStatus": "Memory Status",
+      "low": "Low",
+      "normal": "Normal"
+    },
+    "metrics": {
+      "title": "Performance Metrics",
+      "renderTime": "Render Time",
+      "navigationTime": "Navigation Time"
+    },
+    "alerts": {
+      "title": "Performance Alerts",
+      "clearAll": "Clear All",
+      "fix": "Fix"
+    },
+    "controls": {
+      "title": "Controls",
+      "showDetails": "Show Details",
+      "forceCleanup": "Force Cleanup"
+    },
+    "cleanup": {
+      "title": "Performance Cleanup",
+      "message": "This will clear caches and free up memory. Continue?",
+      "action": "Cleanup"
+    },
+    "details": {
+      "title": "Detailed Information",
+      "jsHeapUsed": "JS Heap Used",
+      "jsHeapLimit": "JS Heap Limit",
+      "cacheSize": "Cache Size",
+      "appState": "App State",
+      "lowMemory": "Low Memory",
+      "activeAlerts": "Active Alerts"
+    }
+  },
+  "completion": {
+    "title": "Feature Parity Progress",
+    "overallStatus": "Overall Status",
+    "tasks": "tasks",
+    "remaining": "remaining",
+    "tasksCompleted": "{{completed}} of {{total}} tasks completed",
+    "lastUpdated": "Last updated: {{date}}",
+    "featureAreas": "Feature Areas",
+    "features": {
+      "foundation": "Foundation",
+      "dashboard": "Dashboard",
+      "budget": "Budget",
+      "calendar": "Calendar",
+      "health": "Health",
+      "offline": "Offline",
+      "polish": "Polish"
+    },
+    "nextSteps": "Next Steps",
+    "taskBreakdown": "Task Breakdown"
+  },
+  "widget": {
+    "title": "Feature Parity",
+    "next": "Next:",
+    "tapHint": "Tap for details"
+  }
+}

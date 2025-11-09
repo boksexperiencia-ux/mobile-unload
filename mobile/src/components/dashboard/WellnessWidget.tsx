@@ -4,10 +4,12 @@ import { useNavigation } from '@/utils/navigation';
 import { Card, CardHeader, CardContent } from '../ui/Card';
 import { useTheme } from '../../../app/contexts/ThemeContext';
 import { useAppSelector } from '../../store/hooks';
+import { useI18n } from '@/i18n/hooks';
 
 export function WellnessWidget() {
   const navigation = useNavigation();
   const { colors } = useTheme();
+  const { t } = useI18n();
   const { members } = useAppSelector(state => state.family);
   
   // Mock wellness data - in real app this would come from health tracking
@@ -33,7 +35,7 @@ export function WellnessWidget() {
       <Card style={styles.container}>
         <CardHeader>
           <View style={styles.header}>
-            <Text style={[styles.title, { color: colors.foreground }]}>Wellness</Text>
+            <Text style={[styles.title, { color: colors.foreground }]}>{t('dashboard:wellness.title', 'Wellness')}</Text>
             <View style={[styles.badge, { backgroundColor: getScoreColor(wellnessData.overallScore) }]}>
               <Text style={styles.badgeText}>{wellnessData.overallScore}</Text>
             </View>
@@ -47,7 +49,7 @@ export function WellnessWidget() {
                 {wellnessData.overallScore}
               </Text>
               <Text style={[styles.scoreLabel, { color: colors.mutedForeground }]}>
-                Family Score
+                {t('dashboard:wellness.familyScore', 'Family Score')}
               </Text>
             </View>
           </View>
@@ -61,7 +63,7 @@ export function WellnessWidget() {
                 </Text>
               </View>
               <Text style={[styles.metricLabel, { color: colors.mutedForeground }]}>
-                Active Today
+                {t('dashboard:wellness.activeToday', 'Active Today')}
               </Text>
             </View>
             
@@ -73,7 +75,7 @@ export function WellnessWidget() {
                 </Text>
               </View>
               <Text style={[styles.metricLabel, { color: colors.mutedForeground }]}>
-                Health Tasks
+                {t('dashboard:wellness.healthTasks', 'Health Tasks')}
               </Text>
             </View>
             
@@ -85,14 +87,14 @@ export function WellnessWidget() {
                 </Text>
               </View>
               <Text style={[styles.metricLabel, { color: colors.mutedForeground }]}>
-                Reminders
+                {t('dashboard:wellness.reminders', 'Reminders')}
               </Text>
             </View>
           </View>
           
           <View style={styles.statusSection}>
             <Text style={[styles.statusText, { color: colors.mutedForeground }]}>
-              Family wellness is looking great! 🌟
+              {t('dashboard:wellness.statusMessage', 'Family wellness is looking great! 🌟')}
             </Text>
           </View>
         </CardContent>

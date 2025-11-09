@@ -56,7 +56,16 @@
     "channelsCount": "{{count}} canaux",
     "channelsCount_one": "{{count}} canal",
     "backToChat": "Retour au chat",
-    "failedToLoad": "Échec du chargement des canaux"
+    "failedToLoad": "Échec du chargement des canaux",
+    "errorMinLength": "Le nom du canal doit contenir au moins 2 caractères",
+    "errorMaxLength": "Le nom du canal doit contenir moins de 50 caractères",
+    "charactersCount": "{{count}}/50 caractères",
+    "charactersCountLong": "{{count}}/200 caractères",
+    "publicType": "Public",
+    "publicTypeDescription": "Tous les membres de la famille peuvent rejoindre",
+    "privateTypeDescription": "Seuls les membres invités peuvent rejoindre",
+    "selectAll": "Tout Sélectionner",
+    "deselectAll": "Tout Désélectionner"
   },
   "chatScreen": {
     "title": "Chat Familial",
@@ -77,11 +86,13 @@
     "deleteConfirm": "Êtes-vous sûr de vouloir supprimer ce message ?",
     "deleteSuccess": "Message supprimé",
     "deleteError": "Échec de la suppression du message",
-    "edited": "Modifié",
+    "edited": "(modifié)",
     "pinned": "Épinglé",
     "noMessages": "Aucun message pour le moment",
     "loadingMessages": "Chargement des messages...",
-    "loadMore": "Charger plus de messages"
+    "loadMore": "Charger plus de messages",
+    "messageTooLong": "Message trop long",
+    "messageLengthLimit": "Veuillez garder votre message en dessous de 2000 caractères."
   },
   "messageOptions": {
     "copy": "Copier",
@@ -117,7 +128,8 @@
     "noResults": "Aucun résultat trouvé",
     "searchPlaceholder": "Rechercher...",
     "recentSearches": "Recherches Récentes",
-    "clearHistory": "Effacer l'Historique"
+    "clearHistory": "Effacer l'Historique",
+    "adjustSearchTerms": "Essayez d'ajuster vos termes de recherche"
   },
   "messageHistory": {
     "title": "Historique des Messages",
@@ -318,6 +330,47 @@
     "close": "Fermer",
     "zoom": "Zoom",
     "next": "Suivant",
-    "previous": "Précédent"
+    "previous": "Précédent",
+    "imageSaved": "Image enregistrée dans votre bibliothèque de photos !",
+    "openFile": "Ouvrir le Fichier",
+    "openFileMessage": "Cette fonctionnalité ouvrirait le fichier avec l'application par défaut de votre appareil.",
+    "instructions": "Double-cliquez pour zoomer • Pincez pour zoomer • Faites glisser pour déplacer"
+  },
+  "media": {
+    "selectFile": "Sélectionner un Fichier",
+    "selectImage": "Sélectionner une Image",
+    "browseFiles": "Parcourir les Fichiers",
+    "supportedFileTypes": "Types de Fichiers Pris en Charge",
+    "uploadDescription": "Vous pouvez télécharger n'importe quel type de fichier jusqu'à 10 Mo.",
+    "fileLimitations": "Limitations de Fichier",
+    "limitationsList": "• Taille maximale du fichier : 10 Mo\n• Tous les types de fichiers sont pris en charge\n• Les fichiers sont stockés en toute sécurité\n• Les membres de la famille peuvent télécharger les fichiers partagés",
+    "fileTooLarge": "Fichier Trop Volumineux",
+    "fileSizeLimit": "Veuillez sélectionner un fichier de moins de 10 Mo.",
+    "failedToPickDocument": "Échec de la sélection du document",
+    "failedToPickImage": "Échec de la sélection de l'image depuis la bibliothèque",
+    "failedToTakePhoto": "Échec de la prise de photo",
+    "permissionRequired": "Permission Requise",
+    "libraryPermissionMessage": "Désolé, nous avons besoin des permissions de la galerie pour sélectionner des images.",
+    "cameraPermissionMessage": "Désolé, nous avons besoin des permissions de la caméra pour prendre des photos.",
+    "takePhoto": "Prendre une Photo",
+    "takePhotoDescription": "Utilisez votre caméra pour prendre une nouvelle photo",
+    "chooseFromLibrary": "Choisir dans la Bibliothèque",
+    "chooseFromLibraryDescription": "Sélectionnez une image de votre bibliothèque de photos",
+    "fileTypes": {
+      "pdf": "Document PDF",
+      "pdfDesc": "Fichiers au format de document portable",
+      "word": "Document Word",
+      "wordDesc": "Documents Microsoft Word",
+      "excel": "Feuille de Calcul Excel",
+      "excelDesc": "Fichiers Microsoft Excel",
+      "powerpoint": "Présentation PowerPoint",
+      "powerpointDesc": "Fichiers Microsoft PowerPoint",
+      "text": "Fichier Texte",
+      "textDesc": "Documents texte brut",
+      "zip": "Archive ZIP",
+      "zipDesc": "Fichiers d'archive compressés",
+      "document": "Document",
+      "documentDesc": "Divers types de fichiers"
+    }
   }
 }

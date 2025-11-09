@@ -83,5 +83,123 @@
     "ticket_plural": "tickets",
     "event": "event",
     "event_plural": "events"
+  },
+  "errors": {
+    "boundary": {
+      "title": "Oops! Something went wrong",
+      "message": "We encountered an unexpected error. Don't worry, your data is safe.",
+      "tryAgain": "Try Again",
+      "errorDetails": "Error Details (Development Only)",
+      "errorMessage": "Error Message:",
+      "stackTrace": "Stack Trace:",
+      "componentStack": "Component Stack:",
+      "screenError": "Screen Error",
+      "screenErrorMessage": "This screen encountered an error. Please go back and try again.",
+      "componentFailedToLoad": "{{componentName}} failed to load"
+    }
+  },
+  "pickers": {
+    "dateTime": {
+      "title": "Date Time Picker",
+      "placeholder": "Select date and time",
+      "mode": "Mode:",
+      "selected": "Selected: {{date}}",
+      "integrationReady": "Ready for @react-native-community/datetimepicker integration"
+    },
+    "color": {
+      "title": "Choose Color",
+      "tapToSelect": "Tap any color to select it",
+      "customizationInfo": "Perfect for themes, accents, and customization"
+    },
+    "map": {
+      "title": "Family Map",
+      "interactiveMap": "Interactive Map",
+      "tapToIntegrate": "Tap to integrate with map library",
+      "savedLocations": "Saved Locations"
+    }
+  },
+  "list": {
+    "loading": "Loading...",
+    "loadingMore": "Loading more...",
+    "error": "Error: {{error}}",
+    "tapToRetry": "Tap to retry",
+    "noData": "No data available"
+  },
+  "richTextEditor": {
+    "title": "Rich Text Editor",
+    "characters": "Characters: {{count}}",
+    "comingSoon": "Rich text formatting coming soon"
+  },
+  "sync": {
+    "modal": {
+      "title": "Sync Status",
+      "done": "Done",
+      "connectionStatus": "Connection Status",
+      "online": "Online",
+      "offline": "Offline",
+      "syncing": "Syncing...",
+      "lastSync": "Last Sync",
+      "neverSynced": "Never synced",
+      "actionQueue": "Action Queue",
+      "pending": "Pending",
+      "failed": "Failed",
+      "completed": "Completed",
+      "dataConflicts": "Data Conflicts ({{count}})",
+      "useLocal": "Use Local",
+      "useServer": "Use Server",
+      "forceSync": "Force Sync",
+      "clearCompletedActions": "Clear Completed Actions",
+      "storageUsage": "Storage Usage",
+      "total": "Total: {{size}} KB",
+      "asyncStorage": "AsyncStorage: {{size}} KB",
+      "sqlite": "SQLite: {{size}} KB",
+      "syncComplete": "Sync Complete",
+      "dataSynchronized": "Data synchronized successfully",
+      "syncError": "Sync Error",
+      "clearConfirmTitle": "Clear Completed Actions",
+      "clearConfirmMessage": "This will remove all completed actions from the queue. Continue?",
+      "success": "Success",
+      "completedActionsCleared": "Completed actions cleared",
+      "conflictResolved": "Conflict Resolved",
+      "usedVersion": "Used {{resolution}} version",
+      "failedToResolve": "Failed to resolve conflict"
+    }
+  },
+  "media": {
+    "document": {
+      "previewNotAvailable": "Document preview not available",
+      "openExternal": "Open in External Viewer",
+      "download": "Download",
+      "downloadFunctionality": "Document download functionality coming soon",
+      "shareFunctionality": "Document sharing functionality coming soon"
+    },
+    "video": {
+      "fullScreenFunctionality": "Full screen video player coming soon",
+      "description": "Video player component - Ready for integration with video libraries like react-native-video"
+    }
+  },
+  "progressChart": {
+    "totalProgress": "Total Progress: {{total}}%"
+  },
+  "app": {
+    "initializing": "Initializing NestQuest...",
+    "initError": "Note: {{error}}"
+  },
+  "test": {
+    "nativewind": {
+      "title": "NativeWind + RNR Test",
+      "subtitle": "Testing TailwindCSS classes and React Native Reusables components",
+      "cardTitle": "Card Component",
+      "cardDescription": "This card uses Tailwind classes for styling",
+      "buttonVariants": "Button Variants:",
+      "defaultButton": "Default Button",
+      "outlineButton": "Outline Button",
+      "destructiveButton": "Destructive Button",
+      "largeSecondary": "Large Secondary",
+      "smallGhost": "Small Ghost",
+      "colorPalette": "Color Palette:",
+      "flex1": "Flex 1",
+      "successMessage": "✅ NativeWind is working correctly!"
+    }
   }
 }

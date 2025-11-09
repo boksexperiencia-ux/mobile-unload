@@ -1,1 +1,65 @@
-{}
+{
+  "center": {
+    "title": "Centro de Ayuda",
+    "searchTitle": "Buscar Ayuda",
+    "articleTitle": "Artículo de Ayuda",
+    "welcome": "¿Cómo podemos ayudarte?",
+    "welcomeSubtitle": "Encuentra respuestas a preguntas comunes o navega por nuestras categorías de ayuda",
+    "searchPlaceholder": "Buscar artículos de ayuda, preguntas frecuentes...",
+    "browseByCategory": "Navegar por Categoría",
+    "popularQuestions": "Preguntas Populares",
+    "stillNeedHelp": "¿Aún necesitas ayuda?",
+    "contactSupportDescription": "Contacta a nuestro equipo de soporte para asistencia personalizada",
+    "contactSupport": "Contactar Soporte",
+    "loadingContent": "Cargando contenido de ayuda..."
+  },
+  "article": {
+    "tags": "Etiquetas",
+    "wasHelpful": "¿Fue útil este artículo?",
+    "yes": "Sí",
+    "no": "No",
+    "thankYou": "¡Gracias!",
+    "feedbackMessage": "Tus comentarios nos ayudan a mejorar nuestro contenido de ayuda.",
+    "watchVideo": "Ver Tutorial en Video",
+    "relatedArticles": "Artículos Relacionados",
+    "minRead": "min de lectura"
+  },
+  "faq": {
+    "noFaqs": "No hay preguntas frecuentes disponibles",
+    "noFaqsCategory": "No se encontraron preguntas frecuentes para esta categoría",
+    "checkBackLater": "Vuelve más tarde para ver las preguntas frecuentes",
+    "wasHelpful": "¿Fue útil esto?",
+    "findHelpful": "encuentran esto útil"
+  },
+  "tour": {
+    "skip": "Omitir",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "finish": "Finalizar",
+    "stepOf": "Paso {{current}} de {{total}}",
+    "tapToContinue": "Toca para continuar",
+    "swipeToExplore": "Desliza para explorar",
+    "scrollToSeeMore": "Desplázate para ver más",
+    "continueWhenReady": "Continúa cuando estés listo"
+  },
+  "search": {
+    "placeholder": "Buscar artículos de ayuda, preguntas frecuentes...",
+    "searching": "Buscando...",
+    "recentSearches": "Búsquedas Recientes",
+    "noResults": "No se encontraron resultados para \"{{query}}\"",
+    "tryDifferent": "Prueba con diferentes palabras clave o navega por las categorías",
+    "article": "Artículo",
+    "faq": "Pregunta Frecuente"
+  },
+  "screen": {
+    "title": "Ayuda y Soporte",
+    "subtitle": "Obtén ayuda para usar NestQuest",
+    "faqTitle": "Preguntas Frecuentes",
+    "faqContent": "Los artículos de ayuda y preguntas frecuentes se mostrarán aquí."
+  },
+  "common": {
+    "articles": "Artículos",
+    "frequentlyAskedQuestions": "Preguntas Frecuentes",
+    "updated": "Actualizado {{date}}"
+  }
+}

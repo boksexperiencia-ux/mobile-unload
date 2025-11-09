@@ -101,5 +101,13 @@
     "feedbackError": "Échec de la soumission des commentaires de test",
     "bugReportSuccess": "Rapport de bug de test soumis avec succès",
     "bugReportError": "Échec de la soumission du rapport de bug de test"
+  },
+  "simple": {
+    "title": "Analyses",
+    "subtitle": "Voir les insights d'activité de votre famille",
+    "activityCard": {
+      "title": "Analyses d'Activité",
+      "content": "Les graphiques et insights d'analyse seront affichés ici."
+    }
   }
 }

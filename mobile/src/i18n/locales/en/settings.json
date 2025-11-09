@@ -731,6 +731,57 @@
     },
     "reset": "Reset to Default"
   },
+  "profile": {
+    "title": "My Profile",
+    "noUserData": "No user data available",
+    "avatar": {
+      "label": "Profile avatar for {{name}}",
+      "changeHint": "Double tap to change your avatar"
+    },
+    "editProfile": "Edit Profile",
+    "editProfileHint": "Double tap to edit your profile information",
+    "quickActions": "Quick Actions",
+    "actions": {
+      "viewStats": "View Statistics",
+      "viewStatsHint": "Double tap to view detailed statistics and progress",
+      "viewAchievements": "View Achievements",
+      "viewAchievementsHint": "Double tap to view all your achievements",
+      "viewFamily": "Family",
+      "viewFamilyHint": "Double tap to view family members",
+      "settingsHint": "Double tap to open settings"
+    },
+    "stats": {
+      "xp": "XP",
+      "tickets": "Tickets",
+      "streak": "Streak"
+    },
+    "errors": {
+      "noUserData": "No user data available"
+    }
+  },
+  "userProfile": {
+    "title": "My Profile",
+    "loading": "Loading...",
+    "loadError": "Failed to load settings",
+    "profileInfo": "Profile Information",
+    "userId": "USER ID",
+    "household": "HOUSEHOLD",
+    "appearance": "Appearance",
+    "proMode": "Pro Mode",
+    "playMode": "Play Mode",
+    "professional": "Professional",
+    "playful": "Playful",
+    "preferences": "Preferences",
+    "autoSave": "Auto-save Changes",
+    "autoSaveDescription": "Save settings automatically",
+    "extendedAnalytics": "Extended Analytics",
+    "extendedAnalyticsDescription": "Share detailed usage data",
+    "changePassword": "Change Password",
+    "downloadData": "Download My Data",
+    "deleteAccount": "Delete Account",
+    "themeChanged": "Theme changed to {{theme}} Mode",
+    "updateError": "Failed to update theme"
+  },
   "advanced": {
     "loading": "Loading settings...",
     "loadingError": "Failed to load settings",

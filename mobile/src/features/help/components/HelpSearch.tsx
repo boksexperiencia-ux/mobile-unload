@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 import { helpService } from '../services/helpService';
 import { HelpSearchResult } from '../types/help';
 
@@ -20,9 +21,10 @@ interface HelpSearchProps {
 
 export const HelpSearch: React.FC<HelpSearchProps> = ({
   onResultPress,
-  placeholder = 'Search help articles, FAQs...',
+  placeholder,
 }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<HelpSearchResult[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -88,7 +90,7 @@ export const HelpSearch: React.FC<HelpSearchProps> = ({
             {item.title}
           </Text>
           <Text style={[styles.resultCategory, { color: colors.textSecondary }]}>
-            {item.category} • {item.type === 'article' ? 'Article' : 'FAQ'}
+            {item.category} • {item.type === 'article' ? t('help:search.article', 'Article') : t('help:search.faq', 'FAQ')}
           </Text>
         </View>
       </View>
@@ -126,7 +128,7 @@ export const HelpSearch: React.FC<HelpSearchProps> = ({
         />
         <TextInput
           style={[styles.searchInput, { color: colors.text }]}
-          placeholder={placeholder}
+          placeholder={placeholder || t('help:search.placeholder', 'Search help articles, FAQs...')}
           placeholderTextColor={colors.textSecondary}
           value={query}
           onChangeText={setQuery}
@@ -144,7 +146,7 @@ export const HelpSearch: React.FC<HelpSearchProps> = ({
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="small" color={colors.primary} />
           <Text style={[styles.loadingText, { color: colors.textSecondary }]}>
-            Searching...
+            {t('help:search.searching', 'Searching...')}
           </Text>
         </View>
       )}
@@ -152,7 +154,7 @@ export const HelpSearch: React.FC<HelpSearchProps> = ({
       {query.length === 0 && searchHistory.length > 0 && (
         <View style={styles.historyContainer}>
           <Text style={[styles.historyTitle, { color: colors.text }]}>
-            Recent Searches
+            {t('help:search.recentSearches', 'Recent Searches')}
           </Text>
           <FlatList
             data={searchHistory.slice(0, 5)}
@@ -177,10 +179,10 @@ export const HelpSearch: React.FC<HelpSearchProps> = ({
         <View style={styles.noResultsContainer}>
           <Ionicons name="search-outline" size={48} color={colors.textSecondary} />
           <Text style={[styles.noResultsText, { color: colors.textSecondary }]}>
-            No results found for "{query}"
+            {t('help:search.noResults', { query }, 'No results found for "{{query}}"')}
           </Text>
           <Text style={[styles.noResultsSubtext, { color: colors.textSecondary }]}>
-            Try different keywords or browse categories
+            {t('help:search.tryDifferent', 'Try different keywords or browse categories')}
           </Text>
         </View>
       )}

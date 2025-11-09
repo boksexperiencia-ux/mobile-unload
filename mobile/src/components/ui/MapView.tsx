@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Alert } from 'react-native';
 import { useTheme } from '../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 interface MapLocation {
   id: string;
@@ -25,10 +26,13 @@ export const MapView: React.FC<MapViewProps> = ({
   ],
   onLocationPress,
   showUserLocation = true,
-  title = 'Family Map'
+  title
 }) => {
+  const { t } = useI18n();
   const { colors } = useTheme();
   const [selectedLocation, setSelectedLocation] = useState<MapLocation | null>(null);
+  
+  const defaultTitle = t('common:pickers.map.title', 'Family Map');
 
   const getLocationIcon = (type: string) => {
     switch (type) {
@@ -79,7 +83,9 @@ export const MapView: React.FC<MapViewProps> = ({
 
   return (
     <View style={[styles.container, { backgroundColor: colors.card }]}>
-      <Text style={[styles.title, { color: colors.text }]}>{title}</Text>
+      <Text style={[styles.title, { color: colors.text }]}>
+        {title || defaultTitle}
+      </Text>
       
       {/* Map Area */}
       <TouchableOpacity 
@@ -91,10 +97,10 @@ export const MapView: React.FC<MapViewProps> = ({
         <View style={styles.mapBackground}>
           <Text style={styles.mapPlaceholder}>🗺️</Text>
           <Text style={[styles.mapText, { color: colors.text }]}>
-            Interactive Map
+            {t('common:pickers.map.interactiveMap', 'Interactive Map')}
           </Text>
           <Text style={[styles.mapSubtext, { color: colors.text }]}>
-            Tap to integrate with map library
+            {t('common:pickers.map.tapToIntegrate', 'Tap to integrate with map library')}
           </Text>
         </View>
 
@@ -128,7 +134,9 @@ export const MapView: React.FC<MapViewProps> = ({
 
       {/* Location List */}
       <View style={styles.locationsList}>
-        <Text style={[styles.locationsTitle, { color: colors.text }]}>Saved Locations</Text>
+        <Text style={[styles.locationsTitle, { color: colors.text }]}>
+          {t('common:pickers.map.savedLocations', 'Saved Locations')}
+        </Text>
         {locations.map((location) => (
           <TouchableOpacity
             key={location.id}

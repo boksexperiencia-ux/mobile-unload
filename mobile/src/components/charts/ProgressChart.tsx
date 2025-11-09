@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, Dimensions } from 'react-native';
 import { useTheme } from '../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 const { width } = Dimensions.get('window');
 
@@ -18,6 +19,7 @@ export const ProgressChart: React.FC<ProgressChartProps> = ({
   title = 'Progress Overview'
 }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
 
   const renderProgressBar = (item: any, index: number) => {
     return (
@@ -52,7 +54,7 @@ export const ProgressChart: React.FC<ProgressChartProps> = ({
       
       <View style={styles.summary}>
         <Text style={[styles.summaryText, { color: colors.text }]}>
-          Total Progress: {data.reduce((sum, item) => sum + item.value, 0)}%
+          {t('common:progressChart.totalProgress', { total: data.reduce((sum, item) => sum + item.value, 0) })}
         </Text>
       </View>
     </View>

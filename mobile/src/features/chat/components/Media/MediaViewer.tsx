@@ -10,6 +10,7 @@ import { Paths, File } from 'expo-file-system';
 import * as MediaLibrary from 'expo-media-library';
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
 import { MessageAttachment } from '../../types/chat';
+import { useI18n } from '../../../../i18n/hooks';
 
 interface MediaViewerProps {
   attachment: MessageAttachment;
@@ -22,6 +23,7 @@ export const MediaViewer: React.FC<MediaViewerProps> = ({
   attachment,
   onClose,
 }) => {
+  const { t } = useI18n();
   const { colors } = useTheme();
   const [imageError, setImageError] = useState(false);
   
@@ -106,9 +108,9 @@ export const MediaViewer: React.FC<MediaViewerProps> = ({
 
       // Save to media library
       await MediaLibrary.saveToLibraryAsync(file.uri);
-      Alert.alert('Success', 'Image saved to your photo library!');
+      Alert.alert(t('common:success', 'Success'), t('chat:mediaViewer.imageSaved', 'Image saved to your photo library!'));
     } catch (error) {
-      Alert.alert('Error', 'Failed to save image');
+      Alert.alert(t('chat:channels.errorTitle', 'Error'), t('chat:errors.uploadFailed', 'Failed to save image'));
       console.error('Download error:', error);
     }
   };
@@ -120,7 +122,7 @@ export const MediaViewer: React.FC<MediaViewerProps> = ({
         title: attachment.name,
       });
     } catch (error) {
-      Alert.alert('Error', 'Failed to share file');
+      Alert.alert(t('chat:channels.errorTitle', 'Error'), t('chat:errors.uploadFailed', 'Failed to share file'));
       console.error('Share error:', error);
     }
   };
@@ -204,14 +206,14 @@ export const MediaViewer: React.FC<MediaViewerProps> = ({
               onPress={() => {
                 // This would typically open the file with the system's default app
                 Alert.alert(
-                  'Open File',
-                  'This feature would open the file with your device\'s default app.',
-                  [{ text: 'OK' }]
+                  t('chat:mediaViewer.openFile', 'Open File'),
+                  t('chat:mediaViewer.openFileMessage', 'This feature would open the file with your device\'s default app.'),
+                  [{ text: t('common:buttons.ok', 'OK') }]
                 );
               }}
             >
               <Text style={[styles.openButtonText, { color: colors.primaryForeground }]}>
-                Open File
+                {t('chat:mediaViewer.openFile', 'Open File')}
               </Text>
             </TouchableOpacity>
           </View>
@@ -222,7 +224,7 @@ export const MediaViewer: React.FC<MediaViewerProps> = ({
       {isImage && (
         <View style={styles.instructions}>
           <Text style={[styles.instructionsText, { color: colors.mutedForeground }]}>
-            Double tap to zoom • Pinch to zoom • Drag to pan
+            {t('chat:mediaViewer.instructions', 'Double tap to zoom • Pinch to zoom • Drag to pan')}
           </Text>
         </View>
       )}

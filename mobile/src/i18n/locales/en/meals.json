@@ -142,6 +142,75 @@
     "cuisine": "Cuisine",
     "difficulty": "Difficulty"
   },
+  "recipeForm": {
+    "title": "Add New Recipe",
+    "recipeName": "Recipe Name *",
+    "recipeNamePlaceholder": "Enter recipe name",
+    "description": "Description",
+    "descriptionPlaceholder": "Brief description of the recipe",
+    "prepTime": "Prep Time (min)",
+    "prepTimePlaceholder": "30",
+    "cookTime": "Cook Time (min)",
+    "cookTimePlaceholder": "45",
+    "ingredients": "Ingredients",
+    "ingredientsPlaceholder": "Enter each ingredient on a new line",
+    "instructions": "Instructions",
+    "instructionsPlaceholder": "Enter each step on a new line",
+    "cancel": "Cancel",
+    "saveRecipe": "Save Recipe",
+    "errors": {
+      "title": "Error",
+      "nameRequired": "Please enter a recipe name"
+    }
+  },
+  "pantryManagement": {
+    "searchPlaceholder": "Search pantry items...",
+    "categories": {
+      "all": "All",
+      "produce": "Produce",
+      "dairy": "Dairy",
+      "meat": "Meat",
+      "grains": "Grains",
+      "cannedGoods": "Canned Goods",
+      "frozen": "Frozen",
+      "spices": "Spices",
+      "other": "Other"
+    },
+    "quickActions": {
+      "addItem": "Add Item",
+      "scanBarcode": "Scan Barcode",
+      "shoppingList": "Shopping List"
+    },
+    "alerts": {
+      "expiringSoon": "{{count}} item(s) expiring soon",
+      "expiringSoon_one": "1 item expiring soon",
+      "runningLow": "{{count}} item(s) running low",
+      "runningLow_one": "1 item running low"
+    },
+    "item": {
+      "low": "Low",
+      "addedBy": "Added by {{name}}",
+      "expired": "Expired",
+      "daysLeft": "{{days}} days left",
+      "daysLeft_one": "1 day left"
+    },
+    "actions": {
+      "removeItem": "Remove Item",
+      "removeConfirm": "Remove \"{{name}}\" from pantry?",
+      "cancel": "Cancel",
+      "remove": "Remove",
+      "useItem": "Use Item",
+      "usePrompt": "How much would you like to use?",
+      "useSome": "Use Some",
+      "useAll": "Use All"
+    },
+    "emptyState": {
+      "noMatch": "No items match your search",
+      "empty": "Your pantry is empty",
+      "addPrompt": "Add items to start tracking your pantry inventory",
+      "addFirstItem": "Add First Item"
+    }
+  },
   "recipeFinder": {
     "title": "Find Recipes",
     "search": {

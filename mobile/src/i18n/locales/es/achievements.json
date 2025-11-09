@@ -89,5 +89,40 @@
     "showCompleted": "Mostrar Completados",
     "showInProgress": "Mostrar En Progreso",
     "showLocked": "Mostrar Bloqueados"
+  },
+  "streakTracker": {
+    "title": "Racha Diaria",
+    "atRisk": "⚠️ En Riesgo",
+    "day": "día",
+    "days": "días",
+    "bestStreak": "Mejor Racha",
+    "xpBonus": "Bono de XP",
+    "streakMilestones": "Hitos de Racha",
+    "activeToday": "✅ ¡Activo hoy!",
+    "messages": {
+      "legendary": "¡Racha legendaria!",
+      "amazing": "¡Dedicación increíble!",
+      "great": "¡Gran impulso!",
+      "building": "¡Construyendo hábitos!",
+      "keepUp": "¡Sigue así!",
+      "start": "¡Comienza tu racha!"
+    }
+  },
+  "achievementsScreen": {
+    "title": "Logros 🏆",
+    "subtitle": "¡Desbloquea insignias y gana recompensas!",
+    "unlocked": "Desbloqueados",
+    "total": "Total",
+    "complete": "Completo",
+    "progress": "Progreso"
+  },
+  "xpTracker": {
+    "level": "Nivel",
+    "xp": "XP",
+    "toNextLevel": "para el siguiente nivel",
+    "totalXpEarned": "XP Total Ganado"
+  },
+  "achievementsList": {
+    "unlocked": "Desbloqueado {{date}}"
   }
 }

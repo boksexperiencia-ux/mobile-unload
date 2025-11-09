@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 import { GuidedTour, TourStep } from '../types/help';
 
 const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
@@ -30,6 +31,7 @@ export const GuidedTourOverlay: React.FC<GuidedTourOverlayProps> = ({
   onStepComplete,
 }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [fadeAnim] = useState(new Animated.Value(0));
   const [scaleAnim] = useState(new Animated.Value(0.8));
@@ -171,13 +173,13 @@ export const GuidedTourOverlay: React.FC<GuidedTourOverlayProps> = ({
                 {tour.name}
               </Text>
               <Text style={[styles.stepCounter, { color: colors.textSecondary }]}>
-                Step {currentStepIndex + 1} of {tour.steps.length}
+                {t('help:tour.stepOf', { current: currentStepIndex + 1, total: tour.steps.length }, 'Step {{current}} of {{total}}')}
               </Text>
             </View>
             
             <TouchableOpacity onPress={onSkip} style={styles.skipButton}>
               <Text style={[styles.skipText, { color: colors.textSecondary }]}>
-                Skip
+                {t('help:tour.skip', 'Skip')}
               </Text>
             </TouchableOpacity>
           </View>
@@ -210,7 +212,10 @@ export const GuidedTourOverlay: React.FC<GuidedTourOverlayProps> = ({
                   color={colors.primary}
                 />
                 <Text style={[styles.actionText, { color: colors.primary }]}>
-                  {getActionText(currentStep.action)}
+                  {currentStep.action === 'tap' && t('help:tour.tapToContinue', 'Tap to continue')}
+                  {currentStep.action === 'swipe' && t('help:tour.swipeToExplore', 'Swipe to explore')}
+                  {currentStep.action === 'scroll' && t('help:tour.scrollToSeeMore', 'Scroll to see more')}
+                  {currentStep.action !== 'tap' && currentStep.action !== 'swipe' && currentStep.action !== 'scroll' && t('help:tour.continueWhenReady', 'Continue when ready')}
                 </Text>
               </View>
             )}
@@ -238,7 +243,7 @@ export const GuidedTourOverlay: React.FC<GuidedTourOverlayProps> = ({
                   { color: currentStepIndex === 0 ? colors.textSecondary : colors.text },
                 ]}
               >
-                Previous
+                {t('help:tour.previous', 'Previous')}
               </Text>
             </TouchableOpacity>
 
@@ -247,7 +252,7 @@ export const GuidedTourOverlay: React.FC<GuidedTourOverlayProps> = ({
               style={[styles.navButton, styles.nextButton, { backgroundColor: colors.primary }]}
             >
               <Text style={styles.nextButtonText}>
-                {isLastStep ? 'Finish' : 'Next'}
+                {isLastStep ? t('help:tour.finish', 'Finish') : t('help:tour.next', 'Next')}
               </Text>
               <Ionicons
                 name={isLastStep ? 'checkmark' : 'chevron-forward'}
@@ -275,7 +280,10 @@ const getActionIcon = (action: string): any => {
   }
 };
 
+// Note: This function is now replaced by inline t() calls in the component
+// Keeping the function signature for reference but it should use the t() function from the component
 const getActionText = (action: string): string => {
+  // This function is deprecated - use t() calls directly in component
   switch (action) {
     case 'tap':
       return 'Tap to continue';

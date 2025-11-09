@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import { useTheme } from '../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 interface Document {
   id: string;
@@ -29,6 +30,7 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
   onShare
 }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
   const [isLoading, setIsLoading] = useState(false);
 
   const getDocumentIcon = (type: string) => {
@@ -55,7 +57,7 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
     if (onDownload) {
       onDownload(document);
     } else {
-      Alert.alert('Download', 'Document download functionality coming soon');
+      Alert.alert(t('common:buttons.download', 'Download'), t('common:media.document.downloadFunctionality', 'Document download functionality coming soon'));
     }
   };
 
@@ -63,12 +65,12 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
     if (onShare) {
       onShare(document);
     } else {
-      Alert.alert('Share', 'Document sharing functionality coming soon');
+      Alert.alert(t('common:buttons.share', 'Share'), t('common:media.document.shareFunctionality', 'Document sharing functionality coming soon'));
     }
   };
 
   const handleOpenExternal = () => {
-    Alert.alert('Open External', 'External document viewer integration coming soon');
+    Alert.alert(t('common:media.document.openExternal', 'Open External'), t('common:media.document.downloadFunctionality', 'External document viewer integration coming soon'));
   };
 
   return (
@@ -119,13 +121,13 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
                 {getDocumentIcon(document.type)}
               </Text>
               <Text style={[styles.previewText, { color: colors.text }]}>
-                Document preview not available
+                {t('common:media.document.previewNotAvailable', 'Document preview not available')}
               </Text>
               <TouchableOpacity 
                 style={styles.openButton}
                 onPress={handleOpenExternal}
               >
-                <Text style={styles.openButtonText}>Open in External Viewer</Text>
+                <Text style={styles.openButtonText}>{t('common:media.document.openExternal', 'Open in External Viewer')}</Text>
               </TouchableOpacity>
             </View>
           )}
@@ -139,7 +141,7 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
           onPress={handleOpenExternal}
         >
           <Text style={[styles.footerButtonText, { color: colors.text }]}>
-            Open External
+            {t('common:media.document.openExternal', 'Open External')}
           </Text>
         </TouchableOpacity>
         
@@ -148,7 +150,7 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
           onPress={handleDownload}
         >
           <Text style={styles.primaryButtonText}>
-            Download
+            {t('common:media.document.download', 'Download')}
           </Text>
         </TouchableOpacity>
       </View>

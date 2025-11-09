@@ -57,5 +57,61 @@
     "travel": "Travel",
     "moving": "Moving",
     "pets": "Pets"
+  },
+  "featureFlags": {
+    "title": "Feature Flags",
+    "loading": "Loading...",
+    "stats": {
+      "enabled": "Enabled",
+      "disabled": "Disabled",
+      "active": "Active"
+    },
+    "search": {
+      "placeholder": "Search features..."
+    },
+    "categories": {
+      "title": "📂 Categories",
+      "all": "All ({{count}})"
+    },
+    "status": {
+      "on": "On",
+      "off": "Off"
+    },
+    "noResults": "No features match your search",
+    "warning": {
+      "title": "Changes Take Effect Immediately",
+      "description": "Disabled features won't appear in navigation"
+    },
+    "toast": {
+      "loadError": "Failed to load feature flags",
+      "updateError": "Failed to update feature flag",
+      "enabled": "{{name}} enabled",
+      "disabled": "{{name}} disabled"
+    }
+  },
+  "routes": {
+    "title": "Available Routes",
+    "subtitle": "Tap any route to navigate",
+    "currentLabel": "CURRENT",
+    "footer": {
+      "totalRoutes": "Total Routes: {{count}}",
+      "builtWith": "Built with React Navigation"
+    },
+    "descriptions": {
+      "home": "Main dashboard screen",
+      "profile": "User profile information",
+      "achievements": "User accomplishments and badges",
+      "settings": "App configuration and preferences",
+      "routes": "This screen - shows all available routes"
+    }
+  },
+  "home": {
+    "welcome": "Welcome to NestQuest",
+    "subtitle": "Your family gamification platform",
+    "viewAllRoutes": "View All Routes"
+  },
+  "screensTab": {
+    "title": "All Screens ({{count}})",
+    "subtitle": "Tap any button to navigate to that screen"
   }
 }

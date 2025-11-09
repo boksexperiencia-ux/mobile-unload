@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity, Alert } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
 import { MessageAttachment } from '../../types/chat';
+import { useI18n } from '../../../../i18n/hooks';
 
 interface FilePickerProps {
   onFileSelected: (attachment: MessageAttachment) => void;
@@ -13,6 +14,7 @@ export const FilePickerComponent: React.FC<FilePickerProps> = ({
   onFileSelected,
   onCancel,
 }) => {
+  const { t } = useI18n();
   const { colors } = useTheme();
 
   const pickDocument = async () => {
@@ -30,9 +32,9 @@ export const FilePickerComponent: React.FC<FilePickerProps> = ({
         const maxSize = 10 * 1024 * 1024; // 10MB
         if (asset.size && asset.size > maxSize) {
           Alert.alert(
-            'File Too Large',
-            'Please select a file smaller than 10MB.',
-            [{ text: 'OK' }]
+            t('chat:media.fileTooLarge', 'File Too Large'),
+            t('chat:media.fileSizeLimit', 'Please select a file smaller than 10MB.'),
+            [{ text: t('common:buttons.ok', 'OK') }]
           );
           return;
         }
@@ -48,7 +50,7 @@ export const FilePickerComponent: React.FC<FilePickerProps> = ({
         onFileSelected(attachment);
       }
     } catch (error) {
-      Alert.alert('Error', 'Failed to pick document');
+      Alert.alert(t('chat:channels.errorTitle', 'Error'), t('chat:media.failedToPickDocument', 'Failed to pick document'));
       console.error('Document picker error:', error);
     }
   };
@@ -65,55 +67,55 @@ export const FilePickerComponent: React.FC<FilePickerProps> = ({
     const typeMap: { [key: string]: { icon: string; name: string; description: string } } = {
       'application/pdf': {
         icon: '📄',
-        name: 'PDF Document',
-        description: 'Portable Document Format files',
+        name: t('chat:media.fileTypes.pdf', 'PDF Document'),
+        description: t('chat:media.fileTypes.pdfDesc', 'Portable Document Format files'),
       },
       'application/msword': {
         icon: '📝',
-        name: 'Word Document',
-        description: 'Microsoft Word documents',
+        name: t('chat:media.fileTypes.word', 'Word Document'),
+        description: t('chat:media.fileTypes.wordDesc', 'Microsoft Word documents'),
       },
       'application/vnd.openxmlformats-officedocument.wordprocessingml.document': {
         icon: '📝',
-        name: 'Word Document',
-        description: 'Microsoft Word documents',
+        name: t('chat:media.fileTypes.word', 'Word Document'),
+        description: t('chat:media.fileTypes.wordDesc', 'Microsoft Word documents'),
       },
       'application/vnd.ms-excel': {
         icon: '📊',
-        name: 'Excel Spreadsheet',
-        description: 'Microsoft Excel files',
+        name: t('chat:media.fileTypes.excel', 'Excel Spreadsheet'),
+        description: t('chat:media.fileTypes.excelDesc', 'Microsoft Excel files'),
       },
       'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': {
         icon: '📊',
-        name: 'Excel Spreadsheet',
-        description: 'Microsoft Excel files',
+        name: t('chat:media.fileTypes.excel', 'Excel Spreadsheet'),
+        description: t('chat:media.fileTypes.excelDesc', 'Microsoft Excel files'),
       },
       'application/vnd.ms-powerpoint': {
         icon: '📈',
-        name: 'PowerPoint Presentation',
-        description: 'Microsoft PowerPoint files',
+        name: t('chat:media.fileTypes.powerpoint', 'PowerPoint Presentation'),
+        description: t('chat:media.fileTypes.powerpointDesc', 'Microsoft PowerPoint files'),
       },
       'application/vnd.openxmlformats-officedocument.presentationml.presentation': {
         icon: '📈',
-        name: 'PowerPoint Presentation',
-        description: 'Microsoft PowerPoint files',
+        name: t('chat:media.fileTypes.powerpoint', 'PowerPoint Presentation'),
+        description: t('chat:media.fileTypes.powerpointDesc', 'Microsoft PowerPoint files'),
       },
       'text/plain': {
         icon: '📄',
-        name: 'Text File',
-        description: 'Plain text documents',
+        name: t('chat:media.fileTypes.text', 'Text File'),
+        description: t('chat:media.fileTypes.textDesc', 'Plain text documents'),
       },
       'application/zip': {
         icon: '🗜️',
-        name: 'ZIP Archive',
-        description: 'Compressed archive files',
+        name: t('chat:media.fileTypes.zip', 'ZIP Archive'),
+        description: t('chat:media.fileTypes.zipDesc', 'Compressed archive files'),
       },
     };
 
     return typeMap[type] || {
       icon: '📎',
-      name: 'Document',
-      description: 'Various file types',
+      name: t('chat:media.fileTypes.document', 'Document'),
+      description: t('chat:media.fileTypes.documentDesc', 'Various file types'),
     };
   };
 
@@ -130,7 +132,9 @@ export const FilePickerComponent: React.FC<FilePickerProps> = ({
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={styles.header}>
-        <Text style={[styles.title, { color: colors.foreground }]}>Select File</Text>
+        <Text style={[styles.title, { color: colors.foreground }]}>
+          {t('chat:media.selectFile', 'Select File')}
+        </Text>
         <TouchableOpacity onPress={onCancel}>
           <Text style={[styles.cancelButton, { color: colors.mutedForeground }]}>✕</Text>
         </TouchableOpacity>
@@ -142,16 +146,16 @@ export const FilePickerComponent: React.FC<FilePickerProps> = ({
           onPress={pickDocument}
         >
           <Text style={[styles.browseButtonText, { color: colors.primaryForeground }]}>
-            Browse Files
+            {t('chat:media.browseFiles', 'Browse Files')}
           </Text>
         </TouchableOpacity>
 
         <View style={styles.info}>
           <Text style={[styles.infoTitle, { color: colors.foreground }]}>
-            Supported File Types
+            {t('chat:media.supportedFileTypes', 'Supported File Types')}
           </Text>
           <Text style={[styles.infoDescription, { color: colors.mutedForeground }]}>
-            You can upload any file type up to 10MB in size.
+            {t('chat:media.uploadDescription', 'You can upload any file type up to 10MB in size.')}
           </Text>
         </View>
 
@@ -179,13 +183,10 @@ export const FilePickerComponent: React.FC<FilePickerProps> = ({
 
         <View style={styles.limitations}>
           <Text style={[styles.limitationsTitle, { color: colors.foreground }]}>
-            File Limitations
+            {t('chat:media.fileLimitations', 'File Limitations')}
           </Text>
           <Text style={[styles.limitationsText, { color: colors.mutedForeground }]}>
-            • Maximum file size: 10MB{'\n'}
-            • All file types are supported{'\n'}
-            • Files are stored securely{'\n'}
-            • Family members can download shared files
+            {t('chat:media.limitationsList', '• Maximum file size: 10MB\n• All file types are supported\n• Files are stored securely\n• Family members can download shared files')}
           </Text>
         </View>
       </View>

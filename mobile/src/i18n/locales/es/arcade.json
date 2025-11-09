@@ -168,5 +168,154 @@
     "noStats": "Aún no hay estadísticas",
     "noLeaderboard": "La tabla de clasificación está vacía",
     "playFirst": "¡Juega tu primer juego para ver estadísticas!"
+  },
+  "clawQuest": {
+    "title": "Claw Quest",
+    "description": "¡Usa los controles para mover la garra y agarrar premios!",
+    "instructions": {
+      "line1": "• Mueve la garra con los botones de flecha",
+      "line2": "• Presiona SOLTAR para agarrar premios",
+      "line3": "• Tienes 3 intentos",
+      "line4": "• ¡Gana puntos por cada premio!"
+    },
+    "actions": {
+      "startGame": "Iniciar Juego",
+      "dropClaw": "SOLTAR GARRA"
+    },
+    "stats": {
+      "score": "Puntuación",
+      "attempts": "Intentos",
+      "lives": "Vidas",
+      "time": "Tiempo",
+      "level": "Nivel"
+    },
+    "messages": {
+      "prizeWon": "¡Premio Ganado!",
+      "prizeWonDetail": "¡Agarraste {{prize}}! +{{points}} puntos",
+      "missed": "¡Fallaste!",
+      "missedDetail": "La garra falló el premio. ¡Inténtalo de nuevo!",
+      "gameOver": "¡Juego Terminado!",
+      "finalScore": "Puntuación Final: {{score}} puntos",
+      "excellent": "¡Excelente!",
+      "goodJob": "¡Buen trabajo!",
+      "keepPracticing": "¡Sigue practicando!",
+      "playAgain": "Jugar de Nuevo",
+      "exit": "Salir",
+      "loading": "Cargando Claw Quest...",
+      "loadFailed": "Error al cargar el juego",
+      "gamePaused": "Juego Pausado",
+      "resume": "Reanudar",
+      "quitGame": "Salir del Juego",
+      "grab": "AGARRAR"
+    }
+  },
+  "questDice": {
+    "title": "Quest Dice",
+    "description": "¡Lanza los dados para moverte por el tablero de misiones y recolectar puntos!",
+    "instructions": {
+      "line1": "• Lanza dos dados para moverte",
+      "line2": "• Cae en diferentes espacios para recompensas o desafíos",
+      "line3": "• ¡Recolecta puntos para convertirte en un aventurero legendario!"
+    },
+    "actions": {
+      "startQuest": "Iniciar Misión",
+      "rollDice": "LANZAR DADOS",
+      "rolling": "Lanzando..."
+    },
+    "stats": {
+      "score": "Puntuación",
+      "rolls": "Lanzamientos"
+    },
+    "board": {
+      "title": "Tablero de Misiones",
+      "total": "Total: {{total}}"
+    },
+    "messages": {
+      "rollResult": "Resultado del Lanzamiento",
+      "rolled": "Lanzaste {{dice1}} + {{dice2}} = {{total}}",
+      "landedOn": "Caíste en {{icon}} {{name}}",
+      "pointsGained": "¡+{{points}} puntos!",
+      "pointsLost": "¡{{points}} puntos!",
+      "questComplete": "¡Misión Completa!",
+      "finalScore": "Puntuación Final: {{score}} puntos",
+      "legendaryAdventurer": "¡Aventurero Legendario!",
+      "braveHero": "¡Héroe Valiente!",
+      "skilledExplorer": "¡Explorador Hábil!",
+      "keepAdventuring": "¡Sigue Aventurando!",
+      "newQuest": "Nueva Misión",
+      "exit": "Salir"
+    },
+    "screens": {
+      "title": "Juego Quest Dice",
+      "subtitle": "¡Lanza los dados y embárcate en aventuras familiares!",
+      "comingSoon": "Próximamente - Juego Quest Dice donde los lanzamientos de dados determinan el camino de aventura de tu familia."
+    }
+  },
+  "spinAndBuild": {
+    "title": "Spin & Build",
+    "description": "¡Gira la rueda para recolectar recursos y construir estructuras increíbles!",
+    "actions": {
+      "startGame": "Iniciar Juego",
+      "spin": "GIRAR",
+      "spinning": "Girando..."
+    },
+    "stats": {
+      "score": "Puntuación",
+      "spins": "Giros"
+    },
+    "sections": {
+      "inventory": "Inventario",
+      "buildings": "Edificios ({{count}})"
+    },
+    "messages": {
+      "spinResult": "¡Resultado del Giro!",
+      "gotResource": "¡Obtuviste {{amount}}x {{icon}} {{name}}!",
+      "pointsAdded": "+{{points}} puntos",
+      "notEnoughResources": "No Hay Suficientes Recursos",
+      "needPoints": "Necesitas {{cost}} puntos para construir {{name}}",
+      "buildingComplete": "¡Construcción Completa!",
+      "built": "¡Construiste un {{icon}} {{name}}!",
+      "gameOver": "¡Juego Terminado!",
+      "finalScore": "Puntuación Final: {{score}} puntos",
+      "buildingsCount": "Edificios: {{count}}",
+      "masterBuilder": "¡Maestro Constructor!",
+      "greatBuilder": "¡Gran Constructor!",
+      "keepBuilding": "¡Sigue Construyendo!",
+      "playAgain": "Jugar de Nuevo",
+      "exit": "Salir"
+    },
+    "screens": {
+      "title": "Juego Spin & Build",
+      "subtitle": "¡Gira la rueda y construye tu imperio familiar!",
+      "comingSoon": "Próximamente - Juego Spin & Build donde giras para recolectar recursos y construir el mundo virtual de tu familia."
+    }
+  },
+  "familyFortune": {
+    "title": "Family Fortune",
+    "description": "¡Responde preguntas de encuestas y gana puntos por respuestas populares!",
+    "actions": {
+      "startGame": "Iniciar Juego"
+    },
+    "stats": {
+      "score": "Puntuación",
+      "questionNumber": "Pregunta {{current}} de {{total}}"
+    },
+    "messages": {
+      "greatAnswer": "¡Gran Respuesta!",
+      "answerWorth": "\"{{answer}}\" vale {{points}} puntos!",
+      "continue": "Continuar",
+      "gameOver": "¡Juego Terminado!",
+      "finalScore": "Puntuación Final: {{score}} puntos",
+      "excellent": "¡Excelente!",
+      "goodJob": "¡Buen trabajo!",
+      "keepPlaying": "¡Sigue jugando!",
+      "playAgain": "Jugar de Nuevo",
+      "exit": "Salir"
+    },
+    "screens": {
+      "title": "Juego Family Fortune",
+      "subtitle": "¡Pon a prueba tu conocimiento familiar en este emocionante juego!",
+      "comingSoon": "Próximamente - Juego Family Fortune donde las familias compiten en divertidos desafíos de trivia."
+    }
   }
 }

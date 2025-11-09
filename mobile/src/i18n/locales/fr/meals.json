@@ -141,5 +141,169 @@
     "dietary": "Préférences Alimentaires",
     "cuisine": "Cuisine",
     "difficulty": "Difficulté"
+  },
+  "recipeForm": {
+    "title": "Ajouter Nouvelle Recette",
+    "recipeName": "Nom de la Recette *",
+    "recipeNamePlaceholder": "Entrez le nom de la recette",
+    "description": "Description",
+    "descriptionPlaceholder": "Brève description de la recette",
+    "prepTime": "Temps de Préparation (min)",
+    "prepTimePlaceholder": "30",
+    "cookTime": "Temps de Cuisson (min)",
+    "cookTimePlaceholder": "45",
+    "ingredients": "Ingrédients",
+    "ingredientsPlaceholder": "Entrez chaque ingrédient sur une nouvelle ligne",
+    "instructions": "Instructions",
+    "instructionsPlaceholder": "Entrez chaque étape sur une nouvelle ligne",
+    "cancel": "Annuler",
+    "saveRecipe": "Enregistrer la Recette",
+    "errors": {
+      "title": "Erreur",
+      "nameRequired": "Veuillez entrer un nom de recette"
+    }
+  },
+  "pantryManagement": {
+    "searchPlaceholder": "Rechercher des articles du garde-manger...",
+    "categories": {
+      "all": "Tous",
+      "produce": "Fruits et Légumes",
+      "dairy": "Produits Laitiers",
+      "meat": "Viande",
+      "grains": "Céréales",
+      "cannedGoods": "Conserves",
+      "frozen": "Surgelés",
+      "spices": "Épices",
+      "other": "Autre"
+    },
+    "quickActions": {
+      "addItem": "Ajouter Article",
+      "scanBarcode": "Scanner Code-Barres",
+      "shoppingList": "Liste de Courses"
+    },
+    "alerts": {
+      "expiringSoon": "{{count}} article(s) expirant bientôt",
+      "expiringSoon_one": "1 article expirant bientôt",
+      "runningLow": "{{count}} article(s) en stock faible",
+      "runningLow_one": "1 article en stock faible"
+    },
+    "item": {
+      "low": "Faible",
+      "addedBy": "Ajouté par {{name}}",
+      "expired": "Expiré",
+      "daysLeft": "{{days}} jours restants",
+      "daysLeft_one": "1 jour restant"
+    },
+    "actions": {
+      "removeItem": "Retirer Article",
+      "removeConfirm": "Retirer \"{{name}}\" du garde-manger ?",
+      "cancel": "Annuler",
+      "remove": "Retirer",
+      "useItem": "Utiliser Article",
+      "usePrompt": "Combien souhaitez-vous utiliser ?",
+      "useSome": "Utiliser Une Partie",
+      "useAll": "Tout Utiliser"
+    },
+    "emptyState": {
+      "noMatch": "Aucun article ne correspond à votre recherche",
+      "empty": "Votre garde-manger est vide",
+      "addPrompt": "Ajoutez des articles pour commencer à suivre votre inventaire de garde-manger",
+      "addFirstItem": "Ajouter Premier Article"
+    }
+  },
+  "recipeFinder": {
+    "title": "Trouver Recettes",
+    "search": {
+      "placeholder": "Rechercher des recettes...",
+      "button": "Rechercher",
+      "noResults": "Aucune recette trouvée"
+    },
+    "filters": {
+      "activeFilters": "Filtres actifs :",
+      "clearAll": "Tout effacer",
+      "quickFilters": "Filtres Rapides"
+    },
+    "metadata": {
+      "minutes": "min",
+      "servings": "portions",
+      "servings_one": "portion",
+      "rating": "{{rating}} ({{count}})"
+    },
+    "quickFilters": {
+      "breakfast": "Petit-déjeuner",
+      "lunch": "Déjeuner",
+      "dinner": "Dîner",
+      "easy": "Facile",
+      "vegetarian": "Végétarien"
+    },
+    "emptyState": {
+      "noRecipesFound": "Aucune recette trouvée",
+      "noRecipesAvailable": "Aucune recette disponible",
+      "adjustFilters": "Essayez d'ajuster votre recherche ou vos filtres",
+      "addRecipesPrompt": "Ajoutez des recettes pour commencer à construire votre collection"
+    },
+    "buttons": {
+      "addRecipe": "Ajouter Recette"
+    },
+    "tags": {
+      "moreTags": "+{{count}}"
+    }
+  },
+  "groceryList": {
+    "title": "Liste de Courses",
+    "search": {
+      "placeholder": "Rechercher des articles..."
+    },
+    "categories": {
+      "all": "Tous",
+      "produce": "Fruits et Légumes",
+      "dairy": "Produits Laitiers",
+      "meat": "Viande",
+      "bakery": "Boulangerie",
+      "pantry": "Garde-Manger",
+      "frozen": "Surgelés",
+      "other": "Autre"
+    },
+    "quickActions": {
+      "addItem": "Ajouter Article",
+      "fromMealPlan": "Du Plan de Repas",
+      "clearDone": "Effacer Terminés"
+    },
+    "progress": {
+      "itemsCompleted": "{{completed}} sur {{total}} articles terminés"
+    },
+    "sections": {
+      "toBuy": "À Acheter ({{count}})",
+      "completed": "Terminés ({{count}})"
+    },
+    "item": {
+      "quantity": "{{quantity}} {{unit}}",
+      "addedBy": "Ajouté par {{name}}",
+      "priority": {
+        "high": "haute",
+        "medium": "moyenne",
+        "low": "basse"
+      }
+    },
+    "alerts": {
+      "deleteItem": {
+        "title": "Supprimer Article",
+        "message": "Retirer \"{{itemName}}\" de la liste de courses ?",
+        "cancel": "Annuler",
+        "delete": "Supprimer"
+      },
+      "clearCompleted": {
+        "title": "Effacer Articles Terminés",
+        "message": "Retirer tous les articles terminés de la liste ?",
+        "cancel": "Annuler",
+        "clear": "Effacer"
+      }
+    },
+    "emptyState": {
+      "noMatch": "Aucun article ne correspond à votre recherche",
+      "emptyList": "Votre liste de courses est vide",
+      "addPrompt": "Ajoutez des articles pour commencer votre liste de courses",
+      "addFirstItem": "Ajouter Premier Article"
+    }
   }
 }

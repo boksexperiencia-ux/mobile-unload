@@ -228,5 +228,106 @@
       "totalValueFormat": "{{xp}} XP + {{tickets}} Tickets",
       "motivationMessage": "Terminez cette mission pour gagner ces récompenses ! 🌟"
     }
+  },
+  "chores": {
+    "title": "Tâches Ménagères",
+    "subtitle": "Gardez la maison organisée et gagnez des récompenses",
+    "areas": {
+      "kitchen": "Cuisine",
+      "bathroom": "Salle de Bain",
+      "livingRoom": "Salon",
+      "bedroom": "Chambre",
+      "laundry": "Buanderie",
+      "exterior": "Extérieur",
+      "all": "Toutes"
+    },
+    "types": {
+      "obligatory": "Obligatoire",
+      "optional": "Optionnelle",
+      "external": "Externe"
+    },
+    "priority": {
+      "high": "Haute",
+      "medium": "Moyenne",
+      "low": "Basse"
+    },
+    "stats": {
+      "overallProgress": "Progrès Global",
+      "pending": "En Attente",
+      "completed": "Terminées",
+      "obligatory": "Obligatoires",
+      "completedOf": "{{completed}} sur {{total}} terminées"
+    },
+    "filters": {
+      "filterByArea": "Filtrer par Zone"
+    },
+    "sections": {
+      "pending": "En Attente ({{count}})",
+      "completed": "Terminées ({{count}})"
+    },
+    "modal": {
+      "area": "Zone",
+      "description": "Description",
+      "type": "Type",
+      "priority": "Priorité",
+      "rewardsForCompleting": "Récompenses pour l'achèvement",
+      "coins": "Pièces",
+      "cancel": "Annuler",
+      "complete": "Terminer",
+      "close": "Fermer",
+      "completed": "Terminée"
+    },
+    "empty": {
+      "noTasks": "Aucune tâche en attente"
+    }
+  },
+  "tasks": {
+    "title": "Tableau des Quêtes",
+    "subtitle": "Terminez des quêtes pour gagner XP et tickets !",
+    "progress": {
+      "dailyProgress": "Progrès Quotidien",
+      "keepUpWork": "Continuez votre excellent travail !",
+      "questProgress": "Progrès des Quêtes",
+      "complete": "{{completed}}/{{total}} Terminées"
+    },
+    "categories": {
+      "allQuests": "Toutes les Quêtes",
+      "home": "Maison",
+      "health": "Santé",
+      "learning": "Apprentissage",
+      "family": "Famille",
+      "household": "Ménage",
+      "personal": "Personnel"
+    },
+    "difficulty": {
+      "easy": "FACILE",
+      "medium": "MOYEN",
+      "hard": "DIFFICILE"
+    },
+    "status": {
+      "available": "Disponible",
+      "inProgress": "En Cours",
+      "completed": "Terminée",
+      "expired": "Expirée"
+    },
+    "actions": {
+      "completing": "Finalisation...",
+      "complete": "Terminer",
+      "done": "Fait !"
+    },
+    "empty": {
+      "noMissions": "Aucune mission disponible",
+      "checkBack": "Revenez plus tard pour de nouvelles quêtes !"
+    },
+    "loading": {
+      "loadingMissions": "Chargement des missions..."
+    },
+    "toast": {
+      "error": "Erreur",
+      "errorLoading": "Échec du chargement des missions. Veuillez réessayer.",
+      "errorCompleting": "Échec de la finalisation de la mission. Veuillez réessayer.",
+      "missionCompleted": "Mission Terminée ! 🎉",
+      "earnedRewards": "Vous avez gagné {{xp}} XP et {{tickets}} tickets !"
+    }
   }
 }

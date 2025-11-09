@@ -101,5 +101,13 @@
     "feedbackError": "Error al enviar comentarios de prueba",
     "bugReportSuccess": "Informe de error de prueba enviado exitosamente",
     "bugReportError": "Error al enviar informe de error de prueba"
+  },
+  "simple": {
+    "title": "Análisis",
+    "subtitle": "Ver las perspectivas de actividad de tu familia",
+    "activityCard": {
+      "title": "Análisis de Actividad",
+      "content": "Los gráficos y perspectivas de análisis se mostrarán aquí."
+    }
   }
 }

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Alert } from 'react-native';
 import { useTheme } from '../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 interface VideoPlayerProps {
   videoUri?: string;
@@ -20,6 +21,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   onFullScreen
 }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(120); // Mock duration in seconds
@@ -35,7 +37,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   };
 
   const handleFullScreen = () => {
-    Alert.alert('Full Screen', 'Full screen video player coming soon');
+    Alert.alert(t('common:buttons.share', 'Full Screen'), t('common:media.video.fullScreenFunctionality', 'Full screen video player coming soon'));
     onFullScreen?.();
   };
 
@@ -92,7 +94,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
       
       <View style={styles.videoInfo}>
         <Text style={[styles.videoDescription, { color: colors.text }]}>
-          Video player component - Ready for integration with video libraries like react-native-video
+          {t('common:media.video.description', 'Video player component - Ready for integration with video libraries like react-native-video')}
         </Text>
       </View>
     </View>

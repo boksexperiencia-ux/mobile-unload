@@ -64,5 +64,61 @@
     "healthManagement": "Gestión de Salud",
     "familyManagement": "Gestión Familiar",
     "entertainment": "Entretenimiento"
+  },
+  "featureFlags": {
+    "title": "Banderas de Características",
+    "loading": "Cargando...",
+    "stats": {
+      "enabled": "Habilitadas",
+      "disabled": "Deshabilitadas",
+      "active": "Activas"
+    },
+    "search": {
+      "placeholder": "Buscar características..."
+    },
+    "categories": {
+      "title": "📂 Categorías",
+      "all": "Todas ({{count}})"
+    },
+    "status": {
+      "on": "Activado",
+      "off": "Desactivado"
+    },
+    "noResults": "No hay características que coincidan con tu búsqueda",
+    "warning": {
+      "title": "Los Cambios Surten Efecto Inmediatamente",
+      "description": "Las características deshabilitadas no aparecerán en la navegación"
+    },
+    "toast": {
+      "loadError": "Error al cargar las banderas de características",
+      "updateError": "Error al actualizar la bandera de característica",
+      "enabled": "{{name}} habilitado",
+      "disabled": "{{name}} deshabilitado"
+    }
+  },
+  "routes": {
+    "title": "Rutas Disponibles",
+    "subtitle": "Toca cualquier ruta para navegar",
+    "currentLabel": "ACTUAL",
+    "footer": {
+      "totalRoutes": "Total de Rutas: {{count}}",
+      "builtWith": "Construido con React Navigation"
+    },
+    "descriptions": {
+      "home": "Pantalla principal del panel",
+      "profile": "Información del perfil de usuario",
+      "achievements": "Logros y medallas del usuario",
+      "settings": "Configuración y preferencias de la aplicación",
+      "routes": "Esta pantalla - muestra todas las rutas disponibles"
+    }
+  },
+  "home": {
+    "welcome": "Bienvenido a NestQuest",
+    "subtitle": "Tu plataforma de gamificación familiar",
+    "viewAllRoutes": "Ver Todas las Rutas"
+  },
+  "screensTab": {
+    "title": "Todas las Pantallas ({{count}})",
+    "subtitle": "Toca cualquier botón para navegar a esa pantalla"
   }
 }

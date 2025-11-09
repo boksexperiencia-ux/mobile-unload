@@ -228,5 +228,106 @@
       "totalValueFormat": "{{xp}} XP + {{tickets}} Boletos",
       "motivationMessage": "¡Completa esta misión para obtener estas recompensas! 🌟"
     }
+  },
+  "chores": {
+    "title": "Quehaceres",
+    "subtitle": "Mantén el hogar organizado y gana recompensas",
+    "areas": {
+      "kitchen": "Cocina",
+      "bathroom": "Baño",
+      "livingRoom": "Sala",
+      "bedroom": "Dormitorio",
+      "laundry": "Lavandería",
+      "exterior": "Exterior",
+      "all": "Todas"
+    },
+    "types": {
+      "obligatory": "Obligatoria",
+      "optional": "Opcional",
+      "external": "Externa"
+    },
+    "priority": {
+      "high": "Alta",
+      "medium": "Media",
+      "low": "Baja"
+    },
+    "stats": {
+      "overallProgress": "Progreso General",
+      "pending": "Pendientes",
+      "completed": "Completadas",
+      "obligatory": "Obligatorias",
+      "completedOf": "{{completed}} de {{total}} completadas"
+    },
+    "filters": {
+      "filterByArea": "Filtrar por Área"
+    },
+    "sections": {
+      "pending": "Pendientes ({{count}})",
+      "completed": "Completadas ({{count}})"
+    },
+    "modal": {
+      "area": "Área",
+      "description": "Descripción",
+      "type": "Tipo",
+      "priority": "Prioridad",
+      "rewardsForCompleting": "Recompensas por completar",
+      "coins": "Monedas",
+      "cancel": "Cancelar",
+      "complete": "Completar",
+      "close": "Cerrar",
+      "completed": "Completada"
+    },
+    "empty": {
+      "noTasks": "Sin tareas pendientes"
+    }
+  },
+  "tasks": {
+    "title": "Tablero de Misiones",
+    "subtitle": "¡Completa misiones para ganar XP y boletos!",
+    "progress": {
+      "dailyProgress": "Progreso Diario",
+      "keepUpWork": "¡Sigue con el buen trabajo!",
+      "questProgress": "Progreso de Misiones",
+      "complete": "{{completed}}/{{total}} Completas"
+    },
+    "categories": {
+      "allQuests": "Todas las Misiones",
+      "home": "Hogar",
+      "health": "Salud",
+      "learning": "Aprendizaje",
+      "family": "Familia",
+      "household": "Casa",
+      "personal": "Personal"
+    },
+    "difficulty": {
+      "easy": "FÁCIL",
+      "medium": "MEDIO",
+      "hard": "DIFÍCIL"
+    },
+    "status": {
+      "available": "Disponible",
+      "inProgress": "En Progreso",
+      "completed": "Completada",
+      "expired": "Vencida"
+    },
+    "actions": {
+      "completing": "Completando...",
+      "complete": "Completar",
+      "done": "¡Hecho!"
+    },
+    "empty": {
+      "noMissions": "No hay misiones disponibles",
+      "checkBack": "¡Vuelve más tarde para nuevas misiones!"
+    },
+    "loading": {
+      "loadingMissions": "Cargando misiones..."
+    },
+    "toast": {
+      "error": "Error",
+      "errorLoading": "No se pudieron cargar las misiones. Por favor intenta de nuevo.",
+      "errorCompleting": "No se pudo completar la misión. Por favor intenta de nuevo.",
+      "missionCompleted": "¡Misión Completada! 🎉",
+      "earnedRewards": "¡Ganaste {{xp}} XP y {{tickets}} boletos!"
+    }
   }
 }

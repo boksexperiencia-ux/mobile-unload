@@ -1,1 +1,65 @@
-{}
+{
+  "center": {
+    "title": "Centre d'Aide",
+    "searchTitle": "Rechercher de l'Aide",
+    "articleTitle": "Article d'Aide",
+    "welcome": "Comment pouvons-nous vous aider?",
+    "welcomeSubtitle": "Trouvez des réponses aux questions courantes ou parcourez nos catégories d'aide",
+    "searchPlaceholder": "Rechercher des articles d'aide, FAQ...",
+    "browseByCategory": "Parcourir par Catégorie",
+    "popularQuestions": "Questions Populaires",
+    "stillNeedHelp": "Besoin d'aide supplémentaire?",
+    "contactSupportDescription": "Contactez notre équipe d'assistance pour une aide personnalisée",
+    "contactSupport": "Contacter le Support",
+    "loadingContent": "Chargement du contenu d'aide..."
+  },
+  "article": {
+    "tags": "Étiquettes",
+    "wasHelpful": "Cet article était-il utile?",
+    "yes": "Oui",
+    "no": "Non",
+    "thankYou": "Merci!",
+    "feedbackMessage": "Vos commentaires nous aident à améliorer notre contenu d'aide.",
+    "watchVideo": "Regarder le Tutoriel Vidéo",
+    "relatedArticles": "Articles Connexes",
+    "minRead": "min de lecture"
+  },
+  "faq": {
+    "noFaqs": "Aucune FAQ disponible",
+    "noFaqsCategory": "Aucune FAQ trouvée pour cette catégorie",
+    "checkBackLater": "Revenez plus tard pour les questions fréquemment posées",
+    "wasHelpful": "Était-ce utile?",
+    "findHelpful": "trouvent cela utile"
+  },
+  "tour": {
+    "skip": "Ignorer",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "finish": "Terminer",
+    "stepOf": "Étape {{current}} sur {{total}}",
+    "tapToContinue": "Appuyez pour continuer",
+    "swipeToExplore": "Glissez pour explorer",
+    "scrollToSeeMore": "Faites défiler pour voir plus",
+    "continueWhenReady": "Continuez quand vous êtes prêt"
+  },
+  "search": {
+    "placeholder": "Rechercher des articles d'aide, FAQ...",
+    "searching": "Recherche en cours...",
+    "recentSearches": "Recherches Récentes",
+    "noResults": "Aucun résultat trouvé pour \"{{query}}\"",
+    "tryDifferent": "Essayez différents mots-clés ou parcourez les catégories",
+    "article": "Article",
+    "faq": "FAQ"
+  },
+  "screen": {
+    "title": "Aide et Support",
+    "subtitle": "Obtenez de l'aide pour utiliser NestQuest",
+    "faqTitle": "Questions Fréquemment Posées",
+    "faqContent": "Les articles d'aide et les FAQ seront affichés ici."
+  },
+  "common": {
+    "articles": "Articles",
+    "frequentlyAskedQuestions": "Questions Fréquemment Posées",
+    "updated": "Mis à jour {{date}}"
+  }
+}

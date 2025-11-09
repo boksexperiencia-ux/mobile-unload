@@ -21,6 +21,7 @@ import {
 } from 'lucide-react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useNavigation } from '@/utils/navigation';
+import { useI18n } from '@/i18n/hooks';
 import { fetchGoals, getGoalStats, updateGoal } from '../features/gamification/services/goalService';
 import type { Goal, GoalStats } from '../types/goal';
 
@@ -37,6 +38,7 @@ const colors = {
 
 export default function GoalsScreen(): React.ReactElement {
   const navigation = useNavigation();
+  const { t } = useI18n();
   const [goals, setGoals] = useState<Goal[]>([]);
   const [stats, setStats] = useState<GoalStats | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -64,7 +66,7 @@ export default function GoalsScreen(): React.ReactElement {
         setStats(statsResult.data);
       }
     } catch {
-      Alert.alert('Error', 'Failed to load goals');
+      Alert.alert(t('budget:goalsScreen.error', 'Error'), t('budget:goalsScreen.loadError', 'Failed to load goals'));
     } finally {
       setIsLoading(false);
     }
@@ -89,7 +91,7 @@ export default function GoalsScreen(): React.ReactElement {
         setGoals(goals.map(g => (g.id === goalId ? result.data! : g)));
       }
     } catch {
-      Alert.alert('Error', 'Failed to update goal status');
+      Alert.alert(t('budget:goalsScreen.error', 'Error'), t('budget:goalsScreen.updateError', 'Failed to update goal status'));
     }
   };
 
@@ -139,11 +141,12 @@ export default function GoalsScreen(): React.ReactElement {
 
         <View style={styles.goalFooter}>
           <Text style={styles.daysLeft}>
-            {Math.ceil(
-              (new Date(goal.dueDate).getTime() - new Date().getTime()) /
-                (1000 * 60 * 60 * 24)
-            )}{' '}
-            days left
+            {t('budget:goalsScreen.daysLeft', '{{count}} days left', {
+              count: Math.ceil(
+                (new Date(goal.dueDate).getTime() - new Date().getTime()) /
+                  (1000 * 60 * 60 * 24)
+              )
+            })}
           </Text>
           <ChevronRight size={16} color={colors.textSecondary} />
         </View>
@@ -176,9 +179,9 @@ export default function GoalsScreen(): React.ReactElement {
         {/* Header */}
         <View style={styles.header}>
           <View>
-            <Text style={styles.headerTitle}>Family Goals</Text>
+            <Text style={styles.headerTitle}>{t('budget:goalsScreen.title', 'Family Goals')}</Text>
             <Text style={styles.headerSubtitle}>
-              Track and achieve together
+              {t('budget:goalsScreen.subtitle', 'Track and achieve together')}
             </Text>
           </View>
           <TouchableOpacity
@@ -197,14 +200,14 @@ export default function GoalsScreen(): React.ReactElement {
             >
               <Play size={20} color={colors.success} />
               <Text style={styles.statValue}>{stats.activeGoals}</Text>
-              <Text style={styles.statLabel}>Active</Text>
+              <Text style={styles.statLabel}>{t('budget:goalsScreen.active', 'Active')}</Text>
             </View>
             <View
               style={[styles.statCard, { borderLeftColor: colors.primary }]}
             >
               <Trophy size={20} color={colors.primary} />
               <Text style={styles.statValue}>{stats.completedGoals}</Text>
-              <Text style={styles.statLabel}>Completed</Text>
+              <Text style={styles.statLabel}>{t('budget:goalsScreen.completed', 'Completed')}</Text>
             </View>
             <View
               style={[styles.statCard, { borderLeftColor: colors.secondary }]}
@@ -213,7 +216,7 @@ export default function GoalsScreen(): React.ReactElement {
               <Text style={styles.statValue}>
                 {Math.round(stats.averageProgress)}%
               </Text>
-              <Text style={styles.statLabel}>Progress</Text>
+              <Text style={styles.statLabel}>{t('budget:goalDetail.progress', 'Progress')}</Text>
             </View>
           </View>
         )}
@@ -232,7 +235,7 @@ export default function GoalsScreen(): React.ReactElement {
                   activeTab === tab && styles.activeTabText,
                 ]}
               >
-                {tab.charAt(0).toUpperCase() + tab.slice(1)}
+                {t(`budget:goalsScreen.${tab}`, tab.charAt(0).toUpperCase() + tab.slice(1))}
               </Text>
             </TouchableOpacity>
           ))}
@@ -250,13 +253,13 @@ export default function GoalsScreen(): React.ReactElement {
         ) : (
           <View style={styles.emptyState}>
             <Target size={48} color={colors.textSecondary} />
-            <Text style={styles.emptyStateText}>No goals yet</Text>
+            <Text style={styles.emptyStateText}>{t('budget:goalsScreen.noGoals', 'No goals yet')}</Text>
             <TouchableOpacity
               style={styles.emptyStateButton}
               onPress={() => navigation.navigate('CreateGoal')}
             >
               <Text style={styles.emptyStateButtonText}>
-                Create your first goal
+                {t('budget:goalsScreen.createFirstGoal', 'Create your first goal')}
               </Text>
             </TouchableOpacity>
           </View>

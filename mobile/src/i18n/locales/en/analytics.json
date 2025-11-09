@@ -101,5 +101,13 @@
     "feedbackError": "Failed to submit test feedback",
     "bugReportSuccess": "Test bug report submitted successfully",
     "bugReportError": "Failed to submit test bug report"
+  },
+  "simple": {
+    "title": "Analytics",
+    "subtitle": "View your family's activity insights",
+    "activityCard": {
+      "title": "Activity Analytics",
+      "content": "Analytics charts and insights will be displayed here."
+    }
   }
 }

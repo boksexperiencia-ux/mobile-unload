@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Modal, Alert } from 'react-native';
 import { useTheme } from '../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 interface DateTimePickerProps {
   value?: Date;
@@ -14,12 +15,15 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
   value,
   onChange,
   mode = 'datetime',
-  placeholder = 'Select date and time',
+  placeholder,
   disabled = false
 }) => {
+  const { t } = useI18n();
   const { colors } = useTheme();
   const [selectedDate, setSelectedDate] = useState(value || new Date());
   const [modalVisible, setModalVisible] = useState(false);
+  
+  const defaultPlaceholder = t('common:pickers.dateTime.placeholder', 'Select date and time');
 
   const formatDate = (date: Date) => {
     switch (mode) {
@@ -59,7 +63,9 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
 
   return (
     <View style={[styles.container, { backgroundColor: colors.card }]}>
-      <Text style={[styles.title, { color: colors.text }]}>Date Time Picker</Text>
+      <Text style={[styles.title, { color: colors.text }]}>
+        {t('common:pickers.dateTime.title', 'Date Time Picker')}
+      </Text>
       
       <TouchableOpacity
         style={[
@@ -78,14 +84,16 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
             {mode === 'time' ? '🕐' : '📅'}
           </Text>
           <Text style={[styles.pickerText, { color: colors.text }]}>
-            {value ? formatDate(selectedDate) : placeholder}
+            {value ? formatDate(selectedDate) : (placeholder || defaultPlaceholder)}
           </Text>
         </View>
         <Text style={[styles.pickerArrow, { color: colors.text }]}>▼</Text>
       </TouchableOpacity>
 
       <View style={styles.modeSelector}>
-        <Text style={[styles.modeLabel, { color: colors.text }]}>Mode:</Text>
+        <Text style={[styles.modeLabel, { color: colors.text }]}>
+          {t('common:pickers.dateTime.mode', 'Mode:')}
+        </Text>
         {['date', 'time', 'datetime'].map((modeOption) => (
           <TouchableOpacity
             key={modeOption}
@@ -113,10 +121,10 @@ export const DateTimePicker: React.FC<DateTimePickerProps> = ({
 
       <View style={styles.info}>
         <Text style={[styles.infoText, { color: colors.text }]}>
-          Selected: {formatDate(selectedDate)}
+          {t('common:pickers.dateTime.selected', 'Selected: {{date}}', { date: formatDate(selectedDate) })}
         </Text>
         <Text style={[styles.infoSubtext, { color: colors.text }]}>
-          Ready for @react-native-community/datetimepicker integration
+          {t('common:pickers.dateTime.integrationReady', 'Ready for @react-native-community/datetimepicker integration')}
         </Text>
       </View>
     </View>

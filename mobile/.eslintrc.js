@@ -97,4 +97,17 @@ module.exports = {
     '*.config.js',
     '*.config.ts',
   ],
+  overrides: [
+    {
+      // Exclude debug tools from i18n linting (internal dev tools)
+      files: [
+        'src/components/debug/**/*.{ts,tsx}',
+        'src/screens/**/Debug*.{ts,tsx}',
+        'src/features/**/debug/**/*.{ts,tsx}',
+      ],
+      rules: {
+        'i18next/no-literal-string': 'off',
+      },
+    },
+  ],
 };

@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Animated, Alert } from 'react-native';
 import { useTheme } from '../../../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 interface SpinAndBuildGameProps {
   onGameEnd?: (score: number) => void;
@@ -8,6 +9,7 @@ interface SpinAndBuildGameProps {
 
 export const SpinAndBuildGame: React.FC<SpinAndBuildGameProps> = ({ onGameEnd }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
   const [score, setScore] = useState(0);
   const [spins, setSpins] = useState(5);
   const [gameStarted, setGameStarted] = useState(false);
@@ -69,8 +71,12 @@ export const SpinAndBuildGame: React.FC<SpinAndBuildGameProps> = ({ onGameEnd })
       setScore(prev => prev + (randomResource.points * amount));
 
       Alert.alert(
-        'Spin Result!',
-        `You got ${amount}x ${randomResource.icon} ${randomResource.name}!\n+${randomResource.points * amount} points`
+        t('arcade:spinAndBuild.messages.spinResult', 'Spin Result!'),
+        `${t('arcade:spinAndBuild.messages.gotResource', 'You got {{amount}}x {{icon}} {{name}}!', { 
+          amount, 
+          icon: randomResource.icon, 
+          name: randomResource.name 
+        })}\n${t('arcade:spinAndBuild.messages.pointsAdded', '+{{points}} points', { points: randomResource.points * amount })}`
       );
 
       if (spins - 1 <= 0) {
@@ -81,7 +87,13 @@ export const SpinAndBuildGame: React.FC<SpinAndBuildGameProps> = ({ onGameEnd })
 
   const buildStructure = (building: any) => {
     if (score < building.cost) {
-      Alert.alert('Not Enough Resources', `You need ${building.cost} points to build ${building.name}`);
+      Alert.alert(
+        t('arcade:spinAndBuild.messages.notEnoughResources', 'Not Enough Resources'), 
+        t('arcade:spinAndBuild.messages.needPoints', 'You need {{cost}} points to build {{name}}', { 
+          cost: building.cost, 
+          name: building.name 
+        })
+      );
       return;
     }
 
@@ -89,8 +101,11 @@ export const SpinAndBuildGame: React.FC<SpinAndBuildGameProps> = ({ onGameEnd })
     setBuilt(prev => [...prev, building.name]);
     
     Alert.alert(
-      'Building Complete!',
-      `You built a ${building.icon} ${building.name}!`
+      t('arcade:spinAndBuild.messages.buildingComplete', 'Building Complete!'),
+      t('arcade:spinAndBuild.messages.built', 'You built a {{icon}} {{name}}!', { 
+        icon: building.icon, 
+        name: building.name 
+      })
     );
   };
 
@@ -99,12 +114,18 @@ export const SpinAndBuildGame: React.FC<SpinAndBuildGameProps> = ({ onGameEnd })
     const finalScore = score + (built.length * 25);
     onGameEnd?.(finalScore);
     
+    const message = finalScore > 200 
+      ? t('arcade:spinAndBuild.messages.masterBuilder', 'Master Builder!') 
+      : finalScore > 100 
+        ? t('arcade:spinAndBuild.messages.greatBuilder', 'Great Builder!') 
+        : t('arcade:spinAndBuild.messages.keepBuilding', 'Keep Building!');
+    
     Alert.alert(
-      'Game Over!',
-      `Final Score: ${finalScore} points\nBuildings: ${built.length}\n${finalScore > 200 ? 'Master Builder!' : finalScore > 100 ? 'Great Builder!' : 'Keep Building!'}`,
+      t('arcade:spinAndBuild.messages.gameOver', 'Game Over!'),
+      `${t('arcade:spinAndBuild.messages.finalScore', 'Final Score: {{score}} points', { score: finalScore })}\n${t('arcade:spinAndBuild.messages.buildingsCount', 'Buildings: {{count}}', { count: built.length })}\n${message}`,
       [
-        { text: 'Play Again', onPress: startGame },
-        { text: 'Exit' }
+        { text: t('arcade:spinAndBuild.messages.playAgain', 'Play Again'), onPress: startGame },
+        { text: t('arcade:spinAndBuild.messages.exit', 'Exit') }
       ]
     );
   };
@@ -113,12 +134,12 @@ export const SpinAndBuildGame: React.FC<SpinAndBuildGameProps> = ({ onGameEnd })
     return (
       <View style={[styles.container, { backgroundColor: colors.background }]}>
         <View style={styles.welcomeContainer}>
-          <Text style={[styles.gameTitle, { color: colors.text }]}>🎡 Spin & Build</Text>
+          <Text style={[styles.gameTitle, { color: colors.text }]}>🎡 {t('arcade:spinAndBuild.title', 'Spin & Build')}</Text>
           <Text style={[styles.gameDescription, { color: colors.text }]}>
-            Spin the wheel to collect resources and build amazing structures!
+            {t('arcade:spinAndBuild.description', 'Spin the wheel to collect resources and build amazing structures!')}
           </Text>
           <TouchableOpacity style={styles.startButton} onPress={startGame}>
-            <Text style={styles.startButtonText}>Start Game</Text>
+            <Text style={styles.startButtonText}>{t('arcade:spinAndBuild.actions.startGame', 'Start Game')}</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -133,8 +154,8 @@ export const SpinAndBuildGame: React.FC<SpinAndBuildGameProps> = ({ onGameEnd })
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={styles.header}>
-        <Text style={[styles.scoreText, { color: colors.text }]}>Score: {score}</Text>
-        <Text style={[styles.spinsText, { color: colors.text }]}>Spins: {spins}</Text>
+        <Text style={[styles.scoreText, { color: colors.text }]}>{t('arcade:spinAndBuild.stats.score', 'Score')}: {score}</Text>
+        <Text style={[styles.spinsText, { color: colors.text }]}>{t('arcade:spinAndBuild.stats.spins', 'Spins')}: {spins}</Text>
       </View>
 
       {/* Spin Wheel */}
@@ -148,14 +169,14 @@ export const SpinAndBuildGame: React.FC<SpinAndBuildGameProps> = ({ onGameEnd })
           disabled={spins <= 0 || isSpinning}
         >
           <Text style={styles.spinButtonText}>
-            {isSpinning ? 'Spinning...' : 'SPIN'}
+            {isSpinning ? t('arcade:spinAndBuild.actions.spinning', 'Spinning...') : t('arcade:spinAndBuild.actions.spin', 'SPIN')}
           </Text>
         </TouchableOpacity>
       </View>
 
       {/* Inventory */}
       <View style={styles.inventoryContainer}>
-        <Text style={[styles.sectionTitle, { color: colors.text }]}>Inventory</Text>
+        <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('arcade:spinAndBuild.sections.inventory', 'Inventory')}</Text>
         <View style={styles.inventoryGrid}>
           {Object.entries(inventory).map(([resource, amount]) => {
             const resourceData = resources.find(r => r.name === resource);
@@ -171,7 +192,7 @@ export const SpinAndBuildGame: React.FC<SpinAndBuildGameProps> = ({ onGameEnd })
 
       {/* Buildings */}
       <View style={styles.buildingsContainer}>
-        <Text style={[styles.sectionTitle, { color: colors.text }]}>Buildings ({built.length})</Text>
+        <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('arcade:spinAndBuild.sections.buildings', 'Buildings ({{count}})', { count: built.length })}</Text>
         <View style={styles.buildingsGrid}>
           {buildings.map((building, index) => (
             <TouchableOpacity

@@ -63,5 +63,61 @@
     "healthManagement": "Gestion de la Santé",
     "familyManagement": "Gestion Familiale",
     "entertainment": "Divertissement"
+  },
+  "featureFlags": {
+    "title": "Indicateurs de Fonctionnalités",
+    "loading": "Chargement...",
+    "stats": {
+      "enabled": "Activées",
+      "disabled": "Désactivées",
+      "active": "Actives"
+    },
+    "search": {
+      "placeholder": "Rechercher des fonctionnalités..."
+    },
+    "categories": {
+      "title": "📂 Catégories",
+      "all": "Toutes ({{count}})"
+    },
+    "status": {
+      "on": "Activé",
+      "off": "Désactivé"
+    },
+    "noResults": "Aucune fonctionnalité ne correspond à votre recherche",
+    "warning": {
+      "title": "Les Modifications Prennent Effet Immédiatement",
+      "description": "Les fonctionnalités désactivées n'apparaîtront pas dans la navigation"
+    },
+    "toast": {
+      "loadError": "Échec du chargement des indicateurs de fonctionnalités",
+      "updateError": "Échec de la mise à jour de l'indicateur de fonctionnalité",
+      "enabled": "{{name}} activé",
+      "disabled": "{{name}} désactivé"
+    }
+  },
+  "routes": {
+    "title": "Routes Disponibles",
+    "subtitle": "Appuyez sur n'importe quelle route pour naviguer",
+    "currentLabel": "ACTUELLE",
+    "footer": {
+      "totalRoutes": "Total des Routes: {{count}}",
+      "builtWith": "Construit avec React Navigation"
+    },
+    "descriptions": {
+      "home": "Écran principal du tableau de bord",
+      "profile": "Informations du profil utilisateur",
+      "achievements": "Réalisations et badges de l'utilisateur",
+      "settings": "Configuration et préférences de l'application",
+      "routes": "Cet écran - affiche toutes les routes disponibles"
+    }
+  },
+  "home": {
+    "welcome": "Bienvenue sur NestQuest",
+    "subtitle": "Votre plateforme de gamification familiale",
+    "viewAllRoutes": "Voir Toutes les Routes"
+  },
+  "screensTab": {
+    "title": "Tous les Écrans ({{count}})",
+    "subtitle": "Appuyez sur n'importe quel bouton pour naviguer vers cet écran"
   }
 }

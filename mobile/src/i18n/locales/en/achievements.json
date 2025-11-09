@@ -89,5 +89,40 @@
     "showCompleted": "Show Completed",
     "showInProgress": "Show In Progress",
     "showLocked": "Show Locked"
+  },
+  "streakTracker": {
+    "title": "Daily Streak",
+    "atRisk": "⚠️ At Risk",
+    "day": "day",
+    "days": "days",
+    "bestStreak": "Best Streak",
+    "xpBonus": "XP Bonus",
+    "streakMilestones": "Streak Milestones",
+    "activeToday": "✅ Active today!",
+    "messages": {
+      "legendary": "Legendary streak!",
+      "amazing": "Amazing dedication!",
+      "great": "Great momentum!",
+      "building": "Building habits!",
+      "keepUp": "Keep it up!",
+      "start": "Start your streak!"
+    }
+  },
+  "achievementsScreen": {
+    "title": "Achievements 🏆",
+    "subtitle": "Unlock badges and earn rewards!",
+    "unlocked": "Unlocked",
+    "total": "Total",
+    "complete": "Complete",
+    "progress": "Progress"
+  },
+  "xpTracker": {
+    "level": "Level",
+    "xp": "XP",
+    "toNextLevel": "to next level",
+    "totalXpEarned": "Total XP Earned"
+  },
+  "achievementsList": {
+    "unlocked": "Unlocked {{date}}"
   }
 }

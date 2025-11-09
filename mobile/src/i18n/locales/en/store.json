@@ -86,5 +86,37 @@
     "rewardDetail": "Reward Detail",
     "purchaseHistory": "Purchase History",
     "earnTickets": "Earn Tickets"
+  },
+  "rewardDetail": {
+    "back": "Back",
+    "title": "Reward Details",
+    "cost": "Cost",
+    "tickets": "tickets",
+    "whatsIncluded": "What's Included",
+    "howToRedeem": "How to Redeem",
+    "redeemReward": "Redeem Reward",
+    "needMoreTickets": "Need {{amount}} More Tickets",
+    "completeMoreQuests": "Complete more quests to earn tickets!",
+    "confirmRedemption": "Confirm Redemption",
+    "confirmMessage": "Are you sure you want to redeem",
+    "forTickets": "for",
+    "yourBalance": "Your Balance:",
+    "afterRedemption": "After Redemption:",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "redeeming": "Redeeming...",
+    "redeemSuccess": "Reward Redeemed! 🎉",
+    "redeemSuccessMessage": "{{name}} has been added to your inventory"
+  },
+  "rewardStore": {
+    "title": "Reward Store",
+    "insufficientTickets": "Insufficient Tickets",
+    "needMoreMessage": "You need {{amount}} more tickets to purchase this reward.",
+    "confirmPurchase": "Confirm Purchase",
+    "confirmMessage": "Are you sure you want to purchase \"{{title}}\" for {{cost}} tickets?",
+    "purchase": "Purchase",
+    "notEnoughTickets": "Not Enough Tickets",
+    "unavailable": "Unavailable",
+    "limited": "Limited: {{quantity}} left"
   }
 }

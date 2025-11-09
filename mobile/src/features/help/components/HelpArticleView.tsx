@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 import { HelpArticle } from '../types/help';
 import { helpService } from '../services/helpService';
 
@@ -25,6 +26,7 @@ export const HelpArticleView: React.FC<HelpArticleViewProps> = ({
   onBackPress,
 }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [relatedArticles, setRelatedArticles] = useState<HelpArticle[]>([]);
   const [userFeedback, setUserFeedback] = useState<boolean | null>(null);
@@ -74,8 +76,8 @@ export const HelpArticleView: React.FC<HelpArticleViewProps> = ({
       setUserFeedback(isHelpful);
       
       Alert.alert(
-        'Thank you!',
-        'Your feedback helps us improve our help content.',
+        t('help:article.thankYou', 'Thank you!'),
+        t('help:article.feedbackMessage', 'Your feedback helps us improve our help content.'),
         [{ text: 'OK' }]
       );
     } catch (error) {
@@ -177,7 +179,7 @@ export const HelpArticleView: React.FC<HelpArticleViewProps> = ({
             </View>
             
             <Text style={[styles.readTime, { color: colors.textSecondary }]}>
-              {article.readTime} min read
+              {article.readTime} {t('help:article.minRead', 'min read')}
             </Text>
           </View>
           
@@ -186,7 +188,7 @@ export const HelpArticleView: React.FC<HelpArticleViewProps> = ({
           </Text>
           
           <Text style={[styles.lastUpdated, { color: colors.textSecondary }]}>
-            Updated {article.lastUpdated.toLocaleDateString()}
+            {t('help:common.updated', { date: article.lastUpdated.toLocaleDateString() }, 'Updated {{date}}')}
           </Text>
         </View>
 
@@ -199,14 +201,14 @@ export const HelpArticleView: React.FC<HelpArticleViewProps> = ({
         {article.videoUrl && (
           <TouchableOpacity style={[styles.videoButton, { backgroundColor: colors.primary }]}>
             <Ionicons name="play-circle-outline" size={24} color="white" />
-            <Text style={styles.videoButtonText}>Watch Video Tutorial</Text>
+            <Text style={styles.videoButtonText}>{t('help:article.watchVideo', 'Watch Video Tutorial')}</Text>
           </TouchableOpacity>
         )}
 
         {/* Tags */}
         {article.tags.length > 0 && (
           <View style={styles.tagsContainer}>
-            <Text style={[styles.tagsTitle, { color: colors.text }]}>Tags</Text>
+            <Text style={[styles.tagsTitle, { color: colors.text }]}>{t('help:article.tags', 'Tags')}</Text>
             <View style={styles.tags}>
               {article.tags.map((tag, index) => (
                 <View key={index} style={[styles.tag, { backgroundColor: colors.surface }]}>
@@ -222,7 +224,7 @@ export const HelpArticleView: React.FC<HelpArticleViewProps> = ({
         {/* Feedback */}
         <View style={[styles.feedbackContainer, { backgroundColor: colors.surface }]}>
           <Text style={[styles.feedbackTitle, { color: colors.text }]}>
-            Was this article helpful?
+            {t('help:article.wasHelpful', 'Was this article helpful?')}
           </Text>
           
           <View style={styles.feedbackButtons}>
@@ -242,7 +244,7 @@ export const HelpArticleView: React.FC<HelpArticleViewProps> = ({
                 styles.feedbackButtonText,
                 { color: userFeedback === true ? colors.primary : colors.textSecondary }
               ]}>
-                Yes
+                {t('help:article.yes', 'Yes')}
               </Text>
             </TouchableOpacity>
             
@@ -262,7 +264,7 @@ export const HelpArticleView: React.FC<HelpArticleViewProps> = ({
                 styles.feedbackButtonText,
                 { color: userFeedback === false ? colors.error : colors.textSecondary }
               ]}>
-                No
+                {t('help:article.no', 'No')}
               </Text>
             </TouchableOpacity>
           </View>
@@ -272,7 +274,7 @@ export const HelpArticleView: React.FC<HelpArticleViewProps> = ({
         {relatedArticles.length > 0 && (
           <View style={styles.relatedContainer}>
             <Text style={[styles.relatedTitle, { color: colors.text }]}>
-              Related Articles
+              {t('help:article.relatedArticles', 'Related Articles')}
             </Text>
             
             {relatedArticles.map((relatedArticle) => (
@@ -286,7 +288,7 @@ export const HelpArticleView: React.FC<HelpArticleViewProps> = ({
                     {relatedArticle.title}
                   </Text>
                   <Text style={[styles.relatedArticleMeta, { color: colors.textSecondary }]}>
-                    {relatedArticle.category.name} • {relatedArticle.readTime} min read
+                    {relatedArticle.category.name} • {relatedArticle.readTime} {t('help:article.minRead', 'min read')}
                   </Text>
                 </View>
                 <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />

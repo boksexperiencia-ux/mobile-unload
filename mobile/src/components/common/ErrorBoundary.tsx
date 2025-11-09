@@ -1,6 +1,7 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useI18n } from '@/i18n/hooks';
 
 interface Props {
   children: ReactNode;
@@ -52,28 +53,47 @@ export class ErrorBoundary extends Component<Props, State> {
         return this.props.fallback;
       }
 
-      // Default error UI
+      // Default error UI with translation wrapper
       return (
-        <View style={styles.container}>
-          <Ionicons name="alert-circle-outline" size={64} color="#EF4444" />
-          <Text style={styles.title}>Something went wrong</Text>
-          <Text style={styles.message}>
-            {this.state.error?.message || 'An unexpected error occurred'}
-          </Text>
-          <TouchableOpacity
-            style={styles.button}
-            onPress={this.handleReset}
-            activeOpacity={0.7}
-          >
-            <Text style={styles.buttonText}>Try Again</Text>
-          </TouchableOpacity>
-        </View>
+        <ErrorBoundaryFallback 
+          error={this.state.error}
+          onReset={this.handleReset}
+        />
       );
     }
 
     return this.props.children;
   }
 }
+
+// Functional component wrapper for translations
+const ErrorBoundaryFallback: React.FC<{
+  error: Error | null;
+  onReset: () => void;
+}> = ({ error, onReset }) => {
+  const { t } = useI18n();
+  
+  return (
+    <View style={styles.container}>
+      <Ionicons name="alert-circle-outline" size={64} color="#EF4444" />
+      <Text style={styles.title}>
+        {t('common:errors.boundary.title', 'Something went wrong')}
+      </Text>
+      <Text style={styles.message}>
+        {error?.message || t('common:errors.boundary.message', 'An unexpected error occurred')}
+      </Text>
+      <TouchableOpacity
+        style={styles.button}
+        onPress={onReset}
+        activeOpacity={0.7}
+      >
+        <Text style={styles.buttonText}>
+          {t('common:errors.boundary.tryAgain', 'Try Again')}
+        </Text>
+      </TouchableOpacity>
+    </View>
+  );
+};
 
 const styles = StyleSheet.create({
   container: {

@@ -1,16 +1,18 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@/utils/navigation';
+import { useI18n } from '../i18n/hooks';
 
 const RoutesScreen: React.FC = () => {
   const navigation = useNavigation();
+  const { t } = useI18n();
 
   const routes = [
-    { name: 'Home', description: 'Main dashboard screen' },
-    { name: 'Profile', description: 'User profile information' },
-    { name: 'Achievements', description: 'User accomplishments and badges' },
-    { name: 'Settings', description: 'App configuration and preferences' },
-    { name: 'Routes', description: 'This screen - shows all available routes' },
+    { name: 'Home', description: t('navigation:routes.descriptions.home', 'Main dashboard screen') },
+    { name: 'Profile', description: t('navigation:routes.descriptions.profile', 'User profile information') },
+    { name: 'Achievements', description: t('navigation:routes.descriptions.achievements', 'User accomplishments and badges') },
+    { name: 'Settings', description: t('navigation:routes.descriptions.settings', 'App configuration and preferences') },
+    { name: 'Routes', description: t('navigation:routes.descriptions.routes', 'This screen - shows all available routes') },
   ];
 
   const handleRoutePress = (routeName: string) => {
@@ -22,8 +24,8 @@ const RoutesScreen: React.FC = () => {
   return (
     <ScrollView style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.title}>Available Routes</Text>
-        <Text style={styles.subtitle}>Tap any route to navigate</Text>
+        <Text style={styles.title}>{t('navigation:routes.title', 'Available Routes')}</Text>
+        <Text style={styles.subtitle}>{t('navigation:routes.subtitle', 'Tap any route to navigate')}</Text>
       </View>
 
       <View style={styles.routesList}>
@@ -45,7 +47,7 @@ const RoutesScreen: React.FC = () => {
                 {route.name}
               </Text>
               {route.name === 'Routes' && (
-                <Text style={styles.currentLabel}>CURRENT</Text>
+                <Text style={styles.currentLabel}>{t('navigation:routes.currentLabel', 'CURRENT')}</Text>
               )}
             </View>
             <Text style={styles.routeDescription}>{route.description}</Text>
@@ -55,10 +57,10 @@ const RoutesScreen: React.FC = () => {
 
       <View style={styles.footer}>
         <Text style={styles.footerText}>
-          Total Routes: {routes.length}
+          {t('navigation:routes.footer.totalRoutes', 'Total Routes: {{count}}', { count: routes.length })}
         </Text>
         <Text style={styles.footerSubtext}>
-          Built with React Navigation
+          {t('navigation:routes.footer.builtWith', 'Built with React Navigation')}
         </Text>
       </View>
     </ScrollView>

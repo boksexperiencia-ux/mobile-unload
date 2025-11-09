@@ -11,6 +11,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { ArcadeApi } from '../services/arcadeApi';
 import { ClawQuestGame, GameSession, ClawPrize } from '../types/games';
+import { useI18n } from '@/i18n/hooks';
 
 interface ClawQuestGameScreenProps {
   gameId: string;
@@ -309,10 +310,12 @@ export const ClawQuestGameScreen: React.FC<ClawQuestGameScreenProps> = ({
     }
   };
 
+  const { t } = useI18n();
+
   if (isLoading) {
     return (
       <View style={styles.loadingContainer}>
-        <Text style={styles.loadingText}>Loading Claw Quest...</Text>
+        <Text style={styles.loadingText}>{t('arcade:clawQuest.messages.loading', 'Loading Claw Quest...')}</Text>
       </View>
     );
   }
@@ -320,7 +323,7 @@ export const ClawQuestGameScreen: React.FC<ClawQuestGameScreenProps> = ({
   if (!gameState) {
     return (
       <View style={styles.errorContainer}>
-        <Text style={styles.errorText}>Failed to load game</Text>
+        <Text style={styles.errorText}>{t('arcade:clawQuest.messages.loadFailed', 'Failed to load game')}</Text>
       </View>
     );
   }
@@ -331,19 +334,19 @@ export const ClawQuestGameScreen: React.FC<ClawQuestGameScreenProps> = ({
       <View style={styles.gameHeader}>
         <View style={styles.gameStats}>
           <View style={styles.statItem}>
-            <Text style={styles.statLabel}>Score</Text>
+            <Text style={styles.statLabel}>{t('arcade:clawQuest.stats.score', 'Score')}</Text>
             <Text style={styles.statValue}>{gameState.score}</Text>
           </View>
           <View style={styles.statItem}>
-            <Text style={styles.statLabel}>Lives</Text>
+            <Text style={styles.statLabel}>{t('arcade:clawQuest.stats.lives', 'Lives')}</Text>
             <Text style={styles.statValue}>{gameState.lives}</Text>
           </View>
           <View style={styles.statItem}>
-            <Text style={styles.statLabel}>Time</Text>
+            <Text style={styles.statLabel}>{t('arcade:clawQuest.stats.time', 'Time')}</Text>
             <Text style={styles.statValue}>{formatTime(gameState.timeRemaining)}</Text>
           </View>
           <View style={styles.statItem}>
-            <Text style={styles.statLabel}>Level</Text>
+            <Text style={styles.statLabel}>{t('arcade:clawQuest.stats.level', 'Level')}</Text>
             <Text style={styles.statValue}>{gameState.level}</Text>
           </View>
         </View>
@@ -461,7 +464,7 @@ export const ClawQuestGameScreen: React.FC<ClawQuestGameScreenProps> = ({
           disabled={gameState.isClawGrabbing || gameState.isClawMoving}
         >
           <Ionicons name="hand-right" size={32} color="#fff" />
-          <Text style={styles.grabButtonText}>GRAB</Text>
+          <Text style={styles.grabButtonText}>{t('arcade:clawQuest.messages.grab', 'GRAB')}</Text>
         </TouchableOpacity>
       </View>
 
@@ -469,12 +472,12 @@ export const ClawQuestGameScreen: React.FC<ClawQuestGameScreenProps> = ({
       {isPaused && (
         <View style={styles.pauseOverlay}>
           <View style={styles.pauseModal}>
-            <Text style={styles.pauseTitle}>Game Paused</Text>
+            <Text style={styles.pauseTitle}>{t('arcade:clawQuest.messages.gamePaused', 'Game Paused')}</Text>
             <TouchableOpacity style={styles.resumeButton} onPress={resumeGame}>
-              <Text style={styles.resumeButtonText}>Resume</Text>
+              <Text style={styles.resumeButtonText}>{t('arcade:clawQuest.messages.resume', 'Resume')}</Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.quitButton} onPress={endGame}>
-              <Text style={styles.quitButtonText}>Quit Game</Text>
+              <Text style={styles.quitButtonText}>{t('arcade:clawQuest.messages.quitGame', 'Quit Game')}</Text>
             </TouchableOpacity>
           </View>
         </View>

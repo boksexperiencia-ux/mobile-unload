@@ -16,11 +16,13 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@/utils/navigation';
+import { useI18n } from '@/i18n/hooks';
 import { getUserSettings, updateTheme } from '../features/settings/services/settingsService';
 import type { UserSettings, Theme } from '../types/settings';
 
 export default function UserProfileScreen() {
   const navigation = useNavigation();
+  const { t } = useI18n();
   const toast = useToast();
   const [settings, setSettings] = useState<UserSettings | null>(null);
   const [loading, setLoading] = useState(true);
@@ -32,7 +34,7 @@ export default function UserProfileScreen() {
         setSettings(result.data);
       }
     } catch {
-      toast.show({ description: 'Failed to load settings' });
+      toast.show({ description: t('settings:userProfile.loadError', 'Failed to load settings') });
     } finally {
       setLoading(false);
     }
@@ -47,11 +49,11 @@ export default function UserProfileScreen() {
       const result = await updateTheme(newTheme);
       if (result.success && result.data) {
         setSettings(result.data);
-        toast.show({ description: `Theme changed to ${newTheme} Mode` });
+        toast.show({ description: t('settings:userProfile.themeChanged', 'Theme changed to {{theme}} Mode', { theme: newTheme }) });
       }
     } catch {
       toast.show({
-        description: 'Failed to update theme',
+        description: t('settings:userProfile.updateError', 'Failed to update theme'),
         variant: 'solid',
         duration: 2000,
       });
@@ -62,7 +64,7 @@ export default function UserProfileScreen() {
     return (
       <SafeAreaView style={{ flex: 1, backgroundColor: '#F8FAFC' }}>
         <VStack flex={1} alignItems="center" justifyContent="center">
-          <Text color="gray.600">Loading...</Text>
+          <Text color="gray.600">{t('settings:userProfile.loading', 'Loading...')}</Text>
         </VStack>
       </SafeAreaView>
     );
@@ -81,7 +83,7 @@ export default function UserProfileScreen() {
             onPress={() => navigation.goBack()}
             leftIcon={<Ionicons name="arrow-back" size={20} color="#8B5CF6" />}
           />
-          <Heading size="lg">My Profile</Heading>
+          <Heading size="lg">{t('settings:userProfile.title', 'My Profile')}</Heading>
         </HStack>
       </VStack>
 
@@ -90,13 +92,13 @@ export default function UserProfileScreen() {
           {/* Profile Info */}
           <Box bg="white" rounded="xl" p={4} shadow={1}>
             <Heading size="md" mb={3} color="slate.900">
-              👤 Profile Information
+              👤 {t('settings:userProfile.profileInfo', 'Profile Information')}
             </Heading>
             <VStack space={3}>
               <HStack justifyContent="space-between" alignItems="flex-start">
                 <VStack flex={1}>
                   <Text fontSize="xs" color="gray.600" mb={1} fontWeight="600">
-                    USER ID
+                    {t('settings:userProfile.userId', 'USER ID')}
                   </Text>
                   <Text fontSize="sm" color="slate.900" fontWeight="500">
                     {settings.userId}
@@ -116,7 +118,7 @@ export default function UserProfileScreen() {
 
               <Box>
                 <Text fontSize="xs" color="gray.600" mb={1} fontWeight="600">
-                  HOUSEHOLD
+                  {t('settings:userProfile.household', 'HOUSEHOLD')}
                 </Text>
                 <Text fontSize="sm" color="slate.900" fontWeight="500">
                   {settings.householdId}
@@ -128,7 +130,7 @@ export default function UserProfileScreen() {
           {/* Theme Selection */}
           <Box bg="white" rounded="xl" p={4} shadow={1}>
             <Heading size="md" mb={4} color="slate.900">
-              🎨 Appearance
+              🎨 {t('settings:userProfile.appearance', 'Appearance')}
             </Heading>
             <HStack space={3}>
               {(['Pro', 'Play'] as const).map(theme => (
@@ -157,7 +159,7 @@ export default function UserProfileScreen() {
                         {theme === 'Pro' ? '💼' : '🎮'}
                       </Text>
                       <Text fontWeight="600" color="slate.900" fontSize="sm">
-                        {theme} Mode
+                        {t(`settings:userProfile.${theme.toLowerCase()}Mode`, `${theme} Mode`)}
                       </Text>
                       <Text
                         fontSize="xs"
@@ -165,7 +167,7 @@ export default function UserProfileScreen() {
                         mt={1}
                         textAlign="center"
                       >
-                        {theme === 'Pro' ? 'Professional' : 'Playful'}
+                        {t(`settings:userProfile.${theme === 'Pro' ? 'professional' : 'playful'}`, theme === 'Pro' ? 'Professional' : 'Playful')}
                       </Text>
                     </Box>
                   )}
@@ -177,16 +179,16 @@ export default function UserProfileScreen() {
           {/* Preferences */}
           <Box bg="white" rounded="xl" p={4} shadow={1}>
             <Heading size="md" mb={4} color="slate.900">
-              ⚙️ Preferences
+              ⚙️ {t('settings:userProfile.preferences', 'Preferences')}
             </Heading>
             <VStack space={4}>
               <HStack justifyContent="space-between" alignItems="center">
                 <VStack flex={1}>
                   <Text fontWeight="600" color="slate.900">
-                    Auto-save Changes
+                    {t('settings:userProfile.autoSave', 'Auto-save Changes')}
                   </Text>
                   <Text fontSize="sm" color="gray.600">
-                    Save settings automatically
+                    {t('settings:userProfile.autoSaveDescription', 'Save settings automatically')}
                   </Text>
                 </VStack>
                 <Switch
@@ -201,10 +203,10 @@ export default function UserProfileScreen() {
               <HStack justifyContent="space-between" alignItems="center">
                 <VStack flex={1}>
                   <Text fontWeight="600" color="slate.900">
-                    Extended Analytics
+                    {t('settings:userProfile.extendedAnalytics', 'Extended Analytics')}
                   </Text>
                   <Text fontSize="sm" color="gray.600">
-                    Share detailed usage data
+                    {t('settings:userProfile.extendedAnalyticsDescription', 'Share detailed usage data')}
                   </Text>
                 </VStack>
                 <Switch
@@ -224,7 +226,7 @@ export default function UserProfileScreen() {
               _text={{ color: 'blue.500', fontWeight: 'bold' }}
               leftIcon={<Ionicons name="key" size={18} color="#3B82F6" />}
             >
-              Change Password
+              {t('settings:userProfile.changePassword', 'Change Password')}
             </Button>
 
             <Button
@@ -233,7 +235,7 @@ export default function UserProfileScreen() {
               _text={{ color: 'green.500', fontWeight: 'bold' }}
               leftIcon={<Ionicons name="download" size={18} color="#10B981" />}
             >
-              Download My Data
+              {t('settings:userProfile.downloadData', 'Download My Data')}
             </Button>
 
             <Button
@@ -242,7 +244,7 @@ export default function UserProfileScreen() {
               _text={{ color: 'red.500', fontWeight: 'bold' }}
               leftIcon={<Ionicons name="trash" size={18} color="#EF4444" />}
             >
-              Delete Account
+              {t('settings:userProfile.deleteAccount', 'Delete Account')}
             </Button>
           </VStack>
 

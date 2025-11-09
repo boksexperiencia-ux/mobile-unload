@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity, Alert } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
 import { MessageAttachment } from '../../types/chat';
+import { useI18n } from '../../../../i18n/hooks';
 
 interface ImagePickerProps {
   onImageSelected: (attachment: MessageAttachment) => void;
@@ -13,15 +14,16 @@ export const ImagePickerComponent: React.FC<ImagePickerProps> = ({
   onImageSelected,
   onCancel,
 }) => {
+  const { t } = useI18n();
   const { colors } = useTheme();
 
   const requestPermissions = async () => {
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (status !== 'granted') {
       Alert.alert(
-        'Permission Required',
-        'Sorry, we need camera roll permissions to select images.',
-        [{ text: 'OK' }]
+        t('chat:media.permissionRequired', 'Permission Required'),
+        t('chat:media.libraryPermissionMessage', 'Sorry, we need camera roll permissions to select images.'),
+        [{ text: t('common:buttons.ok', 'OK') }]
       );
       return false;
     }
@@ -32,9 +34,9 @@ export const ImagePickerComponent: React.FC<ImagePickerProps> = ({
     const { status } = await ImagePicker.requestCameraPermissionsAsync();
     if (status !== 'granted') {
       Alert.alert(
-        'Permission Required',
-        'Sorry, we need camera permissions to take photos.',
-        [{ text: 'OK' }]
+        t('chat:media.permissionRequired', 'Permission Required'),
+        t('chat:media.cameraPermissionMessage', 'Sorry, we need camera permissions to take photos.'),
+        [{ text: t('common:buttons.ok', 'OK') }]
       );
       return false;
     }
@@ -68,7 +70,7 @@ export const ImagePickerComponent: React.FC<ImagePickerProps> = ({
         onImageSelected(attachment);
       }
     } catch (error) {
-      Alert.alert('Error', 'Failed to pick image from library');
+      Alert.alert(t('chat:channels.errorTitle', 'Error'), t('chat:media.failedToPickImage', 'Failed to pick image from library'));
       console.error('Image picker error:', error);
     }
   };
@@ -98,7 +100,7 @@ export const ImagePickerComponent: React.FC<ImagePickerProps> = ({
         onImageSelected(attachment);
       }
     } catch (error) {
-      Alert.alert('Error', 'Failed to take photo');
+      Alert.alert(t('chat:channels.errorTitle', 'Error'), t('chat:media.failedToTakePhoto', 'Failed to take photo'));
       console.error('Camera error:', error);
     }
   };
@@ -106,7 +108,9 @@ export const ImagePickerComponent: React.FC<ImagePickerProps> = ({
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={styles.header}>
-        <Text style={[styles.title, { color: colors.foreground }]}>Select Image</Text>
+        <Text style={[styles.title, { color: colors.foreground }]}>
+          {t('chat:media.selectImage', 'Select Image')}
+        </Text>
         <TouchableOpacity onPress={onCancel}>
           <Text style={[styles.cancelButton, { color: colors.mutedForeground }]}>✕</Text>
         </TouchableOpacity>
@@ -121,9 +125,11 @@ export const ImagePickerComponent: React.FC<ImagePickerProps> = ({
             <Text style={styles.optionIconText}>📷</Text>
           </View>
           <View style={styles.optionContent}>
-            <Text style={[styles.optionTitle, { color: colors.foreground }]}>Take Photo</Text>
+            <Text style={[styles.optionTitle, { color: colors.foreground }]}>
+              {t('chat:media.takePhoto', 'Take Photo')}
+            </Text>
             <Text style={[styles.optionDescription, { color: colors.mutedForeground }]}>
-              Use your camera to take a new photo
+              {t('chat:media.takePhotoDescription', 'Use your camera to take a new photo')}
             </Text>
           </View>
         </TouchableOpacity>
@@ -136,9 +142,11 @@ export const ImagePickerComponent: React.FC<ImagePickerProps> = ({
             <Text style={styles.optionIconText}>🖼️</Text>
           </View>
           <View style={styles.optionContent}>
-            <Text style={[styles.optionTitle, { color: colors.foreground }]}>Choose from Library</Text>
+            <Text style={[styles.optionTitle, { color: colors.foreground }]}>
+              {t('chat:media.chooseFromLibrary', 'Choose from Library')}
+            </Text>
             <Text style={[styles.optionDescription, { color: colors.mutedForeground }]}>
-              Select an image from your photo library
+              {t('chat:media.chooseFromLibraryDescription', 'Select an image from your photo library')}
             </Text>
           </View>
         </TouchableOpacity>

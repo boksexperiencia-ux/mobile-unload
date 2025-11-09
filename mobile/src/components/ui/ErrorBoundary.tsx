@@ -7,6 +7,7 @@ import {
   ScrollView,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useI18n } from '@/i18n/hooks';
 
 interface Props {
   children: ReactNode;
@@ -91,6 +92,7 @@ const ErrorFallback: React.FC<ErrorFallbackProps> = ({
   errorInfo,
   onRetry,
 }) => {
+  const { t } = useI18n();
   const isDevelopment = __DEV__;
 
   return (
@@ -100,34 +102,46 @@ const ErrorFallback: React.FC<ErrorFallbackProps> = ({
           <Ionicons name="warning-outline" size={64} color="#EF4444" />
         </View>
 
-        <Text style={styles.title}>Oops! Something went wrong</Text>
+        <Text style={styles.title}>
+          {t('common:errors.boundary.title', 'Oops! Something went wrong')}
+        </Text>
         
         <Text style={styles.message}>
-          We encountered an unexpected error. Don't worry, your data is safe.
+          {t('common:errors.boundary.message', "We encountered an unexpected error. Don't worry, your data is safe.")}
         </Text>
 
         <TouchableOpacity style={styles.retryButton} onPress={onRetry}>
           <Ionicons name="refresh-outline" size={20} color="white" />
-          <Text style={styles.retryButtonText}>Try Again</Text>
+          <Text style={styles.retryButtonText}>
+            {t('common:errors.boundary.tryAgain', 'Try Again')}
+          </Text>
         </TouchableOpacity>
 
         {isDevelopment && error && (
           <ScrollView style={styles.errorDetails} showsVerticalScrollIndicator={false}>
-            <Text style={styles.errorTitle}>Error Details (Development Only)</Text>
+            <Text style={styles.errorTitle}>
+              {t('common:errors.boundary.errorDetails', 'Error Details (Development Only)')}
+            </Text>
             
             <View style={styles.errorSection}>
-              <Text style={styles.errorSectionTitle}>Error Message:</Text>
+              <Text style={styles.errorSectionTitle}>
+                {t('common:errors.boundary.errorMessage', 'Error Message:')}
+              </Text>
               <Text style={styles.errorText}>{error.message}</Text>
             </View>
 
             <View style={styles.errorSection}>
-              <Text style={styles.errorSectionTitle}>Stack Trace:</Text>
+              <Text style={styles.errorSectionTitle}>
+                {t('common:errors.boundary.stackTrace', 'Stack Trace:')}
+              </Text>
               <Text style={styles.errorText}>{error.stack}</Text>
             </View>
 
             {errorInfo && (
               <View style={styles.errorSection}>
-                <Text style={styles.errorSectionTitle}>Component Stack:</Text>
+                <Text style={styles.errorSectionTitle}>
+                  {t('common:errors.boundary.componentStack', 'Component Stack:')}
+                </Text>
                 <Text style={styles.errorText}>{errorInfo.componentStack}</Text>
               </View>
             )}
@@ -139,39 +153,49 @@ const ErrorFallback: React.FC<ErrorFallbackProps> = ({
 };
 
 // Specific error boundaries for different parts of the app
-export const ScreenErrorBoundary: React.FC<{ children: ReactNode }> = ({ children }) => (
-  <ErrorBoundary
-    fallback={
-      <View style={styles.screenError}>
-        <Ionicons name="alert-circle-outline" size={48} color="#EF4444" />
-        <Text style={styles.screenErrorTitle}>Screen Error</Text>
-        <Text style={styles.screenErrorMessage}>
-          This screen encountered an error. Please go back and try again.
-        </Text>
-      </View>
-    }
-  >
-    {children}
-  </ErrorBoundary>
-);
+export const ScreenErrorBoundary: React.FC<{ children: ReactNode }> = ({ children }) => {
+  const { t } = useI18n();
+  
+  return (
+    <ErrorBoundary
+      fallback={
+        <View style={styles.screenError}>
+          <Ionicons name="alert-circle-outline" size={48} color="#EF4444" />
+          <Text style={styles.screenErrorTitle}>
+            {t('common:errors.boundary.screenError', 'Screen Error')}
+          </Text>
+          <Text style={styles.screenErrorMessage}>
+            {t('common:errors.boundary.screenErrorMessage', 'This screen encountered an error. Please go back and try again.')}
+          </Text>
+        </View>
+      }
+    >
+      {children}
+    </ErrorBoundary>
+  );
+};
 
 export const ComponentErrorBoundary: React.FC<{ 
   children: ReactNode;
   componentName?: string;
-}> = ({ children, componentName = 'Component' }) => (
-  <ErrorBoundary
-    fallback={
-      <View style={styles.componentError}>
-        <Ionicons name="construct-outline" size={24} color="#F59E0B" />
-        <Text style={styles.componentErrorText}>
-          {componentName} failed to load
-        </Text>
-      </View>
-    }
-  >
-    {children}
-  </ErrorBoundary>
-);
+}> = ({ children, componentName = 'Component' }) => {
+  const { t } = useI18n();
+  
+  return (
+    <ErrorBoundary
+      fallback={
+        <View style={styles.componentError}>
+          <Ionicons name="construct-outline" size={24} color="#F59E0B" />
+          <Text style={styles.componentErrorText}>
+            {t('common:errors.boundary.componentFailedToLoad', '{{componentName}} failed to load', { componentName })}
+          </Text>
+        </View>
+      }
+    >
+      {children}
+    </ErrorBoundary>
+  );
+};
 
 const styles = StyleSheet.create({
   container: {

@@ -23,6 +23,7 @@ import {
   completeMission,
   type Mission,
 } from '../client/services/missionApiService';
+import { useI18n } from '@/i18n/hooks';
 
 interface TaskCategory {
   icon: string;
@@ -30,45 +31,6 @@ interface TaskCategory {
   label: string;
   emoji: string;
 }
-
-const taskCategories: Record<string, TaskCategory> = {
-  home: {
-    icon: 'home',
-    color: ['#3B82F6', '#10B981'],
-    label: 'Home',
-    emoji: '🏠',
-  },
-  health: {
-    icon: 'heart',
-    color: ['#EC4899', '#8B5CF6'],
-    label: 'Health',
-    emoji: '❤️',
-  },
-  learning: {
-    icon: 'book',
-    color: ['#8B5CF6', '#3B82F6'],
-    label: 'Learning',
-    emoji: '📚',
-  },
-  family: {
-    icon: 'people',
-    color: ['#F97316', '#F59E0B'],
-    label: 'Family',
-    emoji: '👨‍👩‍👧‍👦',
-  },
-  household: {
-    icon: 'home',
-    color: ['#3B82F6', '#10B981'],
-    label: 'Household',
-    emoji: '🏠',
-  },
-  personal: {
-    icon: 'person',
-    color: ['#8B5CF6', '#EC4899'],
-    label: 'Personal',
-    emoji: '👤',
-  },
-};
 
 const difficultyColors = {
   easy: '#10B981',
@@ -89,6 +51,46 @@ export default function TasksScreen() {
   const [filter, setFilter] = useState<'all' | string>('all');
   const navigation = useNavigation();
   const toast = useToast();
+  const { t } = useI18n();
+
+  const taskCategories: Record<string, TaskCategory> = {
+    home: {
+      icon: 'home',
+      color: ['#3B82F6', '#10B981'],
+      label: t('missions:tasks.categories.home', 'Home'),
+      emoji: '🏠',
+    },
+    health: {
+      icon: 'heart',
+      color: ['#EC4899', '#8B5CF6'],
+      label: t('missions:tasks.categories.health', 'Health'),
+      emoji: '❤️',
+    },
+    learning: {
+      icon: 'book',
+      color: ['#8B5CF6', '#3B82F6'],
+      label: t('missions:tasks.categories.learning', 'Learning'),
+      emoji: '📚',
+    },
+    family: {
+      icon: 'people',
+      color: ['#F97316', '#F59E0B'],
+      label: t('missions:tasks.categories.family', 'Family'),
+      emoji: '👨‍👩‍👧‍👦',
+    },
+    household: {
+      icon: 'home',
+      color: ['#3B82F6', '#10B981'],
+      label: t('missions:tasks.categories.household', 'Household'),
+      emoji: '🏠',
+    },
+    personal: {
+      icon: 'person',
+      color: ['#8B5CF6', '#EC4899'],
+      label: t('missions:tasks.categories.personal', 'Personal'),
+      emoji: '👤',
+    },
+  };
 
   const loadMissions = useCallback(async () => {
     try {
@@ -100,8 +102,8 @@ export default function TasksScreen() {
     } catch (error) {
       console.error('Error loading missions:', error);
       toast.show({
-        title: 'Error',
-        description: 'Failed to load missions. Please try again.',
+        title: t('missions:tasks.toast.error', 'Error'),
+        description: t('missions:tasks.toast.errorLoading', 'Failed to load missions. Please try again.'),
         bg: 'error.500',
       });
     } finally {
@@ -133,8 +135,8 @@ export default function TasksScreen() {
         // Show success toast with reward info
         const reward = response.data.reward;
         toast.show({
-          title: 'Mission Completed! 🎉',
-          description: `You earned ${reward.xp} XP and ${reward.tickets} tickets!`,
+          title: t('missions:tasks.toast.missionCompleted', 'Mission Completed! 🎉'),
+          description: t('missions:tasks.toast.earnedRewards', 'You earned {{xp}} XP and {{tickets}} tickets!', { xp: reward.xp, tickets: reward.tickets }),
           bg: 'success.500',
         });
       } else {
@@ -143,8 +145,8 @@ export default function TasksScreen() {
     } catch (error) {
       console.error('Error completing mission:', error);
       toast.show({
-        title: 'Error',
-        description: 'Failed to complete mission. Please try again.',
+        title: t('missions:tasks.toast.error', 'Error'),
+        description: t('missions:tasks.toast.errorCompleting', 'Failed to complete mission. Please try again.'),
         bg: 'error.500',
       });
     } finally {
@@ -202,7 +204,7 @@ export default function TasksScreen() {
         <Box flex={1} justifyContent="center" alignItems="center">
           <Spinner size="lg" color="magical.purple" />
           <Text mt={4} color="gray.600">
-            Loading missions...
+            {t('missions:tasks.loading.loadingMissions', 'Loading missions...')}
           </Text>
         </Box>
       </SafeAreaView>
@@ -221,10 +223,10 @@ export default function TasksScreen() {
         <HStack alignItems="center" justifyContent="space-between">
           <VStack>
             <Heading size="xl" color="white">
-              Quest Board ⚔️
+              {t('missions:tasks.title', 'Quest Board')} ⚔️
             </Heading>
             <Text color="white" opacity={0.9} fontSize="sm">
-              Complete quests to earn XP and tickets!
+              {t('missions:tasks.subtitle', 'Complete quests to earn XP and tickets!')}
             </Text>
           </VStack>
 
@@ -275,9 +277,9 @@ export default function TasksScreen() {
               <HStack justifyContent="space-between" alignItems="center">
                 <VStack>
                   <Heading size="lg" color="gray.800">
-                    Daily Progress 🎯
+                    {t('missions:tasks.progress.dailyProgress', 'Daily Progress')} 🎯
                   </Heading>
-                  <Text color="gray.600">Keep up the great work!</Text>
+                  <Text color="gray.600">{t('missions:tasks.progress.keepUpWork', 'Keep up the great work!')}</Text>
                 </VStack>
 
                 <HStack space={3}>
@@ -346,10 +348,10 @@ export default function TasksScreen() {
               <VStack space={2}>
                 <HStack justifyContent="space-between">
                   <Text fontSize="sm" color="gray.600">
-                    Quest Progress
+                    {t('missions:tasks.progress.questProgress', 'Quest Progress')}
                   </Text>
                   <Text fontSize="sm" color="gray.600">
-                    {completedMissions.length}/{missions.length} Complete
+                    {t('missions:tasks.progress.complete', '{{completed}}/{{total}} Complete', { completed: completedMissions.length, total: missions.length })}
                   </Text>
                 </HStack>
                 <Progress
@@ -385,7 +387,7 @@ export default function TasksScreen() {
                 onPress={() => setFilter('all')}
                 leftIcon={<Text fontSize="md">🌟</Text>}
               >
-                All Quests
+                {t('missions:tasks.categories.allQuests', 'All Quests')}
               </Button>
 
               {Object.entries(taskCategories).map(([key, category]) => (
@@ -417,10 +419,10 @@ export default function TasksScreen() {
                   🎯
                 </Text>
                 <Heading size="md" color="gray.600" textAlign="center" mb={2}>
-                  No missions available
+                  {t('missions:tasks.empty.noMissions', 'No missions available')}
                 </Heading>
                 <Text color="gray.500" textAlign="center">
-                  Check back later for new quests to complete!
+                  {t('missions:tasks.empty.checkBack', 'Check back later for new quests to complete!')}
                 </Text>
               </Box>
             ) : (
@@ -503,7 +505,7 @@ export default function TasksScreen() {
                             px={3}
                             py={1}
                           >
-                            {mission.difficulty.toUpperCase()}
+                            {t(`missions:tasks.difficulty.${mission.difficulty}`, mission.difficulty.toUpperCase())}
                           </Badge>
                         </HStack>
 
@@ -525,12 +527,12 @@ export default function TasksScreen() {
                             fontWeight="medium"
                           >
                             {mission.status === 'available'
-                              ? 'Available'
+                              ? t('missions:tasks.status.available', 'Available')
                               : mission.status === 'in_progress'
-                              ? 'In Progress'
+                              ? t('missions:tasks.status.inProgress', 'In Progress')
                               : mission.status === 'completed'
-                              ? 'Completed'
-                              : 'Expired'}
+                              ? t('missions:tasks.status.completed', 'Completed')
+                              : t('missions:tasks.status.expired', 'Expired')}
                           </Text>
                         </HStack>
 
@@ -606,7 +608,7 @@ export default function TasksScreen() {
                               shadow={4}
                               isDisabled={isCompleting}
                             >
-                              {isCompleting ? 'Completing...' : 'Complete'}
+                              {isCompleting ? t('missions:tasks.actions.completing', 'Completing...') : t('missions:tasks.actions.complete', 'Complete')}
                             </Button>
                           ) : (
                             <HStack
@@ -627,7 +629,7 @@ export default function TasksScreen() {
                                 fontWeight="bold"
                                 color="quest.success"
                               >
-                                Done!
+                                {t('missions:tasks.actions.done', 'Done!')}
                               </Text>
                             </HStack>
                           )}

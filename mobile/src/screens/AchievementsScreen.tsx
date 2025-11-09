@@ -14,6 +14,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useAppSelector } from '@/store/hooks';
 import type { Achievement } from '@/features/missions/types';
+import { useI18n } from '@/i18n/hooks';
 
 const categoryColors: Record<string, string[]> = {
   missions: ['#8B5CF6', '#EC4899'],
@@ -45,6 +46,7 @@ const categoryEmojis: Record<string, string> = {
 export default function AchievementsScreen() {
   const missions = useAppSelector((state: any) => state.missions?.achievements || []);
   const currentUser = useAppSelector((state: any) => state.family?.members?.[0]);
+  const { t } = useI18n();
 
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
@@ -139,10 +141,10 @@ export default function AchievementsScreen() {
       >
         <VStack space={3}>
           <Heading size="xl" color="white">
-            Achievements 🏆
+            {t('achievements:achievementsScreen.title', 'Achievements 🏆')}
           </Heading>
           <Text color="white" opacity={0.9} fontSize="sm">
-            Unlock badges and earn rewards!
+            {t('achievements:achievementsScreen.subtitle', 'Unlock badges and earn rewards!')}
           </Text>
 
           {/* Progress Stats */}
@@ -159,7 +161,7 @@ export default function AchievementsScreen() {
                 {unlockedCount}
               </Text>
               <Text fontSize="xs" color="white" opacity={0.9}>
-                Unlocked
+                {t('achievements:achievementsScreen.unlocked', 'Unlocked')}
               </Text>
             </VStack>
             <VStack flex={1} alignItems="center">
@@ -167,7 +169,7 @@ export default function AchievementsScreen() {
                 {totalCount}
               </Text>
               <Text fontSize="xs" color="white" opacity={0.9}>
-                Total
+                {t('achievements:achievementsScreen.total', 'Total')}
               </Text>
             </VStack>
             <VStack flex={1} alignItems="center">
@@ -175,7 +177,7 @@ export default function AchievementsScreen() {
                 {Math.round((unlockedCount / totalCount) * 100)}%
               </Text>
               <Text fontSize="xs" color="white" opacity={0.9}>
-                Complete
+                {t('achievements:achievementsScreen.complete', 'Complete')}
               </Text>
             </VStack>
           </HStack>
@@ -313,7 +315,7 @@ export default function AchievementsScreen() {
                         <VStack space={1}>
                           <HStack justifyContent="space-between">
                             <Text fontSize="xs" color="gray.500">
-                              Progress
+                              {t('achievements:achievementsScreen.progress', 'Progress')}
                             </Text>
                             <Text fontSize="xs" color="gray.600" fontWeight="medium">
                               {achievement.progress} / {achievement.maxProgress}

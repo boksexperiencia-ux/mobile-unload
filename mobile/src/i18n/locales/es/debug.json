@@ -1,1 +1,70 @@
-{}
+{
+  "performance": {
+    "title": "Panel de Rendimiento",
+    "memory": {
+      "title": "Uso de Memoria"
+    },
+    "cache": {
+      "title": "Estado de Caché",
+      "imageCache": "Caché de Imágenes",
+      "appState": "Estado de la Aplicación",
+      "memoryStatus": "Estado de Memoria",
+      "low": "Bajo",
+      "normal": "Normal"
+    },
+    "metrics": {
+      "title": "Métricas de Rendimiento",
+      "renderTime": "Tiempo de Renderizado",
+      "navigationTime": "Tiempo de Navegación"
+    },
+    "alerts": {
+      "title": "Alertas de Rendimiento",
+      "clearAll": "Limpiar Todo",
+      "fix": "Corregir"
+    },
+    "controls": {
+      "title": "Controles",
+      "showDetails": "Mostrar Detalles",
+      "forceCleanup": "Forzar Limpieza"
+    },
+    "cleanup": {
+      "title": "Limpieza de Rendimiento",
+      "message": "Esto limpiará los cachés y liberará memoria. ¿Continuar?",
+      "action": "Limpiar"
+    },
+    "details": {
+      "title": "Información Detallada",
+      "jsHeapUsed": "Heap JS Usado",
+      "jsHeapLimit": "Límite de Heap JS",
+      "cacheSize": "Tamaño de Caché",
+      "appState": "Estado de la Aplicación",
+      "lowMemory": "Memoria Baja",
+      "activeAlerts": "Alertas Activas"
+    }
+  },
+  "completion": {
+    "title": "Progreso de Paridad de Funciones",
+    "overallStatus": "Estado General",
+    "tasks": "tareas",
+    "remaining": "restantes",
+    "tasksCompleted": "{{completed}} de {{total}} tareas completadas",
+    "lastUpdated": "Última actualización: {{date}}",
+    "featureAreas": "Áreas de Funciones",
+    "features": {
+      "foundation": "Fundación",
+      "dashboard": "Panel",
+      "budget": "Presupuesto",
+      "calendar": "Calendario",
+      "health": "Salud",
+      "offline": "Sin Conexión",
+      "polish": "Pulido"
+    },
+    "nextSteps": "Próximos Pasos",
+    "taskBreakdown": "Desglose de Tareas"
+  },
+  "widget": {
+    "title": "Paridad de Funciones",
+    "next": "Siguiente:",
+    "tapHint": "Toca para ver detalles"
+  }
+}

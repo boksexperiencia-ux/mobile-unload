@@ -1,6 +1,7 @@
 import React from 'react';
 import { ScrollView, View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { router } from '@/utils/navigation';
+import { useI18n } from '@/i18n/hooks';
 
 interface ScreenItem {
   name: string;
@@ -102,6 +103,7 @@ const screens: ScreenItem[] = [
 ];
 
 export default function ScreensTab() {
+  const { t } = useI18n();
   const categories = Array.from(new Set(screens.map(s => s.category))).sort();
 
   const handleNavigate = (path: string) => {
@@ -115,8 +117,8 @@ export default function ScreensTab() {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}>
       <View style={styles.header}>
-        <Text style={styles.headerTitle}>All Screens ({screens.length})</Text>
-        <Text style={styles.headerSubtitle}>Tap any button to navigate to that screen</Text>
+        <Text style={styles.headerTitle}>{t('navigation:screensTab.title', 'All Screens ({{count}})', { count: screens.length })}</Text>
+        <Text style={styles.headerSubtitle}>{t('navigation:screensTab.subtitle', 'Tap any button to navigate to that screen')}</Text>
       </View>
 
       {categories.map(category => {

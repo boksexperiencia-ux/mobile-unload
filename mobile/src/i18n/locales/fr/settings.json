@@ -682,6 +682,57 @@
     },
     "reset": "Réinitialiser aux Valeurs par Défaut"
   },
+  "profile": {
+    "title": "Mon Profil",
+    "noUserData": "Aucune donnée utilisateur disponible",
+    "avatar": {
+      "label": "Avatar de profil pour {{name}}",
+      "changeHint": "Appuyez deux fois pour changer votre avatar"
+    },
+    "editProfile": "Modifier le Profil",
+    "editProfileHint": "Appuyez deux fois pour modifier vos informations de profil",
+    "quickActions": "Actions Rapides",
+    "actions": {
+      "viewStats": "Voir les Statistiques",
+      "viewStatsHint": "Appuyez deux fois pour voir les statistiques détaillées et les progrès",
+      "viewAchievements": "Voir les Réalisations",
+      "viewAchievementsHint": "Appuyez deux fois pour voir toutes vos réalisations",
+      "viewFamily": "Famille",
+      "viewFamilyHint": "Appuyez deux fois pour voir les membres de la famille",
+      "settingsHint": "Appuyez deux fois pour ouvrir les paramètres"
+    },
+    "stats": {
+      "xp": "XP",
+      "tickets": "Billets",
+      "streak": "Série"
+    },
+    "errors": {
+      "noUserData": "Aucune donnée utilisateur disponible"
+    }
+  },
+  "userProfile": {
+    "title": "Mon Profil",
+    "loading": "Chargement...",
+    "loadError": "Échec du chargement des paramètres",
+    "profileInfo": "Informations du Profil",
+    "userId": "ID UTILISATEUR",
+    "household": "MÉNAGE",
+    "appearance": "Apparence",
+    "proMode": "Mode Pro",
+    "playMode": "Mode Jeu",
+    "professional": "Professionnel",
+    "playful": "Ludique",
+    "preferences": "Préférences",
+    "autoSave": "Enregistrement Automatique",
+    "autoSaveDescription": "Enregistrer automatiquement les paramètres",
+    "extendedAnalytics": "Analyses Étendues",
+    "extendedAnalyticsDescription": "Partager des données d'utilisation détaillées",
+    "changePassword": "Changer le Mot de Passe",
+    "downloadData": "Télécharger Mes Données",
+    "deleteAccount": "Supprimer le Compte",
+    "themeChanged": "Thème changé en Mode {{theme}}",
+    "updateError": "Échec de la mise à jour du thème"
+  },
   "advanced": {
     "loading": "Chargement des paramètres...",
     "loadingError": "Échec du chargement des paramètres",

@@ -142,6 +142,75 @@
     "cuisine": "Cocina",
     "difficulty": "Dificultad"
   },
+  "recipeForm": {
+    "title": "Agregar Nueva Receta",
+    "recipeName": "Nombre de la Receta *",
+    "recipeNamePlaceholder": "Ingrese el nombre de la receta",
+    "description": "Descripción",
+    "descriptionPlaceholder": "Breve descripción de la receta",
+    "prepTime": "Tiempo de Preparación (min)",
+    "prepTimePlaceholder": "30",
+    "cookTime": "Tiempo de Cocción (min)",
+    "cookTimePlaceholder": "45",
+    "ingredients": "Ingredientes",
+    "ingredientsPlaceholder": "Ingrese cada ingrediente en una nueva línea",
+    "instructions": "Instrucciones",
+    "instructionsPlaceholder": "Ingrese cada paso en una nueva línea",
+    "cancel": "Cancelar",
+    "saveRecipe": "Guardar Receta",
+    "errors": {
+      "title": "Error",
+      "nameRequired": "Por favor ingrese un nombre de receta"
+    }
+  },
+  "pantryManagement": {
+    "searchPlaceholder": "Buscar artículos de despensa...",
+    "categories": {
+      "all": "Todos",
+      "produce": "Frutas y Verduras",
+      "dairy": "Lácteos",
+      "meat": "Carne",
+      "grains": "Granos",
+      "cannedGoods": "Enlatados",
+      "frozen": "Congelados",
+      "spices": "Especias",
+      "other": "Otro"
+    },
+    "quickActions": {
+      "addItem": "Agregar Artículo",
+      "scanBarcode": "Escanear Código de Barras",
+      "shoppingList": "Lista de Compras"
+    },
+    "alerts": {
+      "expiringSoon": "{{count}} artículo(s) venciendo pronto",
+      "expiringSoon_one": "1 artículo venciendo pronto",
+      "runningLow": "{{count}} artículo(s) con stock bajo",
+      "runningLow_one": "1 artículo con stock bajo"
+    },
+    "item": {
+      "low": "Bajo",
+      "addedBy": "Agregado por {{name}}",
+      "expired": "Vencido",
+      "daysLeft": "{{days}} días restantes",
+      "daysLeft_one": "1 día restante"
+    },
+    "actions": {
+      "removeItem": "Eliminar Artículo",
+      "removeConfirm": "¿Eliminar \"{{name}}\" de la despensa?",
+      "cancel": "Cancelar",
+      "remove": "Eliminar",
+      "useItem": "Usar Artículo",
+      "usePrompt": "¿Cuánto te gustaría usar?",
+      "useSome": "Usar Algo",
+      "useAll": "Usar Todo"
+    },
+    "emptyState": {
+      "noMatch": "No hay artículos que coincidan con tu búsqueda",
+      "empty": "Tu despensa está vacía",
+      "addPrompt": "Agrega artículos para comenzar a rastrear tu inventario de despensa",
+      "addFirstItem": "Agregar Primer Artículo"
+    }
+  },
   "recipeFinder": {
     "title": "Buscar Recetas",
     "search": {

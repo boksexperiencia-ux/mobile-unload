@@ -13,6 +13,7 @@ import {
 import { useTheme } from '../../../app/contexts/ThemeContext';
 import { useCompletionStatus } from '../../hooks/useCompletionTracking';
 import { CompletionProgressIndicator } from '../debug/CompletionProgressIndicator';
+import { useI18n } from '../../i18n/hooks';
 
 interface CompletionStatusWidgetProps {
   showInDevelopment?: boolean;
@@ -22,6 +23,7 @@ export const CompletionStatusWidget: React.FC<CompletionStatusWidgetProps> = ({
   showInDevelopment = __DEV__,
 }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
   const { status, message, percentage, nextSteps } = useCompletionStatus();
   const [showDetails, setShowDetails] = useState(false);
 
@@ -62,7 +64,7 @@ export const CompletionStatusWidget: React.FC<CompletionStatusWidgetProps> = ({
           <View style={styles.titleContainer}>
             <Text style={styles.icon}>{getStatusIcon()}</Text>
             <Text style={[styles.title, { color: colors.foreground }]}>
-              Feature Parity
+              {t('debug:widget.title', 'Feature Parity')}
             </Text>
           </View>
           <Text style={[styles.percentage, { color: getStatusColor() }]}>
@@ -89,7 +91,7 @@ export const CompletionStatusWidget: React.FC<CompletionStatusWidgetProps> = ({
         {nextSteps.length > 0 && (
           <View style={styles.nextSteps}>
             <Text style={[styles.nextStepsTitle, { color: colors.foreground }]}>
-              Next:
+              {t('debug:widget.next', 'Next:')}
             </Text>
             <Text style={[styles.nextStepsText, { color: colors.mutedForeground }]} numberOfLines={1}>
               {nextSteps[0]}
@@ -98,7 +100,7 @@ export const CompletionStatusWidget: React.FC<CompletionStatusWidgetProps> = ({
         )}
 
         <Text style={[styles.tapHint, { color: colors.mutedForeground }]}>
-          Tap for details
+          {t('debug:widget.tapHint', 'Tap for details')}
         </Text>
       </Pressable>
 

@@ -3,6 +3,7 @@ import { FlatList, StyleSheet, View, Text, RefreshControl } from 'react-native';
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
 import { ChatChannel } from '../../types/chat';
 import { ChannelItem } from './ChannelItem';
+import { useI18n } from '../../../../i18n/hooks';
 
 interface ChannelListProps {
   channels: ChatChannel[];
@@ -23,6 +24,7 @@ export const ChannelList: React.FC<ChannelListProps> = ({
   isRefreshing,
   searchQuery = '',
 }) => {
+  const { t } = useI18n();
   const { colors } = useTheme();
 
   const filteredChannels = channels.filter(channel => {
@@ -54,12 +56,14 @@ export const ChannelList: React.FC<ChannelListProps> = ({
   const renderEmpty = () => (
     <View style={styles.emptyContainer}>
       <Text style={[styles.emptyTitle, { color: colors.foreground }]}>
-        {searchQuery ? 'No channels found' : 'No channels yet'}
+        {searchQuery 
+          ? t('chat:channels.noChannelsFound', 'No channels found')
+          : t('chat:channels.noChannels', 'No channels yet')}
       </Text>
       <Text style={[styles.emptyDescription, { color: colors.mutedForeground }]}>
         {searchQuery 
-          ? 'Try adjusting your search terms'
-          : 'Create a channel to start chatting with your family'
+          ? t('chat:search.adjustSearchTerms', 'Try adjusting your search terms')
+          : t('chat:channels.noChannelsDescription', 'Create a channel to start chatting with your family')
         }
       </Text>
     </View>

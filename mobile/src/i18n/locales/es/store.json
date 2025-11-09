@@ -86,5 +86,37 @@
     "rewardDetail": "Detalle de Recompensa",
     "purchaseHistory": "Historial de Compras",
     "earnTickets": "Ganar Boletos"
+  },
+  "rewardDetail": {
+    "back": "Atrás",
+    "title": "Detalles de la Recompensa",
+    "cost": "Costo",
+    "tickets": "boletos",
+    "whatsIncluded": "Qué Incluye",
+    "howToRedeem": "Cómo Canjear",
+    "redeemReward": "Canjear Recompensa",
+    "needMoreTickets": "Necesitas {{amount}} Boletos Más",
+    "completeMoreQuests": "¡Completa más misiones para ganar boletos!",
+    "confirmRedemption": "Confirmar Canje",
+    "confirmMessage": "¿Estás seguro de que quieres canjear",
+    "forTickets": "por",
+    "yourBalance": "Tu Saldo:",
+    "afterRedemption": "Después del Canje:",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "redeeming": "Canjeando...",
+    "redeemSuccess": "¡Recompensa Canjeada! 🎉",
+    "redeemSuccessMessage": "{{name}} ha sido agregado a tu inventario"
+  },
+  "rewardStore": {
+    "title": "Tienda de Recompensas",
+    "insufficientTickets": "Boletos Insuficientes",
+    "needMoreMessage": "Necesitas {{amount}} boletos más para comprar esta recompensa.",
+    "confirmPurchase": "Confirmar Compra",
+    "confirmMessage": "¿Estás seguro de que quieres comprar \"{{title}}\" por {{cost}} boletos?",
+    "purchase": "Comprar",
+    "notEnoughTickets": "No Hay Suficientes Boletos",
+    "unavailable": "No Disponible",
+    "limited": "Limitado: {{quantity}} restantes"
   }
 }

@@ -20,6 +20,7 @@ import {
   getAllFeatureFlags,
   toggleFeatureFlag,
 } from '../features/settings/services/settingsService';
+import { useI18n } from '../i18n/hooks';
 
 interface FeatureFlag {
   id: string;
@@ -32,6 +33,7 @@ interface FeatureFlag {
 export default function FeatureFlagsScreen() {
   const navigation = useNavigation();
   const toast = useToast();
+  const { t } = useI18n();
   const [flags, setFlags] = useState<FeatureFlag[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
@@ -52,7 +54,7 @@ export default function FeatureFlagsScreen() {
         setFlags(flagsWithStatus);
       }
     } catch (error) {
-      toast.show({ description: 'Failed to load feature flags' });
+      toast.show({ description: t('navigation:featureFlags.toast.loadError', 'Failed to load feature flags') });
     } finally {
       setLoading(false);
     }
@@ -68,13 +70,15 @@ export default function FeatureFlagsScreen() {
         setFlags(
           flags.map(f => (f.id === flagId ? { ...f, enabled: !f.enabled } : f))
         );
+        const messageKey = !flag.enabled ? 'navigation:featureFlags.toast.enabled' : 'navigation:featureFlags.toast.disabled';
+        const fallback = !flag.enabled ? '{{name}} enabled' : '{{name}} disabled';
         toast.show({
-          description: `${flag.name} ${!flag.enabled ? 'enabled' : 'disabled'}`,
+          description: t(messageKey, fallback, { name: flag.name }),
           duration: 2000,
         });
       }
     } catch (error) {
-      toast.show({ description: 'Failed to update feature flag' });
+      toast.show({ description: t('navigation:featureFlags.toast.updateError', 'Failed to update feature flag') });
     }
   };
 
@@ -99,7 +103,7 @@ export default function FeatureFlagsScreen() {
     return (
       <SafeAreaView style={{ flex: 1, backgroundColor: '#F8FAFC' }}>
         <VStack flex={1} alignItems="center" justifyContent="center">
-          <Text color="gray.600">Loading...</Text>
+          <Text color="gray.600">{t('navigation:featureFlags.loading', 'Loading...')}</Text>
         </VStack>
       </SafeAreaView>
     );
@@ -118,7 +122,7 @@ export default function FeatureFlagsScreen() {
             onPress={() => navigation.goBack()}
             leftIcon={<Ionicons name="arrow-back" size={20} color="#8B5CF6" />}
           />
-          <Heading size="lg">Feature Flags</Heading>
+          <Heading size="lg">{t('navigation:featureFlags.title', 'Feature Flags')}</Heading>
         </HStack>
       </VStack>
 
@@ -137,7 +141,7 @@ export default function FeatureFlagsScreen() {
                 {flags.filter(f => f.enabled).length}
               </Text>
               <Text fontSize="xs" color="purple.600" fontWeight="bold">
-                Enabled
+                {t('navigation:featureFlags.stats.enabled', 'Enabled')}
               </Text>
             </Box>
             <Box flex={1} bg="red.100" rounded="lg" p={3} alignItems="center">
@@ -145,7 +149,7 @@ export default function FeatureFlagsScreen() {
                 {flags.filter(f => !f.enabled).length}
               </Text>
               <Text fontSize="xs" color="red.600" fontWeight="bold">
-                Disabled
+                {t('navigation:featureFlags.stats.disabled', 'Disabled')}
               </Text>
             </Box>
             <Box flex={1} bg="blue.100" rounded="lg" p={3} alignItems="center">
@@ -156,7 +160,7 @@ export default function FeatureFlagsScreen() {
                 %
               </Text>
               <Text fontSize="xs" color="blue.600" fontWeight="bold">
-                Active
+                {t('navigation:featureFlags.stats.active', 'Active')}
               </Text>
             </Box>
           </HStack>
@@ -176,7 +180,7 @@ export default function FeatureFlagsScreen() {
               color="#9CA3AF"
             />
             <Input
-              placeholder="Search features..."
+              placeholder={t('navigation:featureFlags.search.placeholder', 'Search features...')}
               value={searchTerm}
               onChangeText={setSearchTerm}
               fontSize="sm"
@@ -190,7 +194,7 @@ export default function FeatureFlagsScreen() {
           {/* Categories */}
           <VStack space={2}>
             <Heading size="sm" color="slate.900">
-              📂 Categories
+              {t('navigation:featureFlags.categories.title', '📂 Categories')}
             </Heading>
             <HStack space={2} flexWrap="wrap">
               <Pressable
@@ -205,7 +209,7 @@ export default function FeatureFlagsScreen() {
                   fontWeight="bold"
                   color={selectedCategory === null ? 'white' : 'slate.900'}
                 >
-                  All ({flags.length})
+                  {t('navigation:featureFlags.categories.all', 'All ({{count}})', { count: flags.length })}
                 </Text>
               </Pressable>
               {categories.map(cat => (
@@ -249,7 +253,7 @@ export default function FeatureFlagsScreen() {
                           rounded="full"
                         >
                           <Text color="white" fontSize="xs" fontWeight="bold">
-                            {flag.enabled ? 'On' : 'Off'}
+                            {flag.enabled ? t('navigation:featureFlags.status.on', 'On') : t('navigation:featureFlags.status.off', 'Off')}
                           </Text>
                         </Badge>
                       </HStack>
@@ -281,7 +285,7 @@ export default function FeatureFlagsScreen() {
           ) : (
             <Box bg="gray.100" rounded="lg" p={6} alignItems="center">
               <Text color="gray.600" textAlign="center">
-                No features match your search
+                {t('navigation:featureFlags.noResults', 'No features match your search')}
               </Text>
             </Box>
           )}
@@ -298,10 +302,10 @@ export default function FeatureFlagsScreen() {
               <Ionicons name="alert-circle" size={16} color="#F59E0B" />
               <VStack flex={1}>
                 <Text fontWeight="bold" color="yellow.700" fontSize="sm">
-                  Changes Take Effect Immediately
+                  {t('navigation:featureFlags.warning.title', 'Changes Take Effect Immediately')}
                 </Text>
                 <Text fontSize="xs" color="yellow.600">
-                  Disabled features won't appear in navigation
+                  {t('navigation:featureFlags.warning.description', "Disabled features won't appear in navigation")}
                 </Text>
               </VStack>
             </HStack>

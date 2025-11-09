@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { usePagination, useInfiniteScroll, PaginationConfig } from '../../services/performance/pagination';
 import { memoryManager } from '../../services/performance/memoryManager';
+import { useI18n } from '@/i18n/hooks';
 
 interface OptimizedFlatListProps<T> extends Omit<FlatListProps<T>, 'data' | 'onEndReached' | 'refreshControl'> {
   fetchData: (page: number, pageSize: number) => Promise<{ data: T[]; total: number }>;
@@ -35,6 +36,7 @@ export function OptimizedFlatList<T>({
   onDataChange,
   ...flatListProps
 }: OptimizedFlatListProps<T>) {
+  const { t } = useI18n();
   const pagination = enableInfiniteScroll
     ? useInfiniteScroll(fetchData, paginationConfig)
     : usePagination(fetchData, paginationConfig);
@@ -83,7 +85,9 @@ export function OptimizedFlatList<T>({
     ) : (
       <View style={styles.centerContainer}>
         <ActivityIndicator size="large" color="#8B5CF6" />
-        <Text style={styles.loadingText}>Loading...</Text>
+        <Text style={styles.loadingText}>
+          {t('common:list.loading', 'Loading...')}
+        </Text>
       </View>
     );
   }
@@ -94,9 +98,11 @@ export function OptimizedFlatList<T>({
       <ErrorComponent error={pagination.error} onRetry={pagination.refresh} />
     ) : (
       <View style={styles.centerContainer}>
-        <Text style={styles.errorText}>Error: {pagination.error}</Text>
+        <Text style={styles.errorText}>
+          {t('common:list.error', 'Error: {{error}}', { error: pagination.error })}
+        </Text>
         <Text style={styles.retryText} onPress={pagination.refresh}>
-          Tap to retry
+          {t('common:list.tapToRetry', 'Tap to retry')}
         </Text>
       </View>
     );
@@ -108,7 +114,9 @@ export function OptimizedFlatList<T>({
       <EmptyComponent />
     ) : (
       <View style={styles.centerContainer}>
-        <Text style={styles.emptyText}>No data available</Text>
+        <Text style={styles.emptyText}>
+          {t('common:list.noData', 'No data available')}
+        </Text>
       </View>
     );
   }
@@ -122,7 +130,9 @@ export function OptimizedFlatList<T>({
     ) : (
       <View style={styles.footerContainer}>
         <ActivityIndicator size="small" color="#8B5CF6" />
-        <Text style={styles.footerText}>Loading more...</Text>
+        <Text style={styles.footerText}>
+          {t('common:list.loadingMore', 'Loading more...')}
+        </Text>
       </View>
     );
   };

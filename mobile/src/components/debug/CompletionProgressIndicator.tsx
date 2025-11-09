@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import { useTheme } from '../../../app/contexts/ThemeContext';
 import { completionTracker, CompletionStats, FeatureCompletionStatus } from '../../services/completion/completionTracker';
+import { useI18n } from '../../i18n/hooks';
 
 interface CompletionProgressIndicatorProps {
   visible?: boolean;
@@ -48,6 +49,7 @@ const StatsCard: React.FC<{
   color?: string;
 }> = ({ title, stats, color = '#10B981' }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
 
   return (
     <View style={[styles.statsCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
@@ -57,13 +59,13 @@ const StatsCard: React.FC<{
           {stats.completionPercentage.toFixed(1)}%
         </Text>
         <Text style={[styles.statsDetails, { color: colors.mutedForeground }]}>
-          {stats.completedTasks}/{stats.totalTasks} tasks
+          {stats.completedTasks}/{stats.totalTasks} {t('debug:completion.tasks', 'tasks')}
         </Text>
       </View>
       <ProgressBar progress={stats.completionPercentage} color={color} />
       {stats.remainingTasks > 0 && (
         <Text style={[styles.remainingText, { color: colors.mutedForeground }]}>
-          {stats.remainingTasks} remaining
+          {stats.remainingTasks} {t('debug:completion.remaining', 'remaining')}
         </Text>
       )}
     </View>
@@ -76,6 +78,7 @@ export const CompletionProgressIndicator: React.FC<CompletionProgressIndicatorPr
   showDetails = false,
 }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
 
   if (!visible) return null;
 
@@ -110,7 +113,7 @@ export const CompletionProgressIndicator: React.FC<CompletionProgressIndicatorPr
       <View style={[styles.container, { backgroundColor: colors.background }]}>
         <View style={styles.header}>
           <Text style={[styles.title, { color: colors.foreground }]}>
-            Feature Parity Progress
+            {t('debug:completion.title', 'Feature Parity Progress')}
           </Text>
           {onClose && (
             <Pressable onPress={onClose} style={styles.closeButton}>
@@ -125,7 +128,7 @@ export const CompletionProgressIndicator: React.FC<CompletionProgressIndicatorPr
             <View style={styles.statusHeader}>
               <Text style={styles.statusIcon}>{getStatusIcon(summary.status)}</Text>
               <Text style={[styles.statusTitle, { color: colors.foreground }]}>
-                Overall Status
+                {t('debug:completion.overallStatus', 'Overall Status')}
               </Text>
             </View>
             <Text style={[styles.statusMessage, { color: colors.mutedForeground }]}>
@@ -138,10 +141,15 @@ export const CompletionProgressIndicator: React.FC<CompletionProgressIndicatorPr
             />
             <View style={styles.statusStats}>
               <Text style={[styles.statusStatsText, { color: colors.foreground }]}>
-                {summary.stats.completedTasks} of {summary.stats.totalTasks} tasks completed
+                {t('debug:completion.tasksCompleted', '{{completed}} of {{total}} tasks completed', {
+                  completed: summary.stats.completedTasks,
+                  total: summary.stats.totalTasks
+                })}
               </Text>
               <Text style={[styles.statusStatsText, { color: colors.mutedForeground }]}>
-                Last updated: {summary.stats.lastUpdated.toLocaleDateString()}
+                {t('debug:completion.lastUpdated', 'Last updated: {{date}}', {
+                  date: summary.stats.lastUpdated.toLocaleDateString()
+                })}
               </Text>
             </View>
           </View>
@@ -150,16 +158,16 @@ export const CompletionProgressIndicator: React.FC<CompletionProgressIndicatorPr
           {showDetails && (
             <>
               <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-                Feature Areas
+                {t('debug:completion.featureAreas', 'Feature Areas')}
               </Text>
               <View style={styles.featureGrid}>
-                <StatsCard title="Foundation" stats={featureCompletion.foundation} />
-                <StatsCard title="Dashboard" stats={featureCompletion.dashboard} />
-                <StatsCard title="Budget" stats={featureCompletion.budget} />
-                <StatsCard title="Calendar" stats={featureCompletion.calendar} />
-                <StatsCard title="Health" stats={featureCompletion.health} />
-                <StatsCard title="Offline" stats={featureCompletion.offline} />
-                <StatsCard title="Polish" stats={featureCompletion.polish} />
+                <StatsCard title={t('debug:completion.features.foundation', 'Foundation')} stats={featureCompletion.foundation} />
+                <StatsCard title={t('debug:completion.features.dashboard', 'Dashboard')} stats={featureCompletion.dashboard} />
+                <StatsCard title={t('debug:completion.features.budget', 'Budget')} stats={featureCompletion.budget} />
+                <StatsCard title={t('debug:completion.features.calendar', 'Calendar')} stats={featureCompletion.calendar} />
+                <StatsCard title={t('debug:completion.features.health', 'Health')} stats={featureCompletion.health} />
+                <StatsCard title={t('debug:completion.features.offline', 'Offline')} stats={featureCompletion.offline} />
+                <StatsCard title={t('debug:completion.features.polish', 'Polish')} stats={featureCompletion.polish} />
               </View>
             </>
           )}
@@ -168,7 +176,7 @@ export const CompletionProgressIndicator: React.FC<CompletionProgressIndicatorPr
           {summary.nextSteps.length > 0 && (
             <>
               <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-                Next Steps
+                {t('debug:completion.nextSteps', 'Next Steps')}
               </Text>
               <View style={[styles.nextStepsCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
                 {summary.nextSteps.map((step, index) => (
@@ -187,7 +195,7 @@ export const CompletionProgressIndicator: React.FC<CompletionProgressIndicatorPr
           {showDetails && (
             <>
               <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-                Task Breakdown
+                {t('debug:completion.taskBreakdown', 'Task Breakdown')}
               </Text>
               {taskBreakdown.map((task) => (
                 <View

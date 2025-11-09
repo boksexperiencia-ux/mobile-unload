@@ -1,1 +1,65 @@
-{}
+{
+  "center": {
+    "title": "Help Center",
+    "searchTitle": "Search Help",
+    "articleTitle": "Help Article",
+    "welcome": "How can we help you?",
+    "welcomeSubtitle": "Find answers to common questions or browse our help categories",
+    "searchPlaceholder": "Search help articles, FAQs...",
+    "browseByCategory": "Browse by Category",
+    "popularQuestions": "Popular Questions",
+    "stillNeedHelp": "Still need help?",
+    "contactSupportDescription": "Contact our support team for personalized assistance",
+    "contactSupport": "Contact Support",
+    "loadingContent": "Loading help content..."
+  },
+  "article": {
+    "tags": "Tags",
+    "wasHelpful": "Was this article helpful?",
+    "yes": "Yes",
+    "no": "No",
+    "thankYou": "Thank you!",
+    "feedbackMessage": "Your feedback helps us improve our help content.",
+    "watchVideo": "Watch Video Tutorial",
+    "relatedArticles": "Related Articles",
+    "minRead": "min read"
+  },
+  "faq": {
+    "noFaqs": "No FAQs available",
+    "noFaqsCategory": "No FAQs found for this category",
+    "checkBackLater": "Check back later for frequently asked questions",
+    "wasHelpful": "Was this helpful?",
+    "findHelpful": "find this helpful"
+  },
+  "tour": {
+    "skip": "Skip",
+    "previous": "Previous",
+    "next": "Next",
+    "finish": "Finish",
+    "stepOf": "Step {{current}} of {{total}}",
+    "tapToContinue": "Tap to continue",
+    "swipeToExplore": "Swipe to explore",
+    "scrollToSeeMore": "Scroll to see more",
+    "continueWhenReady": "Continue when ready"
+  },
+  "search": {
+    "placeholder": "Search help articles, FAQs...",
+    "searching": "Searching...",
+    "recentSearches": "Recent Searches",
+    "noResults": "No results found for \"{{query}}\"",
+    "tryDifferent": "Try different keywords or browse categories",
+    "article": "Article",
+    "faq": "FAQ"
+  },
+  "screen": {
+    "title": "Help & Support",
+    "subtitle": "Get help with using NestQuest",
+    "faqTitle": "Frequently Asked Questions",
+    "faqContent": "Help articles and FAQs will be displayed here."
+  },
+  "common": {
+    "articles": "Articles",
+    "frequentlyAskedQuestions": "Frequently Asked Questions",
+    "updated": "Updated {{date}}"
+  }
+}

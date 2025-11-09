@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 import { FAQ } from '../types/help';
 import { helpService } from '../services/helpService';
 
@@ -26,6 +27,7 @@ interface FAQListProps {
 
 export const FAQList: React.FC<FAQListProps> = ({ faqs, categoryId }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
   const [expandedItems, setExpandedItems] = useState<Set<string>>(new Set());
   const [userFeedback, setUserFeedback] = useState<{ [key: string]: boolean }>({});
 
@@ -69,7 +71,7 @@ export const FAQList: React.FC<FAQListProps> = ({ faqs, categoryId }) => {
               <View style={styles.popularityContainer}>
                 <Ionicons name="eye-outline" size={12} color={colors.textSecondary} />
                 <Text style={[styles.popularityText, { color: colors.textSecondary }]}>
-                  {item.popularity}% find this helpful
+                  {item.popularity}% {t('help:faq.findHelpful', 'find this helpful')}
                 </Text>
               </View>
             </View>
@@ -105,7 +107,7 @@ export const FAQList: React.FC<FAQListProps> = ({ faqs, categoryId }) => {
             {/* Feedback */}
             <View style={styles.feedbackContainer}>
               <Text style={[styles.feedbackTitle, { color: colors.textSecondary }]}>
-                Was this helpful?
+                {t('help:faq.wasHelpful', 'Was this helpful?')}
               </Text>
               
               <View style={styles.feedbackButtons}>
@@ -125,7 +127,7 @@ export const FAQList: React.FC<FAQListProps> = ({ faqs, categoryId }) => {
                     styles.feedbackButtonText,
                     { color: feedback === true ? colors.primary : colors.textSecondary }
                   ]}>
-                    Yes ({item.helpful})
+                    {t('help:article.yes', 'Yes')} ({item.helpful})
                   </Text>
                 </TouchableOpacity>
                 
@@ -145,7 +147,7 @@ export const FAQList: React.FC<FAQListProps> = ({ faqs, categoryId }) => {
                     styles.feedbackButtonText,
                     { color: feedback === false ? colors.error : colors.textSecondary }
                   ]}>
-                    No ({item.notHelpful})
+                    {t('help:article.no', 'No')} ({item.notHelpful})
                   </Text>
                 </TouchableOpacity>
               </View>
@@ -161,10 +163,10 @@ export const FAQList: React.FC<FAQListProps> = ({ faqs, categoryId }) => {
       <View style={styles.emptyContainer}>
         <Ionicons name="help-circle-outline" size={48} color={colors.textSecondary} />
         <Text style={[styles.emptyText, { color: colors.textSecondary }]}>
-          No FAQs available
+          {t('help:faq.noFaqs', 'No FAQs available')}
         </Text>
         <Text style={[styles.emptySubtext, { color: colors.textSecondary }]}>
-          {categoryId ? 'No FAQs found for this category' : 'Check back later for frequently asked questions'}
+          {categoryId ? t('help:faq.noFaqsCategory', 'No FAQs found for this category') : t('help:faq.checkBackLater', 'Check back later for frequently asked questions')}
         </Text>
       </View>
     );

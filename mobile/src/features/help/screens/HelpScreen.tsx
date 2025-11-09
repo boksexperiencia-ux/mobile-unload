@@ -1,24 +1,26 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { useTheme } from '../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 export default function HelpScreen() {
   const { colors } = useTheme();
+  const { t } = useI18n();
 
   return (
     <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={styles.header}>
-        <Text style={[styles.title, { color: colors.text }]}>Help & Support</Text>
+        <Text style={[styles.title, { color: colors.text }]}>{t('help:screen.title', 'Help & Support')}</Text>
         <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
-          Get help with using NestQuest
+          {t('help:screen.subtitle', 'Get help with using NestQuest')}
         </Text>
       </View>
 
       <View style={styles.content}>
         <View style={[styles.card, { backgroundColor: colors.surface }]}>
-          <Text style={[styles.cardTitle, { color: colors.text }]}>Frequently Asked Questions</Text>
+          <Text style={[styles.cardTitle, { color: colors.text }]}>{t('help:screen.faqTitle', 'Frequently Asked Questions')}</Text>
           <Text style={[styles.cardContent, { color: colors.textSecondary }]}>
-            Help articles and FAQs will be displayed here.
+            {t('help:screen.faqContent', 'Help articles and FAQs will be displayed here.')}
           </Text>
         </View>
       </View>

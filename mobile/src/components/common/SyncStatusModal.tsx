@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { useOfflineSync } from '../../hooks/useOfflineSync';
 import { offlineQueue } from '../../services/storage/offlineQueue';
+import { useI18n } from '@/i18n/hooks';
 
 interface SyncStatusModalProps {
   visible: boolean;
@@ -18,6 +19,7 @@ interface SyncStatusModalProps {
 }
 
 export const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ visible, onClose }) => {
+  const { t } = useI18n();
   const { 
     status, 
     isOnline, 
@@ -55,10 +57,10 @@ export const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ visible, onClo
     setRefreshing(true);
     try {
       await forceSync();
-      Alert.alert('Sync Complete', 'Data synchronized successfully');
+      Alert.alert(t('common:sync.modal.syncComplete', 'Sync Complete'), t('common:sync.modal.dataSynchronized', 'Data synchronized successfully'));
       await loadQueueStats();
     } catch (error) {
-      Alert.alert('Sync Error', error instanceof Error ? error.message : 'Unknown error');
+      Alert.alert(t('common:sync.modal.syncError', 'Sync Error'), error instanceof Error ? error.message : 'Unknown error');
     } finally {
       setRefreshing(false);
     }
@@ -66,17 +68,17 @@ export const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ visible, onClo
 
   const handleClearQueue = async () => {
     Alert.alert(
-      'Clear Completed Actions',
-      'This will remove all completed actions from the queue. Continue?',
+      t('common:sync.modal.clearConfirmTitle', 'Clear Completed Actions'),
+      t('common:sync.modal.clearConfirmMessage', 'This will remove all completed actions from the queue. Continue?'),
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t('common:buttons.cancel', 'Cancel'), style: 'cancel' },
         {
-          text: 'Clear',
+          text: t('common:buttons.clear', 'Clear'),
           style: 'destructive',
           onPress: async () => {
             await offlineQueue.clearCompleted();
             await loadQueueStats();
-            Alert.alert('Success', 'Completed actions cleared');
+            Alert.alert(t('common:sync.modal.success', 'Success'), t('common:sync.modal.completedActionsCleared', 'Completed actions cleared'));
           },
         },
       ]
@@ -86,9 +88,9 @@ export const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ visible, onClo
   const handleResolveConflict = async (conflictId: string, resolution: 'local' | 'server') => {
     try {
       await resolveConflict(conflictId, resolution);
-      Alert.alert('Conflict Resolved', `Used ${resolution} version`);
+      Alert.alert(t('common:sync.modal.conflictResolved', 'Conflict Resolved'), t('common:sync.modal.usedVersion', { resolution }));
     } catch (error) {
-      Alert.alert('Error', error instanceof Error ? error.message : 'Failed to resolve conflict');
+      Alert.alert(t('common:status.error', 'Error'), error instanceof Error ? error.message : t('common:sync.modal.failedToResolve', 'Failed to resolve conflict'));
     }
   };
 
@@ -109,9 +111,9 @@ export const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ visible, onClo
     <Modal visible={visible} animationType="slide" presentationStyle="pageSheet">
       <View style={styles.container}>
         <View style={styles.header}>
-          <Text style={styles.title}>Sync Status</Text>
+          <Text style={styles.title}>{t('common:sync.modal.title', 'Sync Status')}</Text>
           <TouchableOpacity onPress={onClose} style={styles.closeButton}>
-            <Text style={styles.closeText}>Done</Text>
+            <Text style={styles.closeText}>{t('common:sync.modal.done', 'Done')}</Text>
           </TouchableOpacity>
         </View>
 
@@ -121,51 +123,51 @@ export const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ visible, onClo
         >
           {/* Connection Status */}
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Connection Status</Text>
+            <Text style={styles.sectionTitle}>{t('common:sync.modal.connectionStatus', 'Connection Status')}</Text>
             <View style={styles.statusRow}>
               <View style={[styles.statusDot, { backgroundColor: getStatusColor(isOnline ? 'online' : 'offline') }]} />
               <Text style={styles.statusText}>
-                {isOnline ? 'Online' : 'Offline'}
+                {isOnline ? t('common:sync.modal.online', 'Online') : t('common:sync.modal.offline', 'Offline')}
               </Text>
             </View>
             {isSyncing && (
               <View style={styles.statusRow}>
                 <View style={[styles.statusDot, { backgroundColor: getStatusColor('syncing') }]} />
-                <Text style={styles.statusText}>Syncing...</Text>
+                <Text style={styles.statusText}>{t('common:sync.modal.syncing', 'Syncing...')}</Text>
               </View>
             )}
           </View>
 
           {/* Last Sync */}
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Last Sync</Text>
+            <Text style={styles.sectionTitle}>{t('common:sync.modal.lastSync', 'Last Sync')}</Text>
             <Text style={styles.infoText}>
               {status.lastSyncTime > 0 
                 ? formatDate(status.lastSyncTime)
-                : 'Never synced'
+                : t('common:sync.modal.neverSynced', 'Never synced')
               }
             </Text>
           </View>
 
           {/* Queue Statistics */}
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Action Queue</Text>
+            <Text style={styles.sectionTitle}>{t('common:sync.modal.actionQueue', 'Action Queue')}</Text>
             <View style={styles.statsGrid}>
               <View style={styles.statItem}>
                 <Text style={styles.statNumber}>{queueStats.pending}</Text>
-                <Text style={styles.statLabel}>Pending</Text>
+                <Text style={styles.statLabel}>{t('common:sync.modal.pending', 'Pending')}</Text>
               </View>
               <View style={styles.statItem}>
                 <Text style={styles.statNumber}>{queueStats.syncing}</Text>
-                <Text style={styles.statLabel}>Syncing</Text>
+                <Text style={styles.statLabel}>{t('common:sync.modal.syncing', 'Syncing')}</Text>
               </View>
               <View style={styles.statItem}>
                 <Text style={styles.statNumber}>{queueStats.failed}</Text>
-                <Text style={styles.statLabel}>Failed</Text>
+                <Text style={styles.statLabel}>{t('common:sync.modal.failed', 'Failed')}</Text>
               </View>
               <View style={styles.statItem}>
                 <Text style={styles.statNumber}>{queueStats.completed}</Text>
-                <Text style={styles.statLabel}>Completed</Text>
+                <Text style={styles.statLabel}>{t('common:sync.modal.completed', 'Completed')}</Text>
               </View>
             </View>
           </View>
@@ -173,7 +175,7 @@ export const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ visible, onClo
           {/* Conflicts */}
           {conflicts.length > 0 && (
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>Data Conflicts ({conflicts.length})</Text>
+              <Text style={styles.sectionTitle}>{t('common:sync.modal.dataConflicts', { count: conflicts.length })}</Text>
               {conflicts.map((conflict) => (
                 <View key={conflict.id} style={styles.conflictItem}>
                   <Text style={styles.conflictTitle}>
@@ -187,13 +189,13 @@ export const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ visible, onClo
                       style={[styles.conflictButton, styles.localButton]}
                       onPress={() => handleResolveConflict(conflict.id, 'local')}
                     >
-                      <Text style={styles.buttonText}>Use Local</Text>
+                      <Text style={styles.buttonText}>{t('common:sync.modal.useLocal', 'Use Local')}</Text>
                     </TouchableOpacity>
                     <TouchableOpacity
                       style={[styles.conflictButton, styles.serverButton]}
                       onPress={() => handleResolveConflict(conflict.id, 'server')}
                     >
-                      <Text style={styles.buttonText}>Use Server</Text>
+                      <Text style={styles.buttonText}>{t('common:sync.modal.useServer', 'Use Server')}</Text>
                     </TouchableOpacity>
                   </View>
                 </View>
@@ -209,7 +211,7 @@ export const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ visible, onClo
               disabled={isSyncing}
             >
               <Text style={styles.actionButtonText}>
-                {isSyncing ? 'Syncing...' : 'Force Sync'}
+                {isSyncing ? t('common:sync.modal.syncing', 'Syncing...') : t('common:sync.modal.forceSync', 'Force Sync')}
               </Text>
             </TouchableOpacity>
 
@@ -217,21 +219,21 @@ export const SyncStatusModal: React.FC<SyncStatusModalProps> = ({ visible, onClo
               style={[styles.actionButton, styles.secondaryButton]}
               onPress={handleClearQueue}
             >
-              <Text style={styles.actionButtonText}>Clear Completed Actions</Text>
+              <Text style={styles.actionButtonText}>{t('common:sync.modal.clearCompletedActions', 'Clear Completed Actions')}</Text>
             </TouchableOpacity>
           </View>
 
           {/* Storage Usage */}
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Storage Usage</Text>
+            <Text style={styles.sectionTitle}>{t('common:sync.modal.storageUsage', 'Storage Usage')}</Text>
             <Text style={styles.infoText}>
-              Total: {Math.round(status.storageUsage.total / 1024)} KB
+              {t('common:sync.modal.total', { size: Math.round(status.storageUsage.total / 1024) })}
             </Text>
             <Text style={styles.infoText}>
-              AsyncStorage: {Math.round(status.storageUsage.asyncStorage / 1024)} KB
+              {t('common:sync.modal.asyncStorage', { size: Math.round(status.storageUsage.asyncStorage / 1024) })}
             </Text>
             <Text style={styles.infoText}>
-              SQLite: {Math.round(status.storageUsage.sqlite / 1024)} KB
+              {t('common:sync.modal.sqlite', { size: Math.round(status.storageUsage.sqlite / 1024) })}
             </Text>
           </View>
         </ScrollView>

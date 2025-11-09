@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TextInput, TouchableOpacity, Alert } from 'react-native';
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 interface RecipeFormProps {
   onSubmit?: (recipe: any) => void;
@@ -9,6 +10,7 @@ interface RecipeFormProps {
 
 export const RecipeForm: React.FC<RecipeFormProps> = ({ onSubmit, onCancel }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
   const [recipeName, setRecipeName] = useState('');
   const [description, setDescription] = useState('');
   const [ingredients, setIngredients] = useState('');
@@ -18,7 +20,10 @@ export const RecipeForm: React.FC<RecipeFormProps> = ({ onSubmit, onCancel }) =>
 
   const handleSubmit = () => {
     if (!recipeName.trim()) {
-      Alert.alert('Error', 'Please enter a recipe name');
+      Alert.alert(
+        t('meals:recipeForm.errors.title', 'Error'),
+        t('meals:recipeForm.errors.nameRequired', 'Please enter a recipe name')
+      );
       return;
     }
 
@@ -37,28 +42,34 @@ export const RecipeForm: React.FC<RecipeFormProps> = ({ onSubmit, onCancel }) =>
   return (
     <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={styles.header}>
-        <Text style={[styles.title, { color: colors.text }]}>Add New Recipe</Text>
+        <Text style={[styles.title, { color: colors.text }]}>
+          {t('meals:recipeForm.title', 'Add New Recipe')}
+        </Text>
       </View>
       
       <View style={styles.form}>
         <View style={styles.inputGroup}>
-          <Text style={[styles.label, { color: colors.text }]}>Recipe Name *</Text>
+          <Text style={[styles.label, { color: colors.text }]}>
+            {t('meals:recipeForm.recipeName', 'Recipe Name *')}
+          </Text>
           <TextInput
             style={[styles.input, { borderColor: colors.border, color: colors.text }]}
             value={recipeName}
             onChangeText={setRecipeName}
-            placeholder="Enter recipe name"
+            placeholder={t('meals:recipeForm.recipeNamePlaceholder', 'Enter recipe name')}
             placeholderTextColor={colors.text + '80'}
           />
         </View>
 
         <View style={styles.inputGroup}>
-          <Text style={[styles.label, { color: colors.text }]}>Description</Text>
+          <Text style={[styles.label, { color: colors.text }]}>
+            {t('meals:recipeForm.description', 'Description')}
+          </Text>
           <TextInput
             style={[styles.input, styles.textArea, { borderColor: colors.border, color: colors.text }]}
             value={description}
             onChangeText={setDescription}
-            placeholder="Brief description of the recipe"
+            placeholder={t('meals:recipeForm.descriptionPlaceholder', 'Brief description of the recipe')}
             placeholderTextColor={colors.text + '80'}
             multiline
             numberOfLines={3}
@@ -67,24 +78,28 @@ export const RecipeForm: React.FC<RecipeFormProps> = ({ onSubmit, onCancel }) =>
 
         <View style={styles.timeContainer}>
           <View style={styles.timeInput}>
-            <Text style={[styles.label, { color: colors.text }]}>Prep Time (min)</Text>
+            <Text style={[styles.label, { color: colors.text }]}>
+              {t('meals:recipeForm.prepTime', 'Prep Time (min)')}
+            </Text>
             <TextInput
               style={[styles.input, { borderColor: colors.border, color: colors.text }]}
               value={prepTime}
               onChangeText={setPrepTime}
-              placeholder="30"
+              placeholder={t('meals:recipeForm.prepTimePlaceholder', '30')}
               placeholderTextColor={colors.text + '80'}
               keyboardType="numeric"
             />
           </View>
 
           <View style={styles.timeInput}>
-            <Text style={[styles.label, { color: colors.text }]}>Cook Time (min)</Text>
+            <Text style={[styles.label, { color: colors.text }]}>
+              {t('meals:recipeForm.cookTime', 'Cook Time (min)')}
+            </Text>
             <TextInput
               style={[styles.input, { borderColor: colors.border, color: colors.text }]}
               value={cookTime}
               onChangeText={setCookTime}
-              placeholder="45"
+              placeholder={t('meals:recipeForm.cookTimePlaceholder', '45')}
               placeholderTextColor={colors.text + '80'}
               keyboardType="numeric"
             />
@@ -92,12 +107,14 @@ export const RecipeForm: React.FC<RecipeFormProps> = ({ onSubmit, onCancel }) =>
         </View>
 
         <View style={styles.inputGroup}>
-          <Text style={[styles.label, { color: colors.text }]}>Ingredients</Text>
+          <Text style={[styles.label, { color: colors.text }]}>
+            {t('meals:recipeForm.ingredients', 'Ingredients')}
+          </Text>
           <TextInput
             style={[styles.input, styles.textArea, { borderColor: colors.border, color: colors.text }]}
             value={ingredients}
             onChangeText={setIngredients}
-            placeholder="Enter each ingredient on a new line"
+            placeholder={t('meals:recipeForm.ingredientsPlaceholder', 'Enter each ingredient on a new line')}
             placeholderTextColor={colors.text + '80'}
             multiline
             numberOfLines={6}
@@ -105,12 +122,14 @@ export const RecipeForm: React.FC<RecipeFormProps> = ({ onSubmit, onCancel }) =>
         </View>
 
         <View style={styles.inputGroup}>
-          <Text style={[styles.label, { color: colors.text }]}>Instructions</Text>
+          <Text style={[styles.label, { color: colors.text }]}>
+            {t('meals:recipeForm.instructions', 'Instructions')}
+          </Text>
           <TextInput
             style={[styles.input, styles.textArea, { borderColor: colors.border, color: colors.text }]}
             value={instructions}
             onChangeText={setInstructions}
-            placeholder="Enter each step on a new line"
+            placeholder={t('meals:recipeForm.instructionsPlaceholder', 'Enter each step on a new line')}
             placeholderTextColor={colors.text + '80'}
             multiline
             numberOfLines={8}
@@ -122,14 +141,18 @@ export const RecipeForm: React.FC<RecipeFormProps> = ({ onSubmit, onCancel }) =>
             style={[styles.button, styles.cancelButton]} 
             onPress={onCancel}
           >
-            <Text style={styles.cancelButtonText}>Cancel</Text>
+            <Text style={styles.cancelButtonText}>
+              {t('meals:recipeForm.cancel', 'Cancel')}
+            </Text>
           </TouchableOpacity>
 
           <TouchableOpacity 
             style={[styles.button, styles.submitButton]} 
             onPress={handleSubmit}
           >
-            <Text style={styles.submitButtonText}>Save Recipe</Text>
+            <Text style={styles.submitButtonText}>
+              {t('meals:recipeForm.saveRecipe', 'Save Recipe')}
+            </Text>
           </TouchableOpacity>
         </View>
       </View>

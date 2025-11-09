@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useTheme } from '../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 interface ColorPickerProps {
   selectedColor?: string;
@@ -20,10 +21,13 @@ export const ColorPicker: React.FC<ColorPickerProps> = ({
     '#E11D48', '#DC2626', '#000000', '#6B7280',
     '#9CA3AF', '#D1D5DB', '#E5E7EB', '#F3F4F6'
   ],
-  title = 'Choose Color'
+  title
 }) => {
+  const { t } = useI18n();
   const { colors: themeColors } = useTheme();
   const [currentColor, setCurrentColor] = useState(selectedColor);
+  
+  const defaultTitle = t('common:pickers.color.title', 'Choose Color');
 
   const handleColorSelect = (color: string) => {
     setCurrentColor(color);
@@ -62,7 +66,9 @@ export const ColorPicker: React.FC<ColorPickerProps> = ({
 
   return (
     <View style={[styles.container, { backgroundColor: themeColors.card }]}>
-      <Text style={[styles.title, { color: themeColors.text }]}>{title}</Text>
+      <Text style={[styles.title, { color: themeColors.text }]}>
+        {title || defaultTitle}
+      </Text>
       
       {/* Selected Color Display */}
       <View style={styles.selectedColorContainer}>
@@ -100,10 +106,10 @@ export const ColorPicker: React.FC<ColorPickerProps> = ({
       {/* Color Info */}
       <View style={styles.colorInfo}>
         <Text style={[styles.infoText, { color: themeColors.text }]}>
-          Tap any color to select it
+          {t('common:pickers.color.tapToSelect', 'Tap any color to select it')}
         </Text>
         <Text style={[styles.infoSubtext, { color: themeColors.text }]}>
-          Perfect for themes, accents, and customization
+          {t('common:pickers.color.customizationInfo', 'Perfect for themes, accents, and customization')}
         </Text>
       </View>
     </View>

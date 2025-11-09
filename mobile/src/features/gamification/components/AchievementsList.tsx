@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, FlatList } from 'react-native';
 import { Card, CardContent } from '../../../components/ui/Card';
 import { useTheme } from '../../../../app/contexts/ThemeContext';
 import { Achievement } from '../../missions/types';
+import { useI18n } from '@/i18n/hooks';
 
 interface AchievementsListProps {
   achievements: Achievement[];
@@ -11,6 +12,7 @@ interface AchievementsListProps {
 
 export function AchievementsList({ achievements, unlockedAchievements }: AchievementsListProps) {
   const { colors } = useTheme();
+  const { t } = useI18n();
 
   const getCategoryColor = (category: string) => {
     switch (category) {
@@ -115,7 +117,7 @@ export function AchievementsList({ achievements, unlockedAchievements }: Achieve
           
           {isUnlocked && item.unlockedAt && (
             <Text style={[styles.unlockedDate, { color: colors.mutedForeground }]}>
-              Unlocked {new Date(item.unlockedAt).toLocaleDateString()}
+              {t('achievements:achievementsList.unlocked', 'Unlocked {{date}}', { date: new Date(item.unlockedAt).toLocaleDateString() })}
             </Text>
           )}
         </CardContent>

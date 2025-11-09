@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { usePerformanceMonitor } from '../../hooks/usePerformanceMonitor';
 import { AnimatedCard, AnimatedProgressBar } from '../ui/AnimatedComponents';
+import { useI18n } from '../../i18n/hooks';
 
 interface PerformanceDashboardProps {
   visible?: boolean;
@@ -27,6 +28,7 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({
     dismissAlert,
     performCleanup,
   } = usePerformanceMonitor();
+  const { t } = useI18n();
 
   const [showDetails, setShowDetails] = React.useState(false);
 
@@ -59,12 +61,12 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({
 
   const handleCleanup = () => {
     Alert.alert(
-      'Performance Cleanup',
-      'This will clear caches and free up memory. Continue?',
+      t('debug:performance.cleanup.title', 'Performance Cleanup'),
+      t('debug:performance.cleanup.message', 'This will clear caches and free up memory. Continue?'),
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t('common:buttons.cancel', 'Cancel'), style: 'cancel' },
         { 
-          text: 'Cleanup', 
+          text: t('debug:performance.cleanup.action', 'Cleanup'), 
           style: 'destructive',
           onPress: performCleanup 
         },
@@ -76,7 +78,7 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({
     <View style={styles.overlay}>
       <View style={styles.dashboard}>
         <View style={styles.header}>
-          <Text style={styles.title}>Performance Dashboard</Text>
+          <Text style={styles.title}>{t('debug:performance.title', 'Performance Dashboard')}</Text>
           <Pressable onPress={onClose} style={styles.closeButton}>
             <Text style={styles.closeText}>✕</Text>
           </Pressable>
@@ -85,7 +87,7 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({
         <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
           {/* Memory Usage */}
           <AnimatedCard style={styles.card}>
-            <Text style={styles.cardTitle}>Memory Usage</Text>
+            <Text style={styles.cardTitle}>{t('debug:performance.memory.title', 'Memory Usage')}</Text>
             <View style={styles.memoryContainer}>
               <View style={styles.memoryInfo}>
                 <Text style={styles.memoryText}>
@@ -109,29 +111,29 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({
 
           {/* Cache Information */}
           <AnimatedCard style={styles.card}>
-            <Text style={styles.cardTitle}>Cache Status</Text>
+            <Text style={styles.cardTitle}>{t('debug:performance.cache.title', 'Cache Status')}</Text>
             <View style={styles.cacheInfo}>
               <Text style={styles.cacheText}>
-                Image Cache: {formatBytes(metrics.cacheSize)}
+                {t('debug:performance.cache.imageCache', 'Image Cache')}: {formatBytes(metrics.cacheSize)}
               </Text>
               <Text style={styles.cacheText}>
-                App State: {metrics.appState}
+                {t('debug:performance.cache.appState', 'App State')}: {metrics.appState}
               </Text>
               <Text style={[
                 styles.cacheText,
                 { color: metrics.isLowMemory ? '#ef4444' : '#10b981' }
               ]}>
-                Memory Status: {metrics.isLowMemory ? 'Low' : 'Normal'}
+                {t('debug:performance.cache.memoryStatus', 'Memory Status')}: {metrics.isLowMemory ? t('debug:performance.cache.low', 'Low') : t('debug:performance.cache.normal', 'Normal')}
               </Text>
             </View>
           </AnimatedCard>
 
           {/* Performance Metrics */}
           <AnimatedCard style={styles.card}>
-            <Text style={styles.cardTitle}>Performance Metrics</Text>
+            <Text style={styles.cardTitle}>{t('debug:performance.metrics.title', 'Performance Metrics')}</Text>
             <View style={styles.metricsGrid}>
               <View style={styles.metricItem}>
-                <Text style={styles.metricLabel}>Render Time</Text>
+                <Text style={styles.metricLabel}>{t('debug:performance.metrics.renderTime', 'Render Time')}</Text>
                 <Text style={[
                   styles.metricValue,
                   { color: metrics.renderTime > 100 ? '#f59e0b' : '#10b981' }
@@ -140,7 +142,7 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({
                 </Text>
               </View>
               <View style={styles.metricItem}>
-                <Text style={styles.metricLabel}>Navigation Time</Text>
+                <Text style={styles.metricLabel}>{t('debug:performance.metrics.navigationTime', 'Navigation Time')}</Text>
                 <Text style={[
                   styles.metricValue,
                   { color: metrics.navigationTime > 500 ? '#f59e0b' : '#10b981' }
@@ -155,9 +157,9 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({
           {alerts.length > 0 && (
             <AnimatedCard style={styles.card}>
               <View style={styles.alertsHeader}>
-                <Text style={styles.cardTitle}>Performance Alerts</Text>
+                <Text style={styles.cardTitle}>{t('debug:performance.alerts.title', 'Performance Alerts')}</Text>
                 <Pressable onPress={clearAlerts} style={styles.clearButton}>
-                  <Text style={styles.clearButtonText}>Clear All</Text>
+                  <Text style={styles.clearButtonText}>{t('debug:performance.alerts.clearAll', 'Clear All')}</Text>
                 </Pressable>
               </View>
               {alerts.slice(-5).map((alert) => (
@@ -181,7 +183,7 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({
                         onPress={alert.action}
                         style={styles.alertActionButton}
                       >
-                        <Text style={styles.alertActionText}>Fix</Text>
+                        <Text style={styles.alertActionText}>{t('debug:performance.alerts.fix', 'Fix')}</Text>
                       </Pressable>
                     )}
                     <Pressable
@@ -198,10 +200,10 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({
 
           {/* Controls */}
           <AnimatedCard style={styles.card}>
-            <Text style={styles.cardTitle}>Controls</Text>
+            <Text style={styles.cardTitle}>{t('debug:performance.controls.title', 'Controls')}</Text>
             <View style={styles.controlsContainer}>
               <View style={styles.controlItem}>
-                <Text style={styles.controlLabel}>Show Details</Text>
+                <Text style={styles.controlLabel}>{t('debug:performance.controls.showDetails', 'Show Details')}</Text>
                 <Switch
                   value={showDetails}
                   onValueChange={setShowDetails}
@@ -210,7 +212,7 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({
                 />
               </View>
               <Pressable onPress={handleCleanup} style={styles.cleanupButton}>
-                <Text style={styles.cleanupButtonText}>Force Cleanup</Text>
+                <Text style={styles.cleanupButtonText}>{t('debug:performance.controls.forceCleanup', 'Force Cleanup')}</Text>
               </Pressable>
             </View>
           </AnimatedCard>
@@ -218,25 +220,25 @@ export const PerformanceDashboard: React.FC<PerformanceDashboardProps> = ({
           {/* Detailed Information */}
           {showDetails && (
             <AnimatedCard style={styles.card}>
-              <Text style={styles.cardTitle}>Detailed Information</Text>
+              <Text style={styles.cardTitle}>{t('debug:performance.details.title', 'Detailed Information')}</Text>
               <View style={styles.detailsContainer}>
                 <Text style={styles.detailText}>
-                  JS Heap Used: {formatBytes(metrics.memoryUsage.used)}
+                  {t('debug:performance.details.jsHeapUsed', 'JS Heap Used')}: {formatBytes(metrics.memoryUsage.used)}
                 </Text>
                 <Text style={styles.detailText}>
-                  JS Heap Limit: {formatBytes(metrics.memoryUsage.limit)}
+                  {t('debug:performance.details.jsHeapLimit', 'JS Heap Limit')}: {formatBytes(metrics.memoryUsage.limit)}
                 </Text>
                 <Text style={styles.detailText}>
-                  Cache Size: {formatBytes(metrics.cacheSize)}
+                  {t('debug:performance.details.cacheSize', 'Cache Size')}: {formatBytes(metrics.cacheSize)}
                 </Text>
                 <Text style={styles.detailText}>
-                  App State: {metrics.appState}
+                  {t('debug:performance.details.appState', 'App State')}: {metrics.appState}
                 </Text>
                 <Text style={styles.detailText}>
-                  Low Memory: {metrics.isLowMemory ? 'Yes' : 'No'}
+                  {t('debug:performance.details.lowMemory', 'Low Memory')}: {metrics.isLowMemory ? t('common:yes', 'Yes') : t('common:no', 'No')}
                 </Text>
                 <Text style={styles.detailText}>
-                  Active Alerts: {alerts.length}
+                  {t('debug:performance.details.activeAlerts', 'Active Alerts')}: {alerts.length}
                 </Text>
               </View>
             </AnimatedCard>

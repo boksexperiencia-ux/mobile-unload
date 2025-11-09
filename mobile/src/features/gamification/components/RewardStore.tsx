@@ -4,6 +4,7 @@ import { Card, CardContent } from '../../../components/ui/Card';
 import { Button } from '../../../components/ui/Button';
 import { useTheme } from '../../../../app/contexts/ThemeContext';
 import { Reward } from '../store/gamificationSlice';
+import { useI18n } from '@/i18n/hooks';
 
 interface RewardStoreProps {
   rewards: Reward[];
@@ -13,6 +14,7 @@ interface RewardStoreProps {
 
 export function RewardStore({ rewards, userTickets, onPurchase }: RewardStoreProps) {
   const { colors } = useTheme();
+  const { t } = useI18n();
 
   const getCategoryIcon = (category: string) => {
     switch (category) {
@@ -37,18 +39,18 @@ export function RewardStore({ rewards, userTickets, onPurchase }: RewardStorePro
   const handlePurchase = (reward: Reward) => {
     if (userTickets < reward.cost) {
       Alert.alert(
-        'Insufficient Tickets',
-        `You need ${reward.cost - userTickets} more tickets to purchase this reward.`
+        t('store:rewardStore.insufficientTickets', 'Insufficient Tickets'),
+        t('store:rewardStore.needMoreMessage', 'You need {{amount}} more tickets to purchase this reward.', { amount: reward.cost - userTickets })
       );
       return;
     }
 
     Alert.alert(
-      'Confirm Purchase',
-      `Are you sure you want to purchase "${reward.title}" for ${reward.cost} tickets?`,
+      t('store:rewardStore.confirmPurchase', 'Confirm Purchase'),
+      t('store:rewardStore.confirmMessage', 'Are you sure you want to purchase "{{title}}" for {{cost}} tickets?', { title: reward.title, cost: reward.cost }),
       [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Purchase', onPress: () => onPurchase(reward) },
+        { text: t('store:rewardDetail.cancel', 'Cancel'), style: 'cancel' },
+        { text: t('store:rewardStore.purchase', 'Purchase'), onPress: () => onPurchase(reward) },
       ]
     );
   };
@@ -66,7 +68,7 @@ export function RewardStore({ rewards, userTickets, onPurchase }: RewardStorePro
             </View>
             {!item.isAvailable && (
               <View style={styles.unavailableBadge}>
-                <Text style={styles.unavailableText}>Unavailable</Text>
+                <Text style={styles.unavailableText}>{t('store:rewardStore.unavailable', 'Unavailable')}</Text>
               </View>
             )}
           </View>
@@ -92,12 +94,12 @@ export function RewardStore({ rewards, userTickets, onPurchase }: RewardStorePro
           
           {item.isLimited && item.limitedQuantity && (
             <Text style={[styles.limitedText, { color: '#EF4444' }]}>
-              Limited: {item.limitedQuantity} left
+              {t('store:rewardStore.limited', 'Limited: {{quantity}} left', { quantity: item.limitedQuantity })}
             </Text>
           )}
           
           <Button
-            title={canAfford ? 'Purchase' : 'Not Enough Tickets'}
+            title={canAfford ? t('store:rewardStore.purchase', 'Purchase') : t('store:rewardStore.notEnoughTickets', 'Not Enough Tickets')}
             onPress={() => handlePurchase(item)}
             disabled={!canAfford || !item.isAvailable}
             style={[
@@ -113,7 +115,7 @@ export function RewardStore({ rewards, userTickets, onPurchase }: RewardStorePro
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={[styles.title, { color: colors.foreground }]}>Reward Store</Text>
+        <Text style={[styles.title, { color: colors.foreground }]}>{t('store:rewardStore.title', 'Reward Store')}</Text>
         <View style={styles.ticketsContainer}>
           <Text style={styles.ticketsIcon}>🎫</Text>
           <Text style={[styles.ticketsValue, { color: colors.foreground }]}>

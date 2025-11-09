@@ -83,5 +83,123 @@
     "ticket_plural": "billets",
     "event": "événement",
     "event_plural": "événements"
+  },
+  "errors": {
+    "boundary": {
+      "title": "Oups! Quelque chose s'est mal passé",
+      "message": "Nous avons rencontré une erreur inattendue. Ne vous inquiétez pas, vos données sont en sécurité.",
+      "tryAgain": "Réessayer",
+      "errorDetails": "Détails de l'erreur (Développement uniquement)",
+      "errorMessage": "Message d'erreur:",
+      "stackTrace": "Trace de pile:",
+      "componentStack": "Pile de composants:",
+      "screenError": "Erreur d'écran",
+      "screenErrorMessage": "Cet écran a rencontré une erreur. Veuillez revenir en arrière et réessayer.",
+      "componentFailedToLoad": "{{componentName}} n'a pas pu se charger"
+    }
+  },
+  "pickers": {
+    "dateTime": {
+      "title": "Sélecteur de date et heure",
+      "placeholder": "Sélectionner la date et l'heure",
+      "mode": "Mode:",
+      "selected": "Sélectionné: {{date}}",
+      "integrationReady": "Prêt pour l'intégration avec @react-native-community/datetimepicker"
+    },
+    "color": {
+      "title": "Choisir la couleur",
+      "tapToSelect": "Appuyez sur n'importe quelle couleur pour la sélectionner",
+      "customizationInfo": "Parfait pour les thèmes, les accents et la personnalisation"
+    },
+    "map": {
+      "title": "Carte familiale",
+      "interactiveMap": "Carte interactive",
+      "tapToIntegrate": "Appuyez pour intégrer avec la bibliothèque de cartes",
+      "savedLocations": "Emplacements enregistrés"
+    }
+  },
+  "list": {
+    "loading": "Chargement...",
+    "loadingMore": "Chargement de plus...",
+    "error": "Erreur: {{error}}",
+    "tapToRetry": "Appuyez pour réessayer",
+    "noData": "Aucune donnée disponible"
+  },
+  "richTextEditor": {
+    "title": "Éditeur de texte enrichi",
+    "characters": "Caractères: {{count}}",
+    "comingSoon": "Formatage de texte enrichi à venir"
+  },
+  "sync": {
+    "modal": {
+      "title": "État de synchronisation",
+      "done": "Terminé",
+      "connectionStatus": "État de la connexion",
+      "online": "En ligne",
+      "offline": "Hors ligne",
+      "syncing": "Synchronisation...",
+      "lastSync": "Dernière synchronisation",
+      "neverSynced": "Jamais synchronisé",
+      "actionQueue": "File d'attente des actions",
+      "pending": "En attente",
+      "failed": "Échoué",
+      "completed": "Terminé",
+      "dataConflicts": "Conflits de données ({{count}})",
+      "useLocal": "Utiliser local",
+      "useServer": "Utiliser serveur",
+      "forceSync": "Forcer la synchronisation",
+      "clearCompletedActions": "Effacer les actions terminées",
+      "storageUsage": "Utilisation du stockage",
+      "total": "Total: {{size}} Ko",
+      "asyncStorage": "AsyncStorage: {{size}} Ko",
+      "sqlite": "SQLite: {{size}} Ko",
+      "syncComplete": "Synchronisation terminée",
+      "dataSynchronized": "Données synchronisées avec succès",
+      "syncError": "Erreur de synchronisation",
+      "clearConfirmTitle": "Effacer les actions terminées",
+      "clearConfirmMessage": "Cela supprimera toutes les actions terminées de la file d'attente. Continuer?",
+      "success": "Succès",
+      "completedActionsCleared": "Actions terminées effacées",
+      "conflictResolved": "Conflit résolu",
+      "usedVersion": "Version {{resolution}} utilisée",
+      "failedToResolve": "Échec de la résolution du conflit"
+    }
+  },
+  "media": {
+    "document": {
+      "previewNotAvailable": "Aperçu du document non disponible",
+      "openExternal": "Ouvrir dans un visualiseur externe",
+      "download": "Télécharger",
+      "downloadFunctionality": "Fonctionnalité de téléchargement de documents à venir",
+      "shareFunctionality": "Fonctionnalité de partage de documents à venir"
+    },
+    "video": {
+      "fullScreenFunctionality": "Lecteur vidéo plein écran à venir",
+      "description": "Composant lecteur vidéo - Prêt pour l'intégration avec des bibliothèques vidéo comme react-native-video"
+    }
+  },
+  "progressChart": {
+    "totalProgress": "Progrès total: {{total}}%"
+  },
+  "app": {
+    "initializing": "Initialisation de NestQuest...",
+    "initError": "Note: {{error}}"
+  },
+  "test": {
+    "nativewind": {
+      "title": "Test NativeWind + RNR",
+      "subtitle": "Test des classes TailwindCSS et des composants React Native Reusables",
+      "cardTitle": "Composant Carte",
+      "cardDescription": "Cette carte utilise des classes Tailwind pour le style",
+      "buttonVariants": "Variantes de Boutons:",
+      "defaultButton": "Bouton Par Défaut",
+      "outlineButton": "Bouton Contour",
+      "destructiveButton": "Bouton Destructif",
+      "largeSecondary": "Grand Secondaire",
+      "smallGhost": "Petit Fantôme",
+      "colorPalette": "Palette de Couleurs:",
+      "flex1": "Flex 1",
+      "successMessage": "✅ NativeWind fonctionne correctement!"
+    }
   }
 }

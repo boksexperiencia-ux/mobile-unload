@@ -15,6 +15,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useNavigation, useRoute } from '@/utils/navigation';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Modal, StyleSheet } from 'react-native';
+import { useI18n } from '@/i18n/hooks';
 
 interface Reward {
   id: string;
@@ -46,6 +47,7 @@ export default function RewardDetailScreen() {
   const navigation = useNavigation();
   const route = useRoute();
   const toast = useToast();
+  const { t } = useI18n();
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [isRedeeming, setIsRedeeming] = useState(false);
   const [userTickets] = useState(247);
@@ -87,8 +89,8 @@ export default function RewardDetailScreen() {
     setShowConfirmModal(false);
 
     toast.show({
-      title: 'Reward Redeemed! 🎉',
-      description: `${reward.name} has been added to your inventory`,
+      title: t('store:rewardDetail.redeemSuccess', 'Reward Redeemed! 🎉'),
+      description: t('store:rewardDetail.redeemSuccessMessage', '{{name}} has been added to your inventory', { name: reward.name }),
       bg: 'success.500',
       placement: 'top',
     });
@@ -117,10 +119,10 @@ export default function RewardDetailScreen() {
           leftIcon={<Ionicons name="arrow-back" size={20} color="#8B5CF6" />}
           borderRadius="xl"
         >
-          Back
+          {t('store:rewardDetail.back', 'Back')}
         </Button>
         <Heading size="md" color="magical.orange">
-          Reward Details
+          {t('store:rewardDetail.title', 'Reward Details')}
         </Heading>
         <HStack
           alignItems="center"
@@ -222,7 +224,7 @@ export default function RewardDetailScreen() {
                 alignItems="center"
               >
                 <Text fontSize="sm" color="gray.600" mb={2}>
-                  Cost
+                  {t('store:rewardDetail.cost', 'Cost')}
                 </Text>
                 <HStack alignItems="center" space={2}>
                   <Ionicons name="star" size={32} color="#F59E0B" />
@@ -230,7 +232,7 @@ export default function RewardDetailScreen() {
                     {reward.cost}
                   </Text>
                   <Text fontSize="lg" color="gray.600">
-                    tickets
+                    {t('store:rewardDetail.tickets', 'tickets')}
                   </Text>
                 </HStack>
               </Box>
@@ -241,7 +243,7 @@ export default function RewardDetailScreen() {
           <Box bg="white" borderRadius="3xl" shadow={4} p={6}>
             <VStack space={4}>
               <Heading size="md" color="gray.800">
-                What's Included
+                {t('store:rewardDetail.whatsIncluded', "What's Included")}
               </Heading>
               <VStack space={3}>
                 {reward.details.map((detail, index) => (
@@ -279,7 +281,7 @@ export default function RewardDetailScreen() {
                 <Ionicons name="information-circle" size={24} color="#3B82F6" />
                 <VStack flex={1}>
                   <Text fontWeight="bold" color="blue.700" mb={1}>
-                    How to Redeem
+                    {t('store:rewardDetail.howToRedeem', 'How to Redeem')}
                   </Text>
                   <Text color="blue.600" fontSize="sm">
                     {reward.redeemInstructions}
@@ -304,12 +306,15 @@ export default function RewardDetailScreen() {
                 bg: 'gray.300',
               }}
             >
-              {canAfford ? 'Redeem Reward' : `Need ${reward.cost - userTickets} More Tickets`}
+              {canAfford 
+                ? t('store:rewardDetail.redeemReward', 'Redeem Reward')
+                : t('store:rewardDetail.needMoreTickets', 'Need {{amount}} More Tickets', { amount: reward.cost - userTickets })
+              }
             </Button>
 
             {!canAfford && (
               <Text textAlign="center" color="gray.500" fontSize="sm">
-                Complete more quests to earn tickets!
+                {t('store:rewardDetail.completeMoreQuests', 'Complete more quests to earn tickets!')}
               </Text>
             )}
           </VStack>
@@ -338,19 +343,19 @@ export default function RewardDetailScreen() {
                 {reward.icon}
               </Text>
               <Heading size="lg" color="white" textAlign="center">
-                Confirm Redemption
+                {t('store:rewardDetail.confirmRedemption', 'Confirm Redemption')}
               </Heading>
             </LinearGradient>
 
             <VStack space={4} p={6}>
               <Text textAlign="center" color="gray.700" fontSize="md">
-                Are you sure you want to redeem
+                {t('store:rewardDetail.confirmMessage', 'Are you sure you want to redeem')}
               </Text>
               <Text textAlign="center" fontWeight="bold" color="gray.800" fontSize="lg">
                 {reward.name}
               </Text>
               <Text textAlign="center" color="gray.600" fontSize="sm">
-                for <Text fontWeight="bold">{reward.cost} tickets</Text>?
+                {t('store:rewardDetail.forTickets', 'for')} <Text fontWeight="bold">{reward.cost} {t('store:rewardDetail.tickets', 'tickets')}</Text>?
               </Text>
 
               <Box
@@ -360,15 +365,15 @@ export default function RewardDetailScreen() {
                 mt={2}
               >
                 <HStack justifyContent="space-between">
-                  <Text color="gray.600">Your Balance:</Text>
+                  <Text color="gray.600">{t('store:rewardDetail.yourBalance', 'Your Balance:')}</Text>
                   <Text fontWeight="bold" color="gray.800">
-                    {userTickets} tickets
+                    {userTickets} {t('store:rewardDetail.tickets', 'tickets')}
                   </Text>
                 </HStack>
                 <HStack justifyContent="space-between" mt={1}>
-                  <Text color="gray.600">After Redemption:</Text>
+                  <Text color="gray.600">{t('store:rewardDetail.afterRedemption', 'After Redemption:')}</Text>
                   <Text fontWeight="bold" color={userTickets - reward.cost < 20 ? 'orange.600' : 'green.600'}>
-                    {userTickets - reward.cost} tickets
+                    {userTickets - reward.cost} {t('store:rewardDetail.tickets', 'tickets')}
                   </Text>
                 </HStack>
               </Box>
@@ -381,7 +386,7 @@ export default function RewardDetailScreen() {
                   onPress={() => setShowConfirmModal(false)}
                   isDisabled={isRedeeming}
                 >
-                  Cancel
+                  {t('store:rewardDetail.cancel', 'Cancel')}
                 </Button>
                 <Button
                   flex={1}
@@ -393,7 +398,7 @@ export default function RewardDetailScreen() {
                   leftIcon={!isRedeeming ? <Ionicons name="checkmark-circle" size={20} color="white" /> : undefined}
                   shadow={6}
                 >
-                  {isRedeeming ? 'Redeeming...' : 'Confirm'}
+                  {isRedeeming ? t('store:rewardDetail.redeeming', 'Redeeming...') : t('store:rewardDetail.confirm', 'Confirm')}
                 </Button>
               </HStack>
             </VStack>

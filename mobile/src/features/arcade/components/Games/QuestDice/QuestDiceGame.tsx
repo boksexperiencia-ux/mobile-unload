@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Animated, Alert } from 'react-native';
 import { useTheme } from '../../../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 interface QuestDiceGameProps {
   onGameEnd?: (score: number) => void;
@@ -8,6 +9,7 @@ interface QuestDiceGameProps {
 
 export const QuestDiceGame: React.FC<QuestDiceGameProps> = ({ onGameEnd }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
   const [score, setScore] = useState(0);
   const [rolls, setRolls] = useState(10);
   const [gameStarted, setGameStarted] = useState(false);
@@ -74,14 +76,14 @@ export const QuestDiceGame: React.FC<QuestDiceGameProps> = ({ onGameEnd }) => {
       const space = questSpaces[newPosition];
       setScore(prev => Math.max(0, prev + space.points));
       
-      let message = `Rolled ${dice1} + ${dice2} = ${total}\nLanded on ${space.icon} ${space.name}`;
+      let message = `${t('arcade:questDice.messages.rolled', 'Rolled {{dice1}} + {{dice2}} = {{total}}', { dice1, dice2, total })}\n${t('arcade:questDice.messages.landedOn', 'Landed on {{icon}} {{name}}', { icon: space.icon, name: space.name })}`;
       if (space.points > 0) {
-        message += `\n+${space.points} points!`;
+        message += `\n${t('arcade:questDice.messages.pointsGained', '+{{points}} points!', { points: space.points })}`;
       } else if (space.points < 0) {
-        message += `\n${space.points} points!`;
+        message += `\n${t('arcade:questDice.messages.pointsLost', '{{points}} points!', { points: space.points })}`;
       }
       
-      Alert.alert('Dice Roll Result', message);
+      Alert.alert(t('arcade:questDice.messages.rollResult', 'Dice Roll Result'), message);
 
       if (rolls - 1 <= 0) {
         endGame();
@@ -93,12 +95,20 @@ export const QuestDiceGame: React.FC<QuestDiceGameProps> = ({ onGameEnd }) => {
     setGameStarted(false);
     onGameEnd?.(score);
     
+    const message = score > 300 
+      ? t('arcade:questDice.messages.legendaryAdventurer', 'Legendary Adventurer!') 
+      : score > 200 
+        ? t('arcade:questDice.messages.braveHero', 'Brave Hero!') 
+        : score > 100 
+          ? t('arcade:questDice.messages.skilledExplorer', 'Skilled Explorer!') 
+          : t('arcade:questDice.messages.keepAdventuring', 'Keep Adventuring!');
+    
     Alert.alert(
-      'Quest Complete!',
-      `Final Score: ${score} points\n${score > 300 ? 'Legendary Adventurer!' : score > 200 ? 'Brave Hero!' : score > 100 ? 'Skilled Explorer!' : 'Keep Adventuring!'}`,
+      t('arcade:questDice.messages.questComplete', 'Quest Complete!'),
+      `${t('arcade:questDice.messages.finalScore', 'Final Score: {{score}} points', { score })}\n${message}`,
       [
-        { text: 'New Quest', onPress: startGame },
-        { text: 'Exit' }
+        { text: t('arcade:questDice.messages.newQuest', 'New Quest'), onPress: startGame },
+        { text: t('arcade:questDice.messages.exit', 'Exit') }
       ]
     );
   };
@@ -112,17 +122,17 @@ export const QuestDiceGame: React.FC<QuestDiceGameProps> = ({ onGameEnd }) => {
     return (
       <View style={[styles.container, { backgroundColor: colors.background }]}>
         <View style={styles.welcomeContainer}>
-          <Text style={[styles.gameTitle, { color: colors.text }]}>🎲 Quest Dice</Text>
+          <Text style={[styles.gameTitle, { color: colors.text }]}>🎲 {t('arcade:questDice.title', 'Quest Dice')}</Text>
           <Text style={[styles.gameDescription, { color: colors.text }]}>
-            Roll the dice to move through the quest board and collect points!
+            {t('arcade:questDice.description', 'Roll the dice to move through the quest board and collect points!')}
           </Text>
           <Text style={[styles.gameInstructions, { color: colors.text }]}>
-            • Roll two dice to move{'\n'}
-            • Land on different spaces for rewards or challenges{'\n'}
-            • Collect points to become a legendary adventurer!
+            {t('arcade:questDice.instructions.line1', '• Roll two dice to move')}{'\n'}
+            {t('arcade:questDice.instructions.line2', '• Land on different spaces for rewards or challenges')}{'\n'}
+            {t('arcade:questDice.instructions.line3', '• Collect points to become a legendary adventurer!')}
           </Text>
           <TouchableOpacity style={styles.startButton} onPress={startGame}>
-            <Text style={styles.startButtonText}>Start Quest</Text>
+            <Text style={styles.startButtonText}>{t('arcade:questDice.actions.startQuest', 'Start Quest')}</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -137,13 +147,13 @@ export const QuestDiceGame: React.FC<QuestDiceGameProps> = ({ onGameEnd }) => {
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={styles.header}>
-        <Text style={[styles.scoreText, { color: colors.text }]}>Score: {score}</Text>
-        <Text style={[styles.rollsText, { color: colors.text }]}>Rolls: {rolls}</Text>
+        <Text style={[styles.scoreText, { color: colors.text }]}>{t('arcade:questDice.stats.score', 'Score')}: {score}</Text>
+        <Text style={[styles.rollsText, { color: colors.text }]}>{t('arcade:questDice.stats.rolls', 'Rolls')}: {rolls}</Text>
       </View>
 
       {/* Quest Board */}
       <View style={styles.questBoard}>
-        <Text style={[styles.boardTitle, { color: colors.text }]}>Quest Board</Text>
+        <Text style={[styles.boardTitle, { color: colors.text }]}>{t('arcade:questDice.board.title', 'Quest Board')}</Text>
         <View style={styles.spacesContainer}>
           {questSpaces.map((space, index) => (
             <View
@@ -170,7 +180,7 @@ export const QuestDiceGame: React.FC<QuestDiceGameProps> = ({ onGameEnd }) => {
 
       {/* Dice Area */}
       <View style={styles.diceContainer}>
-        <Text style={[styles.diceTitle, { color: colors.text }]}>Roll the Dice</Text>
+        <Text style={[styles.diceTitle, { color: colors.text }]}>{t('arcade:questDice.actions.rollDice', 'Roll the Dice')}</Text>
         <View style={styles.diceArea}>
           {lastRoll.length > 0 ? (
             <View style={styles.diceResults}>
@@ -194,7 +204,7 @@ export const QuestDiceGame: React.FC<QuestDiceGameProps> = ({ onGameEnd }) => {
           
           {lastRoll.length > 0 && (
             <Text style={[styles.rollTotal, { color: colors.text }]}>
-              Total: {lastRoll[0] + lastRoll[1]}
+              {t('arcade:questDice.board.total', 'Total: {{total}}', { total: lastRoll[0] + lastRoll[1] })}
             </Text>
           )}
         </View>
@@ -205,7 +215,7 @@ export const QuestDiceGame: React.FC<QuestDiceGameProps> = ({ onGameEnd }) => {
           disabled={rolls <= 0 || isRolling}
         >
           <Text style={styles.rollButtonText}>
-            {isRolling ? 'Rolling...' : 'ROLL DICE'}
+            {isRolling ? t('arcade:questDice.actions.rolling', 'Rolling...') : t('arcade:questDice.actions.rollDice', 'ROLL DICE')}
           </Text>
         </TouchableOpacity>
       </View>

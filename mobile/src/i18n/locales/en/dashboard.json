@@ -53,5 +53,34 @@
     "recentAchievements": "Recent Achievements",
     "ticketsAvailable": "{{count}} ticket available",
     "ticketsAvailable_plural": "{{count}} tickets available"
+  },
+  "wellness": {
+    "title": "Wellness",
+    "familyScore": "Family Score",
+    "activeToday": "Active Today",
+    "healthTasks": "Health Tasks",
+    "reminders": "Reminders",
+    "statusMessage": "Family wellness is looking great! 🌟"
+  },
+  "simple": {
+    "greeting": "Good day,",
+    "welcomeMessage": "Welcome to NestQuest",
+    "stats": {
+      "completed": "Completed",
+      "inProgress": "In Progress",
+      "available": "Available"
+    },
+    "quickActions": {
+      "title": "Quick Actions",
+      "viewAllTasks": "View All Tasks",
+      "createNewMission": "Create New Mission",
+      "viewProfile": "View Profile"
+    },
+    "familyOverview": {
+      "title": "Family Overview",
+      "totalMembers": "Total Family Members: {{count}}",
+      "activeMissions": "Active Missions: {{count}}",
+      "completedToday": "Completed Today: {{count}}"
+    }
   }
 }

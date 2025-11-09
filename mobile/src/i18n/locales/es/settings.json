@@ -689,6 +689,57 @@
     },
     "reset": "Restaurar Predeterminado"
   },
+  "profile": {
+    "title": "Mi Perfil",
+    "noUserData": "No hay datos de usuario disponibles",
+    "avatar": {
+      "label": "Avatar de perfil para {{name}}",
+      "changeHint": "Toca dos veces para cambiar tu avatar"
+    },
+    "editProfile": "Editar Perfil",
+    "editProfileHint": "Toca dos veces para editar tu información de perfil",
+    "quickActions": "Acciones Rápidas",
+    "actions": {
+      "viewStats": "Ver Estadísticas",
+      "viewStatsHint": "Toca dos veces para ver estadísticas detalladas y progreso",
+      "viewAchievements": "Ver Logros",
+      "viewAchievementsHint": "Toca dos veces para ver todos tus logros",
+      "viewFamily": "Familia",
+      "viewFamilyHint": "Toca dos veces para ver los miembros de la familia",
+      "settingsHint": "Toca dos veces para abrir configuración"
+    },
+    "stats": {
+      "xp": "XP",
+      "tickets": "Boletos",
+      "streak": "Racha"
+    },
+    "errors": {
+      "noUserData": "No hay datos de usuario disponibles"
+    }
+  },
+  "userProfile": {
+    "title": "Mi Perfil",
+    "loading": "Cargando...",
+    "loadError": "Error al cargar la configuración",
+    "profileInfo": "Información del Perfil",
+    "userId": "ID DE USUARIO",
+    "household": "HOGAR",
+    "appearance": "Apariencia",
+    "proMode": "Modo Pro",
+    "playMode": "Modo Juego",
+    "professional": "Profesional",
+    "playful": "Divertido",
+    "preferences": "Preferencias",
+    "autoSave": "Guardar Cambios Automáticamente",
+    "autoSaveDescription": "Guardar configuración automáticamente",
+    "extendedAnalytics": "Análisis Extendido",
+    "extendedAnalyticsDescription": "Compartir datos de uso detallados",
+    "changePassword": "Cambiar Contraseña",
+    "downloadData": "Descargar Mis Datos",
+    "deleteAccount": "Eliminar Cuenta",
+    "themeChanged": "Tema cambiado a Modo {{theme}}",
+    "updateError": "Error al actualizar el tema"
+  },
   "advanced": {
     "loading": "Cargando configuración...",
     "loadingError": "Error al cargar la configuración",

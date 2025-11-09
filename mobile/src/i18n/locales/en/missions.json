@@ -228,5 +228,106 @@
       "totalValueFormat": "{{xp}} XP + {{tickets}} Tickets",
       "motivationMessage": "Complete this mission to earn these rewards! 🌟"
     }
+  },
+  "chores": {
+    "title": "Chores",
+    "subtitle": "Keep the home organized and earn rewards",
+    "areas": {
+      "kitchen": "Kitchen",
+      "bathroom": "Bathroom",
+      "livingRoom": "Living Room",
+      "bedroom": "Bedroom",
+      "laundry": "Laundry",
+      "exterior": "Exterior",
+      "all": "All"
+    },
+    "types": {
+      "obligatory": "Obligatory",
+      "optional": "Optional",
+      "external": "External"
+    },
+    "priority": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "stats": {
+      "overallProgress": "Overall Progress",
+      "pending": "Pending",
+      "completed": "Completed",
+      "obligatory": "Obligatory",
+      "completedOf": "{{completed}} of {{total}} completed"
+    },
+    "filters": {
+      "filterByArea": "Filter by Area"
+    },
+    "sections": {
+      "pending": "Pending ({{count}})",
+      "completed": "Completed ({{count}})"
+    },
+    "modal": {
+      "area": "Area",
+      "description": "Description",
+      "type": "Type",
+      "priority": "Priority",
+      "rewardsForCompleting": "Rewards for completing",
+      "coins": "Coins",
+      "cancel": "Cancel",
+      "complete": "Complete",
+      "close": "Close",
+      "completed": "Completed"
+    },
+    "empty": {
+      "noTasks": "No pending tasks"
+    }
+  },
+  "tasks": {
+    "title": "Quest Board",
+    "subtitle": "Complete quests to earn XP and tickets!",
+    "progress": {
+      "dailyProgress": "Daily Progress",
+      "keepUpWork": "Keep up the great work!",
+      "questProgress": "Quest Progress",
+      "complete": "{{completed}}/{{total}} Complete"
+    },
+    "categories": {
+      "allQuests": "All Quests",
+      "home": "Home",
+      "health": "Health",
+      "learning": "Learning",
+      "family": "Family",
+      "household": "Household",
+      "personal": "Personal"
+    },
+    "difficulty": {
+      "easy": "EASY",
+      "medium": "MEDIUM",
+      "hard": "HARD"
+    },
+    "status": {
+      "available": "Available",
+      "inProgress": "In Progress",
+      "completed": "Completed",
+      "expired": "Expired"
+    },
+    "actions": {
+      "completing": "Completing...",
+      "complete": "Complete",
+      "done": "Done!"
+    },
+    "empty": {
+      "noMissions": "No missions available",
+      "checkBack": "Check back later for new quests to complete!"
+    },
+    "loading": {
+      "loadingMissions": "Loading missions..."
+    },
+    "toast": {
+      "error": "Error",
+      "errorLoading": "Failed to load missions. Please try again.",
+      "errorCompleting": "Failed to complete mission. Please try again.",
+      "missionCompleted": "Mission Completed! 🎉",
+      "earnedRewards": "You earned {{xp}} XP and {{tickets}} tickets!"
+    }
   }
 }

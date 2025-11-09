@@ -61,7 +61,16 @@
     "channelsCount": "{{count}} channels",
     "channelsCount_one": "{{count}} channel",
     "backToChat": "Back to chat",
-    "failedToLoad": "Failed to load channels"
+    "failedToLoad": "Failed to load channels",
+    "errorMinLength": "Channel name must be at least 2 characters long",
+    "errorMaxLength": "Channel name must be less than 50 characters",
+    "charactersCount": "{{count}}/50 characters",
+    "charactersCountLong": "{{count}}/200 characters",
+    "publicType": "Public",
+    "publicTypeDescription": "Anyone in the family can join",
+    "privateTypeDescription": "Only invited members can join",
+    "selectAll": "Select All",
+    "deselectAll": "Deselect All"
   },
   "messages": {
     "title": "Messages",
@@ -77,11 +86,13 @@
     "deleteConfirm": "Are you sure you want to delete this message?",
     "deleteSuccess": "Message deleted",
     "deleteError": "Failed to delete message",
-    "edited": "Edited",
+    "edited": "(edited)",
     "pinned": "Pinned",
     "noMessages": "No messages yet",
     "loadingMessages": "Loading messages...",
-    "loadMore": "Load more messages"
+    "loadMore": "Load more messages",
+    "messageTooLong": "Message too long",
+    "messageLengthLimit": "Please keep your message under 2000 characters."
   },
   "messageOptions": {
     "copy": "Copy",
@@ -117,7 +128,8 @@
     "noResults": "No results found",
     "searchPlaceholder": "Search...",
     "recentSearches": "Recent Searches",
-    "clearHistory": "Clear History"
+    "clearHistory": "Clear History",
+    "adjustSearchTerms": "Try adjusting your search terms"
   },
   "messageHistory": {
     "title": "Message History",
@@ -318,6 +330,47 @@
     "close": "Close",
     "zoom": "Zoom",
     "next": "Next",
-    "previous": "Previous"
+    "previous": "Previous",
+    "imageSaved": "Image saved to your photo library!",
+    "openFile": "Open File",
+    "openFileMessage": "This feature would open the file with your device's default app.",
+    "instructions": "Double tap to zoom • Pinch to zoom • Drag to pan"
+  },
+  "media": {
+    "selectFile": "Select File",
+    "selectImage": "Select Image",
+    "browseFiles": "Browse Files",
+    "supportedFileTypes": "Supported File Types",
+    "uploadDescription": "You can upload any file type up to 10MB in size.",
+    "fileLimitations": "File Limitations",
+    "limitationsList": "• Maximum file size: 10MB\n• All file types are supported\n• Files are stored securely\n• Family members can download shared files",
+    "fileTooLarge": "File Too Large",
+    "fileSizeLimit": "Please select a file smaller than 10MB.",
+    "failedToPickDocument": "Failed to pick document",
+    "failedToPickImage": "Failed to pick image from library",
+    "failedToTakePhoto": "Failed to take photo",
+    "permissionRequired": "Permission Required",
+    "libraryPermissionMessage": "Sorry, we need camera roll permissions to select images.",
+    "cameraPermissionMessage": "Sorry, we need camera permissions to take photos.",
+    "takePhoto": "Take Photo",
+    "takePhotoDescription": "Use your camera to take a new photo",
+    "chooseFromLibrary": "Choose from Library",
+    "chooseFromLibraryDescription": "Select an image from your photo library",
+    "fileTypes": {
+      "pdf": "PDF Document",
+      "pdfDesc": "Portable Document Format files",
+      "word": "Word Document",
+      "wordDesc": "Microsoft Word documents",
+      "excel": "Excel Spreadsheet",
+      "excelDesc": "Microsoft Excel files",
+      "powerpoint": "PowerPoint Presentation",
+      "powerpointDesc": "Microsoft PowerPoint files",
+      "text": "Text File",
+      "textDesc": "Plain text documents",
+      "zip": "ZIP Archive",
+      "zipDesc": "Compressed archive files",
+      "document": "Document",
+      "documentDesc": "Various file types"
+    }
   }
 }

@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Card, CardContent } from '../../../components/ui/Card';
 import { useTheme } from '../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 interface XPTrackerProps {
   currentXP: number;
@@ -12,6 +13,7 @@ interface XPTrackerProps {
 
 export function XPTracker({ currentXP, level, totalXP, showProgress = true }: XPTrackerProps) {
   const { colors } = useTheme();
+  const { t } = useI18n();
   
   // Calculate XP needed for next level (100 XP per level)
   const xpForCurrentLevel = (level - 1) * 100;
@@ -25,13 +27,13 @@ export function XPTracker({ currentXP, level, totalXP, showProgress = true }: XP
       <CardContent style={styles.content}>
         <View style={styles.header}>
           <View style={styles.levelContainer}>
-            <Text style={[styles.levelLabel, { color: colors.mutedForeground }]}>Level</Text>
+            <Text style={[styles.levelLabel, { color: colors.mutedForeground }]}>{t('achievements:xpTracker.level', 'Level')}</Text>
             <Text style={[styles.levelValue, { color: colors.foreground }]}>{level}</Text>
           </View>
           
           <View style={styles.xpContainer}>
             <Text style={[styles.xpValue, { color: '#F59E0B' }]}>{currentXP}</Text>
-            <Text style={[styles.xpLabel, { color: colors.mutedForeground }]}>XP</Text>
+            <Text style={[styles.xpLabel, { color: colors.mutedForeground }]}>{t('achievements:xpTracker.xp', 'XP')}</Text>
           </View>
         </View>
         
@@ -39,10 +41,10 @@ export function XPTracker({ currentXP, level, totalXP, showProgress = true }: XP
           <View style={styles.progressSection}>
             <View style={styles.progressInfo}>
               <Text style={[styles.progressText, { color: colors.mutedForeground }]}>
-                {xpInCurrentLevel} / 100 XP
+                {xpInCurrentLevel} / 100 {t('achievements:xpTracker.xp', 'XP')}
               </Text>
               <Text style={[styles.progressText, { color: colors.mutedForeground }]}>
-                {xpNeededForNext} to next level
+                {xpNeededForNext} {t('achievements:xpTracker.toNextLevel', 'to next level')}
               </Text>
             </View>
             
@@ -62,7 +64,7 @@ export function XPTracker({ currentXP, level, totalXP, showProgress = true }: XP
         
         <View style={styles.totalContainer}>
           <Text style={[styles.totalLabel, { color: colors.mutedForeground }]}>
-            Total XP Earned
+            {t('achievements:xpTracker.totalXpEarned', 'Total XP Earned')}
           </Text>
           <Text style={[styles.totalValue, { color: colors.foreground }]}>
             {totalXP.toLocaleString()}

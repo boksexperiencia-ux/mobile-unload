@@ -3,6 +3,7 @@ import { View, Text, StyleSheet } from 'react-native';
 import { Card, CardContent } from '../../../components/ui/Card';
 import { useTheme } from '../../../../app/contexts/ThemeContext';
 import { Streak } from '../store/gamificationSlice';
+import { useI18n } from '@/i18n/hooks';
 
 interface StreakTrackerProps {
   streak: Streak;
@@ -10,6 +11,7 @@ interface StreakTrackerProps {
 
 export function StreakTracker({ streak }: StreakTrackerProps) {
   const { colors } = useTheme();
+  const { t } = useI18n();
   
   const getStreakIcon = (streakCount: number) => {
     if (streakCount >= 30) return '🔥';
@@ -28,12 +30,12 @@ export function StreakTracker({ streak }: StreakTrackerProps) {
   };
   
   const getStreakMessage = (streakCount: number) => {
-    if (streakCount >= 30) return 'Legendary streak!';
-    if (streakCount >= 14) return 'Amazing dedication!';
-    if (streakCount >= 7) return 'Great momentum!';
-    if (streakCount >= 3) return 'Building habits!';
-    if (streakCount >= 1) return 'Keep it up!';
-    return 'Start your streak!';
+    if (streakCount >= 30) return t('achievements:streakTracker.messages.legendary', 'Legendary streak!');
+    if (streakCount >= 14) return t('achievements:streakTracker.messages.amazing', 'Amazing dedication!');
+    if (streakCount >= 7) return t('achievements:streakTracker.messages.great', 'Great momentum!');
+    if (streakCount >= 3) return t('achievements:streakTracker.messages.building', 'Building habits!');
+    if (streakCount >= 1) return t('achievements:streakTracker.messages.keepUp', 'Keep it up!');
+    return t('achievements:streakTracker.messages.start', 'Start your streak!');
   };
   
   const streakColor = getStreakColor(streak.currentStreak);
@@ -48,11 +50,11 @@ export function StreakTracker({ streak }: StreakTrackerProps) {
       <CardContent style={styles.content}>
         <View style={styles.header}>
           <Text style={[styles.title, { color: colors.foreground }]}>
-            Daily Streak
+            {t('achievements:streakTracker.title', 'Daily Streak')}
           </Text>
           {isStreakAtRisk && (
             <View style={styles.riskBadge}>
-              <Text style={styles.riskText}>⚠️ At Risk</Text>
+              <Text style={styles.riskText}>{t('achievements:streakTracker.atRisk', '⚠️ At Risk')}</Text>
             </View>
           )}
         </View>
@@ -65,7 +67,10 @@ export function StreakTracker({ streak }: StreakTrackerProps) {
             {streak.currentStreak}
           </Text>
           <Text style={[styles.streakLabel, { color: colors.mutedForeground }]}>
-            {streak.currentStreak === 1 ? 'day' : 'days'}
+            {streak.currentStreak === 1 
+              ? t('achievements:streakTracker.day', 'day')
+              : t('achievements:streakTracker.days', 'days')
+            }
           </Text>
         </View>
         
@@ -79,7 +84,7 @@ export function StreakTracker({ streak }: StreakTrackerProps) {
               {streak.longestStreak}
             </Text>
             <Text style={[styles.statLabel, { color: colors.mutedForeground }]}>
-              Best Streak
+              {t('achievements:streakTracker.bestStreak', 'Best Streak')}
             </Text>
           </View>
           
@@ -88,14 +93,14 @@ export function StreakTracker({ streak }: StreakTrackerProps) {
               {streak.bonusMultiplier.toFixed(1)}x
             </Text>
             <Text style={[styles.statLabel, { color: colors.mutedForeground }]}>
-              XP Bonus
+              {t('achievements:streakTracker.xpBonus', 'XP Bonus')}
             </Text>
           </View>
         </View>
         
         <View style={styles.progressSection}>
           <Text style={[styles.progressTitle, { color: colors.foreground }]}>
-            Streak Milestones
+            {t('achievements:streakTracker.streakMilestones', 'Streak Milestones')}
           </Text>
           
           <View style={styles.milestonesContainer}>
@@ -129,7 +134,7 @@ export function StreakTracker({ streak }: StreakTrackerProps) {
         
         {daysSinceActivity === 0 && (
           <View style={styles.todayBadge}>
-            <Text style={styles.todayText}>✅ Active today!</Text>
+            <Text style={styles.todayText}>{t('achievements:streakTracker.activeToday', '✅ Active today!')}</Text>
           </View>
         )}
       </CardContent>

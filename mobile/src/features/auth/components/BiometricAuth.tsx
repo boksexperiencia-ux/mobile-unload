@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../../../app/contexts/ThemeContext';
 import { Button } from '../../../components/ui';
 import { authService } from '../services';
+import { useI18n } from '@/i18n/hooks';
 
 export interface BiometricAuthProps {
   onSuccess: () => void;
@@ -13,6 +14,7 @@ export interface BiometricAuthProps {
 
 export function BiometricAuth({ onSuccess, onFallback, onCancel }: BiometricAuthProps) {
   const { colors } = useTheme();
+  const { t } = useI18n();
   const [isAvailable, setIsAvailable] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -37,21 +39,21 @@ export function BiometricAuth({ onSuccess, onFallback, onCancel }: BiometricAuth
         onSuccess();
       } else {
         Alert.alert(
-          'Authentication Failed',
-          'Biometric authentication was not successful. Please try again.',
+          t('auth:biometric.authenticationFailed', 'Authentication Failed'),
+          t('auth:biometric.authenticationNotSuccessful', 'Biometric authentication was not successful. Please try again.'),
           [
-            { text: 'Try Again', onPress: handleBiometricAuth },
-            { text: 'Use Password', onPress: onFallback },
+            { text: t('auth:biometric.tryAgain', 'Try Again'), onPress: handleBiometricAuth },
+            { text: t('auth:biometric.usePassword', 'Use Password'), onPress: onFallback },
           ]
         );
       }
     } catch (error) {
       Alert.alert(
-        'Authentication Error',
-        'An error occurred during biometric authentication.',
+        t('auth:biometric.authenticationError', 'Authentication Error'),
+        t('auth:biometric.errorOccurred', 'An error occurred during biometric authentication.'),
         [
-          { text: 'Try Again', onPress: handleBiometricAuth },
-          { text: 'Use Password', onPress: onFallback },
+          { text: t('auth:biometric.tryAgain', 'Try Again'), onPress: handleBiometricAuth },
+          { text: t('auth:biometric.usePassword', 'Use Password'), onPress: onFallback },
         ]
       );
     } finally {
@@ -97,7 +99,7 @@ export function BiometricAuth({ onSuccess, onFallback, onCancel }: BiometricAuth
           textAlign: 'center',
           marginBottom: 12,
         }}>
-          Biometric Authentication
+          {t('auth:biometric.title', 'Biometric Authentication')}
         </Text>
 
         <Text style={{
@@ -106,20 +108,20 @@ export function BiometricAuth({ onSuccess, onFallback, onCancel }: BiometricAuth
           textAlign: 'center',
           lineHeight: 22,
         }}>
-          Use your fingerprint or face to securely access your NestQuest account
+          {t('auth:biometric.description', 'Use your fingerprint or face to securely access your NestQuest account')}
         </Text>
       </View>
 
       <View style={{ width: '100%', maxWidth: 300 }}>
         <Button
-          title="Authenticate"
+          title={t('auth:biometric.authenticate', 'Authenticate')}
           onPress={handleBiometricAuth}
           loading={isLoading}
           style={{ marginBottom: 16 }}
         />
 
         <Button
-          title="Use Password Instead"
+          title={t('auth:biometric.usePasswordInstead', 'Use Password Instead')}
           onPress={onFallback}
           variant="outline"
           style={{ marginBottom: 16 }}
@@ -137,7 +139,7 @@ export function BiometricAuth({ onSuccess, onFallback, onCancel }: BiometricAuth
               color: colors.mutedForeground,
               fontSize: 14,
             }}>
-              Cancel
+              {t('common:buttons.cancel', 'Cancel')}
             </Text>
           </TouchableOpacity>
         )}

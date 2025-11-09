@@ -2,6 +2,7 @@ import React, { useState, useRef } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, Keyboard } from 'react-native';
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
 import { SendMessageRequest } from '../../types/chat';
+import { useI18n } from '../../../../i18n/hooks';
 
 interface MessageInputProps {
   onSendMessage: (message: SendMessageRequest) => void;
@@ -15,14 +16,17 @@ export const MessageInput: React.FC<MessageInputProps> = ({
   onSendMessage,
   onTyping,
   onAttachmentPress,
-  placeholder = 'Type a message...',
+  placeholder,
   disabled = false,
 }) => {
+  const { t } = useI18n();
   const { colors } = useTheme();
   const [message, setMessage] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const inputRef = useRef<TextInput>(null);
   const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  
+  const defaultPlaceholder = placeholder || t('chat:messages.typeMessage', 'Type a message...');
 
   const handleTextChange = (text: string) => {
     setMessage(text);
@@ -53,7 +57,10 @@ export const MessageInput: React.FC<MessageInputProps> = ({
     }
 
     if (trimmedMessage.length > 2000) {
-      Alert.alert('Message too long', 'Please keep your message under 2000 characters.');
+      Alert.alert(
+        t('chat:messages.messageTooLong', 'Message too long'),
+        t('chat:messages.messageLengthLimit', 'Please keep your message under 2000 characters.')
+      );
       return;
     }
 
@@ -111,7 +118,7 @@ export const MessageInput: React.FC<MessageInputProps> = ({
           ]}
           value={message}
           onChangeText={handleTextChange}
-          placeholder={placeholder}
+          placeholder={defaultPlaceholder}
           placeholderTextColor={colors.mutedForeground}
           multiline
           maxLength={2000}

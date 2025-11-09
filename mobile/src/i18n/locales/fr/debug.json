@@ -1,1 +1,70 @@
-{}
+{
+  "performance": {
+    "title": "Tableau de Bord des Performances",
+    "memory": {
+      "title": "Utilisation de la Mémoire"
+    },
+    "cache": {
+      "title": "État du Cache",
+      "imageCache": "Cache d'Images",
+      "appState": "État de l'Application",
+      "memoryStatus": "État de la Mémoire",
+      "low": "Faible",
+      "normal": "Normal"
+    },
+    "metrics": {
+      "title": "Métriques de Performance",
+      "renderTime": "Temps de Rendu",
+      "navigationTime": "Temps de Navigation"
+    },
+    "alerts": {
+      "title": "Alertes de Performance",
+      "clearAll": "Tout Effacer",
+      "fix": "Corriger"
+    },
+    "controls": {
+      "title": "Contrôles",
+      "showDetails": "Afficher les Détails",
+      "forceCleanup": "Forcer le Nettoyage"
+    },
+    "cleanup": {
+      "title": "Nettoyage des Performances",
+      "message": "Cela effacera les caches et libérera de la mémoire. Continuer?",
+      "action": "Nettoyer"
+    },
+    "details": {
+      "title": "Informations Détaillées",
+      "jsHeapUsed": "Tas JS Utilisé",
+      "jsHeapLimit": "Limite du Tas JS",
+      "cacheSize": "Taille du Cache",
+      "appState": "État de l'Application",
+      "lowMemory": "Mémoire Faible",
+      "activeAlerts": "Alertes Actives"
+    }
+  },
+  "completion": {
+    "title": "Progrès de la Parité des Fonctionnalités",
+    "overallStatus": "État Général",
+    "tasks": "tâches",
+    "remaining": "restantes",
+    "tasksCompleted": "{{completed}} sur {{total}} tâches terminées",
+    "lastUpdated": "Dernière mise à jour: {{date}}",
+    "featureAreas": "Domaines de Fonctionnalités",
+    "features": {
+      "foundation": "Fondation",
+      "dashboard": "Tableau de Bord",
+      "budget": "Budget",
+      "calendar": "Calendrier",
+      "health": "Santé",
+      "offline": "Hors Ligne",
+      "polish": "Finition"
+    },
+    "nextSteps": "Prochaines Étapes",
+    "taskBreakdown": "Répartition des Tâches"
+  },
+  "widget": {
+    "title": "Parité des Fonctionnalités",
+    "next": "Suivant:",
+    "tapHint": "Appuyez pour plus de détails"
+  }
+}

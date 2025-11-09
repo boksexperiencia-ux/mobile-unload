@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Alert } from 'react-native';
 import { useTheme } from '../../../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 interface FamilyFortuneGameProps {
   onGameEnd?: (score: number) => void;
@@ -8,6 +9,7 @@ interface FamilyFortuneGameProps {
 
 export const FamilyFortuneGame: React.FC<FamilyFortuneGameProps> = ({ onGameEnd }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
   const [score, setScore] = useState(0);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [gameStarted, setGameStarted] = useState(false);
@@ -38,9 +40,9 @@ export const FamilyFortuneGame: React.FC<FamilyFortuneGameProps> = ({ onGameEnd 
     setScore(prev => prev + points);
     
     Alert.alert(
-      'Great Answer!',
-      `"${answer}" is worth ${points} points!`,
-      [{ text: 'Continue', onPress: nextQuestion }]
+      t('arcade:familyFortune.messages.greatAnswer', 'Great Answer!'),
+      t('arcade:familyFortune.messages.answerWorth', '"{{answer}}" is worth {{points}} points!', { answer, points }),
+      [{ text: t('arcade:familyFortune.messages.continue', 'Continue'), onPress: nextQuestion }]
     );
   };
 
@@ -55,12 +57,17 @@ export const FamilyFortuneGame: React.FC<FamilyFortuneGameProps> = ({ onGameEnd 
   const endGame = () => {
     setGameStarted(false);
     onGameEnd?.(score);
+    const message = score > 150 
+      ? t('arcade:familyFortune.messages.excellent', 'Excellent!') 
+      : score > 100 
+        ? t('arcade:familyFortune.messages.goodJob', 'Good job!') 
+        : t('arcade:familyFortune.messages.keepPlaying', 'Keep playing!');
     Alert.alert(
-      'Game Over!',
-      `Final Score: ${score} points\n${score > 150 ? 'Excellent!' : score > 100 ? 'Good job!' : 'Keep playing!'}`,
+      t('arcade:familyFortune.messages.gameOver', 'Game Over!'),
+      `${t('arcade:familyFortune.messages.finalScore', 'Final Score: {{score}} points', { score })}\n${message}`,
       [
-        { text: 'Play Again', onPress: startGame },
-        { text: 'Exit' }
+        { text: t('arcade:familyFortune.messages.playAgain', 'Play Again'), onPress: startGame },
+        { text: t('arcade:familyFortune.messages.exit', 'Exit') }
       ]
     );
   };
@@ -69,12 +76,12 @@ export const FamilyFortuneGame: React.FC<FamilyFortuneGameProps> = ({ onGameEnd 
     return (
       <View style={[styles.container, { backgroundColor: colors.background }]}>
         <View style={styles.welcomeContainer}>
-          <Text style={[styles.gameTitle, { color: colors.text }]}>🎯 Family Fortune</Text>
+          <Text style={[styles.gameTitle, { color: colors.text }]}>🎯 {t('arcade:familyFortune.title', 'Family Fortune')}</Text>
           <Text style={[styles.gameDescription, { color: colors.text }]}>
-            Answer survey questions and earn points for popular answers!
+            {t('arcade:familyFortune.description', 'Answer survey questions and earn points for popular answers!')}
           </Text>
           <TouchableOpacity style={styles.startButton} onPress={startGame}>
-            <Text style={styles.startButtonText}>Start Game</Text>
+            <Text style={styles.startButtonText}>{t('arcade:familyFortune.actions.startGame', 'Start Game')}</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -86,9 +93,12 @@ export const FamilyFortuneGame: React.FC<FamilyFortuneGameProps> = ({ onGameEnd 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={styles.header}>
-        <Text style={[styles.scoreText, { color: colors.text }]}>Score: {score}</Text>
+        <Text style={[styles.scoreText, { color: colors.text }]}>{t('arcade:familyFortune.stats.score', 'Score')}: {score}</Text>
         <Text style={[styles.questionNumber, { color: colors.text }]}>
-          Question {currentQuestion + 1} of {questions.length}
+          {t('arcade:familyFortune.stats.questionNumber', 'Question {{current}} of {{total}}', { 
+            current: currentQuestion + 1, 
+            total: questions.length 
+          })}
         </Text>
       </View>
 

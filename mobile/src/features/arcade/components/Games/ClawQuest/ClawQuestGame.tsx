@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Animated, Alert } from 'react-native';
 import { useTheme } from '../../../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 interface ClawQuestGameProps {
   onGameEnd?: (score: number) => void;
@@ -12,6 +13,7 @@ export const ClawQuestGame: React.FC<ClawQuestGameProps> = ({
   onPrizeWon 
 }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
   const [score, setScore] = useState(0);
   const [attempts, setAttempts] = useState(3);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -74,9 +76,18 @@ export const ClawQuestGame: React.FC<ClawQuestGameProps> = ({
       const randomPrize = prizes[Math.floor(Math.random() * prizes.length)];
       setScore(prev => prev + randomPrize.points);
       onPrizeWon?.(randomPrize.name);
-      Alert.alert('Prize Won!', `You grabbed ${randomPrize.name}! +${randomPrize.points} points`);
+      Alert.alert(
+        t('arcade:clawQuest.messages.prizeWon', 'Prize Won!'), 
+        t('arcade:clawQuest.messages.prizeWonDetail', 'You grabbed {{prize}}! +{{points}} points', { 
+          prize: randomPrize.name, 
+          points: randomPrize.points 
+        })
+      );
     } else {
-      Alert.alert('Missed!', 'The claw missed the prize. Try again!');
+      Alert.alert(
+        t('arcade:clawQuest.messages.missed', 'Missed!'), 
+        t('arcade:clawQuest.messages.missedDetail', 'The claw missed the prize. Try again!')
+      );
     }
 
     if (attempts - 1 <= 0) {
@@ -87,12 +98,17 @@ export const ClawQuestGame: React.FC<ClawQuestGameProps> = ({
   const endGame = () => {
     setIsPlaying(false);
     onGameEnd?.(score);
+    const message = score > 200 
+      ? t('arcade:clawQuest.messages.excellent', 'Excellent!') 
+      : score > 100 
+        ? t('arcade:clawQuest.messages.goodJob', 'Good job!') 
+        : t('arcade:clawQuest.messages.keepPracticing', 'Keep practicing!');
     Alert.alert(
-      'Game Over!', 
-      `Final Score: ${score} points\n${score > 200 ? 'Excellent!' : score > 100 ? 'Good job!' : 'Keep practicing!'}`,
+      t('arcade:clawQuest.messages.gameOver', 'Game Over!'), 
+      `${t('arcade:clawQuest.messages.finalScore', 'Final Score: {{score}} points', { score })}\n${message}`,
       [
-        { text: 'Play Again', onPress: startGame },
-        { text: 'Exit', onPress: () => setGameStarted(false) }
+        { text: t('arcade:clawQuest.messages.playAgain', 'Play Again'), onPress: startGame },
+        { text: t('arcade:clawQuest.messages.exit', 'Exit'), onPress: () => setGameStarted(false) }
       ]
     );
   };
@@ -101,18 +117,18 @@ export const ClawQuestGame: React.FC<ClawQuestGameProps> = ({
     return (
       <View style={[styles.container, { backgroundColor: colors.background }]}>
         <View style={styles.welcomeContainer}>
-          <Text style={[styles.gameTitle, { color: colors.text }]}>🎯 Claw Quest</Text>
+          <Text style={[styles.gameTitle, { color: colors.text }]}>🎯 {t('arcade:clawQuest.title', 'Claw Quest')}</Text>
           <Text style={[styles.gameDescription, { color: colors.text }]}>
-            Use the controls to move the claw and grab prizes!
+            {t('arcade:clawQuest.description', 'Use the controls to move the claw and grab prizes!')}
           </Text>
           <Text style={[styles.gameInstructions, { color: colors.text }]}>
-            • Move the claw with arrow buttons{'\n'}
-            • Press DROP to grab prizes{'\n'}
-            • You have 3 attempts{'\n'}
-            • Earn points for each prize!
+            {t('arcade:clawQuest.instructions.line1', '• Move the claw with arrow buttons')}{'\n'}
+            {t('arcade:clawQuest.instructions.line2', '• Press DROP to grab prizes')}{'\n'}
+            {t('arcade:clawQuest.instructions.line3', '• You have 3 attempts')}{'\n'}
+            {t('arcade:clawQuest.instructions.line4', '• Earn points for each prize!')}
           </Text>
           <TouchableOpacity style={styles.startButton} onPress={startGame}>
-            <Text style={styles.startButtonText}>Start Game</Text>
+            <Text style={styles.startButtonText}>{t('arcade:clawQuest.actions.startGame', 'Start Game')}</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -123,8 +139,8 @@ export const ClawQuestGame: React.FC<ClawQuestGameProps> = ({
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       {/* Game Header */}
       <View style={styles.header}>
-        <Text style={[styles.scoreText, { color: colors.text }]}>Score: {score}</Text>
-        <Text style={[styles.attemptsText, { color: colors.text }]}>Attempts: {attempts}</Text>
+        <Text style={[styles.scoreText, { color: colors.text }]}>{t('arcade:clawQuest.stats.score', 'Score')}: {score}</Text>
+        <Text style={[styles.attemptsText, { color: colors.text }]}>{t('arcade:clawQuest.stats.attempts', 'Attempts')}: {attempts}</Text>
       </View>
 
       {/* Game Area */}
@@ -193,7 +209,7 @@ export const ClawQuestGame: React.FC<ClawQuestGameProps> = ({
           onPress={dropClaw}
           disabled={attempts <= 0}
         >
-          <Text style={styles.dropButtonText}>DROP CLAW</Text>
+          <Text style={styles.dropButtonText}>{t('arcade:clawQuest.actions.dropClaw', 'DROP CLAW')}</Text>
         </TouchableOpacity>
       </View>
     </View>

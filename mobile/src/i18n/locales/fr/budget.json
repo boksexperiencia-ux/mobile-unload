@@ -781,6 +781,20 @@
     "addSubgoalError": "Échec de l'ajout du sous-objectif",
     "updateSubgoalError": "Échec de la mise à jour du sous-objectif"
   },
+  "goalsScreen": {
+    "title": "Objectifs Familiaux",
+    "subtitle": "Suivez et atteignez ensemble",
+    "active": "Actifs",
+    "completed": "Terminés",
+    "all": "Tous",
+    "noGoals": "Aucun objectif pour le moment",
+    "createFirstGoal": "Créez votre premier objectif",
+    "daysLeft": "{{count}} jours restants",
+    "daysLeft_one": "1 jour restant",
+    "error": "Erreur",
+    "loadError": "Échec du chargement des objectifs",
+    "updateError": "Échec de la mise à jour du statut de l'objectif"
+  },
   "renewalBudget": {
     "title": "Budget",
     "subtitle": "Analyse des dépenses",

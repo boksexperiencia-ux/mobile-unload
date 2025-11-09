@@ -86,5 +86,37 @@
     "rewardDetail": "Détail de la Récompense",
     "purchaseHistory": "Historique des Achats",
     "earnTickets": "Gagner des Tickets"
+  },
+  "rewardDetail": {
+    "back": "Retour",
+    "title": "Détails de la Récompense",
+    "cost": "Coût",
+    "tickets": "tickets",
+    "whatsIncluded": "Ce qui est Inclus",
+    "howToRedeem": "Comment Échanger",
+    "redeemReward": "Échanger la Récompense",
+    "needMoreTickets": "Besoin de {{amount}} Tickets de Plus",
+    "completeMoreQuests": "Accomplissez plus de quêtes pour gagner des tickets !",
+    "confirmRedemption": "Confirmer l'Échange",
+    "confirmMessage": "Êtes-vous sûr de vouloir échanger",
+    "forTickets": "pour",
+    "yourBalance": "Votre Solde :",
+    "afterRedemption": "Après l'Échange :",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "redeeming": "Échange en cours...",
+    "redeemSuccess": "Récompense Échangée ! 🎉",
+    "redeemSuccessMessage": "{{name}} a été ajouté à votre inventaire"
+  },
+  "rewardStore": {
+    "title": "Boutique de Récompenses",
+    "insufficientTickets": "Tickets Insuffisants",
+    "needMoreMessage": "Vous avez besoin de {{amount}} tickets de plus pour acheter cette récompense.",
+    "confirmPurchase": "Confirmer l'Achat",
+    "confirmMessage": "Êtes-vous sûr de vouloir acheter \"{{title}}\" pour {{cost}} tickets ?",
+    "purchase": "Acheter",
+    "notEnoughTickets": "Pas Assez de Tickets",
+    "unavailable": "Indisponible",
+    "limited": "Limité : {{quantity}} restants"
   }
 }

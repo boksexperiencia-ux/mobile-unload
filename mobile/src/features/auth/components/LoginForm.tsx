@@ -6,6 +6,7 @@ import { useAuth } from '../../../../app/contexts/AuthContext';
 import { Button, Input } from '../../../components/ui';
 import { FormField } from '../../../components/forms';
 import { authService } from '../services';
+import { useI18n } from '@/i18n/hooks';
 
 export interface LoginFormProps {
   onSignUpPress: () => void;
@@ -15,6 +16,7 @@ export interface LoginFormProps {
 export function LoginForm({ onSignUpPress, onForgotPasswordPress }: LoginFormProps) {
   const { colors } = useTheme();
   const { signIn } = useAuth();
+  const { t } = useI18n();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -98,14 +100,14 @@ export function LoginForm({ onSignUpPress, onForgotPasswordPress }: LoginFormPro
           color: colors.foreground,
           marginBottom: 8,
         }}>
-          Welcome Back
+          {t('auth:loginForm.welcomeBack', 'Welcome Back')}
         </Text>
         <Text style={{
           fontSize: 16,
           color: colors.mutedForeground,
           textAlign: 'center',
         }}>
-          Sign in to your NestQuest account
+          {t('auth:loginForm.signInToAccount', 'Sign in to your NestQuest account')}
         </Text>
       </View>
 
@@ -158,13 +160,13 @@ export function LoginForm({ onSignUpPress, onForgotPasswordPress }: LoginFormPro
             fontSize: 14,
             fontWeight: '500',
           }}>
-            Forgot Password?
+            {t('auth:loginForm.forgotPassword', 'Forgot Password?')}
           </Text>
         </TouchableOpacity>
       )}
 
       <Button
-        title="Sign In"
+        title={t('auth:signIn.submit', 'Sign In')}
         onPress={handleSignIn}
         loading={isLoading}
         style={{ marginBottom: 16 }}
@@ -172,7 +174,7 @@ export function LoginForm({ onSignUpPress, onForgotPasswordPress }: LoginFormPro
 
       {biometricAvailable && (
         <Button
-          title="Sign In with Biometrics"
+          title={t('auth:loginForm.signInWithBiometrics', 'Sign In with Biometrics')}
           onPress={handleBiometricSignIn}
           variant="outline"
           style={{ marginBottom: 24 }}
@@ -188,7 +190,7 @@ export function LoginForm({ onSignUpPress, onForgotPasswordPress }: LoginFormPro
           color: colors.mutedForeground,
           fontSize: 14,
         }}>
-          Don't have an account?{' '}
+          {t('auth:loginForm.dontHaveAccount', "Don't have an account?")}{' '}
         </Text>
         <TouchableOpacity onPress={onSignUpPress}>
           <Text style={{
@@ -196,7 +198,7 @@ export function LoginForm({ onSignUpPress, onForgotPasswordPress }: LoginFormPro
             fontSize: 14,
             fontWeight: '600',
           }}>
-            Sign Up
+            {t('auth:signUp.title', 'Sign Up')}
           </Text>
         </TouchableOpacity>
       </View>

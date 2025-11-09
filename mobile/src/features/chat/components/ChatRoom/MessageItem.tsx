@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Image, Pressable } from 'react-native';
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
 import { Message, MessageReaction } from '../../types/chat';
+import { useI18n } from '../../../../i18n/hooks';
 
 interface MessageItemProps {
   message: Message;
@@ -22,6 +23,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({
   onLongPress,
   onReactionPress,
 }) => {
+  const { t } = useI18n();
   const { colors } = useTheme();
   const [imageError, setImageError] = useState(false);
 
@@ -97,7 +99,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({
             { color: isOwn ? colors.primaryForeground : colors.mutedForeground },
           ]}
         >
-          (edited)
+          {t('chat:messages.edited', '(edited)')}
         </Text>
       )}
     </View>
@@ -160,7 +162,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({
           ]}
           numberOfLines={1}
         >
-          {message.attachments[0]?.name || 'File'}
+          {message.attachments[0]?.name || t('chat:attachments.file', 'File')}
         </Text>
         <Text
           style={[

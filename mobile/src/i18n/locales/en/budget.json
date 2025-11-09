@@ -781,6 +781,20 @@
     "addSubgoalError": "Failed to add subgoal",
     "updateSubgoalError": "Failed to update subgoal"
   },
+  "goalsScreen": {
+    "title": "Family Goals",
+    "subtitle": "Track and achieve together",
+    "active": "Active",
+    "completed": "Completed",
+    "all": "All",
+    "noGoals": "No goals yet",
+    "createFirstGoal": "Create your first goal",
+    "daysLeft": "{{count}} days left",
+    "daysLeft_one": "1 day left",
+    "error": "Error",
+    "loadError": "Failed to load goals",
+    "updateError": "Failed to update goal status"
+  },
   "renewalBudget": {
     "title": "Budget",
     "subtitle": "Spending Analysis",

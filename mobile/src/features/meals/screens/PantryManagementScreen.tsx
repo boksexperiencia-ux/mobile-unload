@@ -10,6 +10,7 @@ import {
   TextInput,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useI18n } from '@/i18n/hooks';
 
 interface PantryManagementScreenProps {
   familyId?: string;
@@ -41,27 +42,45 @@ const PantryItemCard: React.FC<PantryItemCardProps> = ({
   onDelete,
   onUse,
 }) => {
+  const { t } = useI18n();
+  
   const getExpirationStatus = () => {
     const today = new Date();
     const expDate = new Date(item.expirationDate);
     const diffTime = expDate.getTime() - today.getTime();
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
     
-    if (diffDays < 0) return { status: 'expired', color: '#F44336', text: 'Expired' };
-    if (diffDays <= 3) return { status: 'expiring', color: '#FF9800', text: `${diffDays} days left` };
-    if (diffDays <= 7) return { status: 'warning', color: '#FFC107', text: `${diffDays} days left` };
-    return { status: 'good', color: '#4CAF50', text: `${diffDays} days left` };
+    if (diffDays < 0) return { 
+      status: 'expired', 
+      color: '#F44336', 
+      text: t('meals:pantryManagement.item.expired', 'Expired') 
+    };
+    if (diffDays <= 3) return { 
+      status: 'expiring', 
+      color: '#FF9800', 
+      text: t('meals:pantryManagement.item.daysLeft', `${diffDays} days left`, { days: diffDays, count: diffDays })
+    };
+    if (diffDays <= 7) return { 
+      status: 'warning', 
+      color: '#FFC107', 
+      text: t('meals:pantryManagement.item.daysLeft', `${diffDays} days left`, { days: diffDays, count: diffDays })
+    };
+    return { 
+      status: 'good', 
+      color: '#4CAF50', 
+      text: t('meals:pantryManagement.item.daysLeft', `${diffDays} days left`, { days: diffDays, count: diffDays })
+    };
   };
 
   const expirationInfo = getExpirationStatus();
 
   const handleDelete = () => {
     Alert.alert(
-      'Remove Item',
-      `Remove "${item.name}" from pantry?`,
+      t('meals:pantryManagement.actions.removeItem', 'Remove Item'),
+      t('meals:pantryManagement.actions.removeConfirm', `Remove "${item.name}" from pantry?`, { name: item.name }),
       [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Remove', style: 'destructive', onPress: onDelete },
+        { text: t('meals:pantryManagement.actions.cancel', 'Cancel'), style: 'cancel' },
+        { text: t('meals:pantryManagement.actions.remove', 'Remove'), style: 'destructive', onPress: onDelete },
       ]
     );
   };
@@ -74,7 +93,9 @@ const PantryItemCard: React.FC<PantryItemCardProps> = ({
           {item.isLowStock && (
             <View style={styles.lowStockBadge}>
               <Ionicons name="warning" size={12} color="#fff" />
-              <Text style={styles.lowStockText}>Low</Text>
+              <Text style={styles.lowStockText}>
+                {t('meals:pantryManagement.item.low', 'Low')}
+              </Text>
             </View>
           )}
         </View>
@@ -93,7 +114,9 @@ const PantryItemCard: React.FC<PantryItemCardProps> = ({
           </View>
         </View>
         
-        <Text style={styles.addedBy}>Added by {item.addedBy}</Text>
+        <Text style={styles.addedBy}>
+          {t('meals:pantryManagement.item.addedBy', `Added by ${item.addedBy}`, { name: item.addedBy })}
+        </Text>
       </View>
 
       <View style={styles.itemActions}>
@@ -115,6 +138,7 @@ export const PantryManagementScreen: React.FC<PantryManagementScreenProps> = ({
   familyId = 'default',
   onNavigate,
 }) => {
+  const { t } = useI18n();
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [filterCategory, setFilterCategory] = useState<string>('all');
@@ -190,12 +214,12 @@ export const PantryManagementScreen: React.FC<PantryManagementScreenProps> = ({
 
   const handleUseItem = (itemId: string) => {
     Alert.alert(
-      'Use Item',
-      'How much would you like to use?',
+      t('meals:pantryManagement.actions.useItem', 'Use Item'),
+      t('meals:pantryManagement.actions.usePrompt', 'How much would you like to use?'),
       [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Use Some', onPress: () => console.log('Use some of item:', itemId) },
-        { text: 'Use All', onPress: () => handleDeleteItem(itemId) },
+        { text: t('meals:pantryManagement.actions.cancel', 'Cancel'), style: 'cancel' },
+        { text: t('meals:pantryManagement.actions.useSome', 'Use Some'), onPress: () => console.log('Use some of item:', itemId) },
+        { text: t('meals:pantryManagement.actions.useAll', 'Use All'), onPress: () => handleDeleteItem(itemId) },
       ]
     );
   };
@@ -216,7 +240,7 @@ export const PantryManagementScreen: React.FC<PantryManagementScreenProps> = ({
           <Ionicons name="search" size={20} color="#666" style={styles.searchIcon} />
           <TextInput
             style={styles.searchInput}
-            placeholder="Search pantry items..."
+            placeholder={t('meals:pantryManagement.searchPlaceholder', 'Search pantry items...')}
             value={searchQuery}
             onChangeText={setSearchQuery}
           />
@@ -245,7 +269,7 @@ export const PantryManagementScreen: React.FC<PantryManagementScreenProps> = ({
                 filterCategory === category && styles.categoryButtonTextActive,
               ]}
             >
-              {category === 'all' ? 'All' : category}
+              {t(`meals:pantryManagement.categories.${category}`, category === 'all' ? 'All' : category)}
             </Text>
           </TouchableOpacity>
         ))}
@@ -255,12 +279,16 @@ export const PantryManagementScreen: React.FC<PantryManagementScreenProps> = ({
       <View style={styles.quickActions}>
         <TouchableOpacity style={styles.quickActionButton} onPress={handleAddItem}>
           <Ionicons name="add-circle" size={20} color="#2196F3" />
-          <Text style={styles.quickActionText}>Add Item</Text>
+          <Text style={styles.quickActionText}>
+            {t('meals:pantryManagement.quickActions.addItem', 'Add Item')}
+          </Text>
         </TouchableOpacity>
         
         <TouchableOpacity style={styles.quickActionButton} onPress={handleScanBarcode}>
           <Ionicons name="barcode" size={20} color="#FF9800" />
-          <Text style={styles.quickActionText}>Scan Barcode</Text>
+          <Text style={styles.quickActionText}>
+            {t('meals:pantryManagement.quickActions.scanBarcode', 'Scan Barcode')}
+          </Text>
         </TouchableOpacity>
         
         <TouchableOpacity
@@ -268,7 +296,9 @@ export const PantryManagementScreen: React.FC<PantryManagementScreenProps> = ({
           onPress={() => console.log('Generate shopping list')}
         >
           <Ionicons name="list" size={20} color="#4CAF50" />
-          <Text style={styles.quickActionText}>Shopping List</Text>
+          <Text style={styles.quickActionText}>
+            {t('meals:pantryManagement.quickActions.shoppingList', 'Shopping List')}
+          </Text>
         </TouchableOpacity>
       </View>
 
@@ -279,7 +309,7 @@ export const PantryManagementScreen: React.FC<PantryManagementScreenProps> = ({
             <View style={styles.alert}>
               <Ionicons name="time" size={16} color="#FF9800" />
               <Text style={styles.alertText}>
-                {expiringItems.length} item(s) expiring soon
+                {t('meals:pantryManagement.alerts.expiringSoon', `${expiringItems.length} item(s) expiring soon`, { count: expiringItems.length })}
               </Text>
             </View>
           )}
@@ -287,7 +317,7 @@ export const PantryManagementScreen: React.FC<PantryManagementScreenProps> = ({
             <View style={styles.alert}>
               <Ionicons name="warning" size={16} color="#F44336" />
               <Text style={styles.alertText}>
-                {lowStockItems.length} item(s) running low
+                {t('meals:pantryManagement.alerts.runningLow', `${lowStockItems.length} item(s) running low`, { count: lowStockItems.length })}
               </Text>
             </View>
           )}
@@ -306,13 +336,18 @@ export const PantryManagementScreen: React.FC<PantryManagementScreenProps> = ({
           <View style={styles.emptyState}>
             <Ionicons name="archive" size={64} color="#E0E0E0" />
             <Text style={styles.emptyText}>
-              {searchQuery ? 'No items match your search' : 'Your pantry is empty'}
+              {searchQuery 
+                ? t('meals:pantryManagement.emptyState.noMatch', 'No items match your search')
+                : t('meals:pantryManagement.emptyState.empty', 'Your pantry is empty')
+              }
             </Text>
             <Text style={styles.emptySubtext}>
-              Add items to start tracking your pantry inventory
+              {t('meals:pantryManagement.emptyState.addPrompt', 'Add items to start tracking your pantry inventory')}
             </Text>
             <TouchableOpacity style={styles.addButton} onPress={handleAddItem}>
-              <Text style={styles.addButtonText}>Add First Item</Text>
+              <Text style={styles.addButtonText}>
+                {t('meals:pantryManagement.emptyState.addFirstItem', 'Add First Item')}
+              </Text>
             </TouchableOpacity>
           </View>
         ) : (

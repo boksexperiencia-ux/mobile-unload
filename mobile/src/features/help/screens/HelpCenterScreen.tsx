@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 import { HelpSearch } from '../components/HelpSearch';
 import { HelpArticleView } from '../components/HelpArticleView';
 import { FAQList } from '../components/FAQList';
@@ -24,6 +25,7 @@ interface HelpCenterScreenProps {
 
 export const HelpCenterScreen: React.FC<HelpCenterScreenProps> = ({ navigation }) => {
   const { colors } = useTheme();
+  const { t } = useI18n();
   const [viewMode, setViewMode] = useState<ViewMode>('home');
   const [categories, setCategories] = useState<HelpCategory[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<HelpCategory | null>(null);
@@ -123,10 +125,10 @@ export const HelpCenterScreen: React.FC<HelpCenterScreenProps> = ({ navigation }
       </TouchableOpacity>
       
       <Text style={[styles.headerTitle, { color: colors.text }]}>
-        {viewMode === 'home' && 'Help Center'}
-        {viewMode === 'search' && 'Search Help'}
+        {viewMode === 'home' && t('help:center.title', 'Help Center')}
+        {viewMode === 'search' && t('help:center.searchTitle', 'Search Help')}
         {viewMode === 'category' && selectedCategory?.name}
-        {viewMode === 'article' && 'Help Article'}
+        {viewMode === 'article' && t('help:center.articleTitle', 'Help Article')}
       </Text>
       
       {viewMode === 'home' && (
@@ -145,10 +147,10 @@ export const HelpCenterScreen: React.FC<HelpCenterScreenProps> = ({ navigation }
       {/* Welcome Section */}
       <View style={styles.welcomeSection}>
         <Text style={[styles.welcomeTitle, { color: colors.text }]}>
-          How can we help you?
+          {t('help:center.welcome', 'How can we help you?')}
         </Text>
         <Text style={[styles.welcomeSubtitle, { color: colors.textSecondary }]}>
-          Find answers to common questions or browse our help categories
+          {t('help:center.welcomeSubtitle', 'Find answers to common questions or browse our help categories')}
         </Text>
       </View>
 
@@ -159,14 +161,14 @@ export const HelpCenterScreen: React.FC<HelpCenterScreenProps> = ({ navigation }
       >
         <Ionicons name="search-outline" size={20} color={colors.textSecondary} />
         <Text style={[styles.quickSearchText, { color: colors.textSecondary }]}>
-          Search help articles, FAQs...
+          {t('help:center.searchPlaceholder', 'Search help articles, FAQs...')}
         </Text>
       </TouchableOpacity>
 
       {/* Categories */}
       <View style={styles.section}>
         <Text style={[styles.sectionTitle, { color: colors.text }]}>
-          Browse by Category
+          {t('help:center.browseByCategory', 'Browse by Category')}
         </Text>
         
         <View style={styles.categoriesGrid}>
@@ -193,7 +195,7 @@ export const HelpCenterScreen: React.FC<HelpCenterScreenProps> = ({ navigation }
       {/* Popular FAQs */}
       <View style={styles.section}>
         <Text style={[styles.sectionTitle, { color: colors.text }]}>
-          Popular Questions
+          {t('help:center.popularQuestions', 'Popular Questions')}
         </Text>
         
         <FAQList faqs={popularFAQs} />
@@ -203,13 +205,13 @@ export const HelpCenterScreen: React.FC<HelpCenterScreenProps> = ({ navigation }
       <View style={[styles.contactSection, { backgroundColor: colors.surface }]}>
         <Ionicons name="headset-outline" size={32} color={colors.primary} />
         <Text style={[styles.contactTitle, { color: colors.text }]}>
-          Still need help?
+          {t('help:center.stillNeedHelp', 'Still need help?')}
         </Text>
         <Text style={[styles.contactSubtitle, { color: colors.textSecondary }]}>
-          Contact our support team for personalized assistance
+          {t('help:center.contactSupportDescription', 'Contact our support team for personalized assistance')}
         </Text>
         <TouchableOpacity style={[styles.contactButton, { backgroundColor: colors.primary }]}>
-          <Text style={styles.contactButtonText}>Contact Support</Text>
+          <Text style={styles.contactButtonText}>{t('help:center.contactSupport', 'Contact Support')}</Text>
         </TouchableOpacity>
       </View>
     </ScrollView>
@@ -236,7 +238,7 @@ export const HelpCenterScreen: React.FC<HelpCenterScreenProps> = ({ navigation }
           {categoryArticles.length > 0 && (
             <View style={styles.section}>
               <Text style={[styles.sectionTitle, { color: colors.text }]}>
-                Articles
+                {t('help:common.articles', 'Articles')}
               </Text>
               
               {categoryArticles.map((article) => (
@@ -256,7 +258,7 @@ export const HelpCenterScreen: React.FC<HelpCenterScreenProps> = ({ navigation }
                         </Text>
                       </View>
                       <Text style={[styles.readTime, { color: colors.textSecondary }]}>
-                        {article.readTime} min read
+                        {article.readTime} {t('help:article.minRead', 'min read')}
                       </Text>
                     </View>
                   </View>
@@ -270,7 +272,7 @@ export const HelpCenterScreen: React.FC<HelpCenterScreenProps> = ({ navigation }
           {categoryFAQs.length > 0 && (
             <View style={styles.section}>
               <Text style={[styles.sectionTitle, { color: colors.text }]}>
-                Frequently Asked Questions
+                {t('help:common.frequentlyAskedQuestions', 'Frequently Asked Questions')}
               </Text>
               
               <FAQList faqs={categoryFAQs} categoryId={selectedCategory.id} />
@@ -288,7 +290,7 @@ export const HelpCenterScreen: React.FC<HelpCenterScreenProps> = ({ navigation }
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="large" color={colors.primary} />
           <Text style={[styles.loadingText, { color: colors.textSecondary }]}>
-            Loading help content...
+            {t('help:center.loadingContent', 'Loading help content...')}
           </Text>
         </View>
       </SafeAreaView>

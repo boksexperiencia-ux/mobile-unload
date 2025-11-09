@@ -15,6 +15,7 @@ import { useEffect, useState } from 'react';
 import { initializeStorage } from '../src/services/storage/storageInitializer';
 import { View, Text, ActivityIndicator, StyleSheet } from 'react-native';
 import { DevMenuContainer } from '../src/components/debug/DevMenu';
+import { useTranslation } from 'react-i18next';
 
 // Suppress known warnings from dependencies
 const originalWarn = console.warn;
@@ -44,6 +45,7 @@ console.error = (...args: any[]) => {
 };
 
 export default function RootLayout() {
+  const { t } = useTranslation();
   const [storageReady, setStorageReady] = useState(false);
   const [initError, setInitError] = useState<string | null>(null);
 
@@ -94,9 +96,9 @@ export default function RootLayout() {
     return (
       <View style={styles.loadingContainer}>
         <ActivityIndicator size="large" color="#ffffff" />
-        <Text style={styles.loadingText}>Initializing NestQuest...</Text>
+        <Text style={styles.loadingText}>{t('common:app.initializing', 'Initializing NestQuest...')}</Text>
         {initError && (
-          <Text style={styles.errorText}>Note: {initError}</Text>
+          <Text style={styles.errorText}>{t('common:app.initError', 'Note: {{error}}', { error: initError })}</Text>
         )}
       </View>
     );

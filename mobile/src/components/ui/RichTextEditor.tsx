@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TextInput, TouchableOpacity, ScrollView } from 'react-native';
 import { useTheme } from '../../../app/contexts/ThemeContext';
+import { useI18n } from '@/i18n/hooks';
 
 interface RichTextEditorProps {
   value?: string;
@@ -12,13 +13,16 @@ interface RichTextEditorProps {
 export const RichTextEditor: React.FC<RichTextEditorProps> = ({
   value = '',
   onChangeText,
-  placeholder = 'Start typing...',
+  placeholder,
   editable = true
 }) => {
+  const { t } = useI18n();
   const { colors } = useTheme();
   const [text, setText] = useState(value);
   const [isBold, setIsBold] = useState(false);
   const [isItalic, setIsItalic] = useState(false);
+  
+  const defaultPlaceholder = placeholder || 'Start typing...';
 
   const handleTextChange = (newText: string) => {
     setText(newText);
@@ -39,7 +43,9 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
 
   return (
     <View style={[styles.container, { backgroundColor: colors.card }]}>
-      <Text style={[styles.title, { color: colors.text }]}>Rich Text Editor</Text>
+      <Text style={[styles.title, { color: colors.text }]}>
+        {t('common:richTextEditor.title', 'Rich Text Editor')}
+      </Text>
       
       {/* Toolbar */}
       <View style={styles.toolbar}>
@@ -79,7 +85,7 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
           ]}
           value={text}
           onChangeText={handleTextChange}
-          placeholder={placeholder}
+          placeholder={defaultPlaceholder}
           placeholderTextColor={colors.text + '60'}
           multiline
           editable={editable}
@@ -90,10 +96,10 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
       {/* Footer */}
       <View style={styles.footer}>
         <Text style={[styles.footerText, { color: colors.text }]}>
-          Characters: {text.length}
+          {t('common:richTextEditor.characters', 'Characters: {{count}}', { count: text.length })}
         </Text>
         <Text style={[styles.footerText, { color: colors.text }]}>
-          Rich text formatting coming soon
+          {t('common:richTextEditor.comingSoon', 'Rich text formatting coming soon')}
         </Text>
       </View>
     </View>

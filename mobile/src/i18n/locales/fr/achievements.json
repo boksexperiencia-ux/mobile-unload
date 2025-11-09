@@ -89,5 +89,40 @@
     "showCompleted": "Afficher Terminés",
     "showInProgress": "Afficher En Cours",
     "showLocked": "Afficher Verrouillés"
+  },
+  "streakTracker": {
+    "title": "Série Quotidienne",
+    "atRisk": "⚠️ À Risque",
+    "day": "jour",
+    "days": "jours",
+    "bestStreak": "Meilleure Série",
+    "xpBonus": "Bonus XP",
+    "streakMilestones": "Jalons de Série",
+    "activeToday": "✅ Actif aujourd'hui !",
+    "messages": {
+      "legendary": "Série légendaire !",
+      "amazing": "Dévouement incroyable !",
+      "great": "Excellent élan !",
+      "building": "Construction d'habitudes !",
+      "keepUp": "Continuez !",
+      "start": "Commencez votre série !"
+    }
+  },
+  "achievementsScreen": {
+    "title": "Succès 🏆",
+    "subtitle": "Débloquez des badges et gagnez des récompenses !",
+    "unlocked": "Déverrouillés",
+    "total": "Total",
+    "complete": "Complet",
+    "progress": "Progrès"
+  },
+  "xpTracker": {
+    "level": "Niveau",
+    "xp": "XP",
+    "toNextLevel": "pour le niveau suivant",
+    "totalXpEarned": "XP Total Gagné"
+  },
+  "achievementsList": {
+    "unlocked": "Déverrouillé {{date}}"
   }
 }

@@ -168,5 +168,154 @@
     "noStats": "No statistics yet",
     "noLeaderboard": "Leaderboard is empty",
     "playFirst": "Play your first game to see stats!"
+  },
+  "clawQuest": {
+    "title": "Claw Quest",
+    "description": "Use the controls to move the claw and grab prizes!",
+    "instructions": {
+      "line1": "• Move the claw with arrow buttons",
+      "line2": "• Press DROP to grab prizes",
+      "line3": "• You have 3 attempts",
+      "line4": "• Earn points for each prize!"
+    },
+    "actions": {
+      "startGame": "Start Game",
+      "dropClaw": "DROP CLAW"
+    },
+    "stats": {
+      "score": "Score",
+      "attempts": "Attempts",
+      "lives": "Lives",
+      "time": "Time",
+      "level": "Level"
+    },
+    "messages": {
+      "prizeWon": "Prize Won!",
+      "prizeWonDetail": "You grabbed {{prize}}! +{{points}} points",
+      "missed": "Missed!",
+      "missedDetail": "The claw missed the prize. Try again!",
+      "gameOver": "Game Over!",
+      "finalScore": "Final Score: {{score}} points",
+      "excellent": "Excellent!",
+      "goodJob": "Good job!",
+      "keepPracticing": "Keep practicing!",
+      "playAgain": "Play Again",
+      "exit": "Exit",
+      "loading": "Loading Claw Quest...",
+      "loadFailed": "Failed to load game",
+      "gamePaused": "Game Paused",
+      "resume": "Resume",
+      "quitGame": "Quit Game",
+      "grab": "GRAB"
+    }
+  },
+  "questDice": {
+    "title": "Quest Dice",
+    "description": "Roll the dice to move through the quest board and collect points!",
+    "instructions": {
+      "line1": "• Roll two dice to move",
+      "line2": "• Land on different spaces for rewards or challenges",
+      "line3": "• Collect points to become a legendary adventurer!"
+    },
+    "actions": {
+      "startQuest": "Start Quest",
+      "rollDice": "ROLL DICE",
+      "rolling": "Rolling..."
+    },
+    "stats": {
+      "score": "Score",
+      "rolls": "Rolls"
+    },
+    "board": {
+      "title": "Quest Board",
+      "total": "Total: {{total}}"
+    },
+    "messages": {
+      "rollResult": "Dice Roll Result",
+      "rolled": "Rolled {{dice1}} + {{dice2}} = {{total}}",
+      "landedOn": "Landed on {{icon}} {{name}}",
+      "pointsGained": "+{{points}} points!",
+      "pointsLost": "{{points}} points!",
+      "questComplete": "Quest Complete!",
+      "finalScore": "Final Score: {{score}} points",
+      "legendaryAdventurer": "Legendary Adventurer!",
+      "braveHero": "Brave Hero!",
+      "skilledExplorer": "Skilled Explorer!",
+      "keepAdventuring": "Keep Adventuring!",
+      "newQuest": "New Quest",
+      "exit": "Exit"
+    },
+    "screens": {
+      "title": "Quest Dice Game",
+      "subtitle": "Roll the dice and embark on family adventures!",
+      "comingSoon": "Coming soon - Quest Dice game where dice rolls determine your family's adventure path."
+    }
+  },
+  "spinAndBuild": {
+    "title": "Spin & Build",
+    "description": "Spin the wheel to collect resources and build amazing structures!",
+    "actions": {
+      "startGame": "Start Game",
+      "spin": "SPIN",
+      "spinning": "Spinning..."
+    },
+    "stats": {
+      "score": "Score",
+      "spins": "Spins"
+    },
+    "sections": {
+      "inventory": "Inventory",
+      "buildings": "Buildings ({{count}})"
+    },
+    "messages": {
+      "spinResult": "Spin Result!",
+      "gotResource": "You got {{amount}}x {{icon}} {{name}}!",
+      "pointsAdded": "+{{points}} points",
+      "notEnoughResources": "Not Enough Resources",
+      "needPoints": "You need {{cost}} points to build {{name}}",
+      "buildingComplete": "Building Complete!",
+      "built": "You built a {{icon}} {{name}}!",
+      "gameOver": "Game Over!",
+      "finalScore": "Final Score: {{score}} points",
+      "buildingsCount": "Buildings: {{count}}",
+      "masterBuilder": "Master Builder!",
+      "greatBuilder": "Great Builder!",
+      "keepBuilding": "Keep Building!",
+      "playAgain": "Play Again",
+      "exit": "Exit"
+    },
+    "screens": {
+      "title": "Spin & Build Game",
+      "subtitle": "Spin the wheel and build your family empire!",
+      "comingSoon": "Coming soon - Spin & Build game where you spin to collect resources and build your family's virtual world."
+    }
+  },
+  "familyFortune": {
+    "title": "Family Fortune",
+    "description": "Answer survey questions and earn points for popular answers!",
+    "actions": {
+      "startGame": "Start Game"
+    },
+    "stats": {
+      "score": "Score",
+      "questionNumber": "Question {{current}} of {{total}}"
+    },
+    "messages": {
+      "greatAnswer": "Great Answer!",
+      "answerWorth": "\"{{answer}}\" is worth {{points}} points!",
+      "continue": "Continue",
+      "gameOver": "Game Over!",
+      "finalScore": "Final Score: {{score}} points",
+      "excellent": "Excellent!",
+      "goodJob": "Good job!",
+      "keepPlaying": "Keep playing!",
+      "playAgain": "Play Again",
+      "exit": "Exit"
+    },
+    "screens": {
+      "title": "Family Fortune Game",
+      "subtitle": "Test your family knowledge in this exciting game!",
+      "comingSoon": "Coming soon - Family Fortune game where families compete in fun trivia challenges."
+    }
   }
 }

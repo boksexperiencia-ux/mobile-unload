@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, TextInput, TouchableOpacity, ScrollView, Switch
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
 import { useAppSelector } from '../../../../store/hooks';
 import { CreateChannelRequest } from '../../types/chat';
+import { useI18n } from '../../../../i18n/hooks';
 
 interface CreateChannelFormProps {
   onCreateChannel: (channelData: CreateChannelRequest) => void;
@@ -13,6 +14,7 @@ export const CreateChannelForm: React.FC<CreateChannelFormProps> = ({
   onCreateChannel,
   onCancel,
 }) => {
+  const { t } = useI18n();
   const { colors } = useTheme();
   const { members } = useAppSelector(state => state.family);
 
@@ -27,17 +29,17 @@ export const CreateChannelForm: React.FC<CreateChannelFormProps> = ({
     const trimmedName = formData.name.trim();
     
     if (!trimmedName) {
-      Alert.alert('Error', 'Please enter a channel name');
+      Alert.alert(t('chat:channels.errorTitle', 'Error'), t('chat:channels.errorNoName', 'Please enter a channel name'));
       return;
     }
 
     if (trimmedName.length < 2) {
-      Alert.alert('Error', 'Channel name must be at least 2 characters long');
+      Alert.alert(t('chat:channels.errorTitle', 'Error'), t('chat:channels.errorMinLength', 'Channel name must be at least 2 characters long'));
       return;
     }
 
     if (trimmedName.length > 50) {
-      Alert.alert('Error', 'Channel name must be less than 50 characters');
+      Alert.alert(t('chat:channels.errorTitle', 'Error'), t('chat:channels.errorMaxLength', 'Channel name must be less than 50 characters'));
       return;
     }
 
@@ -73,9 +75,13 @@ export const CreateChannelForm: React.FC<CreateChannelFormProps> = ({
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={styles.header}>
         <TouchableOpacity onPress={onCancel}>
-          <Text style={[styles.cancelButton, { color: colors.mutedForeground }]}>Cancel</Text>
+          <Text style={[styles.cancelButton, { color: colors.mutedForeground }]}>
+            {t('chat:channels.cancel', 'Cancel')}
+          </Text>
         </TouchableOpacity>
-        <Text style={[styles.title, { color: colors.foreground }]}>New Channel</Text>
+        <Text style={[styles.title, { color: colors.foreground }]}>
+          {t('chat:channels.newChannel', 'New Channel')}
+        </Text>
         <TouchableOpacity onPress={handleSubmit} disabled={!isFormValid}>
           <Text
             style={[
@@ -83,7 +89,7 @@ export const CreateChannelForm: React.FC<CreateChannelFormProps> = ({
               { color: isFormValid ? colors.primary : colors.mutedForeground },
             ]}
           >
-            Create
+            {t('chat:channels.createChannelButton', 'Create')}
           </Text>
         </TouchableOpacity>
       </View>
@@ -91,7 +97,9 @@ export const CreateChannelForm: React.FC<CreateChannelFormProps> = ({
       <ScrollView style={styles.form} showsVerticalScrollIndicator={false}>
         {/* Channel Name */}
         <View style={styles.field}>
-          <Text style={[styles.label, { color: colors.foreground }]}>Channel Name *</Text>
+          <Text style={[styles.label, { color: colors.foreground }]}>
+            {t('chat:channels.channelNameRequired', 'Channel Name *')}
+          </Text>
           <TextInput
             style={[
               styles.input,
@@ -103,18 +111,20 @@ export const CreateChannelForm: React.FC<CreateChannelFormProps> = ({
             ]}
             value={formData.name}
             onChangeText={(text) => setFormData(prev => ({ ...prev, name: text }))}
-            placeholder="Enter channel name"
+            placeholder={t('chat:channels.channelNamePlaceholder', 'Enter channel name')}
             placeholderTextColor={colors.mutedForeground}
             maxLength={50}
           />
           <Text style={[styles.helperText, { color: colors.mutedForeground }]}>
-            {formData.name.length}/50 characters
+            {t('chat:channels.charactersCount', '{{count}}/50 characters', { count: formData.name.length })}
           </Text>
         </View>
 
         {/* Channel Description */}
         <View style={styles.field}>
-          <Text style={[styles.label, { color: colors.foreground }]}>Description</Text>
+          <Text style={[styles.label, { color: colors.foreground }]}>
+            {t('chat:channels.descriptionOptional', 'Description')}
+          </Text>
           <TextInput
             style={[
               styles.textArea,
@@ -126,20 +136,22 @@ export const CreateChannelForm: React.FC<CreateChannelFormProps> = ({
             ]}
             value={formData.description}
             onChangeText={(text) => setFormData(prev => ({ ...prev, description: text }))}
-            placeholder="What's this channel about?"
+            placeholder={t('chat:channels.descriptionPlaceholder', "What's this channel about?")}
             placeholderTextColor={colors.mutedForeground}
             multiline
             numberOfLines={3}
             maxLength={200}
           />
           <Text style={[styles.helperText, { color: colors.mutedForeground }]}>
-            {formData.description.length}/200 characters
+            {t('chat:channels.charactersCountLong', '{{count}}/200 characters', { count: formData.description.length })}
           </Text>
         </View>
 
         {/* Channel Type */}
         <View style={styles.field}>
-          <Text style={[styles.label, { color: colors.foreground }]}>Channel Type</Text>
+          <Text style={[styles.label, { color: colors.foreground }]}>
+            {t('chat:channels.channelTypeLabel', 'Channel Type')}
+          </Text>
           
           <View style={styles.typeOptions}>
             <TouchableOpacity
@@ -162,7 +174,7 @@ export const CreateChannelForm: React.FC<CreateChannelFormProps> = ({
                     },
                   ]}
                 >
-                  Public
+                  {t('chat:channels.publicType', 'Public')}
                 </Text>
                 <Text
                   style={[
@@ -172,7 +184,7 @@ export const CreateChannelForm: React.FC<CreateChannelFormProps> = ({
                     },
                   ]}
                 >
-                  Anyone in the family can join
+                  {t('chat:channels.publicTypeDescription', 'Anyone in the family can join')}
                 </Text>
               </View>
             </TouchableOpacity>
@@ -197,7 +209,7 @@ export const CreateChannelForm: React.FC<CreateChannelFormProps> = ({
                     },
                   ]}
                 >
-                  Private
+                  {t('chat:channels.private', 'Private')}
                 </Text>
                 <Text
                   style={[
@@ -207,7 +219,7 @@ export const CreateChannelForm: React.FC<CreateChannelFormProps> = ({
                     },
                   ]}
                 >
-                  Only invited members can join
+                  {t('chat:channels.privateTypeDescription', 'Only invited members can join')}
                 </Text>
               </View>
             </TouchableOpacity>
@@ -218,11 +230,13 @@ export const CreateChannelForm: React.FC<CreateChannelFormProps> = ({
         <View style={styles.field}>
           <View style={styles.membersHeader}>
             <Text style={[styles.label, { color: colors.foreground }]}>
-              Members ({formData.members.length}/{members.length})
+              {t('chat:channels.members', 'Members')} ({formData.members.length}/{members.length})
             </Text>
             <TouchableOpacity onPress={selectAllMembers}>
               <Text style={[styles.selectAllButton, { color: colors.primary }]}>
-                {formData.members.length === members.length ? 'Deselect All' : 'Select All'}
+                {formData.members.length === members.length 
+                  ? t('chat:channels.deselectAll', 'Deselect All')
+                  : t('chat:channels.selectAll', 'Select All')}
               </Text>
             </TouchableOpacity>
           </View>

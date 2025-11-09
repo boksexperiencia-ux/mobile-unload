@@ -5,17 +5,19 @@ import { useTheme } from '../../app/contexts/ThemeContext';
 import { useAppSelector } from '../store/hooks';
 import { AnimatedContainer, AnimatedCard, StaggeredList } from '../components/ui/AnimatedComponents';
 import { useComponentPerformance } from '../hooks/usePerformanceMonitor';
+import { useI18n } from '../i18n/hooks';
 
 export function SimpleDashboardScreen() {
   const { colors } = useTheme();
   const { members } = useAppSelector(state => state.family);
   const { missions } = useAppSelector(state => state.missions);
+  const { t } = useI18n();
   
   // Performance monitoring
   const performanceData = useComponentPerformance('SimpleDashboardScreen');
   
   const currentUser = members?.[0];
-  const userName = currentUser?.name || 'Family Member';
+  const userName = currentUser?.name || t('common:user.familyMember', 'Family Member');
   
   // Memoize expensive calculations
   const missionStats = React.useMemo(() => ({
@@ -44,55 +46,55 @@ export function SimpleDashboardScreen() {
         <AnimatedContainer animationType="entrance" direction="up">
           <View style={styles.header}>
             <Text style={[styles.greeting, { color: colors.mutedForeground }]}>
-              Good day,
+              {t('dashboard:simple.greeting', 'Good day,')}
             </Text>
             <Text style={[styles.userName, { color: colors.foreground }]}>
               {userName}
             </Text>
             <Text style={[styles.subtitle, { color: colors.mutedForeground }]}>
-              Welcome to NestQuest
+              {t('dashboard:simple.welcomeMessage', 'Welcome to NestQuest')}
             </Text>
           </View>
         </AnimatedContainer>
 
         <StaggeredList staggerDelay={150} animationType="slide" direction="up">
           <View style={styles.statsContainer}>
-            <StatCard title="Completed" value={missionStats.completed} color="#10B981" />
-            <StatCard title="In Progress" value={missionStats.inProgress} color="#3B82F6" />
-            <StatCard title="Available" value={missionStats.available} color="#8B5CF6" />
+            <StatCard title={t('dashboard:simple.stats.completed', 'Completed')} value={missionStats.completed} color="#10B981" />
+            <StatCard title={t('dashboard:simple.stats.inProgress', 'In Progress')} value={missionStats.inProgress} color="#3B82F6" />
+            <StatCard title={t('dashboard:simple.stats.available', 'Available')} value={missionStats.available} color="#8B5CF6" />
           </View>
 
           <View style={styles.quickActions}>
             <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-              Quick Actions
+              {t('dashboard:simple.quickActions.title', 'Quick Actions')}
             </Text>
             
             <TouchableOpacity style={[styles.actionButton, { backgroundColor: colors.primary }]}>
-              <Text style={styles.actionButtonText}>View All Tasks</Text>
+              <Text style={styles.actionButtonText}>{t('dashboard:simple.quickActions.viewAllTasks', 'View All Tasks')}</Text>
             </TouchableOpacity>
             
             <TouchableOpacity style={[styles.actionButton, { backgroundColor: colors.secondary, borderColor: colors.border, borderWidth: 1 }]}>
-              <Text style={[styles.actionButtonText, { color: colors.foreground }]}>Create New Mission</Text>
+              <Text style={[styles.actionButtonText, { color: colors.foreground }]}>{t('dashboard:simple.quickActions.createNewMission', 'Create New Mission')}</Text>
             </TouchableOpacity>
             
             <TouchableOpacity style={[styles.actionButton, { backgroundColor: colors.accent }]}>
-              <Text style={[styles.actionButtonText, { color: colors.foreground }]}>View Profile</Text>
+              <Text style={[styles.actionButtonText, { color: colors.foreground }]}>{t('dashboard:simple.quickActions.viewProfile', 'View Profile')}</Text>
             </TouchableOpacity>
           </View>
 
           <AnimatedCard style={styles.familySection} animateOnMount={true}>
             <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-              Family Overview
+              {t('dashboard:simple.familyOverview.title', 'Family Overview')}
             </Text>
             <View style={[styles.familyCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
               <Text style={[styles.familyText, { color: colors.foreground }]}>
-                Total Family Members: {members?.length || 0}
+                {t('dashboard:simple.familyOverview.totalMembers', 'Total Family Members: {{count}}', { count: members?.length || 0 })}
               </Text>
               <Text style={[styles.familyText, { color: colors.mutedForeground }]}>
-                Active Missions: {(missionStats.inProgress + missionStats.available)}
+                {t('dashboard:simple.familyOverview.activeMissions', 'Active Missions: {{count}}', { count: missionStats.inProgress + missionStats.available })}
               </Text>
               <Text style={[styles.familyText, { color: colors.mutedForeground }]}>
-                Completed Today: {missionStats.completed}
+                {t('dashboard:simple.familyOverview.completedToday', 'Completed Today: {{count}}', { count: missionStats.completed })}
               </Text>
             </View>
           </AnimatedCard>

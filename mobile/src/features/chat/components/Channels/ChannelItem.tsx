@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
 import { useTheme } from '../../../../../app/contexts/ThemeContext';
 import { ChatChannel } from '../../types/chat';
+import { useI18n } from '../../../../i18n/hooks';
 
 interface ChannelItemProps {
   channel: ChatChannel;
@@ -16,6 +17,7 @@ export const ChannelItem: React.FC<ChannelItemProps> = ({
   onPress,
   onLongPress,
 }) => {
+  const { t } = useI18n();
   const { colors } = useTheme();
 
   const formatLastMessageTime = (timestamp: string) => {
@@ -75,7 +77,7 @@ export const ChannelItem: React.FC<ChannelItemProps> = ({
     if (!channel.lastMessage) {
       return (
         <Text style={[styles.lastMessage, { color: colors.mutedForeground }]}>
-          No messages yet
+          {t('chat:messages.noMessages', 'No messages yet')}
         </Text>
       );
     }
@@ -85,10 +87,10 @@ export const ChannelItem: React.FC<ChannelItemProps> = ({
 
     switch (lastMessage.type) {
       case 'image':
-        messagePreview = '📷 Photo';
+        messagePreview = t('chat:attachments.photo', '📷 Photo');
         break;
       case 'file':
-        messagePreview = '📎 File';
+        messagePreview = t('chat:attachments.file', '📎 File');
         break;
       case 'system':
         messagePreview = lastMessage.content;
