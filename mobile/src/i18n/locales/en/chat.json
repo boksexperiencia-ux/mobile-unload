@@ -296,7 +296,43 @@
     "newChannel": "Added to {{channel}}",
     "channelUpdated": "{{channel}} was updated"
   },
+  "channelTypes": {
+    "family": "Family",
+    "parents": "Parents",
+    "help": "Help",
+    "health": "Health",
+    "events": "Events",
+    "custom": "Custom"
+  },
+  "channelDetail": {
+    "loading": "Loading channel details...",
+    "notFound": "Channel not found",
+    "backToChat": "Back to Chat",
+    "namePlaceholder": "Channel name",
+    "descriptionPlaceholder": "Channel description...",
+    "channelType": "Channel Type",
+    "privacy": "Privacy",
+    "public": "Public",
+    "private": "Private",
+    "createdBy": "Created By",
+    "createdDate": "Created Date",
+    "members": "Members",
+    "messages": "Messages",
+    "daysActive": "Days Active",
+    "membersCount": "Members ({{count}})",
+    "addMember": "Add",
+    "admin": "Admin",
+    "memberStats": "{{count}} messages • Since {{date}}",
+    "dangerZone": "Danger Zone",
+    "dangerWarning": "Warning",
+    "dangerMessage": "These actions cannot be undone. Please use with caution.",
+    "deleteChannel": "Delete Channel",
+    "loadError": "Could not load channel information",
+    "nameRequired": "Channel name cannot be empty",
+    "saveSuccess": "Channel changes saved successfully"
+  },
   "errors": {
+    "error": "Error",
     "sendFailed": "Failed to send message",
     "loadFailed": "Failed to load messages",
     "deleteFailed": "Failed to delete message",
@@ -307,6 +343,7 @@
     "messageNotFound": "Message not found"
   },
   "success": {
+    "saved": "Saved",
     "messageSent": "Message sent",
     "messageDeleted": "Message deleted",
     "channelCreated": "Channel created",

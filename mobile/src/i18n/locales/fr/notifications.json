@@ -1,1 +1,62 @@
-{}
+{
+  "inbox": {
+    "title": "Boîte de Réception Magique",
+    "subtitle": "Restez informé des aventures de quêtes de votre famille",
+    "tabs": {
+      "all": "Tous",
+      "achievement": "Succès",
+      "quest": "Quêtes",
+      "family": "Famille",
+      "reward": "Récompenses",
+      "system": "Système"
+    },
+    "stats": {
+      "unread": "Non lus",
+      "achievements": "Succès",
+      "bonusTickets": "Tickets Bonus",
+      "dayStreak": "Série de Jours"
+    },
+    "messages": {
+      "title": "Messages",
+      "empty": "Aucun message",
+      "emptyDescription": "Vous êtes à jour !",
+      "markRead": "Marquer comme lu",
+      "archive": "Archiver",
+      "delete": "Supprimer"
+    },
+    "actions": {
+      "filter": "Filtrer",
+      "search": "Rechercher",
+      "viewAchievements": "Voir les Succès",
+      "viewQuests": "Voir les Quêtes",
+      "claimRewards": "Réclamer les Récompenses",
+      "viewAll": "Tout Voir",
+      "claimAll": "Tout Réclamer"
+    },
+    "quickActions": {
+      "achievements": {
+        "title": "Voir les Succès",
+        "description": "Voyez tous les badges et jalons de votre famille"
+      },
+      "quests": {
+        "title": "Quêtes Actives",
+        "description": "Retournez à vos aventures en cours"
+      },
+      "rewards": {
+        "title": "Réclamer les Récompenses",
+        "description": "N'oubliez pas de réclamer vos tickets gagnés"
+      }
+    },
+    "timeAgo": {
+      "justNow": "À l'instant",
+      "minutesAgo": "Il y a {{count}} minutes",
+      "minutesAgo_one": "Il y a {{count}} minute",
+      "hoursAgo": "Il y a {{count}} heures",
+      "hoursAgo_one": "Il y a {{count}} heure",
+      "daysAgo": "Il y a {{count}} jours",
+      "daysAgo_one": "Il y a {{count}} jour",
+      "weeksAgo": "Il y a {{count}} semaines",
+      "weeksAgo_one": "Il y a {{count}} semaine"
+    }
+  }
+}

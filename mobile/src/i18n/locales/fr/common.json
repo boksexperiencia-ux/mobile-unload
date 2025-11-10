@@ -37,7 +37,18 @@
     "filter": "Filtrer",
     "sort": "Trier",
     "language": "Langue",
-    "settings": "Paramètres"
+    "settings": "Paramètres",
+    "addedBy": "Ajouté par",
+    "total": "Total",
+    "discount": "Réduction",
+    "termsAndConditions": "Conditions Générales",
+    "agreeToTerms": "J'accepte les",
+    "termsOfService": "Conditions de Service",
+    "and": "et",
+    "privacyPolicy": "Politique de Confidentialité"
+  },
+  "placeholders": {
+    "enterItemName": "Lait, Pain, Pommes..."
   },
   "status": {
     "loading": "Chargement...",
@@ -74,6 +85,16 @@
     "invalidEmail": "Adresse e-mail invalide",
     "passwordMismatch": "Les mots de passe ne correspondent pas"
   },
+  "actions": {
+    "cancel": "Annuler",
+    "cancelHint": "Fermer cet écran",
+    "addHint": "Ajouter un nouvel élément",
+    "enterHint": "Entrer du texte",
+    "applyHint": "Appliquer les modifications",
+    "submitHint": "Soumettre le formulaire",
+    "remove": "Supprimer",
+    "agreeHint": "Accepter les conditions générales"
+  },
   "plurals": {
     "member": "membre",
     "member_plural": "membres",
@@ -96,7 +117,9 @@
       "screenError": "Erreur d'écran",
       "screenErrorMessage": "Cet écran a rencontré une erreur. Veuillez revenir en arrière et réessayer.",
       "componentFailedToLoad": "{{componentName}} n'a pas pu se charger"
-    }
+    },
+    "imageLoadFailed": "Échec du chargement de l'image",
+    "shareFailed": "Échec du partage"
   },
   "pickers": {
     "dateTime": {

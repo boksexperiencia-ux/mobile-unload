@@ -1,0 +1,114 @@
+{
+  "title": "🎒 Activités",
+  "subtitle": "Gérer les activités extrascolaires et les cours",
+  "addActivity": "+ Ajouter une Activité",
+  "editActivity": "Modifier l'Activité",
+  "addNewActivity": "Ajouter une Nouvelle Activité",
+  "member": "Membre",
+  "coach": "Entraîneur",
+  "emptyState": "Aucune activité pour le moment. Ajoutez-en une pour commencer!",
+  "form": {
+    "activityName": "Nom de l'Activité",
+    "activityPlaceholder": "Entraînement de Football",
+    "member": "Membre",
+    "memberPlaceholder": "Emma",
+    "day": "Jour",
+    "time": "Heure",
+    "location": "Lieu",
+    "locationPlaceholder": "Parc Central",
+    "coach": "Entraîneur/Instructeur (optionnel)",
+    "coachPlaceholder": "Entraîneur Michel"
+  },
+  "overview": {
+    "title": "Aperçu des Activités",
+    "upcomingActivities": "Activités à Venir",
+    "activeTraditions": "Traditions Actives",
+    "upcomingBirthdays": "Anniversaires à Venir",
+    "travelPlans": "Plans de Voyage"
+  },
+  "birthdays": {
+    "title": "🎂 Anniversaires",
+    "subtitle": "Souvenez-vous et célébrez les jours spéciaux",
+    "addBirthday": "+ Ajouter un Anniversaire",
+    "editBirthday": "Modifier l'Anniversaire",
+    "addNewBirthday": "Ajouter un Nouvel Anniversaire",
+    "date": "Date",
+    "remind": "Rappeler",
+    "inDays": "Dans {{count}} jours",
+    "emptyState": "Aucun anniversaire pour le moment. Ajoutez-en un pour commencer!",
+    "form": {
+      "person": "Personne",
+      "personPlaceholder": "Emma",
+      "date": "Date d'Anniversaire",
+      "reminder": "Me rappeler (jours avant)",
+      "message": "Message/Note (optionnel)",
+      "messagePlaceholder": "Vœux d'anniversaire ou plans"
+    }
+  },
+  "traditions": {
+    "title": "🎄 Traditions",
+    "subtitle": "Documentez et célébrez les traditions familiales",
+    "addTradition": "+ Ajouter une Tradition",
+    "editTradition": "Modifier la Tradition",
+    "addNewTradition": "Ajouter une Nouvelle Tradition",
+    "emptyState": "Aucune tradition pour le moment. Créez-en une pour célébrer votre famille!",
+    "form": {
+      "name": "Nom de la Tradition",
+      "namePlaceholder": "Dîner de Noël",
+      "date": "Date",
+      "datePlaceholder": "25-12 ou Premier Vendredi de Mai",
+      "description": "Description",
+      "descriptionPlaceholder": "Ce qui rend cette tradition spéciale...",
+      "recurrence": "Récurrence"
+    }
+  },
+  "travel": {
+    "title": "🧳 Planificateur de Voyages",
+    "subtitle": "Planifiez et organisez les voyages familiaux",
+    "planTrip": "+ Planifier un Voyage",
+    "editTrip": "Modifier le Voyage",
+    "planNewTrip": "Planifier un Nouveau Voyage",
+    "planning": "Planification",
+    "confirmed": "Confirmé",
+    "totalBudget": "Budget",
+    "budget": "Budget",
+    "participants": "Participants",
+    "plan": "Planifier",
+    "emptyState": "Aucun voyage planifié pour le moment. Commencez à planifier votre prochaine aventure!",
+    "form": {
+      "destination": "Destination",
+      "destinationPlaceholder": "Hawaï",
+      "startDate": "Date de Début",
+      "endDate": "Date de Fin",
+      "budget": "Budget ($)",
+      "participants": "Participants (séparés par des virgules)",
+      "participantsPlaceholder": "Jean, Sarah, Emma",
+      "status": "Statut"
+    },
+    "status": {
+      "planning": "Planification",
+      "confirmed": "Confirmé",
+      "completed": "Terminé"
+    }
+  },
+  "filters": {
+    "title": "Filtres",
+    "category": "Catégorie",
+    "participants": "Participants",
+    "dateRange": "Période",
+    "recurring": "Récurrents Uniquement",
+    "clearFilters": "Effacer les Filtres"
+  },
+  "views": {
+    "list": "Liste",
+    "calendar": "Calendrier",
+    "grid": "Grille"
+  },
+  "sort": {
+    "byDate": "Par Date",
+    "byTitle": "Par Titre",
+    "byCategory": "Par Catégorie",
+    "ascending": "Croissant",
+    "descending": "Décroissant"
+  }
+}

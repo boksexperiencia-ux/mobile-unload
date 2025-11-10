@@ -1,3 +1,9 @@
 export { default as LeaderboardScreen } from './LeaderboardScreen';
 export { default as StoreScreen } from './StoreScreen';
 export { default as AchievementsScreen } from './AchievementsScreen';
+export { default as GoalsScreen } from './GoalsScreen';
+export { default as GoalsDashboardScreen } from './GoalsDashboardScreen';
+export { default as RewardDetailScreen } from './RewardDetailScreen';
+export { default as AvatarStoreScreen } from './AvatarStoreScreen';
+export { default as MilestoneCompletionScreen } from './MilestoneCompletionScreen';
+export { default as WorldScreen } from './WorldScreen';

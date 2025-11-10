@@ -355,6 +355,21 @@
       "now": "Now"
     }
   },
+  "permissions": {
+    "export": "Export",
+    "import": "Import",
+    "exportPermissions": "Export Permissions",
+    "importPermissions": "Import Permissions",
+    "exportSuccess": "Permissions exported successfully",
+    "importSuccess": "Permissions imported successfully",
+    "invalidFile": "Invalid permissions file",
+    "confirmImport": "Import will update {{count}} permissions. Continue?",
+    "confirmImport_one": "Import will update 1 permission. Continue?",
+    "previewChanges": "Preview Changes",
+    "exportFailure": "Failed to export permissions",
+    "importFailure": "Failed to import permissions",
+    "selectFile": "Select a file to import"
+  },
   "logout": {
     "title": "Logout",
     "description": "Sign out of your account",
@@ -905,5 +920,74 @@
     "messages": {
       "updateError": "Failed to update setting"
     }
+  },
+  "healthIntegrations": {
+    "title": "Health & Wellness Integrations",
+    "subtitle": "Keep your family's health information organized and accessible",
+    "modules": {
+      "healthRecords": {
+        "name": "Health Records",
+        "description": "Medical appointments, test results, and health notes",
+        "fields": {
+          "appointments": "Doctor appointments",
+          "results": "Test results",
+          "allergies": "Allergies",
+          "notes": "Medical notes"
+        }
+      },
+      "medications": {
+        "name": "Medication Tracker",
+        "description": "Medication schedules and reminders",
+        "fields": {
+          "name": "Medication name",
+          "dosage": "Dosage",
+          "frequency": "Frequency",
+          "reminders": "Reminders"
+        }
+      },
+      "birthdays": {
+        "name": "Birthdays",
+        "description": "Birthday tracking and celebrations",
+        "fields": {
+          "dates": "Birth dates",
+          "age": "Age",
+          "celebrations": "Upcoming celebrations"
+        }
+      }
+    },
+    "sync": {
+      "title": "Sync Settings",
+      "frequency": "Sync Frequency",
+      "frequencyDescription": "How often health data is synced from your sources",
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "nextSync": "Next sync: {{time}}",
+      "lastSync": "Last synced: {{time}}"
+    },
+    "privacy": {
+      "title": "Data Privacy",
+      "features": {
+        "encrypted": "Health data is encrypted in transit and at rest",
+        "hipaa": "HIPAA compliant (where applicable)",
+        "noSharing": "Never shared with third parties",
+        "control": "You control data retention and deletion",
+        "audits": "Regular security audits and compliance checks"
+      },
+      "links": "Read our {{privacy}} and {{dataProtection}} for more details.",
+      "privacyPolicy": "Privacy Policy",
+      "dataProtectionAgreement": "Data Protection Agreement"
+    },
+    "platforms": {
+      "title": "Supported Health Platforms",
+      "appleHealth": "Apple Health",
+      "googleFit": "Google Fit",
+      "fitbit": "Fitbit",
+      "ouraRing": "Oura Ring",
+      "garmin": "Garmin",
+      "manualEntry": "Manual Entry"
+    },
+    "whatWillSync": "What will be synced:",
+    "toggleLabel": "Toggle {{module}}"
   }
 }

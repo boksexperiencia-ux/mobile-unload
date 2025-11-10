@@ -19,7 +19,8 @@
     "share": "Share",
     "clear": "Clear",
     "clearAll": "Clear All",
-    "update": "Update"
+    "update": "Update",
+    "ok": "OK"
   },
   "labels": {
     "name": "Name",
@@ -37,7 +38,24 @@
     "filter": "Filter",
     "sort": "Sort",
     "language": "Language",
-    "settings": "Settings"
+    "settings": "Settings",
+    "addedBy": "Added By",
+    "total": "Total",
+    "discount": "Discount",
+    "termsAndConditions": "Terms and Conditions",
+    "agreeToTerms": "I agree to the",
+    "termsOfService": "Terms of Service",
+    "and": "and",
+    "privacyPolicy": "Privacy Policy",
+    "comments": "Comments",
+    "notSet": "Not set",
+    "timeSpent": "Time spent",
+    "notStarted": "Not started",
+    "categoryStreak": "Category streak",
+    "days": "days"
+  },
+  "placeholders": {
+    "enterItemName": "Milk, Bread, Apples..."
   },
   "status": {
     "loading": "Loading...",
@@ -74,6 +92,33 @@
     "invalidEmail": "Invalid email address",
     "passwordMismatch": "Passwords do not match"
   },
+  "actions": {
+    "cancel": "Cancel",
+    "cancelHint": "Dismiss this screen",
+    "addHint": "Add a new item",
+    "enterHint": "Enter text",
+    "applyHint": "Apply changes",
+    "submitHint": "Submit form",
+    "remove": "Remove",
+    "agreeHint": "Agree to terms and conditions",
+    "goBack": "Go back",
+    "goBackHint": "Returns to previous screen",
+    "add": "Add",
+    "addToFavorites": "Add to Favorites",
+    "removeFromFavorites": "Remove from Favorites",
+    "markIncomplete": "Tap to mark as incomplete",
+    "markComplete": "Tap to mark as complete",
+    "addComment": "Add comment",
+    "addCommentHint": "Type your comment here",
+    "attachPhoto": "Attach photo",
+    "celebrate": "Celebrate",
+    "send": "Send",
+    "inviteMember": "Invite Member",
+    "celebrateProgress": "Celebrate Progress",
+    "startHint": "Begin working on this quest",
+    "completeHint": "Mark this quest as completed",
+    "deleteHint": "Permanently delete this quest"
+  },
   "plurals": {
     "member": "member",
     "member_plural": "members",
@@ -96,7 +141,9 @@
       "screenError": "Screen Error",
       "screenErrorMessage": "This screen encountered an error. Please go back and try again.",
       "componentFailedToLoad": "{{componentName}} failed to load"
-    }
+    },
+    "imageLoadFailed": "Image failed to load",
+    "shareFailed": "Failed to share"
   },
   "pickers": {
     "dateTime": {

@@ -1,0 +1,114 @@
+{
+  "title": "🎒 Activities",
+  "subtitle": "Manage extracurricular activities and classes",
+  "addActivity": "+ Add Activity",
+  "editActivity": "Edit Activity",
+  "addNewActivity": "Add New Activity",
+  "member": "Member",
+  "coach": "Coach",
+  "emptyState": "No activities yet. Add one to get started!",
+  "form": {
+    "activityName": "Activity Name",
+    "activityPlaceholder": "Soccer Practice",
+    "member": "Member",
+    "memberPlaceholder": "Emma",
+    "day": "Day",
+    "time": "Time",
+    "location": "Location",
+    "locationPlaceholder": "Central Park",
+    "coach": "Coach/Instructor (optional)",
+    "coachPlaceholder": "Coach Mike"
+  },
+  "overview": {
+    "title": "Activity Overview",
+    "upcomingActivities": "Upcoming Activities",
+    "activeTraditions": "Active Traditions",
+    "upcomingBirthdays": "Upcoming Birthdays",
+    "travelPlans": "Travel Plans"
+  },
+  "birthdays": {
+    "title": "🎂 Birthdays",
+    "subtitle": "Remember and celebrate special days",
+    "addBirthday": "+ Add Birthday",
+    "editBirthday": "Edit Birthday",
+    "addNewBirthday": "Add New Birthday",
+    "date": "Date",
+    "remind": "Remind",
+    "inDays": "In {{count}} days",
+    "emptyState": "No birthdays yet. Add one to get started!",
+    "form": {
+      "person": "Person",
+      "personPlaceholder": "Emma",
+      "date": "Birthday Date",
+      "reminder": "Remind me (days before)",
+      "message": "Message/Note (optional)",
+      "messagePlaceholder": "Birthday wishes or plans"
+    }
+  },
+  "traditions": {
+    "title": "🎄 Traditions",
+    "subtitle": "Document and celebrate family traditions",
+    "addTradition": "+ Add Tradition",
+    "editTradition": "Edit Tradition",
+    "addNewTradition": "Add New Tradition",
+    "emptyState": "No traditions yet. Create one to celebrate your family!",
+    "form": {
+      "name": "Tradition Name",
+      "namePlaceholder": "Christmas Dinner",
+      "date": "Date",
+      "datePlaceholder": "12-25 or First Friday of May",
+      "description": "Description",
+      "descriptionPlaceholder": "What makes this tradition special...",
+      "recurrence": "Recurrence"
+    }
+  },
+  "travel": {
+    "title": "🧳 Travel Planner",
+    "subtitle": "Plan and organize family trips",
+    "planTrip": "+ Plan Trip",
+    "editTrip": "Edit Trip",
+    "planNewTrip": "Plan New Trip",
+    "planning": "Planning",
+    "confirmed": "Confirmed",
+    "totalBudget": "Budget",
+    "budget": "Budget",
+    "participants": "Participants",
+    "plan": "Plan",
+    "emptyState": "No trips planned yet. Start planning your next adventure!",
+    "form": {
+      "destination": "Destination",
+      "destinationPlaceholder": "Hawaii",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "budget": "Budget ($)",
+      "participants": "Participants (comma-separated)",
+      "participantsPlaceholder": "John, Sarah, Emma",
+      "status": "Status"
+    },
+    "status": {
+      "planning": "Planning",
+      "confirmed": "Confirmed",
+      "completed": "Completed"
+    }
+  },
+  "filters": {
+    "title": "Filters",
+    "category": "Category",
+    "participants": "Participants",
+    "dateRange": "Date Range",
+    "recurring": "Recurring Only",
+    "clearFilters": "Clear Filters"
+  },
+  "views": {
+    "list": "List",
+    "calendar": "Calendar",
+    "grid": "Grid"
+  },
+  "sort": {
+    "byDate": "By Date",
+    "byTitle": "By Title",
+    "byCategory": "By Category",
+    "ascending": "Ascending",
+    "descending": "Descending"
+  }
+}

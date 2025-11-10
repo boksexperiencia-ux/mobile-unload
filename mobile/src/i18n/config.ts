@@ -31,6 +31,10 @@ import enProfile from './locales/en/profile.json';
 import enHelp from './locales/en/help.json';
 import enNotifications from './locales/en/notifications.json';
 import enDebug from './locales/en/debug.json';
+import enMonetization from './locales/en/monetization.json';
+import enActivities from './locales/en/activities.json';
+import enSync from './locales/en/sync.json';
+import enGamification from './locales/en/gamification.json';
 
 import esCommon from './locales/es/common.json';
 import esNavigation from './locales/es/navigation.json';
@@ -54,6 +58,10 @@ import esProfile from './locales/es/profile.json';
 import esHelp from './locales/es/help.json';
 import esNotifications from './locales/es/notifications.json';
 import esDebug from './locales/es/debug.json';
+import esMonetization from './locales/es/monetization.json';
+import esActivities from './locales/es/activities.json';
+import esSync from './locales/es/sync.json';
+import esGamification from './locales/es/gamification.json';
 
 import frCommon from './locales/fr/common.json';
 import frNavigation from './locales/fr/navigation.json';
@@ -77,6 +85,10 @@ import frProfile from './locales/fr/profile.json';
 import frHelp from './locales/fr/help.json';
 import frNotifications from './locales/fr/notifications.json';
 import frDebug from './locales/fr/debug.json';
+import frMonetization from './locales/fr/monetization.json';
+import frActivities from './locales/fr/activities.json';
+import frSync from './locales/fr/sync.json';
+import frGamification from './locales/fr/gamification.json';
 
 // Translation resources
 const resources = {
@@ -103,6 +115,10 @@ const resources = {
     help: enHelp,
     notifications: enNotifications,
     debug: enDebug,
+    monetization: enMonetization,
+    activities: enActivities,
+    sync: enSync,
+    gamification: enGamification,
   },
   es: {
     common: esCommon,
@@ -127,6 +143,10 @@ const resources = {
     help: esHelp,
     notifications: esNotifications,
     debug: esDebug,
+    monetization: esMonetization,
+    activities: esActivities,
+    sync: esSync,
+    gamification: esGamification,
   },
   fr: {
     common: frCommon,
@@ -151,6 +171,10 @@ const resources = {
     help: frHelp,
     notifications: frNotifications,
     debug: frDebug,
+    monetization: frMonetization,
+    activities: frActivities,
+    sync: frSync,
+    gamification: frGamification,
   },
 };
 
@@ -203,7 +227,7 @@ i18n
 
     // Namespace configuration
     defaultNS: 'common',
-    ns: ['common', 'navigation', 'missions', 'errors', 'settings', 'dashboard', 'auth', 'onboarding', 'budget', 'meals', 'health', 'chat', 'arcade', 'achievements', 'store', 'calendar', 'family', 'analytics', 'profile', 'help', 'notifications', 'debug'],
+    ns: ['common', 'navigation', 'missions', 'errors', 'settings', 'dashboard', 'auth', 'onboarding', 'budget', 'meals', 'health', 'chat', 'arcade', 'achievements', 'store', 'calendar', 'family', 'analytics', 'profile', 'help', 'notifications', 'debug', 'monetization', 'activities', 'sync', 'gamification'],
 
     // Interpolation configuration
     interpolation: {

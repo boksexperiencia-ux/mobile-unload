@@ -10,8 +10,13 @@ import {
   Icon,
   Tooltip,
   Button,
+  useToast,
+  AlertDialog,
 } from 'native-base';
 import { MaterialIcons } from '@expo/vector-icons';
+import * as FileSystem from 'expo-file-system';
+import * as Sharing from 'expo-sharing';
+import * as DocumentPicker from 'expo-document-picker';
 import { useI18n } from '@/i18n/hooks';
 import type { Permission } from '@/types/permissions';
 import type { Member } from '@/types/family';
@@ -55,9 +60,15 @@ export function PermissionMatrix({
   mode = 'pro',
 }: PermissionMatrixProps) {
   const { t } = useI18n();
+  const toast = useToast();
   const [expandedGroups, setExpandedGroups] = useState<Set<string>>(
     new Set(Object.keys(PERMISSION_GROUPS))
   );
+  const [isExporting, setIsExporting] = useState(false);
+  const [isImporting, setIsImporting] = useState(false);
+  const [importData, setImportData] = useState<any>(null);
+  const [showImportConfirm, setShowImportConfirm] = useState(false);
+  const cancelRef = React.useRef(null);
 
   /**
    * Toggle group expansion
@@ -90,6 +101,145 @@ export function PermissionMatrix({
   ) => {
     if (!editable || !onPermissionToggle) return;
     onPermissionToggle(memberId, permission, !currentValue);
+  };
+
+  /**
+   * Export permissions to JSON file
+   */
+  const handleExportPermissions = async () => {
+    try {
+      setIsExporting(true);
+
+      // Build export data
+      const exportData = {
+        version: '1.0',
+        exportDate: new Date().toISOString(),
+        permissions: Array.from(memberPermissions.entries()).map(([memberId, perms]) => {
+          const member = familyMembers.find(m => m.id === memberId);
+          return {
+            memberId,
+            memberName: member?.name || 'Unknown',
+            memberRole: member?.role || 'UNKNOWN',
+            permissions: perms,
+          };
+        }),
+      };
+
+      // Create file
+      const fileName = `permissions_${new Date().getTime()}.json`;
+      const fileUri = `${FileSystem.documentDirectory}${fileName}`;
+      await FileSystem.writeAsStringAsync(fileUri, JSON.stringify(exportData, null, 2));
+
+      // Share file
+      const canShare = await Sharing.isAvailableAsync();
+      if (canShare) {
+        await Sharing.shareAsync(fileUri, {
+          mimeType: 'application/json',
+          dialogTitle: t('settings:permissions.exportPermissions'),
+        });
+      }
+
+      toast.show({
+        description: t('settings:permissions.exportSuccess'),
+        status: 'success',
+        duration: 3000,
+      });
+    } catch (error) {
+      console.error('Export permissions error:', error);
+      toast.show({
+        description: t('settings:permissions.exportFailure'),
+        status: 'error',
+        duration: 3000,
+      });
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
+  /**
+   * Import permissions from JSON file
+   */
+  const handleImportPermissions = async () => {
+    try {
+      setIsImporting(true);
+
+      // Pick file
+      const result = await DocumentPicker.getDocumentAsync({
+        type: 'application/json',
+        copyToCacheDirectory: true,
+      });
+
+      if (result.canceled) {
+        setIsImporting(false);
+        return;
+      }
+
+      // Read file
+      const fileContent = await FileSystem.readAsStringAsync(result.assets[0].uri);
+      const data = JSON.parse(fileContent);
+
+      // Validate structure
+      if (!data.permissions || !Array.isArray(data.permissions)) {
+        throw new Error('Invalid file structure');
+      }
+
+      // Store import data and show confirmation
+      setImportData(data);
+      setShowImportConfirm(true);
+    } catch (error) {
+      console.error('Import permissions error:', error);
+      toast.show({
+        description: t('settings:permissions.invalidFile'),
+        status: 'error',
+        duration: 3000,
+      });
+    } finally {
+      setIsImporting(false);
+    }
+  };
+
+  /**
+   * Confirm and apply imported permissions
+   */
+  const confirmImport = () => {
+    try {
+      if (!importData || !onPermissionToggle) return;
+
+      // Apply permissions from import
+      importData.permissions.forEach((memberData: any) => {
+        const { memberId, permissions: perms } = memberData;
+
+        // Find member
+        const member = familyMembers.find(m => m.id === memberId);
+        if (!member) return;
+
+        // Apply each permission
+        perms.forEach((perm: Permission) => {
+          const currentHas = hasPermission(memberId, perm);
+          const shouldHave = true; // From import, we assume true
+
+          if (currentHas !== shouldHave) {
+            onPermissionToggle(memberId, perm, shouldHave);
+          }
+        });
+      });
+
+      toast.show({
+        description: t('settings:permissions.importSuccess'),
+        status: 'success',
+        duration: 3000,
+      });
+
+      setShowImportConfirm(false);
+      setImportData(null);
+    } catch (error) {
+      console.error('Apply import error:', error);
+      toast.show({
+        description: t('settings:permissions.importFailure'),
+        status: 'error',
+        duration: 3000,
+      });
+    }
   };
 
   /**
@@ -300,23 +450,21 @@ export function PermissionMatrix({
               size="sm"
               variant="outline"
               leftIcon={<Icon as={MaterialIcons} name="download" />}
-              onPress={() => {
-                // TODO: Implement export
-                console.log('Export permissions');
-              }}
+              onPress={handleExportPermissions}
+              isLoading={isExporting}
+              isDisabled={isExporting || isImporting}
             >
-              {t('profile:permissions.export', 'Export')}
+              {t('settings:permissions.export', 'Export')}
             </Button>
             <Button
               size="sm"
               variant="outline"
               leftIcon={<Icon as={MaterialIcons} name="upload" />}
-              onPress={() => {
-                // TODO: Implement import
-                console.log('Import permissions');
-              }}
+              onPress={handleImportPermissions}
+              isLoading={isImporting}
+              isDisabled={isExporting || isImporting}
             >
-              {t('profile:permissions.import', 'Import')}
+              {t('settings:permissions.import', 'Import')}
             </Button>
           </HStack>
         )}
@@ -337,6 +485,49 @@ export function PermissionMatrix({
           </Text>
         </Box>
       </VStack>
+
+      {/* Import confirmation dialog */}
+      <AlertDialog
+        leastDestructiveRef={cancelRef}
+        isOpen={showImportConfirm}
+        onClose={() => setShowImportConfirm(false)}
+      >
+        <AlertDialog.Content>
+          <AlertDialog.CloseButton />
+          <AlertDialog.Header>{t('settings:permissions.importPermissions')}</AlertDialog.Header>
+          <AlertDialog.Body>
+            <Text>
+              {t('settings:permissions.confirmImport', {
+                count: importData?.permissions?.length || 0,
+              })}
+            </Text>
+            {importData && (
+              <VStack space={2} mt={3}>
+                {importData.permissions.map((p: any, idx: number) => (
+                  <Text key={idx} fontSize="sm" color="gray.600">
+                    • {p.memberName}: {p.permissions.length} permissions
+                  </Text>
+                ))}
+              </VStack>
+            )}
+          </AlertDialog.Body>
+          <AlertDialog.Footer>
+            <Button.Group space={2}>
+              <Button
+                variant="unstyled"
+                colorScheme="coolGray"
+                onPress={() => setShowImportConfirm(false)}
+                ref={cancelRef}
+              >
+                {t('common:buttons.cancel')}
+              </Button>
+              <Button colorScheme="primary" onPress={confirmImport}>
+                {t('settings:permissions.import')}
+              </Button>
+            </Button.Group>
+          </AlertDialog.Footer>
+        </AlertDialog.Content>
+      </AlertDialog>
     </Box>
   );
 }

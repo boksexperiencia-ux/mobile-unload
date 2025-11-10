@@ -63,15 +63,19 @@
     "deleteItem": "Delete Item",
     "clearCompleted": "Clear Completed",
     "clearAll": "Clear All",
-    "noItems": "No items in shopping list",
+    "noItems": "No items yet",
+    "itemName": "Item Name",
     "itemsRemaining": "{{count}} items remaining",
     "itemsRemaining_one": "1 item remaining",
     "itemsRemaining_zero": "All done!",
-    "markComplete": "Mark as complete",
-    "markIncomplete": "Mark as incomplete",
+    "markPurchased": "Mark as Purchased",
+    "markIncomplete": "Mark as Incomplete",
+    "pending": "Pending",
+    "purchased": "Purchased",
     "quantity": "Quantity",
     "unit": "Unit",
-    "category": "Category"
+    "category": "Category",
+    "emptyState": "Add items to start your shopping list"
   },
   "pantry": {
     "title": "Pantry Management",
@@ -129,8 +133,11 @@
     "planCreated": "Meal plan created successfully",
     "planUpdated": "Meal plan updated successfully",
     "planDeleted": "Meal plan deleted successfully",
-    "recipeAdded": "Recipe added successfully",
-    "itemAdded": "Item added to shopping list"
+    "recipeAdded": "Recipe saved to favorites",
+    "recipeRemoved": "Recipe removed from favorites",
+    "itemAdded": "Item added to shopping list",
+    "addedToMealPlan": "Recipe added to meal plan",
+    "assignedToFamily": "Recipe assigned to family member"
   },
   "filters": {
     "all": "All",
@@ -305,5 +312,110 @@
       "addPrompt": "Add items to start building your shopping list",
       "addFirstItem": "Add First Item"
     }
+  },
+  "recipeDetail": {
+    "backToRecipes": "Back to Recipes",
+    "saved": "Saved",
+    "save": "Save",
+    "reviews": "{{count}} reviews",
+    "reviews_one": "1 review",
+    "reviews_zero": "No reviews",
+    "minutes": "min",
+    "tickets": "tickets",
+    "recipeBy": "Recipe by",
+    "cookingProgress": "Cooking Progress",
+    "stepsComplete": "{{completed}}/{{total}} steps",
+    "recipeComplete": "Recipe Complete! Enjoy your meal!",
+    "tabs": {
+      "ingredients": "Ingredients",
+      "instructions": "Instructions",
+      "nutrition": "Nutrition"
+    },
+    "servings": "Servings",
+    "servingsAdjust": "Ingredients automatically adjust",
+    "quickInfo": "Quick Info",
+    "prepTime": "Prep Time",
+    "cookTime": "Cook Time",
+    "totalTime": "Total Time",
+    "difficulty": "Difficulty",
+    "quickActions": "Quick Actions",
+    "addToWeek": "Add to This Week",
+    "assignToFamily": "Assign to Family",
+    "addToGrocery": "Add to Grocery List",
+    "earnBadges": "Earn Cooking Badges!",
+    "earnBadgesDescription": "Complete this recipe to unlock achievements",
+    "ticketsReward": "tickets reward",
+    "needToBuy": "Need to buy",
+    "inPantry": "In pantry",
+    "stepTip": "Tip",
+    "stepTime": "{{time}} min",
+    "stepTemperature": "Temperature",
+    "nutritionPerServing": "Nutritional values are per serving (based on {{servings}} servings)",
+    "nutritionCalories": "Calories",
+    "nutritionProtein": "Protein (g)",
+    "nutritionCarbs": "Carbs (g)",
+    "nutritionFat": "Fat (g)",
+    "nutritionFiber": "Fiber (g)",
+    "nutritionSugar": "Sugar (g)",
+    "nutritionValue": "{{value}}g",
+    "ingredientCategories": {
+      "protein": "Protein",
+      "grains": "Grains",
+      "vegetables": "Vegetables",
+      "aromatics": "Aromatics",
+      "oils": "Oils",
+      "condiments": "Condiments",
+      "liquids": "Liquids",
+      "garnish": "Garnish"
+    },
+    "tags": {
+      "healthy": "Healthy",
+      "familyFriendly": "Family-Friendly",
+      "oneBowl": "One-Bowl",
+      "highProtein": "High-Protein"
+    }
+  },
+  "favorites": {
+    "title": "My Favorite Recipes",
+    "subtitle": "{{count}} saved recipes",
+    "searchPlaceholder": "Search favorite recipes...",
+    "searchLabel": "Search recipes",
+    "searchHint": "Type to search your favorite recipes",
+    "toggleView": "Toggle between grid and list view",
+    "prepTimeFilter": "Prep time",
+    "sortBy": "Sort by",
+    "resultsCount": "{{count}} recipes found",
+    "noMatch": "No recipes match your filters",
+    "noFavorites": "No favorite recipes yet",
+    "adjustFilters": "Try adjusting your search or filters",
+    "addFavoritesPrompt": "Explore recipes and add your favorites to see them here",
+    "recipeCardLabel": "{{name}}, rated {{rating}} stars, {{time}} minutes",
+    "recipeCardHint": "Double tap to view recipe details",
+    "recipeImage": "Recipe image for {{name}}",
+    "removeButton": "Remove from favorites",
+    "removeTitle": "Remove from Favorites",
+    "removeConfirm": "Remove \"{{name}}\" from your favorites?",
+    "addToMealPlan": "Add to meal plan",
+    "viewRecipe": "View recipe",
+    "addPlan": "Plan",
+    "view": "View",
+    "lastCooked": "Last cooked: {{date}}",
+    "sort": {
+      "recentlyAdded": "Recently Added",
+      "rating": "Highest Rating",
+      "prepTime": "Quickest",
+      "name": "Name A-Z",
+      "timesCooked": "Most Cooked"
+    },
+    "filter": {
+      "under15": "Under 15 min",
+      "under30": "Under 30 min",
+      "under60": "Under 1 hour"
+    }
+  },
+  "categories": {
+    "mainCourse": "Main Course",
+    "dessert": "Dessert",
+    "salad": "Salad"
   }
 }

@@ -1,0 +1,411 @@
+/**
+ * InboxScreen.tsx
+ *
+ * Migrated from: src/pages/Inbox.tsx
+ * Feature: notifications
+ *
+ * TODO:
+ * - [ ] Add i18n translations for all hardcoded strings
+ * - [ ] Verify all business logic is preserved
+ * - [ ] Test on iOS and Android
+ * - [ ] Add proper styling with NativeBase props
+ * - [ ] Review and optimize performance
+ */
+
+import React, { useState, useEffect } from 'react';
+import { ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
+import { Box, VStack, HStack, Heading, Text, Button, Input, Icon } from 'native-base';
+import { Ionicons } from '@expo/vector-icons';
+import { router } from '@/utils/navigation';
+import { useI18n } from '@/i18n/hooks';
+
+interface Message {
+  id: string;
+  type: 'achievement' | 'reward' | 'quest' | 'family' | 'system' | 'celebration';
+  title: string;
+  description: string;
+  time: string;
+  read: boolean;
+  priority: 'high' | 'medium' | 'low';
+  icon: any;
+  iconColor: string;
+  action?: {
+    text: string;
+    href?: string;
+  };
+  data?: any;
+}
+
+export default function Inbox() {
+  const [selectedTab, setSelectedTab] = useState("all");
+  const [selectedMessages, setSelectedMessages] = useState<string[]>([]);
+
+  const messages: Message[] = [
+    {
+      id: "1",
+      type: "achievement",
+      title: "🏆 New Achievement Unlocked!",
+      description: "You've earned the 'House Hero' badge for completing 50 household quests!",
+      time: "2 minutes ago",
+      read: false,
+      priority: "high",
+      icon: Trophy,
+      iconColor: "text-magical-yellow",
+      action: { text: "View Achievement", href: "/achievements" },
+      data: { badge: "House Hero", xp: 100 }
+    },
+    {
+      id: "2",
+      type: "reward",
+      title: "💰 Bonus Tickets Earned!",
+      description: "Your family completed the weekly challenge! Everyone gets 50 bonus tickets.",
+      time: "1 hour ago",
+      read: false,
+      priority: "medium",
+      icon: Coins,
+      iconColor: "text-magical-yellow",
+      action: { text: "Claim Reward" },
+      data: { tickets: 50 }
+    },
+    {
+      id: "3",
+      type: "quest",
+      title: "🎯 New Quest Available",
+      description: "Mom created 'Holiday Cookie Baking Adventure' - perfect for the family!",
+      time: "3 hours ago",
+      read: true,
+      priority: "medium",
+      icon: Target,
+      iconColor: "text-magical-purple",
+      action: { text: "View Quest", href: "/tasks" }
+    },
+    {
+      id: "4",
+      type: "family",
+      title: "👨‍👩‍👧‍👦 Dad joined the family!",
+      description: "Welcome Dad to the quest! The adventure is about to get even more exciting.",
+      time: "1 day ago",
+      read: true,
+      priority: "low",
+      icon: Users,
+      iconColor: "text-magical-blue",
+      action: { text: "Say Hello", href: "/chat" }
+    },
+    {
+      id: "5",
+      type: "celebration",
+      title: "🎉 Family Streak Celebration!",
+      description: "Amazing! Your family has maintained a 7-day quest streak. Keep it up!",
+      time: "2 days ago",
+      read: true,
+      priority: "medium",
+      icon: Zap,
+      iconColor: "text-magical-green",
+      action: { text: "Share Achievement" }
+    },
+    {
+      id: "6",
+      type: "system",
+      title: "✨ App Update Available",
+      description: "New magical features await! Update now to access avatar customization.",
+      time: "3 days ago",
+      read: false,
+      priority: "low",
+      icon: Sparkles,
+      iconColor: "text-magical-pink",
+      action: { text: "Update Now" }
+    },
+    {
+      id: "7",
+      type: "reward",
+      title: "🎁 Weekly Store Refresh",
+      description: "New magical items are now available in the store! Limited time offers inside.",
+      time: "1 week ago",
+      read: true,
+      priority: "low",
+      icon: Gift,
+      iconColor: "text-magical-orange",
+      action: { text: "Visit Store", href: "/store" }
+    }
+  ];
+
+  const unreadCount = messages.filter(m => !m.read).length;
+  const filteredMessages = selectedTab === "all" 
+    ? messages 
+    : messages.filter(m => m.type === selectedTab);
+
+  const handleToggleMessage = (messageId: string) => {
+    setSelectedMessages(prev => 
+      prev.includes(messageId) 
+        ? prev.filter(id => id !== messageId)
+        : [...prev, messageId]
+    );
+  };
+
+  const handleMarkAsRead = (messageId?: string) => {
+    // Implementation for marking as read
+    console.log("Mark as read:", messageId || selectedMessages);
+  };
+
+  const getMessageIcon = (message: Message) => {
+    const Icon = message.icon;
+    return <Icon className={cn("w-5 h-5", message.iconColor)} />;
+  };
+
+  const getPriorityIndicator = (priority: string) => {
+    switch (priority) {
+      case "high":
+        return "border-l-4 border-l-red-400";
+      case "medium":
+        return "border-l-4 border-l-yellow-400";
+      default:
+        return "border-l-4 border-l-gray-300";
+    }
+  };
+
+  return (
+    <div>
+      <div>
+        {/* Header */}
+        <HStack alignItems="center">
+          <Box>
+            <h1>
+              Magic Inbox
+            </Heading>
+            <Text>Stay updated with your family's quest adventures</Text>
+          </Box>
+          <HStack alignItems="center">
+            <Button variant="outline" size="sm">
+              <Filter />
+              Filter
+            </Button>
+            <Button variant="outline" size="sm">
+              <Icon as={Ionicons} name="search" size="md" />
+              Search
+            </Button>
+          </Box>
+        </Box>
+
+        {/* Stats Cards */}
+        <VStack>
+          <Box bg="white" rounded="lg" shadow="2">
+            <VStack space={4} p={4}>
+              <Icon as={Ionicons} name="notifications" size="md" />
+              <Text>{unreadCount}</Text>
+              <Text>Unread</Text>
+            </VStack>
+          </Box>
+          <Box bg="white" rounded="lg" shadow="2">
+            <VStack space={4} p={4}>
+              <Trophy />
+              <Text>3</Text>
+              <Text>Achievements</Text>
+            </VStack>
+          </Box>
+          <Box bg="white" rounded="lg" shadow="2">
+            <VStack space={4} p={4}>
+              <Coins />
+              <Text>150</Text>
+              <Text>Bonus Tickets</Text>
+            </VStack>
+          </Box>
+          <Box bg="white" rounded="lg" shadow="2">
+            <VStack space={4} p={4}>
+              <Icon as={Ionicons} name="heart" size="md" />
+              <Text>7</Text>
+              <Text>Day Streak</Text>
+            </VStack>
+          </Box>
+        </Box>
+
+        {/* Message Tabs */}
+        <Box bg="white" rounded="lg" shadow="2">
+          <Box p={4} borderBottomWidth={1} borderBottomColor="gray.200">
+            <HStack alignItems="center">
+              <CardTitle>
+                <MessageCircle />
+                Messages
+              </Heading>
+              {selectedMessages.length > 0 && (
+                <HStack alignItems="center">
+                  <Button variant="outline" size="sm" onPress={() => handleMarkAsRead()}>
+                    <Icon as={Ionicons} name="checkmark-circle" size="md" />
+                    Mark Read
+                  </Button>
+                  <Button variant="outline" size="sm">
+                    <Archive />
+                    Archive
+                  </Button>
+                  <Button variant="outline" size="sm">
+                    <Icon as={Ionicons} name="trash" size="md" />
+                    Delete
+                  </Button>
+                </Box>
+              )}
+            </Box>
+          </Box>
+          <VStack space={4} p={4}>
+            <Tabs value={selectedTab} onValueChange={setSelectedTab}>
+              <TabsList>
+                <TabsTrigger value="all">All</TabsTrigger>
+                <TabsTrigger value="achievement">🏆</TabsTrigger>
+                <TabsTrigger value="quest">🎯</TabsTrigger>
+                <TabsTrigger value="family">👨‍👩‍👧‍👦</TabsTrigger>
+                <TabsTrigger value="reward">🎁</TabsTrigger>
+                <TabsTrigger value="system">⚙️</TabsTrigger>
+              </TabsList>
+
+              <TabsContent value={selectedTab}>
+                {filteredMessages.length === 0 ? (
+                  <div>
+                    <Icon as={Ionicons} name="notifications" size="md" />
+                    <h3>No messages</Heading>
+                    <Text>You're all caught up! 🎉</Text>
+                  </Box>
+                ) : (
+                  filteredMessages.map((message) => (
+                    <div
+                      key={message.id}
+                      className={cn(
+                        "flex items-start space-x-4 p-4 rounded-2xl border-2 transition-all cursor-pointer hover:shadow-md",
+                        message.read 
+                          ? "bg-gray-50/50 border-gray-200/50" 
+                          : "bg-white border-magical-purple/30 shadow-sm",
+                        getPriorityIndicator(message.priority),
+                        selectedMessages.includes(message.id) && "ring-2 ring-magical-purple/50"
+                      )}
+                      onPress={() => handleToggleMessage(message.id)}
+                    >
+                      {/* Selection checkbox */}
+                      <button
+                        onPress={(e) => {
+                          e.stopPropagation();
+                          handleToggleMessage(message.id);
+                        }}
+                      >
+                        {selectedMessages.includes(message.id) ? (
+                          <Icon as={Ionicons} name="checkmark-circle" size="md" />
+                        ) : (
+                          <Circle />
+                        )}
+                      </button>
+
+                      {/* Message icon */}
+                      <div className={cn(
+                        "w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0",
+                        "bg-gradient-to-br from-white/80 to-white/40 border border-white/30"
+                      )}>
+                        {getMessageIcon(message)}
+                      </Box>
+
+                      {/* Message content */}
+                      <div>
+                        <HStack alignItems="center">
+                          <h3 className={cn(
+                            "font-semibold text-sm truncate",
+                            message.read ? "text-gray-600" : "text-foreground"
+                          )}>
+                            {message.title}
+                          </Heading>
+                          <HStack alignItems="center">
+                            {!message.read && (
+                              <div />
+                            )}
+                            <span>{message.time}</Text>
+                          </Box>
+                        </Box>
+                        <p className={cn(
+                          "text-sm mb-2 line-clamp-2",
+                          message.read ? "text-gray-500" : "text-muted-foreground"
+                        )}>
+                          {message.description}
+                        </Text>
+                        
+                        {/* Message data */}
+                        {message.data && (
+                          <div>
+                            {message.data.tickets && (
+                              <Badge variant="secondary">
+                                <Coins />
+                                +{message.data.tickets} tickets
+                              </Badge>
+                            )}
+                            {message.data.xp && (
+                              <Badge variant="secondary">
+                                <Icon as={Ionicons} name="star" size="md" />
+                                +{message.data.xp} XP
+                              </Badge>
+                            )}
+                            {message.data.badge && (
+                              <Badge variant="secondary">
+                                <Award />
+                                {message.data.badge}
+                              </Badge>
+                            )}
+                          </Box>
+                        )}
+
+                        {/* Action button */}
+                        {message.action && (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onPress={(e) => {
+                              e.stopPropagation();
+                              if (message.action?.href) {
+                                // Navigate to href
+                                window.location.href = message.action.href;
+                              }
+                            }}
+                          >
+                            {message.action.text}
+                          </Button>
+                        )}
+                      </Box>
+                    </Box>
+                  ))
+                )}
+              </TabsContent>
+            </Tabs>
+          </VStack>
+        </Box>
+
+        {/* Quick Actions */}
+        <div>
+          <Box bg="white" rounded="lg" shadow="2">
+            <VStack space={4} p={4}>
+              <Trophy />
+              <h3>View Achievements</Heading>
+              <Text>See all your family's badges and milestones</Text>
+              <Button variant="outline" size="sm">
+                View All
+              </Button>
+            </VStack>
+          </Box>
+          
+          <Box bg="white" rounded="lg" shadow="2">
+            <VStack space={4} p={4}>
+              <Target />
+              <h3>Active Quests</Heading>
+              <Text>Jump back into your ongoing adventures</Text>
+              <Button variant="outline" size="sm">
+                View Quests
+              </Button>
+            </VStack>
+          </Box>
+          
+          <Box bg="white" rounded="lg" shadow="2">
+            <VStack space={4} p={4}>
+              <Gift />
+              <h3>Claim Rewards</Heading>
+              <Text>Don't forget to claim your earned tickets</Text>
+              <Button variant="outline" size="sm">
+                Claim All
+              </Button>
+            </VStack>
+          </Box>
+        </Box>
+      </Box>
+    </Box>
+  );
+}

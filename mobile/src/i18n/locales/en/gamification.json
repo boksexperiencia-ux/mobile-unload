@@ -1,0 +1,47 @@
+{
+  "avatarStore": {
+    "title": "Avatar Customization Store",
+    "subtitle": "Transform your quest persona with magical items!",
+    "tickets": "tickets",
+    "itemsOwned": "Items Owned",
+    "equipped": "Equipped",
+    "dailySpecials": "Daily Specials",
+    "collection": "Collection",
+    "searchPlaceholder": "Search items...",
+    "categories": {
+      "title": "Categories",
+      "all": "All Items",
+      "skins": "Skins",
+      "outfits": "Outfits",
+      "accessories": "Accessories",
+      "effects": "Effects"
+    },
+    "currentLook": "Current Look",
+    "storeItems": "Store Items",
+    "dailyDeals": "Daily Deals",
+    "owned": "Owned",
+    "rarity": {
+      "common": "Common",
+      "rare": "Rare",
+      "epic": "Epic",
+      "legendary": "Legendary",
+      "mythic": "Mythic"
+    },
+    "preview": "Preview",
+    "equip": "Equip",
+    "buy": "Buy",
+    "needMore": "Need More",
+    "noItems": "No items found",
+    "adjustFilters": "Try adjusting your search or category filter",
+    "notEnoughTickets": "Not enough tickets to purchase this item",
+    "purchaseSuccess": "Item added to your collection",
+    "equipSuccess": "Your avatar has been updated"
+  },
+  "errors": {
+    "error": "Error"
+  },
+  "success": {
+    "itemPurchased": "Item Purchased!",
+    "itemEquipped": "Item Equipped!"
+  }
+}

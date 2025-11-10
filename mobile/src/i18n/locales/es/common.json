@@ -37,7 +37,18 @@
     "filter": "Filtrar",
     "sort": "Ordenar",
     "language": "Idioma",
-    "settings": "Configuración"
+    "settings": "Configuración",
+    "addedBy": "Agregado por",
+    "total": "Total",
+    "discount": "Descuento",
+    "termsAndConditions": "Términos y Condiciones",
+    "agreeToTerms": "Acepto los",
+    "termsOfService": "Términos de Servicio",
+    "and": "y",
+    "privacyPolicy": "Política de Privacidad"
+  },
+  "placeholders": {
+    "enterItemName": "Leche, Pan, Manzanas..."
   },
   "status": {
     "loading": "Cargando...",
@@ -74,6 +85,16 @@
     "invalidEmail": "Dirección de correo electrónico no válida",
     "passwordMismatch": "Las contraseñas no coinciden"
   },
+  "actions": {
+    "cancel": "Cancelar",
+    "cancelHint": "Cerrar esta pantalla",
+    "addHint": "Agregar un nuevo elemento",
+    "enterHint": "Ingresar texto",
+    "applyHint": "Aplicar cambios",
+    "submitHint": "Enviar formulario",
+    "remove": "Eliminar",
+    "agreeHint": "Aceptar términos y condiciones"
+  },
   "plurals": {
     "member": "miembro",
     "member_plural": "miembros",
@@ -96,7 +117,9 @@
       "screenError": "Error de pantalla",
       "screenErrorMessage": "Esta pantalla encontró un error. Por favor, regresa e inténtalo de nuevo.",
       "componentFailedToLoad": "{{componentName}} no se pudo cargar"
-    }
+    },
+    "imageLoadFailed": "Error al cargar imagen",
+    "shareFailed": "Error al compartir"
   },
   "pickers": {
     "dateTime": {

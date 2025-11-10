@@ -863,5 +863,74 @@
     "messages": {
       "updateError": "Error al actualizar la configuración"
     }
+  },
+  "healthIntegrations": {
+    "title": "Integraciones de Salud y Bienestar",
+    "subtitle": "Mantenga la información de salud de su familia organizada y accesible",
+    "modules": {
+      "healthRecords": {
+        "name": "Registros de Salud",
+        "description": "Citas médicas, resultados de pruebas y notas de salud",
+        "fields": {
+          "appointments": "Citas médicas",
+          "results": "Resultados de pruebas",
+          "allergies": "Alergias",
+          "notes": "Notas médicas"
+        }
+      },
+      "medications": {
+        "name": "Rastreador de Medicamentos",
+        "description": "Horarios de medicamentos y recordatorios",
+        "fields": {
+          "name": "Nombre del medicamento",
+          "dosage": "Dosis",
+          "frequency": "Frecuencia",
+          "reminders": "Recordatorios"
+        }
+      },
+      "birthdays": {
+        "name": "Cumpleaños",
+        "description": "Seguimiento y celebraciones de cumpleaños",
+        "fields": {
+          "dates": "Fechas de nacimiento",
+          "age": "Edad",
+          "celebrations": "Próximas celebraciones"
+        }
+      }
+    },
+    "sync": {
+      "title": "Configuración de Sincronización",
+      "frequency": "Frecuencia de Sincronización",
+      "frequencyDescription": "Con qué frecuencia se sincronizan los datos de salud",
+      "daily": "Diario",
+      "weekly": "Semanal",
+      "monthly": "Mensual",
+      "nextSync": "Próxima sincronización: {{time}}",
+      "lastSync": "Última sincronización: {{time}}"
+    },
+    "privacy": {
+      "title": "Privacidad de Datos",
+      "features": {
+        "encrypted": "Los datos de salud están cifrados en tránsito y en reposo",
+        "hipaa": "Cumple con HIPAA (cuando aplique)",
+        "noSharing": "Nunca compartido con terceros",
+        "control": "Usted controla la retención y eliminación de datos",
+        "audits": "Auditorías de seguridad y cumplimiento regulares"
+      },
+      "links": "Lea nuestra {{privacy}} y {{dataProtection}} para más detalles.",
+      "privacyPolicy": "Política de Privacidad",
+      "dataProtectionAgreement": "Acuerdo de Protección de Datos"
+    },
+    "platforms": {
+      "title": "Plataformas de Salud Compatibles",
+      "appleHealth": "Apple Health",
+      "googleFit": "Google Fit",
+      "fitbit": "Fitbit",
+      "ouraRing": "Oura Ring",
+      "garmin": "Garmin",
+      "manualEntry": "Entrada Manual"
+    },
+    "whatWillSync": "Lo que se sincronizará:",
+    "toggleLabel": "Activar {{module}}"
   }
 }

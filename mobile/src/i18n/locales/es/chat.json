@@ -296,7 +296,43 @@
     "newChannel": "Agregado a {{channel}}",
     "channelUpdated": "{{channel}} fue actualizado"
   },
+  "channelTypes": {
+    "family": "Familia",
+    "parents": "Padres",
+    "help": "Ayuda",
+    "health": "Salud",
+    "events": "Eventos",
+    "custom": "Personalizado"
+  },
+  "channelDetail": {
+    "loading": "Cargando detalles del canal...",
+    "notFound": "Canal no encontrado",
+    "backToChat": "Volver al Chat",
+    "namePlaceholder": "Nombre del canal",
+    "descriptionPlaceholder": "Descripción del canal...",
+    "channelType": "Tipo de Canal",
+    "privacy": "Privacidad",
+    "public": "Público",
+    "private": "Privado",
+    "createdBy": "Creado por",
+    "createdDate": "Fecha de Creación",
+    "members": "Miembros",
+    "messages": "Mensajes",
+    "daysActive": "Días Activo",
+    "membersCount": "Miembros ({{count}})",
+    "addMember": "Agregar",
+    "admin": "Admin",
+    "memberStats": "{{count}} mensajes • Desde {{date}}",
+    "dangerZone": "Zona de Peligro",
+    "dangerWarning": "Advertencia",
+    "dangerMessage": "Estas acciones no se pueden deshacer. Por favor, usa con precaución.",
+    "deleteChannel": "Eliminar Canal",
+    "loadError": "No se pudo cargar la información del canal",
+    "nameRequired": "El nombre del canal no puede estar vacío",
+    "saveSuccess": "Cambios del canal guardados exitosamente"
+  },
   "errors": {
+    "error": "Error",
     "sendFailed": "Error al enviar mensaje",
     "loadFailed": "Error al cargar mensajes",
     "deleteFailed": "Error al eliminar mensaje",
@@ -307,6 +343,7 @@
     "messageNotFound": "Mensaje no encontrado"
   },
   "success": {
+    "saved": "Guardado",
     "messageSent": "Mensaje enviado",
     "messageDeleted": "Mensaje eliminado",
     "channelCreated": "Canal creado",

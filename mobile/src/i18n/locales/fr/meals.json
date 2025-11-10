@@ -63,15 +63,19 @@
     "deleteItem": "Supprimer Article",
     "clearCompleted": "Effacer Terminés",
     "clearAll": "Tout Effacer",
-    "noItems": "Aucun article dans la liste de courses",
+    "noItems": "Aucun article",
+    "itemName": "Nom de l'Article",
     "itemsRemaining": "{{count}} articles restants",
     "itemsRemaining_one": "1 article restant",
     "itemsRemaining_zero": "Tout est fait !",
-    "markComplete": "Marquer comme terminé",
-    "markIncomplete": "Marquer comme incomplet",
+    "markPurchased": "Marquer comme Acheté",
+    "markIncomplete": "Marquer comme Incomplet",
+    "pending": "En Attente",
+    "purchased": "Acheté",
     "quantity": "Quantité",
     "unit": "Unité",
-    "category": "Catégorie"
+    "category": "Catégorie",
+    "emptyState": "Ajoutez des articles pour commencer votre liste de courses"
   },
   "pantry": {
     "title": "Gestion du Garde-Manger",
@@ -129,8 +133,11 @@
     "planCreated": "Plan de repas créé avec succès",
     "planUpdated": "Plan de repas mis à jour avec succès",
     "planDeleted": "Plan de repas supprimé avec succès",
-    "recipeAdded": "Recette ajoutée avec succès",
-    "itemAdded": "Article ajouté à la liste de courses"
+    "recipeAdded": "Recette enregistrée dans les favoris",
+    "recipeRemoved": "Recette retirée des favoris",
+    "itemAdded": "Article ajouté à la liste de courses",
+    "addedToMealPlan": "Recette ajoutée au plan de repas",
+    "assignedToFamily": "Recette assignée à un membre de la famille"
   },
   "filters": {
     "all": "Tous",
@@ -305,5 +312,110 @@
       "addPrompt": "Ajoutez des articles pour commencer votre liste de courses",
       "addFirstItem": "Ajouter Premier Article"
     }
+  },
+  "recipeDetail": {
+    "backToRecipes": "Retour aux Recettes",
+    "saved": "Enregistré",
+    "save": "Enregistrer",
+    "reviews": "{{count}} avis",
+    "reviews_one": "1 avis",
+    "reviews_zero": "Aucun avis",
+    "minutes": "min",
+    "tickets": "tickets",
+    "recipeBy": "Recette de",
+    "cookingProgress": "Progression de la Cuisine",
+    "stepsComplete": "{{completed}}/{{total}} étapes",
+    "recipeComplete": "Recette Terminée ! Bon appétit !",
+    "tabs": {
+      "ingredients": "Ingrédients",
+      "instructions": "Instructions",
+      "nutrition": "Nutrition"
+    },
+    "servings": "Portions",
+    "servingsAdjust": "Les ingrédients s'ajustent automatiquement",
+    "quickInfo": "Infos Rapides",
+    "prepTime": "Temps de Préparation",
+    "cookTime": "Temps de Cuisson",
+    "totalTime": "Temps Total",
+    "difficulty": "Difficulté",
+    "quickActions": "Actions Rapides",
+    "addToWeek": "Ajouter Cette Semaine",
+    "assignToFamily": "Assigner à la Famille",
+    "addToGrocery": "Ajouter à la Liste de Courses",
+    "earnBadges": "Gagnez des Badges de Cuisine !",
+    "earnBadgesDescription": "Complétez cette recette pour débloquer des réalisations",
+    "ticketsReward": "récompense de tickets",
+    "needToBuy": "À acheter",
+    "inPantry": "Dans le garde-manger",
+    "stepTip": "Conseil",
+    "stepTime": "{{time}} min",
+    "stepTemperature": "Température",
+    "nutritionPerServing": "Les valeurs nutritionnelles sont par portion (basé sur {{servings}} portions)",
+    "nutritionCalories": "Calories",
+    "nutritionProtein": "Protéines (g)",
+    "nutritionCarbs": "Glucides (g)",
+    "nutritionFat": "Lipides (g)",
+    "nutritionFiber": "Fibres (g)",
+    "nutritionSugar": "Sucre (g)",
+    "nutritionValue": "{{value}}g",
+    "ingredientCategories": {
+      "protein": "Protéine",
+      "grains": "Céréales",
+      "vegetables": "Légumes",
+      "aromatics": "Aromatiques",
+      "oils": "Huiles",
+      "condiments": "Condiments",
+      "liquids": "Liquides",
+      "garnish": "Garniture"
+    },
+    "tags": {
+      "healthy": "Sain",
+      "familyFriendly": "Familial",
+      "oneBowl": "Un Seul Bol",
+      "highProtein": "Riche en Protéines"
+    }
+  },
+  "favorites": {
+    "title": "Mes Recettes Favorites",
+    "subtitle": "{{count}} recettes enregistrées",
+    "searchPlaceholder": "Rechercher des recettes favorites...",
+    "searchLabel": "Rechercher des recettes",
+    "searchHint": "Tapez pour rechercher vos recettes favorites",
+    "toggleView": "Basculer entre la vue grille et liste",
+    "prepTimeFilter": "Temps de préparation",
+    "sortBy": "Trier par",
+    "resultsCount": "{{count}} recettes trouvées",
+    "noMatch": "Aucune recette ne correspond à vos filtres",
+    "noFavorites": "Pas encore de recettes favorites",
+    "adjustFilters": "Essayez d'ajuster votre recherche ou vos filtres",
+    "addFavoritesPrompt": "Explorez les recettes et ajoutez vos favorites pour les voir ici",
+    "recipeCardLabel": "{{name}}, noté {{rating}} étoiles, {{time}} minutes",
+    "recipeCardHint": "Appuyez deux fois pour voir les détails de la recette",
+    "recipeImage": "Image de recette pour {{name}}",
+    "removeButton": "Retirer des favoris",
+    "removeTitle": "Retirer des Favoris",
+    "removeConfirm": "Retirer \"{{name}}\" de vos favoris ?",
+    "addToMealPlan": "Ajouter au plan de repas",
+    "viewRecipe": "Voir la recette",
+    "addPlan": "Planifier",
+    "view": "Voir",
+    "lastCooked": "Dernière fois cuisiné : {{date}}",
+    "sort": {
+      "recentlyAdded": "Récemment Ajouté",
+      "rating": "Note la Plus Élevée",
+      "prepTime": "Le Plus Rapide",
+      "name": "Nom A-Z",
+      "timesCooked": "Le Plus Cuisiné"
+    },
+    "filter": {
+      "under15": "Moins de 15 min",
+      "under30": "Moins de 30 min",
+      "under60": "Moins d'1 heure"
+    }
+  },
+  "categories": {
+    "mainCourse": "Plat Principal",
+    "dessert": "Dessert",
+    "salad": "Salade"
   }
 }

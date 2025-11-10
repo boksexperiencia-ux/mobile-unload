@@ -1,1 +1,109 @@
-{}
+{
+  "inbox": {
+    "title": "Magic Inbox",
+    "subtitle": "Stay updated with your family's quest adventures",
+    "tabs": {
+      "all": "All",
+      "achievement": "Achievements",
+      "quest": "Quests",
+      "family": "Family",
+      "reward": "Rewards",
+      "system": "System"
+    },
+    "stats": {
+      "unread": "Unread",
+      "achievements": "Achievements",
+      "bonusTickets": "Bonus Tickets",
+      "dayStreak": "Day Streak"
+    },
+    "messages": {
+      "title": "Messages",
+      "empty": "No messages",
+      "emptyDescription": "You're all caught up!",
+      "markRead": "Mark Read",
+      "archive": "Archive",
+      "delete": "Delete"
+    },
+    "actions": {
+      "filter": "Filter",
+      "search": "Search",
+      "viewAchievements": "View Achievements",
+      "viewQuests": "View Quests",
+      "claimRewards": "Claim Rewards",
+      "viewAll": "View All",
+      "claimAll": "Claim All"
+    },
+    "quickActions": {
+      "achievements": {
+        "title": "View Achievements",
+        "description": "See all your family's badges and milestones"
+      },
+      "quests": {
+        "title": "Active Quests",
+        "description": "Jump back into your ongoing adventures"
+      },
+      "rewards": {
+        "title": "Claim Rewards",
+        "description": "Don't forget to claim your earned tickets"
+      }
+    },
+    "messageTypes": {
+      "achievement": "Achievement",
+      "reward": "Reward",
+      "quest": "Quest",
+      "family": "Family",
+      "system": "System",
+      "celebration": "Celebration"
+    },
+    "sampleMessages": {
+      "achievement": {
+        "title": "New Achievement Unlocked!",
+        "description": "You've earned the 'House Hero' badge for completing 50 household quests!"
+      },
+      "bonusTickets": {
+        "title": "Bonus Tickets Earned!",
+        "description": "Your family completed the weekly challenge! Everyone gets 50 bonus tickets."
+      },
+      "newQuest": {
+        "title": "New Quest Available",
+        "description": "Mom created 'Holiday Cookie Baking Adventure' - perfect for the family!"
+      },
+      "familyJoined": {
+        "title": "{{name}} joined the family!",
+        "description": "Welcome {{name}} to the quest! The adventure is about to get even more exciting."
+      },
+      "familyStreak": {
+        "title": "Family Streak Celebration!",
+        "description": "Amazing! Your family has maintained a {{days}}-day quest streak. Keep it up!"
+      },
+      "appUpdate": {
+        "title": "App Update Available",
+        "description": "New magical features await! Update now to access avatar customization."
+      },
+      "storeRefresh": {
+        "title": "Weekly Store Refresh",
+        "description": "New magical items are now available in the store! Limited time offers inside."
+      }
+    },
+    "actionButtons": {
+      "viewAchievement": "View Achievement",
+      "claimReward": "Claim Reward",
+      "viewQuest": "View Quest",
+      "sayHello": "Say Hello",
+      "shareAchievement": "Share Achievement",
+      "updateNow": "Update Now",
+      "visitStore": "Visit Store"
+    },
+    "timeAgo": {
+      "justNow": "Just now",
+      "minutesAgo": "{{count}} minutes ago",
+      "minutesAgo_one": "{{count}} minute ago",
+      "hoursAgo": "{{count}} hours ago",
+      "hoursAgo_one": "{{count}} hour ago",
+      "daysAgo": "{{count}} days ago",
+      "daysAgo_one": "{{count}} day ago",
+      "weeksAgo": "{{count}} weeks ago",
+      "weeksAgo_one": "{{count}} week ago"
+    }
+  }
+}

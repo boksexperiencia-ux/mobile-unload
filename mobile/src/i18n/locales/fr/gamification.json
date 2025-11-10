@@ -1,0 +1,47 @@
+{
+  "avatarStore": {
+    "title": "Boutique de Personnalisation d'Avatar",
+    "subtitle": "Transformez votre personnage de quête avec des objets magiques !",
+    "tickets": "tickets",
+    "itemsOwned": "Objets Possédés",
+    "equipped": "Équipé",
+    "dailySpecials": "Offres Spéciales",
+    "collection": "Collection",
+    "searchPlaceholder": "Rechercher des objets...",
+    "categories": {
+      "title": "Catégories",
+      "all": "Tous les Objets",
+      "skins": "Skins",
+      "outfits": "Tenues",
+      "accessories": "Accessoires",
+      "effects": "Effets"
+    },
+    "currentLook": "Apparence Actuelle",
+    "storeItems": "Objets de la Boutique",
+    "dailyDeals": "Offres du Jour",
+    "owned": "Possédé",
+    "rarity": {
+      "common": "Commun",
+      "rare": "Rare",
+      "epic": "Épique",
+      "legendary": "Légendaire",
+      "mythic": "Mythique"
+    },
+    "preview": "Aperçu",
+    "equip": "Équiper",
+    "buy": "Acheter",
+    "needMore": "Besoin de Plus",
+    "noItems": "Aucun objet trouvé",
+    "adjustFilters": "Essayez d'ajuster votre recherche ou filtre de catégorie",
+    "notEnoughTickets": "Pas assez de tickets pour acheter cet objet",
+    "purchaseSuccess": "Objet ajouté à votre collection",
+    "equipSuccess": "Votre avatar a été mis à jour"
+  },
+  "errors": {
+    "error": "Erreur"
+  },
+  "success": {
+    "itemPurchased": "Objet Acheté !",
+    "itemEquipped": "Objet Équipé !"
+  }
+}

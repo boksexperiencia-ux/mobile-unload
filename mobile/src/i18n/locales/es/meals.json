@@ -63,15 +63,19 @@
     "deleteItem": "Eliminar Artículo",
     "clearCompleted": "Limpiar Completados",
     "clearAll": "Limpiar Todo",
-    "noItems": "No hay artículos en la lista de compras",
+    "noItems": "Sin artículos aún",
+    "itemName": "Nombre del Artículo",
     "itemsRemaining": "{{count}} artículos restantes",
     "itemsRemaining_one": "1 artículo restante",
     "itemsRemaining_zero": "¡Todo listo!",
-    "markComplete": "Marcar como completado",
-    "markIncomplete": "Marcar como incompleto",
+    "markPurchased": "Marcar como Comprado",
+    "markIncomplete": "Marcar como Incompleto",
+    "pending": "Pendiente",
+    "purchased": "Comprado",
     "quantity": "Cantidad",
     "unit": "Unidad",
-    "category": "Categoría"
+    "category": "Categoría",
+    "emptyState": "Agrega artículos para comenzar tu lista de compras"
   },
   "pantry": {
     "title": "Gestión de Despensa",
@@ -129,8 +133,11 @@
     "planCreated": "Plan de comidas creado exitosamente",
     "planUpdated": "Plan de comidas actualizado exitosamente",
     "planDeleted": "Plan de comidas eliminado exitosamente",
-    "recipeAdded": "Receta agregada exitosamente",
-    "itemAdded": "Artículo agregado a la lista de compras"
+    "recipeAdded": "Receta guardada en favoritos",
+    "recipeRemoved": "Receta eliminada de favoritos",
+    "itemAdded": "Artículo agregado a la lista de compras",
+    "addedToMealPlan": "Receta agregada al plan de comidas",
+    "assignedToFamily": "Receta asignada a un miembro de la familia"
   },
   "filters": {
     "all": "Todos",
@@ -305,5 +312,110 @@
       "addPrompt": "Agrega artículos para comenzar tu lista de compras",
       "addFirstItem": "Agregar Primer Artículo"
     }
+  },
+  "recipeDetail": {
+    "backToRecipes": "Volver a Recetas",
+    "saved": "Guardado",
+    "save": "Guardar",
+    "reviews": "{{count}} reseñas",
+    "reviews_one": "1 reseña",
+    "reviews_zero": "Sin reseñas",
+    "minutes": "min",
+    "tickets": "tickets",
+    "recipeBy": "Receta de",
+    "cookingProgress": "Progreso de Cocina",
+    "stepsComplete": "{{completed}}/{{total}} pasos",
+    "recipeComplete": "¡Receta Completa! ¡Disfruta tu comida!",
+    "tabs": {
+      "ingredients": "Ingredientes",
+      "instructions": "Instrucciones",
+      "nutrition": "Nutrición"
+    },
+    "servings": "Porciones",
+    "servingsAdjust": "Los ingredientes se ajustan automáticamente",
+    "quickInfo": "Información Rápida",
+    "prepTime": "Tiempo de Preparación",
+    "cookTime": "Tiempo de Cocción",
+    "totalTime": "Tiempo Total",
+    "difficulty": "Dificultad",
+    "quickActions": "Acciones Rápidas",
+    "addToWeek": "Agregar a Esta Semana",
+    "assignToFamily": "Asignar a la Familia",
+    "addToGrocery": "Agregar a Lista de Compras",
+    "earnBadges": "¡Gana Insignias de Cocina!",
+    "earnBadgesDescription": "Completa esta receta para desbloquear logros",
+    "ticketsReward": "recompensa de tickets",
+    "needToBuy": "Necesitas comprar",
+    "inPantry": "En despensa",
+    "stepTip": "Consejo",
+    "stepTime": "{{time}} min",
+    "stepTemperature": "Temperatura",
+    "nutritionPerServing": "Los valores nutricionales son por porción (basado en {{servings}} porciones)",
+    "nutritionCalories": "Calorías",
+    "nutritionProtein": "Proteína (g)",
+    "nutritionCarbs": "Carbohidratos (g)",
+    "nutritionFat": "Grasa (g)",
+    "nutritionFiber": "Fibra (g)",
+    "nutritionSugar": "Azúcar (g)",
+    "nutritionValue": "{{value}}g",
+    "ingredientCategories": {
+      "protein": "Proteína",
+      "grains": "Granos",
+      "vegetables": "Vegetales",
+      "aromatics": "Aromáticos",
+      "oils": "Aceites",
+      "condiments": "Condimentos",
+      "liquids": "Líquidos",
+      "garnish": "Guarnición"
+    },
+    "tags": {
+      "healthy": "Saludable",
+      "familyFriendly": "Para Toda la Familia",
+      "oneBowl": "Un Solo Tazón",
+      "highProtein": "Alto en Proteína"
+    }
+  },
+  "favorites": {
+    "title": "Mis Recetas Favoritas",
+    "subtitle": "{{count}} recetas guardadas",
+    "searchPlaceholder": "Buscar recetas favoritas...",
+    "searchLabel": "Buscar recetas",
+    "searchHint": "Escribe para buscar tus recetas favoritas",
+    "toggleView": "Alternar entre vista de cuadrícula y lista",
+    "prepTimeFilter": "Tiempo de preparación",
+    "sortBy": "Ordenar por",
+    "resultsCount": "{{count}} recetas encontradas",
+    "noMatch": "No hay recetas que coincidan con tus filtros",
+    "noFavorites": "No hay recetas favoritas todavía",
+    "adjustFilters": "Intenta ajustar tu búsqueda o filtros",
+    "addFavoritesPrompt": "Explora recetas y agrega tus favoritas para verlas aquí",
+    "recipeCardLabel": "{{name}}, calificación {{rating}} estrellas, {{time}} minutos",
+    "recipeCardHint": "Toca dos veces para ver los detalles de la receta",
+    "recipeImage": "Imagen de receta para {{name}}",
+    "removeButton": "Quitar de favoritos",
+    "removeTitle": "Quitar de Favoritos",
+    "removeConfirm": "¿Quitar \"{{name}}\" de tus favoritos?",
+    "addToMealPlan": "Agregar al plan de comidas",
+    "viewRecipe": "Ver receta",
+    "addPlan": "Planificar",
+    "view": "Ver",
+    "lastCooked": "Última vez cocinado: {{date}}",
+    "sort": {
+      "recentlyAdded": "Recién Agregado",
+      "rating": "Calificación Más Alta",
+      "prepTime": "Más Rápido",
+      "name": "Nombre A-Z",
+      "timesCooked": "Más Cocinado"
+    },
+    "filter": {
+      "under15": "Menos de 15 min",
+      "under30": "Menos de 30 min",
+      "under60": "Menos de 1 hora"
+    }
+  },
+  "categories": {
+    "mainCourse": "Plato Principal",
+    "dessert": "Postre",
+    "salad": "Ensalada"
   }
 }

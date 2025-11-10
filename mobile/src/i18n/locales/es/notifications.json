@@ -1,1 +1,62 @@
-{}
+{
+  "inbox": {
+    "title": "Bandeja de Entrada Mágica",
+    "subtitle": "Mantente actualizado con las aventuras de misiones de tu familia",
+    "tabs": {
+      "all": "Todos",
+      "achievement": "Logros",
+      "quest": "Misiones",
+      "family": "Familia",
+      "reward": "Recompensas",
+      "system": "Sistema"
+    },
+    "stats": {
+      "unread": "No leídos",
+      "achievements": "Logros",
+      "bonusTickets": "Tickets de Bonificación",
+      "dayStreak": "Racha de Días"
+    },
+    "messages": {
+      "title": "Mensajes",
+      "empty": "No hay mensajes",
+      "emptyDescription": "¡Estás al día!",
+      "markRead": "Marcar como leído",
+      "archive": "Archivar",
+      "delete": "Eliminar"
+    },
+    "actions": {
+      "filter": "Filtrar",
+      "search": "Buscar",
+      "viewAchievements": "Ver Logros",
+      "viewQuests": "Ver Misiones",
+      "claimRewards": "Reclamar Recompensas",
+      "viewAll": "Ver Todos",
+      "claimAll": "Reclamar Todos"
+    },
+    "quickActions": {
+      "achievements": {
+        "title": "Ver Logros",
+        "description": "Ve todas las insignias e hitos de tu familia"
+      },
+      "quests": {
+        "title": "Misiones Activas",
+        "description": "Regresa a tus aventuras en curso"
+      },
+      "rewards": {
+        "title": "Reclamar Recompensas",
+        "description": "No olvides reclamar tus tickets ganados"
+      }
+    },
+    "timeAgo": {
+      "justNow": "Justo ahora",
+      "minutesAgo": "Hace {{count}} minutos",
+      "minutesAgo_one": "Hace {{count}} minuto",
+      "hoursAgo": "Hace {{count}} horas",
+      "hoursAgo_one": "Hace {{count}} hora",
+      "daysAgo": "Hace {{count}} días",
+      "daysAgo_one": "Hace {{count}} día",
+      "weeksAgo": "Hace {{count}} semanas",
+      "weeksAgo_one": "Hace {{count}} semana"
+    }
+  }
+}
