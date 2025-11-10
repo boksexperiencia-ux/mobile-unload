@@ -110,5 +110,50 @@
     "byCategory": "By Category",
     "ascending": "Ascending",
     "descending": "Descending"
+  },
+  "addEdit": {
+    "createTitle": "Create Activity",
+    "editTitle": "Edit Activity",
+    "subtitle": "Plan your family moments",
+    "basicInfo": "Basic Information",
+    "title": "Activity Title",
+    "titlePlaceholder": "Family Game Night",
+    "category": "Category",
+    "description": "Description",
+    "descriptionPlaceholder": "What will we do?",
+    "dateTime": "Date & Time",
+    "startDate": "Start Date",
+    "endDate": "End Date (Optional)",
+    "recurring": "Recurring Activity",
+    "recurringDescription": "Repeat this activity",
+    "recurrencePattern": "Repeat Pattern",
+    "selectPattern": "Select pattern",
+    "daily": "Daily",
+    "weekly": "Weekly",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "location": "Location",
+    "locationLabel": "Where will this happen?",
+    "locationPlaceholder": "Home, Park, Restaurant...",
+    "participants": "Participants",
+    "parent": "Parent",
+    "child": "Child",
+    "notes": "Additional Notes",
+    "notesLabel": "Any additional details?",
+    "notesPlaceholder": "Special requirements, reminders..."
+  },
+  "categories": {
+    "birthday": "Birthday",
+    "tradition": "Tradition",
+    "travel": "Travel",
+    "event": "Event",
+    "other": "Other"
+  },
+  "errors": {
+    "titleRequired": "Title is required",
+    "descriptionRequired": "Description is required",
+    "dateRequired": "Date is required",
+    "endDateInvalid": "End date must be after start date",
+    "participantsRequired": "At least one participant is required"
   }
 }

@@ -175,7 +175,6 @@ export function AvatarAccessoryManager({
           'profile:accessories.lockedDescription',
           'Unlock this accessory first'
         ),
-        status: 'warning',
       });
       return;
     }
@@ -186,7 +185,6 @@ export function AvatarAccessoryManager({
       description: t('profile:accessories.equippedDescription', {
         name: accessory.name,
       }),
-      status: 'success',
     });
   };
 
@@ -197,7 +195,6 @@ export function AvatarAccessoryManager({
     onUnequip?.(accessoryType);
     toast.show({
       title: t('profile:accessories.unequipped', 'Accessory Removed'),
-      status: 'success',
     });
   };
 
@@ -216,7 +213,6 @@ export function AvatarAccessoryManager({
           description: t('profile:accessories.unlockedDescription', {
             name: accessory.name,
           }),
-          status: 'success',
         });
         setShowDetailModal(false);
       } else {
@@ -226,14 +222,12 @@ export function AvatarAccessoryManager({
             'profile:accessories.unlockFailedDescription',
             'Requirements not met'
           ),
-          status: 'error',
         });
       }
     } catch (error) {
       console.error('Failed to unlock accessory:', error);
       toast.show({
         title: t('common:errors.genericError', 'Something went wrong'),
-        status: 'error',
       });
     } finally {
       setIsUnlocking(false);

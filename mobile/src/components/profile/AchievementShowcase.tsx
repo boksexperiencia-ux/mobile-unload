@@ -302,7 +302,7 @@ export function AchievementShowcase({
             <Text fontSize="md" fontWeight="600" color="gray.700" mb={2}>
               {t('profile:achievements.recent', 'Recent')}
             </Text>
-            <FlatList
+            <FlatList<AchievementWithProgress>
               horizontal
               data={recentAchievements}
               renderItem={({ item }) => (
@@ -310,6 +310,7 @@ export function AchievementShowcase({
               )}
               keyExtractor={(item) => item.id}
               showsHorizontalScrollIndicator={false}
+              {...({} as any)}
             />
           </Box>
         )}

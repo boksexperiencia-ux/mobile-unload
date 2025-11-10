@@ -54,12 +54,12 @@ interface Invoice {
   dueDate: string;
   amount: number;
   currency: string;
-  status: 'paid' | 'pending' | 'failed' | 'refunded';
   planName: string;
   billingPeriod: string;
   paymentMethod: string;
   downloadUrl?: string;
   description: string;
+  status: 'paid' | 'pending' | 'failed' | 'refunded';
 }
 
 interface StatusColors {
@@ -87,11 +87,11 @@ const BillingHistoryScreen: React.FC = () => {
       dueDate: '2024-01-01',
       amount: 19.99,
       currency: 'USD',
-      status: 'paid',
       planName: 'Family Pro',
       billingPeriod: 'Jan 1 - Jan 31, 2024',
       paymentMethod: 'Visa •••• 4242',
       description: 'Monthly subscription - Family Pro',
+      status: 'paid',
     },
     {
       id: '2',
@@ -100,11 +100,11 @@ const BillingHistoryScreen: React.FC = () => {
       dueDate: '2023-12-01',
       amount: 19.99,
       currency: 'USD',
-      status: 'paid',
       planName: 'Family Pro',
       billingPeriod: 'Dec 1 - Dec 31, 2023',
       paymentMethod: 'Visa •••• 4242',
       description: 'Monthly subscription - Family Pro',
+      status: 'paid',
     },
     {
       id: '3',
@@ -113,11 +113,11 @@ const BillingHistoryScreen: React.FC = () => {
       dueDate: '2023-11-01',
       amount: 19.99,
       currency: 'USD',
-      status: 'paid',
       planName: 'Family Pro',
       billingPeriod: 'Nov 1 - Nov 30, 2023',
       paymentMethod: 'Visa •••• 4242',
       description: 'Monthly subscription - Family Pro',
+      status: 'paid',
     },
     {
       id: '4',
@@ -126,11 +126,11 @@ const BillingHistoryScreen: React.FC = () => {
       dueDate: '2023-10-01',
       amount: 9.99,
       currency: 'USD',
-      status: 'paid',
       planName: 'Basic Family',
       billingPeriod: 'Oct 1 - Oct 31, 2023',
       paymentMethod: 'Visa •••• 4242',
       description: 'Monthly subscription - Basic Family',
+      status: 'paid',
     },
     {
       id: '5',
@@ -139,11 +139,11 @@ const BillingHistoryScreen: React.FC = () => {
       dueDate: '2023-09-01',
       amount: 19.99,
       currency: 'USD',
-      status: 'failed',
       planName: 'Family Pro',
       billingPeriod: 'Sep 1 - Sep 30, 2023',
       paymentMethod: 'Visa •••• 4242',
       description: 'Monthly subscription - Family Pro (Payment failed)',
+      status: 'failed',
     },
     {
       id: '6',
@@ -152,11 +152,11 @@ const BillingHistoryScreen: React.FC = () => {
       dueDate: '2023-08-01',
       amount: 19.99,
       currency: 'USD',
-      status: 'refunded',
       planName: 'Family Pro',
       billingPeriod: 'Aug 1 - Aug 31, 2023',
       paymentMethod: 'Visa •••• 4242',
       description: 'Monthly subscription - Family Pro (Refunded)',
+      status: 'refunded',
     },
   ];
 
@@ -251,7 +251,6 @@ const BillingHistoryScreen: React.FC = () => {
           invoice: invoice.invoiceNumber,
           defaultValue: `Invoice ${invoice.invoiceNumber} downloaded`,
         }),
-        status: 'success',
       });
 
       // In a real implementation, trigger actual download
@@ -259,7 +258,6 @@ const BillingHistoryScreen: React.FC = () => {
       console.error('Download error:', error);
       toast.show({
         description: t('monetization:billingHistory.downloadError', 'Failed to download invoice'),
-        status: 'error',
       });
     } finally {
       setDownloading(null);
@@ -286,7 +284,6 @@ const BillingHistoryScreen: React.FC = () => {
           onPress: () => {
             toast.show({
               description: t('monetization:billingHistory.emailSent', 'Invoice sent to your email'),
-              status: 'success',
             });
           },
         },
@@ -301,7 +298,6 @@ const BillingHistoryScreen: React.FC = () => {
     if (filteredInvoices.length === 0) {
       toast.show({
         description: t('monetization:billingHistory.noInvoicesToDownload', 'No invoices to download'),
-        status: 'warning',
       });
       return;
     }
@@ -328,7 +324,6 @@ const BillingHistoryScreen: React.FC = () => {
                   'monetization:billingHistory.downloadAllSuccess',
                   'All invoices downloaded'
                 ),
-                status: 'success',
               });
             } catch (error) {
               console.error('Download all error:', error);
@@ -337,7 +332,6 @@ const BillingHistoryScreen: React.FC = () => {
                   'monetization:billingHistory.downloadAllError',
                   'Failed to download invoices'
                 ),
-                status: 'error',
               });
             }
           },
@@ -863,7 +857,6 @@ const BillingHistoryScreen: React.FC = () => {
                       onPress={() => {
                         toast.show({
                           description: t('common:messages.contactSupportSoon', 'Opening support contact...'),
-                          status: 'info',
                         });
                       }}
                       accessibilityLabel={t('monetization:billingHistory.contactSupport', 'Contact support')}

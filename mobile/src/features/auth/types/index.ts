@@ -2,37 +2,63 @@ export interface User {
   id: string;
   email: string;
   name: string;
+  username?: string;
   avatar?: string;
-  role: 'parent' | 'child' | 'guardian';
+  avatarType?: 'upload' | 'preset' | 'ai';
+  bio?: string;
+  favoriteColor?: string;
+  role: 'parent' | 'child' | 'guardian' | 'helper' | 'guest';
   familyId: string;
   level: number;
   xp: number;
+  totalXP?: number;
   tickets: number;
   preferences?: UserPreferences;
-  createdAt: string;
-  updatedAt: string;
+  privacySettings?: PrivacySettings;
+  profileCompletionPercentage?: number;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface UserPreferences {
+  mode: 'pro' | 'play';
   theme: 'light' | 'dark' | 'system';
-  language: string;
+  language: 'en' | 'es' | 'fr';
   notifications: {
-    missions: boolean;
-    chat: boolean;
-    calendar: boolean;
-    budget: boolean;
+    enabled: boolean;
     push: boolean;
-    email: boolean;
+    sound: boolean;
+    vibration: boolean;
+    categories: {
+      tasks: boolean;
+      calendar: boolean;
+      budget: boolean;
+      health: boolean;
+      chat: boolean;
+      achievements: boolean;
+      family: boolean;
+    };
+    quietHours?: {
+      enabled: boolean;
+      start: string;
+      end: string;
+    };
   };
-  privacy: {
-    showOnlineStatus: boolean;
-    allowDirectMessages: boolean;
-    shareProgress: boolean;
-  };
-  biometric: {
+  biometric?: {
     enabled: boolean;
     type?: 'fingerprint' | 'face' | 'iris';
   };
+}
+
+export interface PrivacySettings {
+  profileVisibility: 'public' | 'family' | 'private';
+  showActivityFeed: boolean;
+  showAchievements: boolean;
+  showStats: boolean;
+  allowFamilyChat: boolean;
+  allowDirectMessages: boolean;
+  showOnlineStatus?: boolean;
+  shareProgress?: boolean;
 }
 
 export interface AuthCredentials {

@@ -21,8 +21,8 @@ import gamificationReducer from '@/features/gamification/store/gamificationSlice
 import familyReducer from '@/features/family/store/familySlice';
 
 // Screens
-import ProfileScreen from '@/screens/ProfileScreen';
-import EditProfileScreen from '@/screens/EditProfileScreen';
+import ProfileScreen from '@/features/profile/screens/ProfileScreen';
+import EditProfileScreen from '@/features/profile/screens/EditProfileScreen';
 
 // Types
 import type { User } from '@/features/auth/store/authSlice';
@@ -53,14 +53,18 @@ jest.mock('@/i18n/hooks', () => ({
 }));
 
 // Helper to create test store
-function createTestStore(initialState?: any) {
+function createTestStore(initialState?: {
+  auth?: ReturnType<typeof authReducer>;
+  gamification?: ReturnType<typeof gamificationReducer>;
+  family?: ReturnType<typeof familyReducer>;
+}) {
   return configureStore({
     reducer: {
       auth: authReducer,
       gamification: gamificationReducer,
       family: familyReducer,
-    },
-    preloadedState: initialState,
+    } as any,
+    preloadedState: initialState as any,
   });
 }
 

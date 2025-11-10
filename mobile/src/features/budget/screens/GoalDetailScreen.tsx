@@ -38,8 +38,8 @@ import {
   updateGoal,
   addSubGoal,
   completeSubGoal,
-} from '../features/gamification/services/goalService';
-import type { Goal, SubGoal } from '../types/goal';
+} from '@/features/gamification/services/goalService';
+import type { Goal, SubGoal } from '@/types/goal';
 
 const colors = {
   background: '#1a1a2e',

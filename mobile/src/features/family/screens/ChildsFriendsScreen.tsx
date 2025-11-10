@@ -171,7 +171,6 @@ const ChildsFriendsScreen: React.FC = () => {
     if (!formData.name.trim() || !formData.school.trim() || !formData.parentContact.trim()) {
       toast.show({
         description: t('family:childsFriends.fillRequired', 'Please fill in all required fields'),
-        status: 'warning',
       });
       return false;
     }
@@ -181,7 +180,6 @@ const ChildsFriendsScreen: React.FC = () => {
     if (!emailRegex.test(formData.parentContact)) {
       toast.show({
         description: t('common:validation.invalidEmail', 'Invalid email address'),
-        status: 'error',
       });
       return false;
     }
@@ -210,7 +208,6 @@ const ChildsFriendsScreen: React.FC = () => {
 
     toast.show({
       description: t('family:childsFriends.added', 'Friend added successfully'),
-      status: 'success',
     });
   };
 
@@ -255,7 +252,6 @@ const ChildsFriendsScreen: React.FC = () => {
 
     toast.show({
       description: t('family:childsFriends.updated', 'Friend updated successfully'),
-      status: 'success',
     });
   };
 
@@ -278,7 +274,6 @@ const ChildsFriendsScreen: React.FC = () => {
             setFriends(friends.filter((f) => f.id !== friend.id));
             toast.show({
               description: t('family:childsFriends.deleted', 'Friend removed successfully'),
-              status: 'success',
             });
           },
         },
@@ -315,7 +310,6 @@ const ChildsFriendsScreen: React.FC = () => {
     if (!phone) {
       toast.show({
         description: t('family:childsFriends.phoneOptional', 'No phone number available'),
-        status: 'info',
       });
       return;
     }
@@ -323,7 +317,6 @@ const ChildsFriendsScreen: React.FC = () => {
     Linking.openURL(`tel:${phone}`).catch(() => {
       toast.show({
         description: t('common:errors.boundary.message', 'Unable to make call'),
-        status: 'error',
       });
     });
   };
@@ -335,7 +328,6 @@ const ChildsFriendsScreen: React.FC = () => {
     Linking.openURL(`mailto:${email}`).catch(() => {
       toast.show({
         description: t('common:errors.boundary.message', 'Unable to open email'),
-        status: 'error',
       });
     });
   };

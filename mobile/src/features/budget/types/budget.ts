@@ -13,12 +13,17 @@ export interface Transaction {
   notes?: string;
 }
 
+export type GoalType = 'savings' | 'debt_payoff' | 'investment' | 'purchase';
+
 export interface BudgetGoal {
   id: string;
   title: string;
+  name?: string;
   targetAmount: number;
   currentAmount: number;
   category: string;
+  type?: GoalType;
+  emoji?: string;
   deadline: string;
   familyId: string;
   participants: string[];
@@ -39,11 +44,13 @@ export interface GoalMilestone {
 export interface BudgetStats {
   totalIncome: number;
   totalExpenses: number;
+  totalExpense: number; // Alias for totalExpenses for backwards compatibility
   balance: number;
   monthlyIncome: number;
   monthlyExpenses: number;
   savingsRate: number;
   categoryBreakdown: CategoryBreakdown[];
+  byCategory?: Record<string, number>;
   trends: BudgetTrend[];
 }
 

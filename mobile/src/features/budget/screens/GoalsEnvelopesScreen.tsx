@@ -19,7 +19,6 @@
 
 import React, { useState } from 'react';
 import {
-  ScrollView,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -28,6 +27,7 @@ import {
 import {
   Box,
   VStack,
+  ScrollView,
   HStack,
   Heading,
   Text,
@@ -230,7 +230,7 @@ const SavingsGoalCard: React.FC<SavingsGoalCardProps> = ({
     >
       {/* Header with gradient */}
       <LinearGradient
-        colors={[theme.colors[goal.color]?.[500] || '#3b82f6', theme.colors[goal.color]?.[600] || '#2563eb']}
+        colors={[(theme.colors as any)[goal.color]?.[500] || '#3b82f6', (theme.colors as any)[goal.color]?.[600] || '#2563eb']}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
       >
@@ -459,7 +459,7 @@ const EnvelopeCard: React.FC<EnvelopeCardProps> = ({ envelope, onEdit }) => {
     >
       {/* Header */}
       <LinearGradient
-        colors={[theme.colors[envelope.color]?.[500] || '#10b981', theme.colors[envelope.color]?.[600] || '#059669']}
+        colors={[(theme.colors as any)[envelope.color]?.[500] || '#10b981', (theme.colors as any)[envelope.color]?.[600] || '#059669']}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
       >

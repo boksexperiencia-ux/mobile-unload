@@ -1,8 +1,8 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useTheme } from '../../app/contexts/ThemeContext';
-import { useAppSelector } from '../store/hooks';
+import { useTheme } from '../../../../app/contexts/ThemeContext';
+import { useAppSelector } from '@/store';
 import {
   TasksWidget,
   CalendarWidget,
@@ -10,8 +10,8 @@ import {
   FamilyWidget,
   ArcadeWidget,
   WellnessWidget,
-} from '../components/dashboard';
-import { CompletionStatusWidget } from '../components/dashboard/CompletionStatusWidget';
+} from '@/components/dashboard';
+import { CompletionStatusWidget } from '@/components/dashboard/CompletionStatusWidget';
 
 function HomeDashboardScreen() {
   const { colors } = useTheme();

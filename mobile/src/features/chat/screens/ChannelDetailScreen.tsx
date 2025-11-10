@@ -25,12 +25,15 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useI18n } from '@/i18n/hooks';
-import type { Channel, User } from '@/types/chat';
-import { fetchChannels } from '@/services/chatService';
+import type { Channel } from '@/types/chat';
+import type { User } from '@/features/auth/types';
+import { fetchChannels } from '@/features/chat/services';
 
 interface ChannelMember extends User {
   joinedAt: string;
   messageCount: number;
+  color?: string;
+  isChannelAdmin?: boolean;
 }
 
 export default function ChannelDetailScreen() {
@@ -63,10 +66,15 @@ export default function ChannelDetailScreen() {
           // Generate mock member data
           const mockMembers: ChannelMember[] = found.members.map((userId, index) => ({
             id: userId,
-            householdId: found.householdId,
+            email: `user${index}@example.com`,
             name: ['María', 'Juan', 'Sofia', 'Carlos', 'Ana'][index % 5],
-            role: index === 0 ? 'admin' : 'member',
+            role: (index === 0 ? 'parent' : 'child') as 'parent' | 'child' | 'guardian' | 'helper' | 'guest',
+            familyId: found.householdId,
+            level: 1,
+            xp: 0,
+            tickets: 0,
             color: ['#7c3aed', '#3b82f6', '#10b981', '#ef4444', '#f59e0b'][index % 5],
+            isChannelAdmin: index === 0,
             joinedAt: new Date(Date.now() - Math.random() * 86400000 * 30).toISOString(),
             messageCount: Math.floor(Math.random() * 500) + 10,
           }));
@@ -77,7 +85,6 @@ export default function ChannelDetailScreen() {
       toast.show({
         title: t('chat:errors.error', 'Error'),
         description: t('chat:channelDetail.loadError', 'Could not load channel information'),
-        status: 'error',
         duration: 3000,
       });
     } finally {
@@ -90,7 +97,6 @@ export default function ChannelDetailScreen() {
       toast.show({
         title: t('chat:errors.error', 'Error'),
         description: t('chat:channelDetail.nameRequired', 'Channel name cannot be empty'),
-        status: 'error',
         duration: 3000,
       });
       return;
@@ -108,7 +114,6 @@ export default function ChannelDetailScreen() {
       toast.show({
         title: t('chat:success.saved', 'Saved'),
         description: t('chat:channelDetail.saveSuccess', 'Channel changes saved successfully'),
-        status: 'success',
         duration: 3000,
       });
     }
@@ -116,6 +121,9 @@ export default function ChannelDetailScreen() {
 
   const getChannelIcon = (type: Channel['type']): string => {
     const icons: Record<Channel['type'], string> = {
+      public: '🌍',
+      private: '🔒',
+      direct: '💬',
       family: '👨‍👩‍👧‍👦',
       parents: '👨‍👩',
       help: '🏠',
@@ -167,7 +175,7 @@ export default function ChannelDetailScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       style={{ flex: 1 }}
     >
-      <ScrollView bg="gray.50" contentContainerStyle={{ flexGrow: 1 }}>
+      <ScrollView style={{ backgroundColor: '#f9fafb', flex: 1 }} contentContainerStyle={{ flexGrow: 1 }}>
         <VStack space={6} p={4} pb={8}>
           {/* Header */}
           <HStack justifyContent="space-between" alignItems="center">
@@ -381,7 +389,7 @@ export default function ChannelDetailScreen() {
                           <Text fontSize="md" fontWeight="semibold" color="gray.800">
                             {member.name}
                           </Text>
-                          {member.role === 'admin' && (
+                          {member.isChannelAdmin && (
                             <Badge colorScheme="purple" rounded="md">
                               {t('chat:channelDetail.admin', 'Admin')}
                             </Badge>

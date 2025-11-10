@@ -29,7 +29,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system';
 import { useI18n } from '@/i18n/hooks';
-import { fetchRenewals } from '../services/renewalService';
+import { fetchRenewals } from '@/services/renewalService';
 import {
   enableStandaloneMode,
   disableStandaloneMode,
@@ -41,8 +41,8 @@ import {
   importRenewalsFromCSV,
   getStorageStats,
   clearLocalRenewalsCache,
-} from '../services/renewalStandaloneModeService';
-import type { Renewal } from '../types/renewal';
+} from '@/services/renewalStandaloneModeService';
+import type { Renewal } from '@/types/renewal';
 
 const colors = {
   background: '#0f172a',

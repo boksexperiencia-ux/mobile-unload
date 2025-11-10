@@ -200,7 +200,6 @@ export default function CheckoutScreen(): React.JSX.Element {
           code: 'SAVE20',
           discount: '20%',
         }),
-        status: 'success',
       });
     } else {
       setAppliedCoupon({
@@ -210,7 +209,6 @@ export default function CheckoutScreen(): React.JSX.Element {
       });
       toast.show({
         description: t('monetization:checkout.invalidCoupon', 'Invalid coupon code'),
-        status: 'error',
       });
     }
   }, [form.couponCode, toast, t]);
@@ -220,7 +218,6 @@ export default function CheckoutScreen(): React.JSX.Element {
     if (!form.acceptTerms) {
       toast.show({
         description: t('monetization:checkout.errors.acceptTermsRequired', 'Please accept the terms and conditions'),
-        status: 'warning',
       });
       return false;
     }
@@ -229,7 +226,6 @@ export default function CheckoutScreen(): React.JSX.Element {
       if (!form.cardNumber || form.cardNumber.replace(/\s/g, '').length < 15) {
         toast.show({
           description: t('monetization:checkout.errors.invalidCardNumber', 'Please enter a valid card number'),
-          status: 'warning',
         });
         return false;
       }
@@ -237,7 +233,6 @@ export default function CheckoutScreen(): React.JSX.Element {
       if (!form.expiryDate || form.expiryDate.length !== 5) {
         toast.show({
           description: t('monetization:checkout.errors.invalidExpiryDate', 'Please enter a valid expiry date'),
-          status: 'warning',
         });
         return false;
       }
@@ -245,7 +240,6 @@ export default function CheckoutScreen(): React.JSX.Element {
       if (!form.cvv || form.cvv.length < 3) {
         toast.show({
           description: t('monetization:checkout.errors.invalidCvv', 'Please enter a valid CVV'),
-          status: 'warning',
         });
         return false;
       }
@@ -253,7 +247,6 @@ export default function CheckoutScreen(): React.JSX.Element {
       if (!form.cardName.trim()) {
         toast.show({
           description: t('monetization:checkout.errors.requiredField', 'Name on card is required'),
-          status: 'warning',
         });
         return false;
       }
@@ -262,7 +255,6 @@ export default function CheckoutScreen(): React.JSX.Element {
     if (!form.email || !form.email.includes('@')) {
       toast.show({
         description: t('monetization:checkout.errors.invalidEmail', 'Please enter a valid email address'),
-        status: 'warning',
       });
       return false;
     }
@@ -270,7 +262,6 @@ export default function CheckoutScreen(): React.JSX.Element {
     if (!form.firstName.trim() || !form.lastName.trim()) {
       toast.show({
         description: t('monetization:checkout.errors.requiredField', 'First and last name are required'),
-        status: 'warning',
       });
       return false;
     }
@@ -302,7 +293,6 @@ export default function CheckoutScreen(): React.JSX.Element {
         setIsProcessing(false);
         toast.show({
           description: t('monetization:checkout.errors.paymentDeclined', 'Payment was declined. Please try a different card.'),
-          status: 'error',
         });
         router.push('/subscription/error?reason=card_declined');
         return;
@@ -315,7 +305,6 @@ export default function CheckoutScreen(): React.JSX.Element {
       setIsProcessing(false);
       toast.show({
         description: t('monetization:checkout.errors.genericError', 'Something went wrong. Please try again.'),
-        status: 'error',
       });
     }
   }, [form, validateForm, toast, t]);
@@ -325,7 +314,6 @@ export default function CheckoutScreen(): React.JSX.Element {
     if (!verificationCode || verificationCode.length !== 6) {
       toast.show({
         description: t('monetization:checkout.errors.requiredField', 'Please enter the 6-digit verification code'),
-        status: 'warning',
       });
       return;
     }

@@ -306,7 +306,6 @@ export default function PaymentMethodsScreen(): React.JSX.Element {
     ) {
       toast.show({
         description: t('monetization:checkout.errors.requiredField', 'All fields are required'),
-        status: 'error',
         duration: 3000,
       });
       return;
@@ -367,7 +366,6 @@ export default function PaymentMethodsScreen(): React.JSX.Element {
           'monetization:paymentMethods.addSuccess',
           'Payment method added successfully'
         ),
-        status: 'success',
         duration: 3000,
       });
     } catch (error) {
@@ -377,7 +375,6 @@ export default function PaymentMethodsScreen(): React.JSX.Element {
           'monetization:error.genericError',
           'Something went wrong. Please try again.'
         ),
-        status: 'error',
         duration: 3000,
       });
     } finally {
@@ -402,7 +399,6 @@ export default function PaymentMethodsScreen(): React.JSX.Element {
         'monetization:paymentMethods.defaultUpdated',
         'Default payment method updated'
       ),
-      status: 'success',
       duration: 2000,
     });
   }, [toast, t]);
@@ -452,7 +448,6 @@ export default function PaymentMethodsScreen(): React.JSX.Element {
                 'monetization:paymentMethods.deleteSuccess',
                 'Payment method removed'
               ),
-              status: 'success',
               duration: 2000,
             });
           },

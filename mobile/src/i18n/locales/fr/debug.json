@@ -66,5 +66,15 @@
     "title": "Parité des Fonctionnalités",
     "next": "Suivant:",
     "tapHint": "Appuyez pour plus de détails"
+  },
+  "notFound": {
+    "title": "Page Non Trouvée",
+    "description": "Nous n'avons pas pu trouver la page que vous recherchez. Elle a peut-être été déplacée ou n'existe pas.",
+    "goHome": "Aller à l'Accueil",
+    "goBack": "Retour",
+    "suggestionsTitle": "Suggestions:",
+    "suggestion1": "Vérifiez l'URL pour les fautes de frappe",
+    "suggestion2": "Utilisez le menu de navigation pour trouver ce dont vous avez besoin",
+    "suggestion3": "Retournez à la page d'accueil et recommencez"
   }
 }

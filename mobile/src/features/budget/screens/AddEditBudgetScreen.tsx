@@ -321,8 +321,8 @@ const AddEditBudgetScreen: React.FC = () => {
                           'Add a description for this budget...'
                         )}
                         h={20}
-                        autoCompleteType={undefined}
                         accessibilityLabel={t('budget:addEdit.description', 'Description (Optional)')}
+                        {...({} as any)}
                       />
                     </FormControl>
                   </VStack>

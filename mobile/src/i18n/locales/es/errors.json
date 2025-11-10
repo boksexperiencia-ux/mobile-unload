@@ -19,5 +19,19 @@
     "somethingWentWrong": "Algo salió mal",
     "tryAgain": "Por favor inténtalo de nuevo",
     "contactSupport": "Si el problema persiste, contacta al soporte"
+  },
+  "page": {
+    "title": "¡Ups! Algo salió mal",
+    "description": "Lo sentimos, pero ocurrió algo inesperado. No te preocupes, tus datos están seguros.",
+    "errorDetails": "Detalles del Error:",
+    "retry": "Intentar de Nuevo",
+    "goHome": "Ir al Inicio",
+    "report": "Reportar este problema",
+    "tipsTitle": "Consejos Útiles:",
+    "tip1": "Verifica tu conexión a internet",
+    "tip2": "Asegúrate de que la aplicación esté actualizada",
+    "tip3": "Intenta cerrar y volver a abrir la aplicación",
+    "tip4": "Contacta al soporte si el problema persiste",
+    "devMode": "Modo de Desarrollo - Los detalles del error son visibles"
   }
 }

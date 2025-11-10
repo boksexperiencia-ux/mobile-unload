@@ -17,8 +17,8 @@ import { useNavigation } from '@/utils/navigation';
 import {
   getAvailableLanguages,
   getAvailableTimezones,
-} from '../features/settings/services/settingsService';
-import type { Language, Theme } from '../types/settings';
+} from '@/features/settings/services/settingsService';
+import type { Language, Theme } from '@/features/settings/types/settings';
 import { useI18n } from '@/i18n/hooks';
 
 type Step = 'welcome' | 'language' | 'theme' | 'notifications' | 'complete';

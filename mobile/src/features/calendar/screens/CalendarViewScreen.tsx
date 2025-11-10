@@ -80,7 +80,7 @@ const CalendarViewScreen: React.FC = () => {
   const toast = useToast();
 
   // Redux state
-  const { events, viewMode, selectedDate, loading, error } = useAppSelector(
+  const { events, viewMode, selectedDate, isLoading, error } = useAppSelector(
     (state) => state.calendar
   );
 
@@ -250,10 +250,9 @@ const CalendarViewScreen: React.FC = () => {
       px={4}
       py={3}
       bg="white"
-      _dark={{ bg: 'gray.800' }}
+      _dark={{ bg: 'gray.800', borderBottomColor: 'gray.700' }}
       borderBottomWidth={1}
       borderBottomColor="gray.200"
-      _dark={{ borderBottomColor: 'gray.700' }}
       accessibilityRole="radiogroup"
       accessibilityLabel={t('calendar:views.filterEvents', 'Select calendar view mode')}
     >
@@ -262,7 +261,7 @@ const CalendarViewScreen: React.FC = () => {
         return (
           <Pressable
             key={mode}
-            flex={1}
+            style={{ flex: 1 }}
             onPress={() => handleViewModeChange(mode)}
             accessibilityRole="radio"
             accessibilityState={{ checked: isSelected }}
@@ -309,10 +308,9 @@ const CalendarViewScreen: React.FC = () => {
       px={4}
       py={3}
       bg="white"
-      _dark={{ bg: 'gray.800' }}
+      _dark={{ bg: 'gray.800', borderBottomColor: 'gray.700' }}
       borderBottomWidth={1}
       borderBottomColor="gray.200"
-      _dark={{ borderBottomColor: 'gray.700' }}
       justifyContent="space-around"
     >
       <VStack alignItems="center" flex={1}>
@@ -380,7 +378,7 @@ const CalendarViewScreen: React.FC = () => {
       onEventCreate: handleEventCreate,
     };
 
-    if (loading) {
+    if (isLoading) {
       return (
         <Box flex={1} alignItems="center" justifyContent="center">
           <Spinner size="lg" color="primary.500" />
@@ -475,10 +473,9 @@ const CalendarViewScreen: React.FC = () => {
           {/* Header */}
           <Box
             bg="white:alpha.95"
-            _dark={{ bg: 'gray.800:alpha.95' }}
+            _dark={{ bg: 'gray.800:alpha.95', borderBottomColor: 'gray.700' }}
             borderBottomWidth={1}
             borderBottomColor="gray.200"
-            _dark={{ borderBottomColor: 'gray.700' }}
             px={4}
             py={3}
           >

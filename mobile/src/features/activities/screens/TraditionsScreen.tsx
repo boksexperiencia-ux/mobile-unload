@@ -165,7 +165,7 @@ export default function TraditionsScreen() {
                     onChangeText={(text) => setFormData({ ...formData, description: text })}
                     placeholder={t('activities:traditions.form.descriptionPlaceholder', 'What makes this tradition special...')}
                     h={20}
-                    autoCompleteType={undefined}
+                    {...({} as any)}
                   />
                 </Box>
 

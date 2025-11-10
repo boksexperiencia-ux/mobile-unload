@@ -19,5 +19,19 @@
     "somethingWentWrong": "Something went wrong",
     "tryAgain": "Please try again",
     "contactSupport": "If the problem persists, please contact support"
+  },
+  "page": {
+    "title": "Oops! Something Went Wrong",
+    "description": "We're sorry, but something unexpected happened. Don't worry, your data is safe.",
+    "errorDetails": "Error Details:",
+    "retry": "Try Again",
+    "goHome": "Go to Home",
+    "report": "Report this issue",
+    "tipsTitle": "Helpful Tips:",
+    "tip1": "Check your internet connection",
+    "tip2": "Make sure the app is up to date",
+    "tip3": "Try closing and reopening the app",
+    "tip4": "Contact support if the problem persists",
+    "devMode": "Development Mode - Error details are visible"
   }
 }

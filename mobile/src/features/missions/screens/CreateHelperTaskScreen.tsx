@@ -402,7 +402,7 @@ export default function CreateHelperTaskScreen() {
                     value={formData.description}
                     onChangeText={(value) => handleInputChange('description', value)}
                     numberOfLines={3}
-                    autoCompleteType={undefined}
+                    {...({} as any)}
                   />
                 </FormControl>
 

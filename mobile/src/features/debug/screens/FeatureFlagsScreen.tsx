@@ -19,8 +19,8 @@ import { useNavigation } from '@/utils/navigation';
 import {
   getAllFeatureFlags,
   toggleFeatureFlag,
-} from '../features/settings/services/settingsService';
-import { useI18n } from '../i18n/hooks';
+} from '@/features/settings/services/settingsService';
+import { useI18n } from '@/i18n/hooks';
 
 interface FeatureFlag {
   id: string;

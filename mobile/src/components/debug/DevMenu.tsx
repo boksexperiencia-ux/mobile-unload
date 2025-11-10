@@ -62,7 +62,6 @@ export function DevMenu({ visible, onClose }: DevMenuProps) {
         description: 'Failed to switch scenario. Please try again.',
         placement: 'top',
         duration: 3000,
-        status: 'error',
       });
     }
   };
@@ -96,7 +95,6 @@ export function DevMenu({ visible, onClose }: DevMenuProps) {
                 description: 'Failed to clear data. Please try again.',
                 placement: 'top',
                 duration: 3000,
-                status: 'error',
               });
             }
           },
@@ -112,7 +110,6 @@ export function DevMenu({ visible, onClose }: DevMenuProps) {
         description: 'No user logged in',
         placement: 'top',
         duration: 2000,
-        status: 'error',
       });
       return;
     }
@@ -141,7 +138,6 @@ export function DevMenu({ visible, onClose }: DevMenuProps) {
         description: 'Failed to add XP. Please try again.',
         placement: 'top',
         duration: 2000,
-        status: 'error',
       });
     }
   };

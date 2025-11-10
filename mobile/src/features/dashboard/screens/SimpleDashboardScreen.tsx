@@ -1,11 +1,11 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useTheme } from '../../app/contexts/ThemeContext';
-import { useAppSelector } from '../store/hooks';
-import { AnimatedContainer, AnimatedCard, StaggeredList } from '../components/ui/AnimatedComponents';
-import { useComponentPerformance } from '../hooks/usePerformanceMonitor';
-import { useI18n } from '../i18n/hooks';
+import { useTheme } from '../../../../app/contexts/ThemeContext';
+import { useAppSelector } from '@/store';
+import { AnimatedContainer, AnimatedCard, StaggeredList } from '@/components/ui/AnimatedComponents';
+import { useComponentPerformance } from '@/hooks/usePerformanceMonitor';
+import { useI18n } from '@/i18n/hooks';
 
 export function SimpleDashboardScreen() {
   const { colors } = useTheme();

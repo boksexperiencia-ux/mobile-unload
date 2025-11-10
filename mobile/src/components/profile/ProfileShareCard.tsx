@@ -11,12 +11,13 @@ import {
   Spinner,
   useToast,
 } from 'native-base';
-import { ViewShot } from 'react-native-view-shot';
+import ViewShot from 'react-native-view-shot';
 import * as Sharing from 'expo-sharing';
 import * as FileSystem from 'expo-file-system';
+import { Paths } from 'expo-file-system';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useI18n } from '@/i18n/hooks';
-import type { User } from '@/types/api/auth';
+import type { User } from '@/features/auth/types';
 
 interface Achievement {
   id: string;
@@ -87,7 +88,6 @@ export function ProfileShareCard({
     if (!viewShotRef.current) {
       toast.show({
         title: t('common:errors.genericError', 'Something went wrong'),
-        status: 'error',
       });
       return;
     }
@@ -104,7 +104,6 @@ export function ProfileShareCard({
             'profile:share.notAvailableDescription',
             'Sharing is not available on this device'
           ),
-          status: 'warning',
         });
         setIsCapturing(false);
         onShareComplete?.(false);
@@ -126,7 +125,6 @@ export function ProfileShareCard({
       toast.show({
         title: t('profile:share.success', 'Profile Shared'),
         description: t('profile:share.successDescription', 'Your profile has been shared'),
-        status: 'success',
       });
 
       onShareComplete?.(true);
@@ -135,7 +133,6 @@ export function ProfileShareCard({
       toast.show({
         title: t('common:errors.shareFailed', 'Share Failed'),
         description: t('common:errors.tryAgain', 'Please try again'),
-        status: 'error',
       });
       onShareComplete?.(false);
     } finally {
@@ -150,7 +147,6 @@ export function ProfileShareCard({
     if (!viewShotRef.current) {
       toast.show({
         title: t('common:errors.genericError', 'Something went wrong'),
-        status: 'error',
       });
       return;
     }
@@ -167,7 +163,7 @@ export function ProfileShareCard({
       // Create filename with timestamp
       const timestamp = new Date().getTime();
       const filename = `nestquest-profile-${timestamp}.png`;
-      const destination = `${FileSystem.documentDirectory}${filename}`;
+      const destination = `${Paths.document.uri}${filename}`;
 
       // Copy to documents directory
       await FileSystem.copyAsync({
@@ -178,7 +174,6 @@ export function ProfileShareCard({
       toast.show({
         title: t('profile:share.saved', 'Profile Saved'),
         description: t('profile:share.savedDescription', 'Saved to your device'),
-        status: 'success',
       });
 
       onShareComplete?.(true);
@@ -187,7 +182,6 @@ export function ProfileShareCard({
       toast.show({
         title: t('common:errors.saveFailed', 'Save Failed'),
         description: t('common:errors.tryAgain', 'Please try again'),
-        status: 'error',
       });
       onShareComplete?.(false);
     } finally {

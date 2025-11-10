@@ -56,7 +56,7 @@ export const EditableField: React.FC<EditableFieldProps> = ({
   const [error, setError] = useState<string | null>(null);
   const [saveSuccess, setSaveSuccess] = useState(false);
 
-  const autoSaveTimeoutRef = useRef<NodeJS.Timeout>();
+  const autoSaveTimeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const hasChanges = value !== initialValue;
   const isPro = mode === 'pro';
 

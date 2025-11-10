@@ -22,8 +22,8 @@ import {
 import { useFocusEffect } from '@react-navigation/native';
 import { useNavigation } from '@/utils/navigation';
 import { useI18n } from '@/i18n/hooks';
-import { fetchGoals, getGoalStats, updateGoal } from '../features/gamification/services/goalService';
-import type { Goal, GoalStats } from '../types/goal';
+import { fetchGoals, getGoalStats, updateGoal } from '@/features/gamification/services/goalService';
+import type { Goal, GoalStatistics } from '../types/goal';
 
 const colors = {
   background: '#1a1a2e',
@@ -40,7 +40,7 @@ export default function GoalsScreen(): React.ReactElement {
   const navigation = useNavigation();
   const { t } = useI18n();
   const [goals, setGoals] = useState<Goal[]>([]);
-  const [stats, setStats] = useState<GoalStats | null>(null);
+  const [stats, setStats] = useState<GoalStatistics | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [activeTab, setActiveTab] = useState<'all' | 'active' | 'completed'>(
@@ -102,7 +102,7 @@ export default function GoalsScreen(): React.ReactElement {
   });
 
   const renderGoalCard = ({ item: goal }: { item: Goal }) => {
-    const progressPercentage = goal.progress?.percentage || 0;
+    const progressPercentage = goal.progress || 0;
 
     return (
       <TouchableOpacity
@@ -111,7 +111,7 @@ export default function GoalsScreen(): React.ReactElement {
       >
         <View style={styles.goalCardHeader}>
           <View style={styles.goalIconSection}>
-            <Text style={styles.goalIcon}>{goal.icon || '🎯'}</Text>
+            <Text style={styles.goalIcon}>{(goal as any).icon || '🎯'}</Text>
             <View style={styles.goalTitleSection}>
               <Text style={styles.goalTitle} numberOfLines={1}>
                 {goal.title}
@@ -142,10 +142,10 @@ export default function GoalsScreen(): React.ReactElement {
         <View style={styles.goalFooter}>
           <Text style={styles.daysLeft}>
             {t('budget:goalsScreen.daysLeft', '{{count}} days left', {
-              count: Math.ceil(
-                (new Date(goal.dueDate).getTime() - new Date().getTime()) /
+              count: goal.endDate ? Math.ceil(
+                (new Date(goal.endDate).getTime() - new Date().getTime()) /
                   (1000 * 60 * 60 * 24)
-              )
+              ) : 0
             })}
           </Text>
           <ChevronRight size={16} color={colors.textSecondary} />
@@ -214,7 +214,7 @@ export default function GoalsScreen(): React.ReactElement {
             >
               <TrendingUp size={20} color={colors.secondary} />
               <Text style={styles.statValue}>
-                {Math.round(stats.averageProgress)}%
+                {Math.round(stats.completionRate)}%
               </Text>
               <Text style={styles.statLabel}>{t('budget:goalDetail.progress', 'Progress')}</Text>
             </View>

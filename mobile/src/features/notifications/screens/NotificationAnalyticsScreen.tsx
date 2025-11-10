@@ -11,7 +11,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useI18n } from '@/i18n/hooks';
-import { pushNotificationService, NotificationAnalytics } from '../services/notifications/pushNotificationService';
+import { pushNotificationService, NotificationAnalytics } from '@/services/notifications/pushNotificationService';
 
 const { width } = Dimensions.get('window');
 

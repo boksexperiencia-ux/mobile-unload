@@ -388,6 +388,12 @@ export const selectTrialEndsAt = (state: RootState) =>
 export const selectPaywallVisible = (state: RootState) =>
   state.monetization.paywallVisible;
 
+export const selectPaywallTrigger = (state: RootState) =>
+  state.monetization.paywallTrigger;
+
+export const selectPaywallContext = (state: RootState) =>
+  state.monetization.paywallContext;
+
 export const selectIsPurchasing = (state: RootState) =>
   state.monetization.isPurchasing;
 

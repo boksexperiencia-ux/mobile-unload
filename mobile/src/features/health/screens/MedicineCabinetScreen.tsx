@@ -84,7 +84,6 @@ export default function MedicineCabinetScreen() {
       toast.show({
         title: t('health:errors.error', 'Error'),
         description: t('health:medicineCabinet.fillRequired', 'Please fill in all required fields'),
-        status: 'error',
         duration: 3000,
       });
       return;
@@ -122,7 +121,6 @@ export default function MedicineCabinetScreen() {
       toast.show({
         title: t('health:errors.error', 'Error'),
         description: t('health:errors.requiredField', 'This field is required'),
-        status: 'error',
         duration: 3000,
       });
       return;

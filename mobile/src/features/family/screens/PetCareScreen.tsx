@@ -98,7 +98,6 @@ export default function PetCareScreen() {
       toast.show({
         title: t('common:errors.error', 'Error'),
         description: t('family:petCare.fillRequired', 'Please fill in all required fields'),
-        status: 'error',
         duration: 3000,
       });
       return;
@@ -148,7 +147,6 @@ export default function PetCareScreen() {
       toast.show({
         title: t('common:errors.error', 'Error'),
         description: t('family:petCare.fillRequired', 'Please fill in all required fields'),
-        status: 'error',
         duration: 3000,
       });
       return;
@@ -382,7 +380,7 @@ export default function PetCareScreen() {
                       'Special care instructions...'
                     )}
                     h={20}
-                    autoCompleteType={undefined}
+                    {...({} as any)}
                   />
                 </FormControl>
 
@@ -437,7 +435,7 @@ export default function PetCareScreen() {
                           🎂 {t('family:petCare.ageLabel', 'Age')}: {getAge(pet.birthDate)}{' '}
                           {t('family:petCare.years', 'years')}
                         </Text>
-                        {pet.weight > 0 && (
+                        {pet.weight !== undefined && pet.weight > 0 && (
                           <Text fontSize="sm" color="gray.600">
                             ⚖️ {t('family:petCare.weightLabel', 'Weight')}: {pet.weight} kg
                           </Text>

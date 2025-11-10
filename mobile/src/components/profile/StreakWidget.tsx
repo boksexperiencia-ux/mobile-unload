@@ -76,7 +76,7 @@ export const StreakWidget: React.FC<StreakWidgetProps> = ({
 
   const content = (
     <LinearGradient
-      colors={getGradientColors()}
+      colors={getGradientColors() as [string, string, ...string[]]}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
       style={[

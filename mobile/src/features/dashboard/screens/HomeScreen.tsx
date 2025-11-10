@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@/utils/navigation';
-import { useI18n } from '../i18n/hooks';
+import { useI18n } from '@/i18n/hooks';
 
 const HomeScreen: React.FC = () => {
   const navigation = useNavigation();

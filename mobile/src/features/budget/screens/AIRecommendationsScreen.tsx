@@ -163,6 +163,7 @@ export const AIRecommendationsScreen: React.FC = () => {
       stats={stats || {
         totalIncome: 0,
         totalExpenses: 0,
+        totalExpense: 0,
         balance: 0,
         monthlyIncome: 0,
         monthlyExpenses: 0,
@@ -179,6 +180,7 @@ export const AIRecommendationsScreen: React.FC = () => {
       stats={stats || {
         totalIncome: 0,
         totalExpenses: 0,
+        totalExpense: 0,
         balance: 0,
         monthlyIncome: 0,
         monthlyExpenses: 0,

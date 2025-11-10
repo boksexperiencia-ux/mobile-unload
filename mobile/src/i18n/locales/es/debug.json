@@ -66,5 +66,15 @@
     "title": "Paridad de Funciones",
     "next": "Siguiente:",
     "tapHint": "Toca para ver detalles"
+  },
+  "notFound": {
+    "title": "Página No Encontrada",
+    "description": "No pudimos encontrar la página que buscas. Puede que haya sido movida o no existe.",
+    "goHome": "Ir al Inicio",
+    "goBack": "Volver",
+    "suggestionsTitle": "Sugerencias:",
+    "suggestion1": "Verifica la URL por errores tipográficos",
+    "suggestion2": "Usa el menú de navegación para encontrar lo que necesitas",
+    "suggestion3": "Vuelve a la página de inicio y comienza de nuevo"
   }
 }

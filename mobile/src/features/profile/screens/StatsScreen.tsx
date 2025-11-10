@@ -11,7 +11,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { LineChart, PieChart } from 'react-native-chart-kit';
 import { useI18n } from '@/i18n/hooks';
-import { useTheme } from '../../app/contexts/ThemeContext';
+import { useTheme } from '../../../../app/contexts/ThemeContext';
 import { useAppSelector } from '@/store';
 import { selectCurrentUser } from '@/features/auth/store/authSlice';
 import {

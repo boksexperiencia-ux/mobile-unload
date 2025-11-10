@@ -4,5 +4,10 @@
 export * from './components';
 export * from './types';
 export * from './hooks';
-export * from './services';
-export * from './store';
+
+// Export services (avoiding type conflicts)
+export { syncService } from './services/sync';
+
+// Export slice default and state type (avoiding type conflicts with ./types)
+export { default as syncSlice } from './store/syncSlice';
+export type { SyncState } from './store/syncSlice';

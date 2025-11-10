@@ -73,7 +73,6 @@ interface Subscription {
   id: string;
   planName: string;
   planId: string;
-  status: 'active' | 'trial' | 'paused' | 'cancelled';
   currentPrice: number;
   currency: string;
   billingCycle: 'monthly' | 'annual';
@@ -81,6 +80,7 @@ interface Subscription {
   trialEndsAt?: string;
   cancelledAt?: string;
   startDate: string;
+  status: 'active' | 'trial' | 'paused' | 'cancelled';
 }
 
 interface Plan {
@@ -120,12 +120,12 @@ const mockSubscription: Subscription = {
   id: 'sub_123456789',
   planName: 'Family Pro',
   planId: 'family',
-  status: 'active',
   currentPrice: 19.99,
   currency: 'USD',
   billingCycle: 'monthly',
   nextBillingDate: '2025-12-15',
   startDate: '2024-01-18',
+  status: 'active',
 };
 
 const mockUsageStats: UsageStats = {
@@ -260,13 +260,11 @@ export default function ManageSubscriptionScreen(): React.JSX.Element {
 
           toast.show({
             description: t('monetization:manage.planChanged', 'Plan changed successfully'),
-            status: 'success',
           });
         }
       } catch (error) {
         toast.show({
           description: t('monetization:error.genericError', 'Something went wrong. Please try again.'),
-          status: 'error',
         });
       } finally {
         setIsProcessing(false);
@@ -285,12 +283,10 @@ export default function ManageSubscriptionScreen(): React.JSX.Element {
 
       toast.show({
         description: t('monetization:manage.paused', 'Subscription paused successfully'),
-        status: 'info',
       });
     } catch (error) {
       toast.show({
         description: t('monetization:error.genericError', 'Something went wrong. Please try again.'),
-        status: 'error',
       });
     } finally {
       setIsProcessing(false);
@@ -307,12 +303,10 @@ export default function ManageSubscriptionScreen(): React.JSX.Element {
 
       toast.show({
         description: t('monetization:manage.resumed', 'Subscription resumed successfully'),
-        status: 'success',
       });
     } catch (error) {
       toast.show({
         description: t('monetization:error.genericError', 'Something went wrong. Please try again.'),
-        status: 'error',
       });
     } finally {
       setIsProcessing(false);
@@ -342,18 +336,15 @@ export default function ManageSubscriptionScreen(): React.JSX.Element {
       await new Promise((resolve) => setTimeout(resolve, 2000));
       setSubscription((prev) => ({
         ...prev,
-        status: 'cancelled',
         cancelledAt: new Date().toISOString(),
       }));
 
       toast.show({
         description: t('monetization:cancel.cancelSuccess', 'Subscription cancelled successfully'),
-        status: 'info',
       });
     } catch (error) {
       toast.show({
         description: t('monetization:cancel.cancelError', 'Failed to cancel subscription'),
-        status: 'error',
       });
     } finally {
       setIsProcessing(false);

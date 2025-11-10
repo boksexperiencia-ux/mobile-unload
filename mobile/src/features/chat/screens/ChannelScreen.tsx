@@ -11,8 +11,8 @@ import {
 } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import type { Channel } from '../types/chat';
-import { fetchChannels } from '../features/chat/services/chatService';
+import type { Channel } from '@/types/chat';
+import { fetchChannels } from '@/features/chat/services';
 import { useI18n } from '@/i18n/hooks';
 
 interface ChannelScreenProps {

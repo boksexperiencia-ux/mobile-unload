@@ -61,7 +61,6 @@ interface BackupHistory {
   date: string;
   format: 'json' | 'csv' | 'pdf';
   size: string;
-  status: 'success' | 'failed' | 'partial';
 }
 
 type ExportFormat = 'json' | 'csv' | 'pdf';
@@ -149,21 +148,18 @@ const BackupExportScreen: React.FC = () => {
       date: '2024-11-08',
       format: 'json',
       size: '8.2 MB',
-      status: 'success',
     },
     {
       id: '2',
       date: '2024-11-01',
       format: 'csv',
       size: '6.8 MB',
-      status: 'success',
     },
     {
       id: '3',
       date: '2024-10-25',
       format: 'json',
       size: '7.9 MB',
-      status: 'partial',
     },
   ]);
 
@@ -257,7 +253,6 @@ const BackupExportScreen: React.FC = () => {
     if (selectedModules.length === 0) {
       toast.show({
         description: t('sync:backupExport.selectAtLeastOne', 'Please select at least one module'),
-        status: 'warning',
       });
       return;
     }
@@ -273,7 +268,6 @@ const BackupExportScreen: React.FC = () => {
           format: format.toUpperCase(),
           defaultValue: `Data exported as ${format.toUpperCase()}`,
         }),
-        status: 'success',
       });
 
       // In a real implementation, trigger download or share dialog
@@ -281,7 +275,6 @@ const BackupExportScreen: React.FC = () => {
       console.error('Export error:', error);
       toast.show({
         description: t('sync:backupExport.exportError', 'Failed to export data'),
-        status: 'error',
       });
     } finally {
       setExporting(false);
@@ -300,12 +293,10 @@ const BackupExportScreen: React.FC = () => {
           frequency: autoBackupFrequency,
           defaultValue: `Auto-backup enabled (${autoBackupFrequency})`,
         }),
-        status: 'success',
       });
     } else {
       toast.show({
         description: t('sync:backupExport.autoBackupDisabled', 'Auto-backup disabled'),
-        status: 'info',
       });
     }
   };
@@ -338,13 +329,11 @@ const BackupExportScreen: React.FC = () => {
 
               toast.show({
                 description: t('sync:backupExport.restoreSuccess', 'Backup restored successfully'),
-                status: 'success',
               });
             } catch (error) {
               console.error('Restore error:', error);
               toast.show({
                 description: t('sync:backupExport.restoreError', 'Failed to restore backup'),
-                status: 'error',
               });
             } finally {
               setLoading(false);

@@ -64,7 +64,6 @@ export default function GoogleCalendarIntegrationScreen({
       toast.show({
         title: t('common:errors.error', 'Error'),
         description: t('sync:integrations.connectError', 'Failed to connect {{integration}}', { integration: 'Google Calendar' }),
-        status: 'error',
         duration: 3000,
       });
     }
@@ -88,7 +87,6 @@ export default function GoogleCalendarIntegrationScreen({
       toast.show({
         title: t('common:errors.error', 'Error'),
         description: t('sync:integrations.disconnectError', 'Failed to disconnect {{integration}}', { integration: 'Google Calendar' }),
-        status: 'error',
         duration: 3000,
       });
     }

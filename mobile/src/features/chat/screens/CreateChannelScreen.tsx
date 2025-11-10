@@ -110,8 +110,12 @@ export default function CreateChannelScreen({
         name: channelName,
         type: channelType,
         description: description.trim() || undefined,
+        householdId: 'household_1', // TODO: Get from auth context
+        members: selectedMembers,
         memberCount: selectedMembers.length,
+        messageCount: 0,
         unreadCount: 0,
+        createdBy: 'user_123', // TODO: Get from auth context
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
       };

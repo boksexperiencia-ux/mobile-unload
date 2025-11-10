@@ -1,4 +1,4 @@
-import { router, usePathname, useGlobalSearchParams } from 'expo-router';
+import { router, usePathname, useGlobalSearchParams, useLocalSearchParams as expoUseLocalSearchParams } from 'expo-router';
 
 /**
  * Expo Router navigation utilities
@@ -43,5 +43,6 @@ export const useRoute = () => {
   };
 };
 
-// Export router directly for convenience
+// Export router and hooks directly for convenience
 export { router };
+export { expoUseLocalSearchParams as useLocalSearchParams };

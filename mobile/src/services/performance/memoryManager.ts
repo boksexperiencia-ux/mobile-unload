@@ -17,7 +17,7 @@ class MemoryManager {
   private memoryWarnings: MemoryWarning[] = [];
   private cleanupTasks: Array<() => Promise<void> | void> = [];
   private isCleaningUp = false;
-  private memoryCheckInterval: NodeJS.Timeout | null = null;
+  private memoryCheckInterval: ReturnType<typeof setTimeout> | null = null;
   private listeners: Array<(warning: MemoryWarning) => void> = [];
   private appStateSubscription: any = null;
 
@@ -115,7 +115,7 @@ class MemoryManager {
   private getMemoryUsage(): MemoryUsage {
     // In React Native, we don't have direct access to memory info
     // This is a placeholder for potential native module integration
-    if (global.performance && (global.performance as any).memory) {
+    if ((global as any).performance && (global.performance as any).memory) {
       return (global.performance as any).memory;
     }
     
@@ -204,8 +204,8 @@ class MemoryManager {
       }));
       
       // Force garbage collection if available
-      if (global.gc) {
-        global.gc();
+      if ((global as any).gc) {
+        (global as any).gc();
       }
       
       console.log('Aggressive cleanup completed');

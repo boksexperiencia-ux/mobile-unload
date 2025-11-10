@@ -49,9 +49,9 @@ interface InsurancePolicy {
   provider: string;
   renewalDate: string;
   premium: number;
-  status: 'active' | 'expiring' | 'expired';
   policyNumber?: string;
   notes?: string;
+  status: 'active' | 'expiring' | 'expired';
 }
 
 interface FormData {
@@ -88,9 +88,9 @@ const InsuranceScreen: React.FC = () => {
       provider: 'SafeGuard Insurance',
       renewalDate: '2024-12-15',
       premium: 150,
-      status: 'active',
       policyNumber: 'SG-2024-001',
       notes: 'Full coverage',
+      status: 'expiring',
     },
     {
       id: '2',
@@ -98,9 +98,9 @@ const InsuranceScreen: React.FC = () => {
       provider: 'HealthCare Plus',
       renewalDate: '2024-12-01',
       premium: 450,
-      status: 'expiring',
       policyNumber: 'HC-2024-001',
       notes: 'Family plan',
+      status: 'expiring',
     },
     {
       id: '3',
@@ -108,9 +108,9 @@ const InsuranceScreen: React.FC = () => {
       provider: 'HomeGuard',
       renewalDate: '2025-03-20',
       premium: 800,
-      status: 'active',
       policyNumber: 'HG-2024-001',
       notes: 'Full coverage including contents',
+      status: 'active',
     },
     {
       id: '4',
@@ -118,8 +118,8 @@ const InsuranceScreen: React.FC = () => {
       provider: 'LifeSecure',
       renewalDate: '2024-10-15',
       premium: 200,
-      status: 'expired',
       policyNumber: 'LS-2024-001',
+      status: 'expired',
     },
   ]);
 
@@ -230,7 +230,6 @@ const InsuranceScreen: React.FC = () => {
     ) {
       toast.show({
         description: t('health:insurance.fillRequired', 'Please fill in all required fields'),
-        status: 'warning',
       });
       return false;
     }
@@ -240,7 +239,6 @@ const InsuranceScreen: React.FC = () => {
     if (!dateRegex.test(formData.renewalDate)) {
       toast.show({
         description: t('health:errors.invalidDate', 'Invalid date format (YYYY-MM-DD)'),
-        status: 'error',
       });
       return false;
     }
@@ -272,7 +270,6 @@ const InsuranceScreen: React.FC = () => {
 
     toast.show({
       description: t('health:insurance.added', 'Insurance policy added successfully'),
-      status: 'success',
     });
   };
 
@@ -321,7 +318,6 @@ const InsuranceScreen: React.FC = () => {
 
     toast.show({
       description: t('health:insurance.updated', 'Insurance policy updated successfully'),
-      status: 'success',
     });
   };
 
@@ -347,7 +343,6 @@ const InsuranceScreen: React.FC = () => {
             setPolicies(policies.filter((p) => p.id !== policy.id));
             toast.show({
               description: t('health:insurance.deleted', 'Insurance policy deleted successfully'),
-              status: 'success',
             });
           },
         },
@@ -732,8 +727,8 @@ const InsuranceScreen: React.FC = () => {
                         bg="gray.50"
                         borderColor="gray.300"
                         _focus={{ bg: 'white', borderColor: 'purple.500', borderWidth: 2 }}
-                        autoCompleteType={undefined}
                         accessibilityLabel={t('health:insurance.notes', 'Notes')}
+                        {...({} as any)}
                       />
                     </FormControl>
 

@@ -13,7 +13,10 @@ const MOCK_CHANNELS: Channel[] = [
     name: 'General',
     description: 'General family discussion',
     type: 'public',
+    householdId: 'household_1',
+    members: ['user_123', 'user_456', 'user_789', 'user_101'],
     memberCount: 4,
+    messageCount: 247,
     lastMessage: {
       id: 'msg_1',
       channelId: 'channel_1',
@@ -24,6 +27,7 @@ const MOCK_CHANNELS: Channel[] = [
       timestamp: new Date(Date.now() - 30 * 60 * 1000).toISOString(), // 30 minutes ago
     },
     unreadCount: 2,
+    createdBy: 'user_123',
     createdAt: '2024-01-01T00:00:00Z',
     updatedAt: new Date(Date.now() - 30 * 60 * 1000).toISOString(),
   },
@@ -32,7 +36,10 @@ const MOCK_CHANNELS: Channel[] = [
     name: 'Kids Corner',
     description: 'Channel for the kids',
     type: 'public',
+    householdId: 'household_1',
+    members: ['user_456', 'user_789'],
     memberCount: 2,
+    messageCount: 134,
     lastMessage: {
       id: 'msg_2',
       channelId: 'channel_2',
@@ -43,6 +50,7 @@ const MOCK_CHANNELS: Channel[] = [
       timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(), // 2 hours ago
     },
     unreadCount: 0,
+    createdBy: 'user_123',
     createdAt: '2024-01-01T00:00:00Z',
     updatedAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
   },
@@ -51,7 +59,10 @@ const MOCK_CHANNELS: Channel[] = [
     name: 'Parents Only',
     description: 'Private channel for parents',
     type: 'private',
+    householdId: 'household_1',
+    members: ['user_123', 'user_101'],
     memberCount: 2,
+    messageCount: 89,
     lastMessage: {
       id: 'msg_3',
       channelId: 'channel_3',
@@ -62,6 +73,7 @@ const MOCK_CHANNELS: Channel[] = [
       timestamp: new Date(Date.now() - 4 * 60 * 60 * 1000).toISOString(), // 4 hours ago
     },
     unreadCount: 1,
+    createdBy: 'user_123',
     createdAt: '2024-01-01T00:00:00Z',
     updatedAt: new Date(Date.now() - 4 * 60 * 60 * 1000).toISOString(),
   },

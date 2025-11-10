@@ -10,11 +10,11 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
-import type { CalendarEvent } from '../features/calendar/types/calendar';
+import type { CalendarEvent } from '@/features/calendar/types/calendar';
 import {
   exportCalendarMobile,
   type ExportFormat,
-} from '../features/calendar/services/mobileCalendarExportService';
+} from '@/features/calendar/services/mobileCalendarExportService';
 
 const styles = StyleSheet.create({
   container: {

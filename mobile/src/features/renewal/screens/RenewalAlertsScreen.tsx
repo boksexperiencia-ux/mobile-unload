@@ -31,9 +31,9 @@ import {
   checkAlertsToSend,
   muteAlerts,
   unmuteAlerts,
-} from '../services/renewalService';
+} from '@/services/renewalService';
 
-import type { RenewalAlert } from '../types/renewal';
+import type { RenewalAlert } from '@/types/renewal';
 
 const colors = {
   background: '#0f172a',

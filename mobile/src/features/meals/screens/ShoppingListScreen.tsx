@@ -264,7 +264,7 @@ export default function ShoppingListScreen(): React.ReactElement {
               </Button>
             </HStack>
             <Text fontSize="md" color="gray.600">
-              {t('meals:shoppingList.itemsRemaining', { count: pendingItems.length }, 'Items remaining')}
+              {t('meals:shoppingList.itemsRemaining', 'Items remaining', { count: pendingItems.length })}
             </Text>
           </VStack>
 

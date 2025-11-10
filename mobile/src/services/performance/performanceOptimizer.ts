@@ -67,7 +67,7 @@ class PerformanceOptimizerService {
   private config: PerformanceConfig = DEFAULT_CONFIGS.balanced;
   private isInitialized = false;
   private appStateSubscription: any = null;
-  private optimizationInterval: NodeJS.Timeout | null = null;
+  private optimizationInterval: ReturnType<typeof setTimeout> | null = null;
   private listeners: Array<(config: PerformanceConfig) => void> = [];
 
   // Initialize performance optimizer

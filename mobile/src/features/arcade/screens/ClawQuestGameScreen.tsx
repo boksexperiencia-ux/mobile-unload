@@ -41,7 +41,7 @@ export const ClawQuestGameScreen: React.FC<ClawQuestGameScreenProps> = ({
 
   const clawPosition = useRef(new Animated.ValueXY({ x: GAME_AREA_WIDTH / 2, y: 50 })).current;
   const clawRotation = useRef(new Animated.Value(0)).current;
-  const gameTimer = useRef<NodeJS.Timeout | null>(null);
+  const gameTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     initializeGame();

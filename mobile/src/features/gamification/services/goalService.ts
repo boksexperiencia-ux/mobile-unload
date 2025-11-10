@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Goal, GoalStats, CreateGoalInput, UpdateGoalInput, SubGoal } from '../../../types/goal';
+import type { GoalStatistics } from '../types/goal';
 
 const STORAGE_KEY = 'goals';
 
@@ -146,37 +147,35 @@ export const fetchGoalById = async (goalId: string): Promise<{ success: boolean;
     return { success: false, error: 'Failed to fetch goal' };
   }
 };
-export const getGoalStats = async (): Promise<{ success: boolean; data?: GoalStats; error?: string }> => {
+export const getGoalStats = async (): Promise<{ success: boolean; data?: GoalStatistics; error?: string }> => {
   try {
     const goalsResult = await fetchGoals();
     if (!goalsResult.success || !goalsResult.data) {
       return { success: false, error: 'Failed to load goals' };
     }
-    
+
     const goals = goalsResult.data;
     const totalGoals = goals.length;
     const completedGoals = goals.filter(g => g.status === 'completed').length;
     const activeGoals = goals.filter(g => g.status === 'active').length;
+    const abandonedGoals = goals.filter(g => g.status === 'abandoned').length;
     const completionRate = totalGoals > 0 ? (completedGoals / totalGoals) * 100 : 0;
 
     // Calculate average completion time (mock calculation)
     const averageCompletionTime = 45; // days
 
-    // Calculate average progress across active goals
-    const activeGoalsList = goals.filter(g => g.status === 'active');
-    const averageProgress = activeGoalsList.length > 0
-      ? activeGoalsList.reduce((sum, g) => sum + (g.progress?.percentage || 0), 0) / activeGoalsList.length
-      : 0;
-
-    const stats: GoalStats = {
+    const stats: GoalStatistics = {
       totalGoals,
       completedGoals,
       activeGoals,
+      abandonedGoals,
+      totalXPEarned: 0, // TODO: Calculate from completed goals
+      totalTicketsEarned: 0, // TODO: Calculate from completed goals
       completionRate,
       averageCompletionTime,
-      averageProgress,
+      streakDays: 0, // TODO: Calculate streak
     };
-    
+
     return { success: true, data: stats };
   } catch (error) {
     return { success: false, error: 'Failed to calculate goal stats' };

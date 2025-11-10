@@ -55,7 +55,7 @@ class AnalyticsManager {
   private currentSession: SessionInfo | null = null;
   private eventQueue: AnalyticsEvent[] = [];
   private userProperties: UserProperties | null = null;
-  private flushTimer: NodeJS.Timeout | null = null;
+  private flushTimer: ReturnType<typeof setTimeout> | null = null;
   private isInitialized = false;
 
   // Initialize analytics

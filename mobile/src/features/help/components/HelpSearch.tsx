@@ -179,7 +179,7 @@ export const HelpSearch: React.FC<HelpSearchProps> = ({
         <View style={styles.noResultsContainer}>
           <Ionicons name="search-outline" size={48} color={colors.textSecondary} />
           <Text style={[styles.noResultsText, { color: colors.textSecondary }]}>
-            {t('help:search.noResults', { query }, 'No results found for "{{query}}"')}
+            {t('help:search.noResults', 'No results found for "{{query}}"', { query })}
           </Text>
           <Text style={[styles.noResultsSubtext, { color: colors.textSecondary }]}>
             {t('help:search.tryDifferent', 'Try different keywords or browse categories')}

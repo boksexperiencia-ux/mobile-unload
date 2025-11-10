@@ -110,5 +110,50 @@
     "byCategory": "Por Categoría",
     "ascending": "Ascendente",
     "descending": "Descendente"
+  },
+  "addEdit": {
+    "createTitle": "Crear Actividad",
+    "editTitle": "Editar Actividad",
+    "subtitle": "Planifica tus momentos familiares",
+    "basicInfo": "Información Básica",
+    "title": "Título de la Actividad",
+    "titlePlaceholder": "Noche de Juegos Familiares",
+    "category": "Categoría",
+    "description": "Descripción",
+    "descriptionPlaceholder": "¿Qué haremos?",
+    "dateTime": "Fecha y Hora",
+    "startDate": "Fecha de Inicio",
+    "endDate": "Fecha de Fin (Opcional)",
+    "recurring": "Actividad Recurrente",
+    "recurringDescription": "Repetir esta actividad",
+    "recurrencePattern": "Patrón de Repetición",
+    "selectPattern": "Seleccionar patrón",
+    "daily": "Diario",
+    "weekly": "Semanal",
+    "monthly": "Mensual",
+    "yearly": "Anual",
+    "location": "Ubicación",
+    "locationLabel": "¿Dónde sucederá esto?",
+    "locationPlaceholder": "Casa, Parque, Restaurante...",
+    "participants": "Participantes",
+    "parent": "Padre/Madre",
+    "child": "Hijo/a",
+    "notes": "Notas Adicionales",
+    "notesLabel": "¿Algún detalle adicional?",
+    "notesPlaceholder": "Requisitos especiales, recordatorios..."
+  },
+  "categories": {
+    "birthday": "Cumpleaños",
+    "tradition": "Tradición",
+    "travel": "Viaje",
+    "event": "Evento",
+    "other": "Otro"
+  },
+  "errors": {
+    "titleRequired": "El título es obligatorio",
+    "descriptionRequired": "La descripción es obligatoria",
+    "dateRequired": "La fecha es obligatoria",
+    "endDateInvalid": "La fecha de fin debe ser posterior a la fecha de inicio",
+    "participantsRequired": "Se requiere al menos un participante"
   }
 }

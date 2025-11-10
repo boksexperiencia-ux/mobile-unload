@@ -17,10 +17,11 @@
  */
 
 import React, { useState } from 'react';
-import { ScrollView, KeyboardAvoidingView, Platform, Dimensions } from 'react-native';
+import { KeyboardAvoidingView, Platform, Dimensions } from 'react-native';
 import {
   Box,
   VStack,
+  ScrollView,
   HStack,
   Heading,
   Text,

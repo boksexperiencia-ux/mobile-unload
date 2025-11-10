@@ -173,7 +173,7 @@ export const GuidedTourOverlay: React.FC<GuidedTourOverlayProps> = ({
                 {tour.name}
               </Text>
               <Text style={[styles.stepCounter, { color: colors.textSecondary }]}>
-                {t('help:tour.stepOf', { current: currentStepIndex + 1, total: tour.steps.length }, 'Step {{current}} of {{total}}')}
+                {t('help:tour.stepOf', 'Step {{current}} of {{total}}', { current: currentStepIndex + 1, total: tour.steps.length })}
               </Text>
             </View>
             

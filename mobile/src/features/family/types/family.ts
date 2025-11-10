@@ -1,18 +1,22 @@
 export interface FamilyMember {
   id: string;
   family_id: string;
+  userId?: string;
   name: string;
   role: 'parent' | 'child';
   avatar?: string;
-  preferences: UserPreferences;
-  stats: UserStats;
-  createdAt: string;
-  updatedAt: string;
+  permissions?: string[];
+  preferences?: UserPreferences;
+  stats?: UserStats;
+  joinedAt?: string;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface Family {
   id: string;
   name: string;
+  createdBy?: string;
   members?: FamilyMember[];
   settings: FamilySettings;
   createdAt: string;
@@ -57,17 +61,23 @@ export interface UserStats {
 
 export interface FamilySettings {
   timezone: string;
-  currency: string;
+  currency?: string;
   language: string;
+  weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
   notifications: {
-    missions: boolean;
-    calendar: boolean;
-    budget: boolean;
-    achievements: boolean;
+    enabled?: boolean;
+    email?: boolean;
+    push?: boolean;
+    missions?: boolean;
+    calendar?: boolean;
+    budget?: boolean;
+    achievements?: boolean;
   };
   privacy: {
-    shareLocation: boolean;
-    shareCalendar: boolean;
-    allowInvites: boolean;
+    shareLocation?: boolean;
+    shareCalendar?: boolean;
+    shareBudget?: boolean;
+    shareHealth?: boolean;
+    allowInvites?: boolean;
   };
 }

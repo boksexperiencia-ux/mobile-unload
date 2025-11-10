@@ -188,7 +188,7 @@ export const HelpArticleView: React.FC<HelpArticleViewProps> = ({
           </Text>
           
           <Text style={[styles.lastUpdated, { color: colors.textSecondary }]}>
-            {t('help:common.updated', { date: article.lastUpdated.toLocaleDateString() }, 'Updated {{date}}')}
+            {t('help:common.updated', 'Updated {{date}}', { date: article.lastUpdated.toLocaleDateString() })}
           </Text>
         </View>
 

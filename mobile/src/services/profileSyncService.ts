@@ -23,20 +23,24 @@ export interface PreferencesUpdate {
     push: boolean;
     sound: boolean;
     vibration: boolean;
-    categories?: {
-      tasks?: boolean;
-      calendar?: boolean;
-      budget?: boolean;
-      health?: boolean;
-      chat?: boolean;
-      achievements?: boolean;
-      family?: boolean;
+    categories: {
+      tasks: boolean;
+      calendar: boolean;
+      budget: boolean;
+      health: boolean;
+      chat: boolean;
+      achievements: boolean;
+      family: boolean;
     };
     quietHours?: {
       enabled: boolean;
       start: string;
       end: string;
     };
+  };
+  biometric?: {
+    enabled: boolean;
+    type?: 'fingerprint' | 'face' | 'iris';
   };
 }
 

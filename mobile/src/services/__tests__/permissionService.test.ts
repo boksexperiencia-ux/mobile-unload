@@ -7,46 +7,6 @@
 import { permissionService } from '../permissionService';
 import { Permission, Role, ROLE_DEFINITIONS } from '@/types/permissions';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
 
 // Mock AsyncStorage
 jest.mock('@react-native-async-storage/async-storage', () => ({
@@ -59,10 +19,10 @@ describe('PermissionService', () => {
   beforeEach(async () => {
     // Clear all mocks before each test
     jest.clearAllMocks();
-    
+
     // Reset the service
     await permissionService.reset();
-    
+
     // Re-initialize
     await permissionService.initialize();
   });
@@ -76,7 +36,7 @@ describe('PermissionService', () => {
       // This test verifies the service can initialize
       // The actual AsyncStorage loading happens on module import
       // which is tested by the service working correctly in other tests
-      
+
       await expect(permissionService.initialize()).resolves.not.toThrow();
     });
   });
@@ -214,7 +174,7 @@ describe('PermissionService', () => {
       expect(permissions.length).toBeGreaterThan(0);
       expect(permissions).toContain('missions.create');
       expect(permissions).toContain('budget.view');
-      
+
       // Check for uniqueness
       const uniquePermissions = [...new Set(permissions)];
       expect(permissions.length).toBe(uniquePermissions.length);
@@ -245,7 +205,7 @@ describe('PermissionService', () => {
     it('should preserve custom permissions when updating role', async () => {
       await permissionService.updateMemberRole('admin_1', 'user_1', 'child');
       await permissionService.setCustomPermissions('admin_1', 'user_1', ['missions.create']);
-      
+
       await permissionService.updateMemberRole('admin_1', 'user_1', 'helper');
 
       const override = permissionService.getMemberPermissionOverride('user_1');
@@ -256,7 +216,7 @@ describe('PermissionService', () => {
   describe('setCustomPermissions', () => {
     it('should set custom permissions successfully', async () => {
       await permissionService.updateMemberRole('admin_1', 'user_1', 'child');
-      
+
       const override = await permissionService.setCustomPermissions(
         'admin_1',
         'user_1',
@@ -295,7 +255,7 @@ describe('PermissionService', () => {
   describe('content filtering', () => {
     it('should set content filter level', async () => {
       await permissionService.updateMemberRole('admin_1', 'user_1', 'child');
-      
+
       const override = await permissionService.setContentFilter('admin_1', 'user_1', 'high');
 
       expect(override.restrictions?.contentFilter).toBe('high');
@@ -318,7 +278,7 @@ describe('PermissionService', () => {
 
     it('should filter based on filter level', () => {
       const content = 'This is restricted content';
-      
+
       const highFiltered = permissionService.applyContentFilter(content, 'high');
       const mediumFiltered = permissionService.applyContentFilter(content, 'medium');
 
@@ -330,7 +290,7 @@ describe('PermissionService', () => {
   describe('time restrictions', () => {
     it('should add time restriction successfully', async () => {
       await permissionService.updateMemberRole('admin_1', 'user_1', 'child');
-      
+
       const override = await permissionService.addTimeRestriction('admin_1', 'user_1', {
         days: [1, 2, 3, 4, 5], // Monday-Friday
         startTime: '08:00',
@@ -352,11 +312,11 @@ describe('PermissionService', () => {
 
     it('should block feature during restricted time', async () => {
       await permissionService.updateMemberRole('admin_1', 'user_1', 'child');
-      
+
       const now = new Date();
       const currentDay = now.getDay();
       const currentHour = now.getHours();
-      
+
       // Set restriction for current time
       await permissionService.addTimeRestriction('admin_1', 'user_1', {
         days: [currentDay],
@@ -372,11 +332,11 @@ describe('PermissionService', () => {
 
     it('should allow feature if in allowedFeatures list during restricted time', async () => {
       await permissionService.updateMemberRole('admin_1', 'user_1', 'child');
-      
+
       const now = new Date();
       const currentDay = now.getDay();
       const currentHour = now.getHours();
-      
+
       await permissionService.addTimeRestriction('admin_1', 'user_1', {
         days: [currentDay],
         startTime: `${currentHour.toString().padStart(2, '0')}:00`,
@@ -488,7 +448,7 @@ describe('PermissionService', () => {
 
       const log = permissionService.getAuditLog('user_1');
 
-      expect(log.every(entry => 
+      expect(log.every(entry =>
         entry.targetUserId === 'user_1' || entry.adminId === 'user_1'
       )).toBe(true);
     });

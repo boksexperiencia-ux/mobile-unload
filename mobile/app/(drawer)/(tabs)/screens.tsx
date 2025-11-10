@@ -13,40 +13,51 @@ const screens: ScreenItem[] = [
   // Dashboard & Home
   { name: 'Home Dashboard', path: '/home-dashboard', category: 'Dashboard' },
   { name: 'Simple Dashboard', path: '/simple-dashboard', category: 'Dashboard' },
+  { name: 'Helper Dashboard', path: '/helper-dashboard', category: 'Dashboard' },
   { name: 'Home Screen', path: '/home', category: 'Dashboard' },
 
-  // Budget
+  // Budget (16 screens)
   { name: 'Budget Hub', path: '/budget-hub', category: 'Budget' },
   { name: 'Budget Overview', path: '/budget-overview', category: 'Budget' },
   { name: 'Budget Goals', path: '/budget-goals', category: 'Budget' },
   { name: 'Budget Transactions', path: '/budget-transactions', category: 'Budget' },
   { name: 'Budget Recommendations', path: '/budget-recommendations', category: 'Budget' },
+  { name: 'Add/Edit Budget', path: '/budget/add-edit', category: 'Budget' },
+  { name: 'Transactions', path: '/transactions', category: 'Budget' },
 
-  // Calendar & Events
+  // Calendar & Events (7 screens)
   { name: 'Calendar', path: '/calendar', category: 'Calendar' },
+  { name: 'Calendar View', path: '/calendar-view', category: 'Calendar' },
   { name: 'Create Event', path: '/create-event', category: 'Calendar' },
   { name: 'Export Calendar', path: '/export-calendar', category: 'Calendar' },
+  { name: 'Google Calendar Integration', path: '/google-calendar-integration', category: 'Calendar' },
   { name: 'Reminders', path: '/reminders', category: 'Calendar' },
 
-  // Tasks & Missions
+  // Tasks & Missions (6 screens)
   { name: 'Tasks', path: '/tasks', category: 'Tasks' },
+  { name: 'Tasks with Helpers', path: '/tasks-with-helpers', category: 'Tasks' },
   { name: 'Chores', path: '/chores', category: 'Tasks' },
+  { name: 'Create Helper Task', path: '/create-helper-task', category: 'Tasks' },
   { name: 'Mission Detail', path: '/mission-detail', category: 'Tasks' },
+  { name: 'Routines', path: '/routines', category: 'Tasks' },
 
-  // Quests & Gamification
+  // Quests & Gamification (9 screens)
   { name: 'Quest Board', path: '/quest-board', category: 'Quests' },
   { name: 'Create Quest', path: '/create-quest', category: 'Quests' },
   { name: 'Achievements', path: '/achievements', category: 'Quests' },
   { name: 'Store', path: '/store', category: 'Quests' },
+  { name: 'Avatar Store', path: '/avatar-store', category: 'Quests' },
   { name: 'Reward Detail', path: '/reward-detail', category: 'Quests' },
   { name: 'Arcade Room', path: '/arcade-room', category: 'Quests' },
+  { name: 'World', path: '/world', category: 'Quests' },
+  { name: 'Milestone Completion', path: '/milestone-completion', category: 'Quests' },
 
-  // Goals
+  // Goals (3 screens)
   { name: 'Goals', path: '/goals', category: 'Goals' },
   { name: 'Create Goal', path: '/create-goal', category: 'Goals' },
   { name: 'Goal Detail', path: '/goal-detail', category: 'Goals' },
 
-  // Renewals
+  // Renewals (6 screens)
   { name: 'Renewals', path: '/renewals', category: 'Renewals' },
   { name: 'Renewal Detail', path: '/renewal-detail', category: 'Renewals' },
   { name: 'Renewal Budget', path: '/renewal-budget', category: 'Renewals' },
@@ -54,33 +65,47 @@ const screens: ScreenItem[] = [
   { name: 'Renewal Settings', path: '/renewal-settings', category: 'Renewals' },
   { name: 'Renewal Onboarding', path: '/renewal-onboarding', category: 'Renewals' },
 
-  // Chat & Channels
+  // Chat & Channels (5 screens)
   { name: 'Chat Dashboard', path: '/chat-dashboard', category: 'Chat' },
   { name: 'Chat', path: '/chat', category: 'Chat' },
   { name: 'Channel', path: '/channel', category: 'Chat' },
+  { name: 'Channel Detail', path: '/channel-detail', category: 'Chat' },
   { name: 'Create Channel', path: '/create-channel', category: 'Chat' },
 
-  // Meal Planning
+  // Meal Planning (4 screens)
   { name: 'Meal Planner', path: '/meal-planner', category: 'Meals' },
   { name: 'Recipe Finder', path: '/recipe-finder', category: 'Meals' },
   { name: 'Grocery List', path: '/grocery-list', category: 'Meals' },
+  { name: 'Shopping List', path: '/meals/shopping-list', category: 'Meals' },
 
-  // Health
+  // Health (6 screens)
   { name: 'Health Records', path: '/health-records', category: 'Health' },
+  { name: 'Member Health', path: '/member-health', category: 'Health' },
   { name: 'Medication Tracker', path: '/medication-tracker', category: 'Health' },
+  { name: 'Medicine Cabinet', path: '/medicine-cabinet', category: 'Health' },
+  { name: 'Insurance', path: '/insurance', category: 'Health' },
+  { name: 'Emergency Contacts', path: '/emergency-contacts', category: 'Health' },
 
-  // Family
+  // Family (6 screens)
   { name: 'Family Documents', path: '/family-documents', category: 'Family' },
   { name: 'Family Memories', path: '/family-memories', category: 'Family' },
-  { name: 'Emergency Contacts', path: '/emergency-contacts', category: 'Family' },
+  { name: 'Childs Friends', path: '/childs-friends', category: 'Family' },
+  { name: 'Pet Care', path: '/pet-care', category: 'Family' },
   { name: 'Leaderboard', path: '/leaderboard', category: 'Family' },
 
-  // Transactions
-  { name: 'Transactions', path: '/transactions', category: 'Budget' },
+  // Activities (5 screens)
+  { name: 'Activities', path: '/activities', category: 'Activities' },
+  { name: 'Birthdays', path: '/birthdays', category: 'Activities' },
+  { name: 'Traditions', path: '/traditions', category: 'Activities' },
+  { name: 'Travel Planner', path: '/travel-planner', category: 'Activities' },
 
-  // Profile & Settings
+  // Profile (5 screens)
   { name: 'Profile', path: '/profile', category: 'Profile' },
+  { name: 'Edit Profile', path: '/edit-profile', category: 'Profile' },
   { name: 'User Profile', path: '/user-profile', category: 'Profile' },
+  { name: 'Profile Stats', path: '/profile/stats', category: 'Profile' },
+
+  // Settings (7 screens)
   { name: 'Settings', path: '/settings', category: 'Settings' },
   { name: 'Security Settings', path: '/security-settings', category: 'Settings' },
   { name: 'Accessibility Settings', path: '/accessibility-settings', category: 'Settings' },
@@ -88,17 +113,32 @@ const screens: ScreenItem[] = [
   { name: 'Parental Controls', path: '/parental-controls', category: 'Settings' },
   { name: 'Notification Settings', path: '/notification-settings', category: 'Settings' },
 
-  // Notifications
+  // Notifications (4 screens)
   { name: 'Notifications', path: '/notifications', category: 'Notifications' },
+  { name: 'Inbox', path: '/inbox', category: 'Notifications' },
   { name: 'Notification Analytics', path: '/notification-analytics', category: 'Notifications' },
   { name: 'Notification Test', path: '/notification-test', category: 'Notifications' },
 
-  // Analytics & Debug
+  // Sync & Import/Export (5 screens)
+  { name: 'Auth Callback', path: '/auth-callback', category: 'Sync' },
+  { name: 'Backup Export', path: '/backup-export', category: 'Sync' },
+  { name: 'Import Export', path: '/import-export', category: 'Sync' },
+  { name: 'Offline Sync', path: '/offline-sync', category: 'Sync' },
+
+  // Subscription/Monetization (3 screens)
+  { name: 'Subscription Plans', path: '/subscription/plans', category: 'Subscription' },
+  { name: 'Subscription Success', path: '/subscription/success', category: 'Subscription' },
+  { name: 'Subscription Error', path: '/subscription/error', category: 'Subscription' },
+
+  // Analytics & Debug (3 screens)
   { name: 'Analytics', path: '/analytics', category: 'Analytics' },
   { name: 'Routes', path: '/routes', category: 'Debug' },
   { name: 'Feature Flags', path: '/feature-flags', category: 'Debug' },
 
-  // Onboarding
+  // Admin (1 screen)
+  { name: 'Role Management', path: '/admin/role-management', category: 'Admin' },
+
+  // Onboarding (1 screen)
   { name: 'Setup Wizard', path: '/setup-wizard', category: 'Onboarding' },
 ];
 

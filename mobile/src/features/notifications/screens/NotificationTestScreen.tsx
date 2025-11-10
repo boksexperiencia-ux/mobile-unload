@@ -10,8 +10,8 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { pushNotificationService } from '../services/notifications/pushNotificationService';
-import { NotificationCategories } from '../services/notifications/notificationService';
+import { pushNotificationService } from '@/services/notifications/pushNotificationService';
+import { NotificationCategories } from '@/services/notifications/notificationService';
 import { useI18n } from '@/i18n/hooks';
 
 const NotificationTestScreen: React.FC = () => {

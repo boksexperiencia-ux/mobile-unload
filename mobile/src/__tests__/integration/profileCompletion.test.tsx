@@ -19,8 +19,8 @@ import gamificationReducer, { addXP } from '@/features/gamification/store/gamifi
 import familyReducer from '@/features/family/store/familySlice';
 
 // Screens
-import ProfileScreen from '@/screens/ProfileScreen';
-import EditProfileScreen from '@/screens/EditProfileScreen';
+import ProfileScreen from '@/features/profile/screens/ProfileScreen';
+import EditProfileScreen from '@/features/profile/screens/EditProfileScreen';
 
 // Services
 import { profileCompletionService } from '@/services/profileCompletionService';
@@ -49,14 +49,18 @@ jest.mock('@react-navigation/native', () => ({
 }));
 
 // Helper to create test store
-function createTestStore(initialState?: any) {
+function createTestStore(initialState?: {
+  auth?: ReturnType<typeof authReducer>;
+  gamification?: ReturnType<typeof gamificationReducer>;
+  family?: ReturnType<typeof familyReducer>;
+}) {
   return configureStore({
     reducer: {
       auth: authReducer,
       gamification: gamificationReducer,
       family: familyReducer,
-    },
-    preloadedState: initialState,
+    } as any,
+    preloadedState: initialState as any,
   });
 }
 

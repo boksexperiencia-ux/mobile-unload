@@ -1,7 +1,6 @@
 import React, { useState, useCallback, useMemo } from 'react';
 import {
   View,
-  ScrollView,
   TouchableOpacity,
   Platform,
   KeyboardAvoidingView,
@@ -24,6 +23,7 @@ import {
   Pressable,
   useTheme,
   Icon,
+  ScrollView,
 } from 'native-base';
 import { LinearGradient } from 'expo-linear-gradient';
 import {
@@ -289,7 +289,7 @@ interface CategoryCardProps {
   onEdit: (category: Category) => void;
   onDelete: (categoryId: string) => void;
   onToggle: (categoryId: string) => void;
-  t: (key: string, fallback: string) => string;
+  t: (key: string, options?: any) => string;
 }
 
 const CategoryCard: React.FC<CategoryCardProps> = ({
@@ -306,7 +306,7 @@ const CategoryCard: React.FC<CategoryCardProps> = ({
   const handleDelete = useCallback(() => {
     Alert.alert(
       t('budget:categoriesManager.deleteCategory', 'Delete Category'),
-      t('budget:categoriesManager.deleteConfirm', 'Are you sure you want to delete "{{categoryName}}"?', {
+      t('budget:categoriesManager.deleteConfirm', {
         categoryName: category.name,
         count: category.transactionCount,
       }),
@@ -334,7 +334,6 @@ const CategoryCard: React.FC<CategoryCardProps> = ({
       shadow={2}
       accessibilityLabel={t(
         'budget:categoriesManager.accessibility.categoryCard',
-        '{{name}} category card',
         { name: category.name }
       )}
       accessibilityRole="button"
@@ -375,7 +374,6 @@ const CategoryCard: React.FC<CategoryCardProps> = ({
             onValueChange={() => onToggle(category.id)}
             accessibilityLabel={t(
               'budget:categoriesManager.accessibility.toggleSwitch',
-              'Toggle {{name}} category',
               { name: category.name }
             )}
             accessibilityHint={
@@ -390,7 +388,6 @@ const CategoryCard: React.FC<CategoryCardProps> = ({
             onPress={() => onEdit(category)}
             accessibilityLabel={t(
               'budget:categoriesManager.accessibility.editButton',
-              'Edit {{name}} category',
               { name: category.name }
             )}
           >
@@ -402,7 +399,6 @@ const CategoryCard: React.FC<CategoryCardProps> = ({
             onPress={handleDelete}
             accessibilityLabel={t(
               'budget:categoriesManager.accessibility.deleteButton',
-              'Delete {{name}} category',
               { name: category.name }
             )}
           >
@@ -449,7 +445,7 @@ const CategoryCard: React.FC<CategoryCardProps> = ({
           <>
             <HStack justifyContent="space-between" alignItems="center">
               <Text fontSize="sm" color="gray.600">
-                {t('budget:categoriesManager.card.limit', 'Limit ({{period}})', {
+                {t('budget:categoriesManager.card.limit', {
                   period: category.limitPeriod || 'monthly',
                 })}
               </Text>
@@ -480,11 +476,10 @@ const CategoryCard: React.FC<CategoryCardProps> = ({
                 overflow="hidden"
                 accessibilityLabel={t(
                   'budget:categoriesManager.accessibility.progressBar',
-                  'Spending progress: {{percentage}} percent of limit',
                   {
                     percentage: Math.min(
-                      ((category.totalSpent / category.limit) * 100).toFixed(0),
-                      '100'
+                      parseFloat(((category.totalSpent / category.limit) * 100).toFixed(0)),
+                      100
                     ),
                   }
                 )}
@@ -508,7 +503,7 @@ const CategoryCard: React.FC<CategoryCardProps> = ({
                 />
               </Box>
               <Text fontSize="xs" color="gray.500" textAlign="center">
-                {t('budget:categoriesManager.card.used', '{{percentage}}% used', {
+                {t('budget:categoriesManager.card.used', {
                   percentage: ((category.totalSpent / category.limit) * 100).toFixed(1),
                 })}
               </Text>
@@ -526,7 +521,7 @@ interface CategoryFormProps {
   onSave: () => void;
   onChange: (updates: Partial<NewCategory | Category>) => void;
   onCancel: () => void;
-  t: (key: string, fallback: string) => string;
+  t: (key: string, options?: any) => string;
 }
 
 const CategoryForm: React.FC<CategoryFormProps> = ({
@@ -638,7 +633,6 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
                 mb={2}
                 accessibilityLabel={t(
                   'budget:categoriesManager.accessibility.colorButton',
-                  'Select {{color}} color',
                   { color: t(`budget:categoriesManager.colors.${color.name}`, color.name) }
                 )}
                 accessibilityRole="button"

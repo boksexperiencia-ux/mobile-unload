@@ -201,6 +201,7 @@ export class LocalBudgetService {
     return {
       totalIncome: summary.totalIncome,
       totalExpenses: summary.totalExpenses,
+      totalExpense: summary.totalExpenses, // Alias for backwards compatibility
       balance: summary.netAmount,
       monthlyIncome: summary.totalIncome, // Simplified - assuming current period is monthly
       monthlyExpenses: summary.totalExpenses,

@@ -64,7 +64,7 @@ class PerformanceMonitoringService {
   private networkRequests: Array<{ timestamp: number; duration: number; success: boolean }> = [];
   private frameMetrics = { totalFrames: 0, droppedFrames: 0, frameTimes: [] as number[] };
   private isMonitoring = false;
-  private monitoringInterval: NodeJS.Timeout | null = null;
+  private monitoringInterval: ReturnType<typeof setTimeout> | null = null;
   private listeners: Array<(metrics: PerformanceMetrics) => void> = [];
   private alertListeners: Array<(alert: PerformanceAlert) => void> = [];
   private appStateSubscription: any = null;

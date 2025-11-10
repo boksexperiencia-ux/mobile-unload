@@ -1,21 +1,21 @@
-import { store } from '../../store';
-import { 
-  initializeSync, 
-  startSync, 
-  resolveConflict, 
+import { store } from '@/store';
+import {
+  initializeSync,
+  startSync,
+  resolveConflict,
   updateQueueStats,
   clearSyncHistory,
   retryFailedSync,
   updateSyncSettings,
   SyncConflict,
-  SyncSettings 
+  SyncSettings
 } from '../../store/syncSlice';
-import { offlineQueue } from '../storage/offlineQueue';
+import { offlineQueue } from '@/services/storage/offlineQueue';
 import NetInfo from '@react-native-community/netinfo';
 
 export class SyncService {
   private static instance: SyncService;
-  private syncInterval: NodeJS.Timeout | null = null;
+  private syncInterval: ReturnType<typeof setTimeout> | null = null;
 
   private constructor() {}
 

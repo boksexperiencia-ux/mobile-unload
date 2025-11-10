@@ -10,22 +10,6 @@ import { render, fireEvent, waitFor } from '@testing-library/react-native';
 import { AvatarPicker } from '../AvatarPicker';
 import { avatarService } from '@/services/avatarService';
 import { Alert } from 'react-native';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
-import { it } from 'date-fns/locale';
 
 // Mock dependencies
 jest.mock('@/services/avatarService');

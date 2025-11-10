@@ -389,8 +389,8 @@ class MonetizationService {
   // Purchase a subscription
   async purchaseSubscription(tierId: string): Promise<boolean> {
     try {
-      // Track funnel step
-      await this.trackFunnelStep('subscription_purchase_started');
+      // Track funnel step - subscription purchase started is tracked externally
+      // We only track completion here
 
       // Platform-specific purchase logic would go here
       // For now, we'll mock a successful purchase
@@ -405,7 +405,7 @@ class MonetizationService {
       };
 
       await this.savePurchaseState();
-      await this.trackFunnelStep('subscription_purchased');
+      await this.trackFunnelStep('subscriptionPurchased');
 
       // Update revenue metrics
       await this.updateRevenueMetrics();
@@ -421,7 +421,7 @@ class MonetizationService {
   // Start a free trial
   async startFreeTrial(tierId: string): Promise<boolean> {
     try {
-      await this.trackFunnelStep('free_trial_started');
+      await this.trackFunnelStep('freeTrialStarted');
 
       const tier = tierId.includes('family') ? 'family' : 'plus';
 

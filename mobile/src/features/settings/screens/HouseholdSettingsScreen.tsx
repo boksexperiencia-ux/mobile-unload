@@ -19,7 +19,7 @@ import {
   getHouseholdSettings,
   getAvailableLanguages,
   getAvailableTimezones,
-} from '../features/settings/services/settingsService';
+} from '@/features/settings/services/settingsService';
 import type { HouseholdSettings } from '../types/settings';
 import { useI18n } from '@/i18n/hooks';
 

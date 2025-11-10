@@ -18,7 +18,7 @@ export default function RoleManagementRoute() {
 
   // Access control check
   const hasAccess =
-    user && (user.role === 'PARENT' || user.role === 'GUARDIAN');
+    user && (user.role === 'parent' || user.role === 'guardian');
 
   // Redirect if no access
   React.useEffect(() => {

@@ -45,6 +45,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { LineChart, BarChart, PieChart } from 'react-native-chart-kit';
 import * as FileSystem from 'expo-file-system';
+import { Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 import { router } from '@/utils/navigation';
 import { useI18n } from '@/i18n/hooks';
@@ -93,7 +94,7 @@ interface CategoryChartViewProps {
   savingsRate: number;
   maxAmount: number;
   chartConfig: any;
-  t: (key: string, fallback?: string) => string;
+  t: (key: string, options?: any) => string;
 }
 
 const CategoryChartView: React.FC<CategoryChartViewProps> = ({
@@ -164,7 +165,6 @@ const CategoryChartView: React.FC<CategoryChartViewProps> = ({
               category: item.category,
               amount: item.amount,
               percentage: item.percentage,
-              defaultValue: `${item.category}: $${item.amount.toLocaleString()} (${item.percentage}%)`,
             })}
           >
             <HStack justifyContent="space-between" alignItems="center" mb={2}>
@@ -184,7 +184,6 @@ const CategoryChartView: React.FC<CategoryChartViewProps> = ({
                   <Text fontSize="xs" color="coolGray.500">
                     {t('budget:reports.transactionCount', {
                       count: item.transactions,
-                      defaultValue: `${item.transactions} transactions`,
                     })}
                   </Text>
                 </VStack>
@@ -261,7 +260,7 @@ const CategoryChartView: React.FC<CategoryChartViewProps> = ({
 interface TrendsChartViewProps {
   trendData: TrendData[];
   chartConfig: any;
-  t: (key: string, fallback?: string | object) => string;
+  t: (key: string, options?: any) => string;
 }
 
 const TrendsChartView: React.FC<TrendsChartViewProps> = ({ trendData, chartConfig, t }) => {
@@ -362,10 +361,10 @@ const TrendsChartView: React.FC<TrendsChartViewProps> = ({ trendData, chartConfi
                   +${item.income.toLocaleString()}
                 </Text>
                 <Text fontSize="xs" color="red.600" fontWeight="600">
-                  {t('budget:reports.minusAmount', '-${{amount}}', { amount: item.expenses.toLocaleString() })}
+                  {t('budget:reports.minusAmount', { amount: item.expenses.toLocaleString() })}
                 </Text>
                 <Text fontSize="xs" color="blue.600" fontWeight="700">
-                  {t('budget:reports.equalsAmount', '= ${{amount}}', { amount: item.savings.toLocaleString() })}
+                  {t('budget:reports.equalsAmount', { amount: item.savings.toLocaleString() })}
                 </Text>
               </HStack>
             </HStack>
@@ -444,7 +443,7 @@ const TrendsChartView: React.FC<TrendsChartViewProps> = ({ trendData, chartConfi
 interface CashflowChartViewProps {
   cashflowData: CashflowData[];
   chartConfig: any;
-  t: (key: string, fallback?: string) => string;
+  t: (key: string, options?: any) => string;
 }
 
 const CashflowChartView: React.FC<CashflowChartViewProps> = ({ cashflowData, chartConfig, t }) => {
@@ -842,7 +841,7 @@ const ReportsChartsScreen: React.FC = () => {
       }
 
       // Write file to device
-      const fileUri = `${FileSystem.documentDirectory}${fileName}`;
+      const fileUri = `${Paths.document.uri}${fileName}`;
       await FileSystem.writeAsStringAsync(fileUri, fileContent);
 
       // Share the file
@@ -856,14 +855,12 @@ const ReportsChartsScreen: React.FC = () => {
 
         toast.show({
           title: t('budget:reports.exportSuccess', 'Report exported successfully'),
-          status: 'success',
           duration: 3000,
         });
       } else {
         toast.show({
           title: t('budget:reports.exportSuccess', 'Report exported successfully'),
           description: fileUri,
-          status: 'success',
           duration: 5000,
         });
       }
@@ -871,7 +868,6 @@ const ReportsChartsScreen: React.FC = () => {
       console.error('Export error:', error);
       toast.show({
         title: t('budget:reports.exportFailure', 'Failed to export report'),
-        status: 'error',
         duration: 3000,
       });
     } finally {
@@ -899,7 +895,7 @@ const ReportsChartsScreen: React.FC = () => {
 
       // Create temporary file with summary
       const fileName = `budget-summary-${Date.now()}.txt`;
-      const fileUri = `${FileSystem.documentDirectory}${fileName}`;
+      const fileUri = `${Paths.document.uri}${fileName}`;
       await FileSystem.writeAsStringAsync(fileUri, summary);
 
       // Share the summary
@@ -912,13 +908,11 @@ const ReportsChartsScreen: React.FC = () => {
 
         toast.show({
           title: t('budget:reports.shareSuccess', 'Report shared successfully'),
-          status: 'success',
           duration: 3000,
         });
       } else {
         toast.show({
           title: t('common:errors.sharingNotAvailable', 'Sharing not available'),
-          status: 'warning',
           duration: 3000,
         });
       }
@@ -926,7 +920,6 @@ const ReportsChartsScreen: React.FC = () => {
       console.error('Share error:', error);
       toast.show({
         title: t('budget:reports.shareFailure', 'Failed to share report'),
-        status: 'error',
         duration: 3000,
       });
     } finally {
@@ -1045,7 +1038,7 @@ const ReportsChartsScreen: React.FC = () => {
                 {/* Chart Type Tabs */}
                 <HStack space={2} justifyContent="space-between">
                   <Pressable
-                    flex={1}
+                    style={{ flex: 1 }}
                     onPress={() => setSelectedChart('category')}
                     accessibilityRole="button"
                     accessibilityLabel={t('budget:reports.categoryChart', 'Category spending chart')}
@@ -1079,7 +1072,7 @@ const ReportsChartsScreen: React.FC = () => {
                   </Pressable>
 
                   <Pressable
-                    flex={1}
+                    style={{ flex: 1 }}
                     onPress={() => setSelectedChart('trends')}
                     accessibilityRole="button"
                     accessibilityLabel={t('budget:reports.trendsChart', 'Spending trends chart')}
@@ -1113,7 +1106,7 @@ const ReportsChartsScreen: React.FC = () => {
                   </Pressable>
 
                   <Pressable
-                    flex={1}
+                    style={{ flex: 1 }}
                     onPress={() => setSelectedChart('cashflow')}
                     accessibilityRole="button"
                     accessibilityLabel={t('budget:reports.cashflowChart', 'Cashflow chart')}

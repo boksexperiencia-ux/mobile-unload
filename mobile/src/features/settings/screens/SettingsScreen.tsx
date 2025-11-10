@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Switch, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@/utils/navigation';
-import { Card, CardContent } from '../components/ui/Card';
-import { useTheme } from '../../app/contexts/ThemeContext';
-import { useAppSelector } from '../store/hooks';
+import { Card, CardContent } from '@/components/ui/Card';
+import { useTheme } from '../../../../app/contexts/ThemeContext';
+import { useAppSelector } from '@/store';
 import { useI18n } from '@/i18n/hooks';
 
 interface SettingItemProps {

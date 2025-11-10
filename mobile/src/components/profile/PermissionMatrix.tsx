@@ -15,6 +15,7 @@ import {
 } from 'native-base';
 import { MaterialIcons } from '@expo/vector-icons';
 import * as FileSystem from 'expo-file-system';
+import { Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 import * as DocumentPicker from 'expo-document-picker';
 import { useI18n } from '@/i18n/hooks';
@@ -127,7 +128,7 @@ export function PermissionMatrix({
 
       // Create file
       const fileName = `permissions_${new Date().getTime()}.json`;
-      const fileUri = `${FileSystem.documentDirectory}${fileName}`;
+      const fileUri = `${Paths.document.uri}${fileName}`;
       await FileSystem.writeAsStringAsync(fileUri, JSON.stringify(exportData, null, 2));
 
       // Share file
@@ -141,14 +142,12 @@ export function PermissionMatrix({
 
       toast.show({
         description: t('settings:permissions.exportSuccess'),
-        status: 'success',
         duration: 3000,
       });
     } catch (error) {
       console.error('Export permissions error:', error);
       toast.show({
         description: t('settings:permissions.exportFailure'),
-        status: 'error',
         duration: 3000,
       });
     } finally {
@@ -190,7 +189,6 @@ export function PermissionMatrix({
       console.error('Import permissions error:', error);
       toast.show({
         description: t('settings:permissions.invalidFile'),
-        status: 'error',
         duration: 3000,
       });
     } finally {
@@ -226,7 +224,6 @@ export function PermissionMatrix({
 
       toast.show({
         description: t('settings:permissions.importSuccess'),
-        status: 'success',
         duration: 3000,
       });
 
@@ -236,7 +233,6 @@ export function PermissionMatrix({
       console.error('Apply import error:', error);
       toast.show({
         description: t('settings:permissions.importFailure'),
-        status: 'error',
         duration: 3000,
       });
     }
@@ -346,6 +342,7 @@ export function PermissionMatrix({
         {/* Permission groups */}
         {Object.entries(PERMISSION_GROUPS).map(([groupName, groupPerms]) => {
           const isExpanded = expandedGroups.has(groupName);
+          const perms = groupPerms.permissions;
 
           return (
             <Box key={groupName} ml={4}>
@@ -368,7 +365,7 @@ export function PermissionMatrix({
                     {t(`profile:permissionGroups.${groupName}`, groupName)}
                   </Text>
                   <Text fontSize="xs" color="gray.500">
-                    ({groupPerms.length})
+                    ({perms.length})
                   </Text>
                 </HStack>
               </Pressable>
@@ -376,7 +373,7 @@ export function PermissionMatrix({
               {/* Group permissions */}
               {isExpanded && (
                 <HStack flexWrap="wrap" space={2} ml={4} mt={2}>
-                  {groupPerms.map((permission) => {
+                  {perms.map((permission: Permission) => {
                     const hasAccess = hasPermission(member.id, permission);
                     return (
                       <Tooltip

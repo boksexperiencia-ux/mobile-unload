@@ -68,7 +68,7 @@ type FilterType = 'all' | 'unread' | 'important';
 /**
  * Get relative time string (e.g., "2 hours ago")
  */
-const getRelativeTime = (date: Date, t: (key: string, fallback?: string) => string): string => {
+const getRelativeTime = (date: Date, t: (key: string, options?: any) => string): string => {
   const now = new Date();
   const diffMs = now.getTime() - date.getTime();
   const diffMinutes = Math.floor(diffMs / 60000);
@@ -79,13 +79,13 @@ const getRelativeTime = (date: Date, t: (key: string, fallback?: string) => stri
   if (diffMinutes < 1) {
     return t('budget:alertsCenter.relativeTime.justNow', 'Just now');
   } else if (diffMinutes < 60) {
-    return t('budget:alertsCenter.relativeTime.minutesAgo', { count: diffMinutes }, '{{count}} minutes ago');
+    return t('budget:alertsCenter.relativeTime.minutesAgo', { count: diffMinutes });
   } else if (diffHours < 24) {
-    return t('budget:alertsCenter.relativeTime.hoursAgo', { count: diffHours }, '{{count}} hours ago');
+    return t('budget:alertsCenter.relativeTime.hoursAgo', { count: diffHours });
   } else if (diffDays < 7) {
-    return t('budget:alertsCenter.relativeTime.daysAgo', { count: diffDays }, '{{count}} days ago');
+    return t('budget:alertsCenter.relativeTime.daysAgo', { count: diffDays });
   } else {
-    return t('budget:alertsCenter.relativeTime.weeksAgo', { count: diffWeeks }, '{{count}} weeks ago');
+    return t('budget:alertsCenter.relativeTime.weeksAgo', { count: diffWeeks });
   }
 };
 
@@ -157,7 +157,7 @@ const getAlertIcon = (type: AlertType): keyof typeof Ionicons.glyphMap => {
 // Mock Data (Replace with real data from Redux/API)
 // ============================================================================
 
-const generateMockAlerts = (t: (key: string, fallback?: string) => string): BudgetAlert[] => {
+const generateMockAlerts = (t: (key: string, options?: any) => string): BudgetAlert[] => {
   const now = new Date();
 
   return [
@@ -222,7 +222,7 @@ interface AlertCardProps {
   alert: BudgetAlert;
   onToggleRead: (id: string) => void;
   onDelete: (id: string) => void;
-  t: (key: string, options?: any, fallback?: string) => string;
+  t: (key: string, options?: any) => string;
 }
 
 const AlertCard: React.FC<AlertCardProps> = ({ alert, onToggleRead, onDelete, t }) => {
@@ -312,11 +312,11 @@ const AlertCard: React.FC<AlertCardProps> = ({ alert, onToggleRead, onDelete, t 
                 bg={colors.badgeBg}
                 _text={{ color: colors.badgeText, fontSize: 'xs' }}
                 borderRadius="md"
-                accessibilityLabel={t('budget:alertsCenter.accessibility.alertType', { type: t(`budget:alertsCenter.types.${alert.type}`, alert.type) }, 'Alert type: {{type}}')}
+                accessibilityLabel={t('budget:alertsCenter.accessibility.alertType', { type: t(`budget:alertsCenter.types.${alert.type}`, alert.type) })}
               >
                 {t(`budget:alertsCenter.types.${alert.type}`, alert.type)}
               </Badge>
-              <Text fontSize="xs" color="gray.500" accessibilityLabel={t('budget:alertsCenter.accessibility.timestamp', { time: relativeTime }, '{{time}}')}>
+              <Text fontSize="xs" color="gray.500" accessibilityLabel={t('budget:alertsCenter.accessibility.timestamp', { time: relativeTime })}>
                 {relativeTime}
               </Text>
             </HStack>
@@ -506,7 +506,7 @@ const AlertsCenterScreen: React.FC = () => {
             _pressed={{ bg: selectedFilter === filter ? 'purple.200' : 'gray.100' }}
             accessibilityRole="tab"
             accessibilityState={{ selected: selectedFilter === filter }}
-            accessibilityLabel={t('budget:alertsCenter.accessibility.filterTab', { filter: t(`budget:alertsCenter.tabs.${filter}`, filter) }, 'Filter: {{filter}}')}
+            accessibilityLabel={t('budget:alertsCenter.accessibility.filterTab', 'Filter: {{filter}}', { filter: t(`budget:alertsCenter.tabs.${filter}`, filter) })}
           >
             <Text
               textAlign="center"
@@ -522,7 +522,7 @@ const AlertsCenterScreen: React.FC = () => {
 
       {/* Alerts List */}
       <ScrollView
-        flex={1}
+        style={{ flex: 1 }}
         refreshControl={
           <RefreshControl
             refreshing={refreshing}

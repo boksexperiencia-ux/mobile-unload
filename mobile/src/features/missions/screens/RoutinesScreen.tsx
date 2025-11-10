@@ -119,7 +119,6 @@ const RoutinesScreen: React.FC = () => {
     if (!formData.name.trim() || !formData.schedule.trim()) {
       toast.show({
         description: t('missions:routines.fillRequired', 'Please fill in routine name and schedule'),
-        status: 'warning',
       });
       return false;
     }
@@ -156,7 +155,6 @@ const RoutinesScreen: React.FC = () => {
 
     toast.show({
       description: t('missions:routines.created', 'Routine created successfully'),
-      status: 'success',
     });
   };
 
@@ -209,7 +207,6 @@ const RoutinesScreen: React.FC = () => {
 
     toast.show({
       description: t('missions:routines.updated', 'Routine updated successfully'),
-      status: 'success',
     });
   };
 
@@ -232,7 +229,6 @@ const RoutinesScreen: React.FC = () => {
             setRoutines(routines.filter((r) => r.id !== routine.id));
             toast.show({
               description: t('missions:routines.deleted', 'Routine deleted'),
-              status: 'success',
             });
           },
         },
@@ -493,8 +489,8 @@ const RoutinesScreen: React.FC = () => {
                         bg="gray.50"
                         borderColor="gray.300"
                         _focus={{ bg: 'white', borderColor: 'purple.500', borderWidth: 2 }}
-                        autoCompleteType={undefined}
                         accessibilityLabel={t('missions:routines.steps', 'Steps (one per line)')}
+                        {...({} as any)}
                       />
                     </FormControl>
 

@@ -93,7 +93,7 @@ class AnalyticsService {
   // Configuration
   private readonly BATCH_SIZE = 50;
   private readonly FLUSH_INTERVAL = 30000; // 30 seconds
-  private flushTimer: NodeJS.Timeout | null = null;
+  private flushTimer: ReturnType<typeof setTimeout> | null = null;
 
   // Critical events to track for monetization
   private readonly MONETIZATION_EVENTS = [

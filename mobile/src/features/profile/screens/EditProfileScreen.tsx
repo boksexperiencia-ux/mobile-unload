@@ -18,7 +18,7 @@ import { selectCurrentUser, updateUser, updateAvatar, updatePreferences } from '
 import { AvatarPicker } from '@/components/profile/AvatarPicker';
 import { SyncStatusIndicator } from '@/components/profile/SyncStatusIndicator';
 import { router } from '@/utils/navigation';
-import { useTheme } from '../../app/contexts/ThemeContext';
+import { useTheme } from '../../../../app/contexts/ThemeContext';
 import { profileSyncService } from '@/services/profileSyncService';
 import { useProfileSync } from '@/hooks/useProfileSync';
 

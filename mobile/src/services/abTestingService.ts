@@ -421,7 +421,10 @@ class ABTestingService {
     }
 
     return {
-      ...variant.config,
+      defaultView: variant.config.defaultView || 'monthly',
+      showSavings: variant.config.showSavings ?? true,
+      savingsText: variant.config.savingsText,
+      showMonthlyEquivalent: variant.config.showMonthlyEquivalent,
       variant: variant.id
     };
   }

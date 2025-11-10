@@ -1,60 +1,8 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import type { User, UserPreferences, PrivacySettings } from '../types';
 
-export interface UserPreferences {
-  mode: 'pro' | 'play';
-  theme: 'light' | 'dark' | 'system';
-  language: 'en' | 'es' | 'fr';
-  notifications: {
-    enabled: boolean;
-    push: boolean;
-    sound: boolean;
-    vibration: boolean;
-    categories: {
-      tasks: boolean;
-      calendar: boolean;
-      budget: boolean;
-      health: boolean;
-      chat: boolean;
-      achievements: boolean;
-      family: boolean;
-    };
-    quietHours?: {
-      enabled: boolean;
-      start: string; // "22:00"
-      end: string; // "07:00"
-    };
-  };
-}
-
-export interface PrivacySettings {
-  profileVisibility: 'public' | 'family' | 'private';
-  showActivityFeed: boolean;
-  showAchievements: boolean;
-  showStats: boolean;
-  allowFamilyChat: boolean;
-  allowDirectMessages: boolean;
-}
-
-export interface User {
-  id: string;
-  email: string;
-  name: string;
-  username?: string;
-  avatar?: string;
-  avatarType?: 'upload' | 'preset' | 'ai';
-  bio?: string;
-  favoriteColor?: string;
-  role: 'parent' | 'child' | 'guardian' | 'helper' | 'guest';
-  familyId: string;
-  level: number;
-  xp: number;
-  tickets: number;
-  preferences?: UserPreferences;
-  privacySettings?: PrivacySettings;
-  profileCompletionPercentage?: number;
-  createdAt?: string;
-  updatedAt?: string;
-}
+// Re-export types for backward compatibility
+export type { User, UserPreferences, PrivacySettings };
 
 export interface AuthState {
   user: User | null;

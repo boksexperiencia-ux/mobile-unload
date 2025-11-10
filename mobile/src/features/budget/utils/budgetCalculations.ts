@@ -25,6 +25,7 @@ export class BudgetCalculations {
     return {
       totalIncome: income,
       totalExpenses: expenses,
+      totalExpense: expenses, // Alias for backwards compatibility
       balance,
       monthlyIncome: income, // Simplified - assumes all transactions are from current month
       monthlyExpenses: expenses,

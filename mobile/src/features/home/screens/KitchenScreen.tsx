@@ -4,16 +4,12 @@
  * Migrated from: src/pages/Kitchen.tsx
  * Feature: home
  *
- * TODO:
- * - [ ] Add i18n translations for all hardcoded strings
- * - [ ] Verify all business logic is preserved
- * - [ ] Test on iOS and Android
- * - [ ] Add proper styling with NativeBase props
- * - [ ] Review and optimize performance
+ * Interactive kitchen screen with clickable hotspots for navigation.
  */
 
-import { ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
-import { Box, VStack, HStack, Heading, Text, Button, Input, Icon } from 'native-base';
+import React from 'react';
+import { ScrollView, ImageBackground, TouchableOpacity, View, StyleSheet } from 'react-native';
+import { Box, VStack, Heading, Text, Button, Icon, Pressable } from 'native-base';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from '@/utils/navigation';
 import { useI18n } from '@/i18n/hooks';
@@ -22,121 +18,85 @@ interface Feature {
   id: string;
   name: string;
   path: string;
-  x: number;
-  y: number;
-  width: number;
-  height: number;
 }
 
 export default function Kitchen() {
-  const navigate = useNavigate();
-  const [hoveredFeature, setHoveredFeature] = useState<string | null>(null);
+  const { t } = useI18n();
 
   const features: Feature[] = [
     {
       id: 'meal-planner',
-      name: 'Meal Planner',
+      name: t('home:kitchen.mealPlanner', 'Meal Planner'),
       path: '/meal-planner',
-      x: 150,
-      y: 250,
-      width: 320,
-      height: 250
     },
     {
       id: 'recipes',
-      name: 'Recipes',
+      name: t('home:kitchen.recipes', 'Recipes'),
       path: '/recipes',
-      x: 500,
-      y: 200,
-      width: 280,
-      height: 300
-    }
+    },
   ];
 
-  const handleFeatureClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 800;
-    const y = ((e.clientY - rect.top) / rect.height) * 600;
-
-    for (const feature of features) {
-      if (
-        x >= feature.x &&
-        x <= feature.x + feature.width &&
-        y >= feature.y &&
-        y <= feature.y + feature.height
-      ) {
-        navigate(feature.path);
-        return;
-      }
-    }
-  };
-
   return (
-    <div>
-      <div>
+    <ScrollView>
+      <VStack space={4} p={4}>
         <Button
           variant="outline"
           size="sm"
+          leftIcon={<Icon as={Ionicons} name="arrow-back" />}
           onPress={() => router.push('/home')}
+          alignSelf="flex-start"
         >
-          <Icon as={Ionicons} name="arrow-back" size="md" />
-          Back to Home
+          {t('common:buttons.backToHome', 'Back to Home')}
         </Button>
 
-        <div>
-          <h1>Kitchen</Heading>
-          <Text>Click on any area to explore</Text>
-        </Box>
+        <VStack space={2}>
+          <Heading size="xl">{t('home:kitchen.title', 'Kitchen')}</Heading>
+          <Text color="gray.600">{t('home:kitchen.subtitle', 'Select a feature to explore')}</Text>
+        </VStack>
 
-        <div
-          style={{
-            aspectRatio: '4 / 3',
-            backgroundImage: `url('https://cdn.builder.io/api/v1/image/assets%2F455260b96b2b4f4dbc443637f3d8a588%2Fa9d64abafd7146d8910569ff1ef4947c?format=webp&width=800')`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center'
-          }}
-          onPress={handleFeatureClick}
-          onMouseMove={(e) => {
-            const rect = e.currentTarget.getBoundingClientRect();
-            const x = ((e.clientX - rect.left) / rect.width) * 800;
-            const y = ((e.clientY - rect.top) / rect.height) * 600;
-
-            let hovered = null;
-            for (const feature of features) {
-              if (
-                x >= feature.x &&
-                x <= feature.x + feature.width &&
-                y >= feature.y &&
-                y <= feature.y + feature.height
-              ) {
-                hovered = feature.id;
-                break;
-              }
-            }
-            setHoveredFeature(hovered);
-          }}
-          onMouseLeave={() => setHoveredFeature(null)}
-        >
-          {features.map((feature) => (
-            <div
-              key={feature.id}
-              style={{
-                left: `${(feature.x / 800) * 100}%`,
-                top: `${(feature.y / 600) * 100}%`,
-                width: `${(feature.width / 800) * 100}%`,
-                height: `${(feature.height / 600) * 100}%`
-              }}
-            >
-              {hoveredFeature === feature.id && (
-                <div>
-                  <div>{feature.name}</Box>
-                  <div>Click to explore</Box>
-                </Box>
-              )}
+        <View style={styles.imageContainer}>
+          <ImageBackground
+            source={{
+              uri: 'https://cdn.builder.io/api/v1/image/assets%2F455260b96b2b4f4dbc443637f3d8a588%2Fa9d64abafd7146d8910569ff1ef4947c?format=webp&width=800',
+            }}
+            style={{ width: '100%', height: '100%' }}
+            resizeMode="cover"
+          >
+            <Box flex={1} justifyContent="center" alignItems="center" bg="rgba(0,0,0,0.2)">
+              <VStack space={3} alignItems="center">
+                {features.map((feature) => (
+                  <Pressable
+                    key={feature.id}
+                    onPress={() => router.push(feature.path)}
+                    _pressed={{ opacity: 0.8 }}
+                  >
+                    <Box
+                      bg="white"
+                      px={6}
+                      py={3}
+                      borderRadius="full"
+                      shadow={2}
+                    >
+                      <Text fontWeight="bold" color="gray.800">
+                        {feature.name}
+                      </Text>
+                    </Box>
+                  </Pressable>
+                ))}
+              </VStack>
             </Box>
-          ))}
-        </Box>
-      </Box>
-    </Box>
+          </ImageBackground>
+        </View>
+      </VStack>
+    </ScrollView>
   );
 }
+
+const styles = StyleSheet.create({
+  imageContainer: {
+    width: '100%',
+    aspectRatio: 4 / 3,
+    borderRadius: 8,
+    overflow: 'hidden',
+  },
+});

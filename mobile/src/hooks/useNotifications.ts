@@ -1,12 +1,12 @@
 import { useState, useEffect, useCallback } from 'react';
 import * as Notifications from 'expo-notifications';
-import { 
-  notificationService, 
-  NotificationConfig, 
+import {
+  notificationService,
+  NotificationConfig,
   NotificationPreferences,
-  ScheduledNotification 
-} from '../services/notifications/notificationService';
-import { NotificationTemplates } from '../services/notifications/notificationTemplates';
+  ScheduledNotification
+} from '@/services/notifications/notificationService';
+import { NotificationTemplates } from '@/services/notifications/notificationTemplates';
 
 export interface NotificationHook {
   // State

@@ -24,7 +24,7 @@ import gamificationReducer, {
 import familyReducer from '@/features/family/store/familySlice';
 
 // Components
-import ProfileScreen from '@/screens/ProfileScreen';
+import ProfileScreen from '@/features/profile/screens/ProfileScreen';
 
 // Types
 import type { User } from '@/features/auth/store/authSlice';
@@ -51,14 +51,18 @@ jest.mock('@react-navigation/native', () => ({
 }));
 
 // Helper to create test store
-function createTestStore(initialState?: any) {
+function createTestStore(initialState?: {
+  auth?: ReturnType<typeof authReducer>;
+  gamification?: ReturnType<typeof gamificationReducer>;
+  family?: ReturnType<typeof familyReducer>;
+}) {
   return configureStore({
     reducer: {
       auth: authReducer,
       gamification: gamificationReducer,
       family: familyReducer,
-    },
-    preloadedState: initialState,
+    } as any,
+    preloadedState: initialState as any,
   });
 }
 
@@ -283,7 +287,7 @@ describe('Level-Up Flow Integration', () => {
   });
 
   it('should show confetti animation in Play mode', async () => {
-    const user = createMockUser({ level: 6, xp: 500, preferences: { ...createMockUser().preferences, mode: 'play' } });
+    const user = createMockUser({ level: 6, xp: 500 });
     const levelUpEvent: LevelUpEvent = {
       fromLevel: 5,
       toLevel: 6,
@@ -345,7 +349,8 @@ describe('Level-Up Flow Integration', () => {
   });
 
   it('should show minimal toast in Pro mode instead of full modal', async () => {
-    const user = createMockUser({ level: 6, xp: 500, preferences: { ...createMockUser().preferences, mode: 'pro' } });
+    const mockUser = createMockUser({ level: 6, xp: 500 });
+    const user: User = { ...mockUser, preferences: { ...mockUser.preferences!, mode: 'pro' as const } };
     const levelUpEvent: LevelUpEvent = {
       fromLevel: 5,
       toLevel: 6,
@@ -473,7 +478,7 @@ describe('Level-Up Flow Integration', () => {
     // Verify event is marked as celebrated
     await waitFor(() => {
       const state = store.getState();
-      const event = state.gamification.levelUpQueue.find(e => e.toLevel === 6);
+      const event = state.gamification.levelUpQueue.find((e: LevelUpEvent) => e.toLevel === 6);
       expect(event?.celebrated).toBe(true);
     });
   });

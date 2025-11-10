@@ -22,7 +22,7 @@ import {
   getMissionsByFamily,
   completeMission,
   type Mission,
-} from '../client/services/missionApiService';
+} from '@/client/services/missionApiService';
 import { useI18n } from '@/i18n/hooks';
 
 interface TaskCategory {

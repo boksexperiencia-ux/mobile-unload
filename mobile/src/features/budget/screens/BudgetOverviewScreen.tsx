@@ -16,21 +16,17 @@ import {
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import type {
   BudgetStats,
-  FinancialGoal,
+  BudgetGoal,
   BudgetProjection,
-} from '../client/types/budget';
-import {
-  getBudgetStats,
-  getGoals,
-  getBudgetProjections,
-} from '../client/services/budgetService';
-import { calculateFinancialHealthScore } from '../services/aiRecommendationsService';
+} from '../types';
+import { BudgetService } from '../services/budgetService';
+import { calculateFinancialHealthScore } from '../services/aiRecommendations';
 import { useI18n } from '@/i18n/hooks';
 
 const BudgetOverviewScreen = ({ navigation }: any) => {
   const { t } = useI18n();
   const [stats, setStats] = useState<BudgetStats | null>(null);
-  const [goals, setGoals] = useState<FinancialGoal[]>([]);
+  const [goals, setGoals] = useState<BudgetGoal[]>([]);
   const [projections, setProjections] = useState<BudgetProjection[]>([]);
   const [healthScore, setHealthScore] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -52,29 +48,17 @@ const BudgetOverviewScreen = ({ navigation }: any) => {
       const monthEnd = new Date(now.getFullYear(), now.getMonth() + 1, 0);
 
       const [monthlyStats, gls, projs] = await Promise.all([
-        getBudgetStats(householdId, 'month'),
-        getGoals(householdId),
-        getBudgetProjections(householdId),
+        BudgetService.getBudgetStats(householdId, monthStart.toISOString(), monthEnd.toISOString()),
+        BudgetService.getBudgetGoals(householdId),
+        BudgetService.getBudgetProjections(householdId),
       ]);
 
       setStats(monthlyStats);
       setGoals(gls);
       setProjections(projs);
 
-      // Calculate savings and debt from goals
-      const savings = gls
-        .filter(g => g.type === 'savings')
-        .reduce((sum, g) => sum + g.currentAmount, 0);
-      const debt = gls
-        .filter(g => g.type === 'debt_payoff')
-        .reduce((sum, g) => sum + (g.targetAmount - g.currentAmount), 0);
-
-      const score = calculateFinancialHealthScore(
-        monthlyStats.totalIncome,
-        monthlyStats.totalExpenses,
-        savings,
-        debt
-      );
+      // Calculate financial health score
+      const score = calculateFinancialHealthScore(monthlyStats, gls);
       setHealthScore(score.score);
     } catch (error) {
       toast.show({

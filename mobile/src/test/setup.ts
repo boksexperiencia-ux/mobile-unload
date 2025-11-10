@@ -1,11 +1,11 @@
 /**
  * Jest Test Setup
- * 
+ *
  * Global test configuration and mocks
  */
 
 // Mock console methods to reduce noise in tests
-global.console = {
+(global as any).console = {
   ...console,
   error: jest.fn(),
   warn: jest.fn(),

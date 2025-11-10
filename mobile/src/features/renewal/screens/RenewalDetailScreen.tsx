@@ -33,9 +33,9 @@ import {
   updateRenewal,
   deleteRenewal,
   markAsPaid,
-} from '../services/renewalService';
-import { updateCalendarEvent } from '../services/renewalCalendarService';
-import type { Renewal, UpdateRenewalInput } from '../types/renewal';
+} from '@/services/renewalService';
+import { updateCalendarEvent } from '@/services/renewalCalendarService';
+import type { Renewal, UpdateRenewalInput } from '@/types/renewal';
 
 const colors = {
   background: '#0f172a',

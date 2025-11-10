@@ -18,7 +18,7 @@ import gamificationReducer from '@/features/gamification/store/gamificationSlice
 import familyReducer, { setFamily, setMembers, updateMember } from '@/features/family/store/familySlice';
 
 // Screens
-import RoleManagementScreen from '@/screens/RoleManagementScreen';
+import RoleManagementScreen from '@/features/admin/screens/RoleManagementScreen';
 
 // Services
 import { permissionService } from '@/services/permissionService';
@@ -49,14 +49,18 @@ jest.mock('@react-navigation/native', () => ({
 }));
 
 // Helper to create test store
-function createTestStore(initialState?: any) {
+function createTestStore(initialState?: {
+  auth?: ReturnType<typeof authReducer>;
+  gamification?: ReturnType<typeof gamificationReducer>;
+  family?: ReturnType<typeof familyReducer>;
+}) {
   return configureStore({
     reducer: {
       auth: authReducer,
       gamification: gamificationReducer,
       family: familyReducer,
-    },
-    preloadedState: initialState,
+    } as any,
+    preloadedState: initialState as any,
   });
 }
 
@@ -102,7 +106,7 @@ function createMockChild(overrides?: Partial<FamilyMember>): FamilyMember {
   return {
     id: 'child-123',
     userId: 'child-123',
-    familyId: 'family-123',
+    family_id: 'family-123',
     name: 'Child User',
     role: 'child',
     avatar: 'https://example.com/child-avatar.png',
@@ -126,6 +130,16 @@ function createMockFamily(overrides?: Partial<Family>): Family {
       timezone: 'America/New_York',
       language: 'en',
       weekStartsOn: 0,
+      notifications: {
+        enabled: true,
+        email: true,
+        push: true,
+      },
+      privacy: {
+        shareCalendar: true,
+        shareBudget: false,
+        shareHealth: false,
+      },
     },
     ...overrides,
   };
@@ -298,7 +312,7 @@ describe('Permission Management Flow Integration', () => {
     // Verify permission was toggled
     await waitFor(() => {
       const state = store.getState();
-      const updatedChild = state.family.members.find(m => m.id === 'child-123');
+      const updatedChild = state.family.members.find((m: FamilyMember) => m.id === 'child-123');
       expect(updatedChild?.permissions).toContain('budget.view');
     });
   });
@@ -355,7 +369,7 @@ describe('Permission Management Flow Integration', () => {
     // Verify changes are saved in Redux
     await waitFor(() => {
       const state = store.getState();
-      const updatedChild = state.family.members.find(m => m.id === 'child-123');
+      const updatedChild = state.family.members.find((m: FamilyMember) => m.id === 'child-123');
       expect(updatedChild?.permissions).toContain('budget.view');
       expect(updatedChild?.permissions).toContain('calendar.edit');
     });
@@ -410,7 +424,7 @@ describe('Permission Management Flow Integration', () => {
     // Verify template permissions are applied
     await waitFor(() => {
       const state = store.getState();
-      const updatedChild = state.family.members.find(m => m.id === 'child-123');
+      const updatedChild = state.family.members.find((m: FamilyMember) => m.id === 'child-123');
       // Child template should have basic permissions
       expect(updatedChild?.permissions).toContain('missions.complete');
       expect(updatedChild?.permissions).toContain('store.purchase');

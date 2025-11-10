@@ -214,11 +214,11 @@ export default function CreateMissionScreen(): React.JSX.Element {
         description: formData.description.trim(),
         difficulty: formData.difficulty,
         category: formData.category,
+        status: 'active', // Default status for new missions
         reward: {
           xp: formData.xpReward,
           tickets: formData.ticketReward,
         },
-        status: 'available',
         assignedTo: formData.assignees,
         createdBy: 'current-user', // TODO: Replace with actual user ID
         dueDate: undefined, // Optional field
@@ -241,7 +241,6 @@ export default function CreateMissionScreen(): React.JSX.Element {
         description: t('missions:create.success.description', '{{title}} has been added to the Quest Board', {
           title: formData.title,
         }),
-        status: 'success',
         duration: 3000,
       });
 
@@ -252,7 +251,6 @@ export default function CreateMissionScreen(): React.JSX.Element {
       toast.show({
         title: t('missions:create.error.title', 'Error'),
         description: t('missions:create.error.description', 'Failed to create quest. Please try again.'),
-        status: 'error',
         duration: 3000,
       });
     } finally {
@@ -375,11 +373,11 @@ export default function CreateMissionScreen(): React.JSX.Element {
                 fontSize="md"
                 color={colors.text}
                 h={24}
-                autoCompleteType={undefined}
                 _focus={{ borderColor: colors.primary, bg: colors.background }}
                 accessible={true}
                 accessibilityLabel={t('missions:create.form.description', 'Description')}
                 accessibilityHint={t('missions:create.form.descriptionHint', 'Describe what needs to be done')}
+                {...({} as any)}
               />
             </VStack>
 

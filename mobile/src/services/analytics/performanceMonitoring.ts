@@ -235,7 +235,7 @@ class PerformanceMonitor {
   // Check memory usage
   private checkMemoryUsage(): void {
     try {
-      if (global.performance && (global.performance as any).memory) {
+      if ((global as any).performance && (global.performance as any).memory) {
         const memory = (global.performance as any).memory;
         const usedMemory = memory.usedJSHeapSize;
         const totalMemory = memory.totalJSHeapSize;

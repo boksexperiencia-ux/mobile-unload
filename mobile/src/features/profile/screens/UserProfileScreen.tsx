@@ -17,8 +17,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@/utils/navigation';
 import { useI18n } from '@/i18n/hooks';
-import { getUserSettings, updateTheme } from '../features/settings/services/settingsService';
-import type { UserSettings, Theme } from '../types/settings';
+import { getUserSettings, updateTheme } from '@/features/settings/services/settingsService';
+import type { UserSettings, Theme } from '@/features/settings/types/settings';
 
 export default function UserProfileScreen() {
   const navigation = useNavigation();

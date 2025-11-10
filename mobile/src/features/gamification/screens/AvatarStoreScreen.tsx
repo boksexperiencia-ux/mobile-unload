@@ -231,7 +231,6 @@ export default function AvatarStoreScreen() {
       toast.show({
         title: t('gamification:errors.error', 'Error'),
         description: t('gamification:avatarStore.notEnoughTickets', 'Not enough tickets'),
-        status: 'error',
         duration: 3000,
       });
       return;
@@ -240,7 +239,6 @@ export default function AvatarStoreScreen() {
     toast.show({
       title: t('gamification:success.itemPurchased', 'Item Purchased!'),
       description: t('gamification:avatarStore.purchaseSuccess', 'Item added to your collection'),
-      status: 'success',
       duration: 3000,
     });
   };
@@ -249,7 +247,6 @@ export default function AvatarStoreScreen() {
     toast.show({
       title: t('gamification:success.itemEquipped', 'Item Equipped!'),
       description: t('gamification:avatarStore.equipSuccess', 'Your avatar has been updated'),
-      status: 'success',
       duration: 3000,
     });
   };

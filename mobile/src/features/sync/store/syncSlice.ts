@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction, createAsyncThunk } from '@reduxjs/toolkit';
-import { offlineQueue, OfflineAction, QueueStats } from '../services/storage/offlineQueue';
+import { offlineQueue, OfflineAction, QueueStats } from '@/services/storage/offlineQueue';
 import NetInfo from '@react-native-community/netinfo';
 
 export interface SyncConflict {

@@ -66,5 +66,15 @@
     "title": "Feature Parity",
     "next": "Next:",
     "tapHint": "Tap for details"
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "description": "We couldn't find the page you're looking for. It might have been moved or doesn't exist.",
+    "goHome": "Go to Home",
+    "goBack": "Go Back",
+    "suggestionsTitle": "Suggestions:",
+    "suggestion1": "Check the URL for typos",
+    "suggestion2": "Use the navigation menu to find what you need",
+    "suggestion3": "Return to the home page and start over"
   }
 }

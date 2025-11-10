@@ -53,7 +53,7 @@ class OfflineDataManager {
     enableOfflineBudget: true,
     conflictResolution: 'manual',
   };
-  private syncTimer: NodeJS.Timeout | null = null;
+  private syncTimer: ReturnType<typeof setTimeout> | null = null;
   private listeners: Array<(status: OfflineStatus) => void> = [];
 
   // Initialize offline functionality

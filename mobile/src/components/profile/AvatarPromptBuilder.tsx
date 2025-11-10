@@ -150,7 +150,6 @@ export function AvatarPromptBuilder({
           'profile:aiAvatar.emptyPromptDescription',
           'Please create a prompt first'
         ),
-        status: 'warning',
       });
       return;
     }
@@ -175,7 +174,6 @@ export function AvatarPromptBuilder({
     if (!finalPrompt.trim()) {
       toast.show({
         title: t('profile:aiAvatar.emptyPrompt', 'Empty Prompt'),
-        status: 'warning',
       });
       return;
     }
@@ -398,7 +396,7 @@ export function AvatarPromptBuilder({
           'Describe your avatar...'
         )}
         h={100}
-        autoCompleteType={undefined}
+        {...({} as any)}
       />
       <FormControl.HelperText>
         {t(

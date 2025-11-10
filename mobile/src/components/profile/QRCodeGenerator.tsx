@@ -16,7 +16,7 @@ import {
 } from 'native-base';
 import QRCode from 'react-native-qrcode-svg';
 import * as Sharing from 'expo-sharing';
-import { ViewShot } from 'react-native-view-shot';
+import ViewShot from 'react-native-view-shot';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useI18n } from '@/i18n/hooks';
 import { useAppSelector } from '@/store';
@@ -92,7 +92,6 @@ export function QRCodeGenerator({
       toast.show({
         title: t('common:errors.genericError', 'Something went wrong'),
         description: t('profile:qrCode.noFamily', 'No family selected'),
-        status: 'error',
       });
       return;
     }
@@ -120,14 +119,12 @@ export function QRCodeGenerator({
       toast.show({
         title: t('profile:qrCode.generated', 'Invite Generated'),
         description: t('profile:qrCode.generatedDescription', 'QR code ready to share'),
-        status: 'success',
       });
     } catch (error) {
       console.error('Failed to generate invite:', error);
       toast.show({
         title: t('common:errors.generateFailed', 'Generation Failed'),
         description: t('common:errors.tryAgain', 'Please try again'),
-        status: 'error',
       });
     } finally {
       setIsGenerating(false);
@@ -145,7 +142,6 @@ export function QRCodeGenerator({
       if (!isAvailable) {
         toast.show({
           title: t('profile:share.notAvailable', 'Sharing not available'),
-          status: 'warning',
         });
         return;
       }
@@ -160,13 +156,11 @@ export function QRCodeGenerator({
 
       toast.show({
         title: t('profile:qrCode.shared', 'QR Code Shared'),
-        status: 'success',
       });
     } catch (error) {
       console.error('Failed to share QR code:', error);
       toast.show({
         title: t('common:errors.shareFailed', 'Share Failed'),
-        status: 'error',
       });
     }
   };
@@ -183,7 +177,6 @@ export function QRCodeGenerator({
     toast.show({
       title: t('profile:qrCode.copied', 'Code Copied'),
       description: t('profile:qrCode.copiedDescription', 'Invite code copied to clipboard'),
-      status: 'success',
     });
   };
 

@@ -112,14 +112,12 @@ export const ParentalControlSettingsScreen: React.FC = () => {
           'settings:parentalControl.savedDescription',
           'Parental control settings updated successfully'
         ),
-        status: 'success',
       });
     } catch (error) {
       console.error('Failed to save parental control settings:', error);
       toast.show({
         title: t('common:errors.saveFailed', 'Save Failed'),
         description: t('common:errors.tryAgain', 'Please try again'),
-        status: 'error',
       });
     } finally {
       setIsSaving(false);

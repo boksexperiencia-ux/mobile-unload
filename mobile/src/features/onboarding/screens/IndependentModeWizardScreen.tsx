@@ -94,7 +94,6 @@ export default function IndependentModeWizardScreen({ onComplete }: IndependentM
       toast.show({
         title: t('common:errors.error'),
         description: t('onboarding:setupWizard.complete.errorMessage'),
-        status: 'error',
       });
     }
   };

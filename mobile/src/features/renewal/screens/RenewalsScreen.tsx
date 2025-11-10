@@ -27,7 +27,7 @@ import {
   markAsPaid,
   getRenewalStats,
 } from '@/services/renewalService';
-import type { Renewal, RenewalStats } from '../types/renewal';
+import type { Renewal, RenewalStats } from '@/types/renewal';
 import { useI18n } from '@/i18n/hooks';
 
 const colors = {

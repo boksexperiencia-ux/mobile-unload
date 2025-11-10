@@ -399,7 +399,7 @@ export const LazyScreens = {
 
   // Calendar screens with optimized loading
   CalendarScreen: LazyLoader.createLazyComponent(
-    () => import('../../screens/CalendarScreen'),
+    () => import('../../features/calendar/screens/CalendarScreen'),
     {
       fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Calendar" }),
       cacheKey: 'CalendarScreen',
@@ -682,7 +682,7 @@ export const LazyScreens = {
 
   // Core dashboard screens
   SimpleDashboardScreen: LazyLoader.createLazyComponent(
-    () => import('../../screens/SimpleDashboardScreen'),
+    () => import('../../features/dashboard/screens/SimpleDashboardScreen'),
     {
       fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Dashboard" }),
       cacheKey: 'SimpleDashboardScreen',
@@ -691,7 +691,7 @@ export const LazyScreens = {
     }
   ),
   HomeDashboardScreen: LazyLoader.createLazyComponent(
-    () => import('../../screens/HomeDashboardScreen'),
+    () => import('../../features/dashboard/screens/HomeDashboardScreen'),
     {
       fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Home" }),
       cacheKey: 'HomeDashboardScreen',
@@ -700,7 +700,7 @@ export const LazyScreens = {
     }
   ),
   ProfileScreen: LazyLoader.createLazyComponent(
-    () => import('../../screens/ProfileScreen'),
+    () => import('../../features/profile/screens/ProfileScreen'),
     {
       fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Profile" }),
       cacheKey: 'ProfileScreen',
@@ -711,7 +711,7 @@ export const LazyScreens = {
 
   // Settings screens with configuration optimization
   SettingsScreen: LazyLoader.createLazyComponent(
-    () => import('../../screens/SettingsScreen'),
+    () => import('../../features/settings/screens/SettingsScreen'),
     {
       fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Settings" }),
       cacheKey: 'SettingsScreen',
@@ -791,7 +791,7 @@ export const LazyScreens = {
 
   // Renewal screens
   RenewalsScreen: LazyLoader.createLazyComponent(
-    () => import('../../screens/RenewalsScreen'),
+    () => import('../../features/renewal/screens/RenewalsScreen'),
     {
       fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Renewals" }),
       cacheKey: 'RenewalsScreen',
@@ -799,7 +799,7 @@ export const LazyScreens = {
     }
   ),
   RenewalDetailScreen: LazyLoader.createLazyComponent(
-    () => import('../../screens/RenewalDetailScreen'),
+    () => import('../../features/renewal/screens/RenewalDetailScreen'),
     {
       fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Renewal Details" }),
       cacheKey: 'RenewalDetailScreen',
@@ -808,7 +808,7 @@ export const LazyScreens = {
   ),
 
   RenewalAlertsScreen: LazyLoader.createLazyComponent(
-    () => import('../../screens/RenewalAlertsScreen'),
+    () => import('../../features/renewal/screens/RenewalAlertsScreen'),
     {
       fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Renewal Alerts" }),
       cacheKey: 'RenewalAlertsScreen',
@@ -824,10 +824,10 @@ export const preloadCriticalScreens = async (): Promise<void> => {
 
     // Priority 1: Essential screens (load immediately)
     const essentialScreens = [
-      () => import('../../screens/HomeDashboardScreen'),
-      () => import('../../screens/ProfileScreen'),
+      () => import('../../features/dashboard/screens/HomeDashboardScreen'),
+      () => import('../../features/profile/screens/ProfileScreen'),
       () => import('../../features/missions/screens/MissionBoardScreen'),
-      () => import('../../screens/CalendarScreen'),
+      () => import('../../features/calendar/screens/CalendarScreen'),
     ];
 
     await Promise.all(essentialScreens.map(importFunc => importFunc()));
@@ -840,7 +840,7 @@ export const preloadCriticalScreens = async (): Promise<void> => {
           () => import('../../features/budget/screens/BudgetHubScreen'),
           () => import('../../features/chat/screens/ChatScreen'),
           () => import('../../features/chat/screens/ChannelListScreen'),
-          () => import('../../screens/SettingsScreen'),
+          () => import('../../features/settings/screens/SettingsScreen'),
         ];
 
         await Promise.all(frequentScreens.map(importFunc => importFunc()));
@@ -883,7 +883,7 @@ export const preloadBasedOnUsage = async (userPreferences: {
     // Create mapping of features to screen imports
     const featureScreenMap: Record<string, () => Promise<any>> = {
       budget: () => import('../../features/budget/screens/BudgetHubScreen'),
-      calendar: () => import('../../screens/CalendarScreen'),
+      calendar: () => import('../../features/calendar/screens/CalendarScreen'),
       chat: () => import('../../features/chat/screens/ChatScreen'),
       missions: () => import('../../features/missions/screens/MissionBoardScreen'),
       health: () => import('../../features/health/screens/HealthDashboardScreen'),

@@ -79,9 +79,9 @@ interface RoleOption {
  * - Error messages are announced to screen readers
  * - Sufficient touch target sizes (minimum 44x44)
  *
- * @returns {JSX.Element} The JoinFamilyScreen component
+ * @returns {React.ReactElement} The JoinFamilyScreen component
  */
-export default function JoinFamilyScreen(): JSX.Element {
+export default function JoinFamilyScreen(): React.ReactElement {
   const { t } = useI18n();
   const dispatch = useAppDispatch();
   const toast = useToast();
@@ -230,9 +230,8 @@ export default function JoinFamilyScreen(): JSX.Element {
 
       // Show success message
       toast.show({
-        title: t('auth:joinFamily.welcomeToFamily', { familyName: familyPreview.name }, `Welcome to ${familyPreview.name}!`),
+        title: t('auth:joinFamily.welcomeToFamily', `Welcome to ${familyPreview.name}!`, { familyName: familyPreview.name }),
         description: t('auth:joinFamily.joinSuccess', 'Successfully joined family'),
-        status: 'success',
         duration: 3000,
       });
 
@@ -249,7 +248,6 @@ export default function JoinFamilyScreen(): JSX.Element {
       toast.show({
         title: t('errors:error', 'Error'),
         description: errorMessage,
-        status: 'error',
         duration: 4000,
       });
     } finally {
@@ -405,12 +403,12 @@ export default function JoinFamilyScreen(): JSX.Element {
                             <HStack space={1} alignItems="center">
                               <Icon as={Ionicons} name="people" size="xs" color="gray.600" />
                               <Text fontSize="sm" color="gray.600">
-                                {t('auth:joinFamily.members', { count: familyPreview.memberCount }, `${familyPreview.memberCount} members`)}
+                                {t('auth:joinFamily.members', `${familyPreview.memberCount} members`, { count: familyPreview.memberCount })}
                               </Text>
                             </HStack>
                             <Text fontSize="sm" color="gray.400">•</Text>
                             <Text fontSize="sm" color="gray.600">
-                              {t('auth:joinFamily.level', { level: familyPreview.level }, `Level ${familyPreview.level}`)}
+                              {t('auth:joinFamily.level', `Level ${familyPreview.level}`, { level: familyPreview.level })}
                             </Text>
                           </HStack>
                         </VStack>

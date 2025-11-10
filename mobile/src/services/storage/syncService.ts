@@ -35,7 +35,7 @@ class DataSyncService {
   };
 
   private listeners: Array<(state: SyncState) => void> = [];
-  private syncInterval: NodeJS.Timeout | null = null;
+  private syncInterval: ReturnType<typeof setTimeout> | null = null;
 
   constructor() {
     this.initializeSync();

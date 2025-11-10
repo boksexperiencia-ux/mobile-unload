@@ -106,9 +106,9 @@ class CrashReportingManager {
     });
 
     // Handle unhandled promise rejections
-    const originalHandler = global.onunhandledrejection;
+    const originalHandler = (global as any).onunhandledrejection;
     const self = this;
-    global.onunhandledrejection = (event: any) => {
+    (global as any).onunhandledrejection = (event: any) => {
       console.error('Unhandled promise rejection:', event.reason);
 
       const error = event.reason instanceof Error ? event.reason : new Error(String(event.reason));
@@ -166,8 +166,8 @@ class CrashReportingManager {
     // Get memory usage if available
     let memoryUsage;
     try {
-      if (global.performance && (global.performance as any).memory) {
-        memoryUsage = (global.performance as any).memory;
+      if ((global as any).performance && ((global as any).performance as any).memory) {
+        memoryUsage = ((global as any).performance as any).memory;
       }
     } catch (e) {
       // Memory info not available

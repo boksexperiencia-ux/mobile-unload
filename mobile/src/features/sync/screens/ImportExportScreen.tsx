@@ -737,18 +737,21 @@ export default function ImportExportScreen() {
                         {t('sync:importExport.includeAdditionalData', 'Include Additional Data')}
                       </FormControl.Label>
                       <Checkbox
+                        value="includeCategories"
                         isChecked={newExport.includeCategories}
                         onChange={(isChecked) => setNewExport(prev => ({ ...prev, includeCategories: isChecked }))}
                       >
                         {t('sync:importExport.categoryInformation', 'Category information')}
                       </Checkbox>
                       <Checkbox
+                        value="includeMember"
                         isChecked={newExport.includeMember}
                         onChange={(isChecked) => setNewExport(prev => ({ ...prev, includeMember: isChecked }))}
                       >
                         {t('sync:importExport.familyMemberInfo', 'Family member info')}
                       </Checkbox>
                       <Checkbox
+                        value="includeNotes"
                         isChecked={newExport.includeNotes}
                         onChange={(isChecked) => setNewExport(prev => ({ ...prev, includeNotes: isChecked }))}
                       >

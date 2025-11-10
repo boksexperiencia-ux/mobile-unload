@@ -110,5 +110,50 @@
     "byCategory": "Par Catégorie",
     "ascending": "Croissant",
     "descending": "Décroissant"
+  },
+  "addEdit": {
+    "createTitle": "Créer une Activité",
+    "editTitle": "Modifier l'Activité",
+    "subtitle": "Planifiez vos moments en famille",
+    "basicInfo": "Informations de Base",
+    "title": "Titre de l'Activité",
+    "titlePlaceholder": "Soirée Jeux en Famille",
+    "category": "Catégorie",
+    "description": "Description",
+    "descriptionPlaceholder": "Que ferons-nous?",
+    "dateTime": "Date et Heure",
+    "startDate": "Date de Début",
+    "endDate": "Date de Fin (Optionnelle)",
+    "recurring": "Activité Récurrente",
+    "recurringDescription": "Répéter cette activité",
+    "recurrencePattern": "Modèle de Répétition",
+    "selectPattern": "Sélectionner le modèle",
+    "daily": "Quotidien",
+    "weekly": "Hebdomadaire",
+    "monthly": "Mensuel",
+    "yearly": "Annuel",
+    "location": "Lieu",
+    "locationLabel": "Où cela se passera-t-il?",
+    "locationPlaceholder": "Maison, Parc, Restaurant...",
+    "participants": "Participants",
+    "parent": "Parent",
+    "child": "Enfant",
+    "notes": "Notes Supplémentaires",
+    "notesLabel": "Des détails supplémentaires?",
+    "notesPlaceholder": "Exigences spéciales, rappels..."
+  },
+  "categories": {
+    "birthday": "Anniversaire",
+    "tradition": "Tradition",
+    "travel": "Voyage",
+    "event": "Événement",
+    "other": "Autre"
+  },
+  "errors": {
+    "titleRequired": "Le titre est requis",
+    "descriptionRequired": "La description est requise",
+    "dateRequired": "La date est requise",
+    "endDateInvalid": "La date de fin doit être postérieure à la date de début",
+    "participantsRequired": "Au moins un participant est requis"
   }
 }

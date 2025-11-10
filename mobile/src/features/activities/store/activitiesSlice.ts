@@ -74,7 +74,12 @@ const initialState: ActivitiesState = {
 
 // Async thunks (placeholders for API integration)
 
-export const fetchActivities = createAsyncThunk(
+export const fetchActivities = createAsyncThunk<{
+  activities: Activity[];
+  birthdays: Birthday[];
+  traditions: Tradition[];
+  travelPlans: TravelPlan[];
+}>(
   'activities/fetchActivities',
   async () => {
     // TODO: Implement API call
