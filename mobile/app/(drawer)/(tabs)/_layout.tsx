@@ -5,12 +5,11 @@ export default function TabLayout() {
   console.log('🔷 [tabs/_layout.tsx] Tab layout rendering');
   return (
     <Tabs
-      initialRouteName="dashboard"
       screenOptions={({ route }) => ({
         tabBarIcon: ({ focused, color, size }) => {
           let iconName: keyof typeof Ionicons.glyphMap;
 
-          if (route.name === 'dashboard') {
+          if (route.name === 'dashboard-simple') {
             iconName = focused ? 'home' : 'home-outline';
           } else if (route.name === 'tasks') {
             iconName = focused
@@ -42,7 +41,7 @@ export default function TabLayout() {
       })}
     >
       <Tabs.Screen
-        name="dashboard"
+        name="dashboard-simple"
         options={{
           title: 'Home',
           headerTitle: 'Dashboard',
@@ -81,6 +80,12 @@ export default function TabLayout() {
         options={{
           title: 'Screens',
           headerTitle: 'All Screens',
+        }}
+      />
+      <Tabs.Screen
+        name="index"
+        options={{
+          href: null,
         }}
       />
     </Tabs>

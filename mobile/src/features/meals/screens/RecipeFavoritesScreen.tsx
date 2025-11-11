@@ -27,7 +27,6 @@
 
 import React, { useState, useMemo } from 'react';
 import {
-  ScrollView,
   KeyboardAvoidingView,
   Platform,
   TouchableOpacity,
@@ -51,6 +50,7 @@ import {
   CheckIcon,
   IconButton,
   Divider,
+  ScrollView,
 } from 'native-base';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';

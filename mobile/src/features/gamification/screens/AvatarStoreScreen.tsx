@@ -256,7 +256,7 @@ export default function AvatarStoreScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       style={{ flex: 1 }}
     >
-      <ScrollView bg="gray.50" contentContainerStyle={{ flexGrow: 1 }}>
+      <ScrollView style={{ backgroundColor: "#F9FAFB" }} contentContainerStyle={{ flexGrow: 1 }}>
         <VStack space={6} p={4} pb={8}>
           {/* Header with Back Button and Tickets */}
           <HStack justifyContent="space-between" alignItems="center">

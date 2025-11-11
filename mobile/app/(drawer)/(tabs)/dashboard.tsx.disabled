@@ -1,0 +1,63 @@
+import React, { useCallback } from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { AppGrid } from '@/features/dashboard/components/AppGrid';
+import { useI18n } from '@/i18n/hooks';
+
+export default function DashboardScreen() {
+  const { t } = useI18n();
+
+  // Handle app launch
+  const handleAppLaunch = useCallback((appId: string) => {
+    console.log(`Launching app: ${appId}`);
+    // Navigation is handled by AppGrid component
+  }, []);
+
+  // Handle edit mode change
+  const handleEditModeChange = useCallback((isEditMode: boolean) => {
+    console.log(`Edit mode: ${isEditMode ? 'enabled' : 'disabled'}`);
+  }, []);
+
+  return (
+    <SafeAreaView style={styles.container} edges={['top']}>
+      <View style={styles.header}>
+        <Text style={styles.title}>{t('navigation:screens.home', 'Home')}</Text>
+        <Text style={styles.subtitle}>
+          {t('dashboard:subtitle', "Your family's adventure awaits!")}
+        </Text>
+      </View>
+
+      <AppGrid
+        testID="dashboard-app-grid"
+        onAppLaunch={handleAppLaunch}
+        onEditModeChange={handleEditModeChange}
+      />
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#f5f5f5',
+  },
+  header: {
+    paddingHorizontal: 20,
+    paddingTop: 12,
+    paddingBottom: 8,
+    alignItems: 'center',
+    backgroundColor: '#ffffff',
+    borderBottomWidth: 1,
+    borderBottomColor: '#e5e5e5',
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: '#1f2937',
+    marginBottom: 4,
+  },
+  subtitle: {
+    fontSize: 14,
+    color: '#6b7280',
+  },
+});

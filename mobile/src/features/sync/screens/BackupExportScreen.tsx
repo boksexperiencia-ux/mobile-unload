@@ -61,6 +61,7 @@ interface BackupHistory {
   date: string;
   format: 'json' | 'csv' | 'pdf';
   size: string;
+  status: 'success' | 'failed' | 'partial';
 }
 
 type ExportFormat = 'json' | 'csv' | 'pdf';
@@ -148,18 +149,21 @@ const BackupExportScreen: React.FC = () => {
       date: '2024-11-08',
       format: 'json',
       size: '8.2 MB',
+      status: 'success',
     },
     {
       id: '2',
       date: '2024-11-01',
       format: 'csv',
       size: '6.8 MB',
+      status: 'success',
     },
     {
       id: '3',
       date: '2024-10-25',
       format: 'json',
       size: '7.9 MB',
+      status: 'partial',
     },
   ]);
 

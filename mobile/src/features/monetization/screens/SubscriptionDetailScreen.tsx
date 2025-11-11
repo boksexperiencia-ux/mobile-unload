@@ -19,7 +19,7 @@
  */
 
 import React, { useState, useCallback } from 'react';
-import { ScrollView, KeyboardAvoidingView, Platform, Linking, Alert } from 'react-native';
+import { KeyboardAvoidingView, Platform, Linking, Alert } from 'react-native';
 import {
   Box,
   VStack,
@@ -34,6 +34,7 @@ import {
   Divider,
   useTheme,
   Progress,
+  ScrollView,
 } from 'native-base';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -728,7 +729,11 @@ const SubscriptionDetailScreen: React.FC = () => {
 
     return (
       <Box bg="white" rounded="xl" shadow={2} mb={4}>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} p={2}>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={{ padding: 8 }}
+        >
           <HStack space={2}>
             {tabs.map((tab) => (
               <Pressable
@@ -1317,14 +1322,14 @@ const SubscriptionDetailScreen: React.FC = () => {
 
   return (
     <KeyboardAvoidingView
-      flex={1}
+      style={{ flex: 1 }}
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
     >
       <Box flex={1} bg="gray.50">
         {renderHeader()}
         <ScrollView
-          flex={1}
+          style={{ flex: 1 }}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ padding: 16 }}
         >

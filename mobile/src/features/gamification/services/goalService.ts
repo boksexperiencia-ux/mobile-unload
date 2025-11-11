@@ -158,7 +158,7 @@ export const getGoalStats = async (): Promise<{ success: boolean; data?: GoalSta
     const totalGoals = goals.length;
     const completedGoals = goals.filter(g => g.status === 'completed').length;
     const activeGoals = goals.filter(g => g.status === 'active').length;
-    const abandonedGoals = goals.filter(g => g.status === 'abandoned').length;
+    const abandonedGoals = goals.filter(g => g.status === 'cancelled' || g.status === 'paused').length;
     const completionRate = totalGoals > 0 ? (completedGoals / totalGoals) * 100 : 0;
 
     // Calculate average completion time (mock calculation)

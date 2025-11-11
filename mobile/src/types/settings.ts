@@ -1,5 +1,5 @@
 export type AppTheme = 'Pro' | 'Play';
-export type Theme = AppTheme; // Alias for compatibility
+export type Theme = 'light' | 'dark' | 'system'; // Standard theme options
 export type Language = 'en' | 'es' | 'fr' | 'de';
 
 // Extended Language type with metadata (used by some screens)
@@ -43,6 +43,11 @@ export interface UserSettings {
   timezone: string;
   autoSave: boolean;
   extendedAnalytics: boolean;
+  notifications: NotificationPreferences;
+  privacy: {
+    shareData: boolean;
+    analytics: boolean;
+  };
 }
 
 export interface AccessibilitySettings {
@@ -89,23 +94,26 @@ export interface TrustedDevice {
 export interface HouseholdSettings {
   householdId: string;
   name: string;
-  adminId?: string;
+  adminId: string;
   language: Language;
   timezone: string;
   currency: string;
   dateFormat: string;
   timeFormat: '12h' | '24h';
-  generalPrivacy?: {
+  weekStartsOn: 0 | 1 | 2 | 3 | 4 | 5 | 6;
+  generalPrivacy: {
     allowAnalytics: boolean;
     allowThirdPartySharing: boolean;
   };
-  ai?: {
+  ai: {
     intensity: 'low' | 'medium' | 'high';
     tone: 'formal' | 'casual' | 'friendly';
     requireConfirmationForSensitive: boolean;
     privacyMode: boolean;
   };
 }
+
+export type UserRole = 'parent' | 'child' | 'CHILD' | 'HELPER' | 'GUEST';
 
 export interface ParentalControls {
   childId: string;

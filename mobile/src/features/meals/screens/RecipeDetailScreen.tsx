@@ -26,7 +26,6 @@
 
 import React, { useState, useCallback } from 'react';
 import {
-  ScrollView,
   KeyboardAvoidingView,
   Platform,
   TouchableOpacity,
@@ -48,6 +47,7 @@ import {
   Pressable,
   Skeleton,
   useToast,
+  ScrollView,
 } from 'native-base';
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
@@ -772,7 +772,7 @@ export default function RecipeDetailScreen() {
 
             {/* Tab Content - Ingredients */}
             {selectedTab === 'ingredients' && (
-              <VStack space={4} accessibilityRole="tabpanel">
+              <VStack space={4} accessibilityRole="none">
                 {Object.entries(groupedIngredients).map(([category, ingredients]) => (
                   <Box key={category}>
                     <Heading size="sm" color="gray.700" mb={2}>
@@ -789,7 +789,7 @@ export default function RecipeDetailScreen() {
                           rounded="lg"
                           borderWidth={1}
                           borderColor={ingredient.inPantry ? 'green.200' : 'orange.200'}
-                          accessibilityRole="listitem"
+                          accessibilityRole="none"
                           accessibilityLabel={`${ingredient.name}, ${ingredient.amount} ${ingredient.unit}${
                             ingredient.inPantry ? ', in pantry' : ', need to buy'
                           }`}
@@ -834,7 +834,7 @@ export default function RecipeDetailScreen() {
 
             {/* Tab Content - Instructions */}
             {selectedTab === 'instructions' && (
-              <VStack space={3} accessibilityRole="tabpanel">
+              <VStack space={3} accessibilityRole="none">
                 {steps.map((step) => {
                   const isCompleted = completedSteps.includes(step.id);
                   return (
@@ -923,7 +923,7 @@ export default function RecipeDetailScreen() {
 
             {/* Tab Content - Nutrition */}
             {selectedTab === 'nutrition' && (
-              <VStack space={3} accessibilityRole="tabpanel">
+              <VStack space={3} accessibilityRole="none">
                 <HStack justifyContent="space-between" p={4} bg="purple.50" rounded="lg">
                   <Text fontSize="lg" fontWeight="700" color="purple.800">
                     {t('meals:recipeDetail.nutritionCalories', 'Calories')}

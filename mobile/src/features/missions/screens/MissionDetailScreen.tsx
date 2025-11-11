@@ -353,7 +353,7 @@ export function MissionDetailScreen() {
             contentContainerStyle={styles.scrollContent}
             showsVerticalScrollIndicator={false}
             accessibilityLabel={t('missions:details.title', 'Quest Details')}
-            accessibilityRole="scrollView"
+            accessibilityRole="none"
           >
             {/* Header with Back Button */}
             <View style={styles.header}>
@@ -419,7 +419,7 @@ export function MissionDetailScreen() {
               <Text
                 style={[styles.questTitle, { color: colors.foreground }]}
                 accessibilityRole="header"
-                accessibilityLevel={1}
+                
               >
                 {mission.title}
               </Text>

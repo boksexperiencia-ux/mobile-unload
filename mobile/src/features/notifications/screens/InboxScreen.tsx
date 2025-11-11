@@ -9,7 +9,7 @@
  */
 
 import React, { useState } from 'react';
-import { ScrollView, FlatList } from 'react-native';
+import { FlatList } from 'react-native';
 import {
   Box,
   VStack,
@@ -20,6 +20,7 @@ import {
   Icon,
   Badge,
   Pressable,
+  ScrollView,
 } from 'native-base';
 import { Ionicons } from '@expo/vector-icons';
 import { useI18n } from '@/i18n/hooks';

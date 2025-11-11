@@ -40,7 +40,6 @@
 
 import React, { useState, useCallback } from 'react';
 import {
-  ScrollView,
   KeyboardAvoidingView,
   Platform,
   Alert,
@@ -60,6 +59,7 @@ import {
   Switch,
   Modal,
   useToast,
+  ScrollView,
 } from 'native-base';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -238,7 +238,7 @@ export default function PaymentMethodsScreen(): React.JSX.Element {
 
   const getCardBrandColors = (
     brand?: string
-  ): { colors: string[]; start: [number, number]; end: [number, number] } => {
+  ): { colors: [string, string, ...string[]]; start: [number, number]; end: [number, number] } => {
     switch (brand) {
       case 'visa':
         return {
@@ -766,12 +766,11 @@ export default function PaymentMethodsScreen(): React.JSX.Element {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       style={{ flex: 1 }}
     >
-      <ScrollView
-        flex={1}
-        bg="gray.50"
-        contentContainerStyle={{ paddingBottom: 32 }}
-        accessibilityLabel={t('monetization:paymentMethods.title', 'Payment Methods')}
-      >
+      <Box flex={1} bg="gray.50">
+        <ScrollView
+          contentContainerStyle={{ paddingBottom: 32 }}
+          accessibilityLabel={t('monetization:paymentMethods.title', 'Payment Methods')}
+        >
         {/* Header with gradient */}
         <LinearGradient
           colors={['#667eea', '#764ba2']}
@@ -1101,7 +1100,8 @@ export default function PaymentMethodsScreen(): React.JSX.Element {
             </Modal.Footer>
           </Modal.Content>
         </Modal>
-      </ScrollView>
+        </ScrollView>
+      </Box>
     </KeyboardAvoidingView>
   );
 }

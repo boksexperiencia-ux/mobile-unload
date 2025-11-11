@@ -49,16 +49,22 @@ export interface FamilySettings {
   timezone: string;
   currency: string;
   language: string;
+  weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
   notifications: {
-    missions: boolean;
-    calendar: boolean;
-    budget: boolean;
-    achievements: boolean;
+    enabled?: boolean;
+    email?: boolean;
+    push?: boolean;
+    missions?: boolean;
+    calendar?: boolean;
+    budget?: boolean;
+    achievements?: boolean;
   };
   privacy: {
-    shareLocation: boolean;
-    shareCalendar: boolean;
-    allowInvites: boolean;
+    shareLocation?: boolean;
+    shareCalendar?: boolean;
+    shareBudget?: boolean;
+    shareHealth?: boolean;
+    allowInvites?: boolean;
   };
 }
 

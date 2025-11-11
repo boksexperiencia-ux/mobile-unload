@@ -61,7 +61,7 @@ export interface UserStats {
 
 export interface FamilySettings {
   timezone: string;
-  currency?: string;
+  currency: string;
   language: string;
   weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
   notifications: {

@@ -15,6 +15,7 @@ import healthSlice from '../features/health/store/healthSlice';
 import mealsSlice from '../features/meals/store/mealsSlice';
 import monetizationSlice from '../features/monetization/store/monetizationSlice';
 import activitiesSlice from '../features/activities/store/activitiesSlice';
+import appGridSlice from '../features/dashboard/store/appGridSlice';
 import syncSlice from './syncSlice';
 
 // App middlewares
@@ -28,6 +29,9 @@ import {
 
 // ✅ NEW lightweight logger that won't blow up Expo logs
 import { lightweightLoggerMiddleware } from './lightweightLoggerMiddleware';
+
+// Feature-specific middlewares
+import { appGridMiddleware } from '../features/dashboard/store/appGridMiddleware';
 
 // 1. PERSIST CONFIG
 const persistConfig = {
@@ -46,6 +50,7 @@ const persistConfig = {
     'meals',
     'monetization',
     'activities',
+    'appGrid',
     'sync',
   ],
 };
@@ -64,6 +69,7 @@ const rootReducer = combineReducers({
   meals: mealsSlice,
   monetization: monetizationSlice,
   activities: activitiesSlice,
+  appGrid: appGridSlice,
   sync: syncSlice,
 });
 
@@ -83,6 +89,7 @@ const baseMiddleware: any[] = [
   localStorageMiddleware,
   optimisticUpdateMiddleware,
   networkMiddleware,
+  appGridMiddleware,
 ];
 
 const devMiddleware: any[] = __DEV__

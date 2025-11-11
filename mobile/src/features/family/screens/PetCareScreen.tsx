@@ -7,7 +7,7 @@
  */
 
 import React, { useState } from 'react';
-import { ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
+import { KeyboardAvoidingView, Platform } from 'react-native';
 import {
   Box,
   VStack,
@@ -23,6 +23,7 @@ import {
   useToast,
   Select,
   TextArea,
+  ScrollView,
 } from 'native-base';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from '@/utils/navigation';

@@ -20,8 +20,8 @@ jest.mock('@/i18n/hooks', () => ({
 }));
 
 // Mock Linking and Alert
-jest.spyOn(Linking, 'canOpenURL');
-jest.spyOn(Linking, 'openURL');
+const mockCanOpenURL = jest.spyOn(Linking, 'canOpenURL') as jest.MockedFunction<typeof Linking.canOpenURL>;
+const mockOpenURL = jest.spyOn(Linking, 'openURL') as jest.MockedFunction<typeof Linking.openURL>;
 jest.spyOn(Alert, 'alert');
 
 // Test wrapper with NativeBase provider
@@ -233,7 +233,7 @@ describe('ErrorScreen', () => {
     });
 
     it('should show alert if email cannot be opened', async () => {
-      Linking.canOpenURL.mockResolvedValue(false);
+      mockCanOpenURL.mockResolvedValue(false);
 
       const { getAllByText } = customRender(<ErrorScreen />);
 
@@ -249,7 +249,7 @@ describe('ErrorScreen', () => {
     });
 
     it('should handle email error gracefully', async () => {
-      Linking.openURL.mockRejectedValue(new Error('Failed to open'));
+      mockOpenURL.mockRejectedValue(new Error('Failed to open'));
 
       const { getAllByText } = customRender(<ErrorScreen />);
 
@@ -277,7 +277,7 @@ describe('ErrorScreen', () => {
     });
 
     it('should show alert if phone cannot be opened', async () => {
-      Linking.canOpenURL.mockResolvedValue(false);
+      mockCanOpenURL.mockResolvedValue(false);
 
       const { getAllByText } = customRender(<ErrorScreen />);
 

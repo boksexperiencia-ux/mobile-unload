@@ -311,3 +311,17 @@ export interface SettingsValidationWarning {
   message: string;
   suggestion?: string;
 }
+// Re-export core types from src/types/settings.ts
+// Note: AccessibilitySettings and SecuritySettings are defined in this file, not re-exported
+export type {
+  UserSettings,
+  HouseholdSettings,
+  Language,
+  AppTheme,
+  ParentalControls,
+  NotificationPreferences,
+  UserRole
+} from '@/types/settings';
+
+// Additional exported types for compatibility
+export type Theme = 'light' | 'dark' | 'system' | 'auto';

@@ -214,11 +214,11 @@ export default function PlansAndPricingScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       style={{ flex: 1 }}
     >
-      <ScrollView
-        bg={bgColor}
-        contentContainerStyle={{ paddingBottom: 32 }}
-        accessibilityLabel={t('monetization:plans.title', 'Plans & Pricing')}
-      >
+      <Box flex={1} bg={bgColor}>
+        <ScrollView
+          contentContainerStyle={{ paddingBottom: 32 }}
+          accessibilityLabel={t('monetization:plans.title', 'Plans & Pricing')}
+        >
         <Box px={4} pt={6}>
           {/* Header */}
           <HStack mb={6} alignItems="center">
@@ -613,6 +613,7 @@ export default function PlansAndPricingScreen() {
           </Box>
         </Box>
       </ScrollView>
+      </Box>
     </KeyboardAvoidingView>
   );
 }

@@ -530,7 +530,7 @@ export default function ShoppingListScreen(): React.ReactElement {
                   <Pressable
                     key={item.id}
                     onPress={() => {}}
-                    accessibilityRole="listitem"
+                    accessibilityRole="none"
                     accessibilityLabel={`${item.item}, quantity ${item.quantity}, ${item.category}`}
                   >
                     <Box
@@ -632,7 +632,7 @@ export default function ShoppingListScreen(): React.ReactElement {
                   <Pressable
                     key={item.id}
                     onPress={() => {}}
-                    accessibilityRole="listitem"
+                    accessibilityRole="none"
                     accessibilityLabel={`${item.item}, quantity ${item.quantity}, ${item.category}, purchased`}
                   >
                     <Box

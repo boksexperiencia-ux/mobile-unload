@@ -18,7 +18,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@/utils/navigation';
 import { useI18n } from '@/i18n/hooks';
 import { getUserSettings, updateTheme } from '@/features/settings/services/settingsService';
-import type { UserSettings, Theme } from '@/features/settings/types/settings';
+import type { UserSettings, AppTheme } from '@/features/settings/types/settings';
 
 export default function UserProfileScreen() {
   const navigation = useNavigation();
@@ -44,7 +44,7 @@ export default function UserProfileScreen() {
     loadSettings();
   }, [loadSettings]);
 
-  const handleThemeChange = async (newTheme: Theme) => {
+  const handleThemeChange = async (newTheme: AppTheme) => {
     try {
       const result = await updateTheme(newTheme);
       if (result.success && result.data) {

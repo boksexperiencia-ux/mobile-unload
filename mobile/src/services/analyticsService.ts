@@ -16,6 +16,7 @@ export type AnalyticsEventType =
   | 'subscription_started'
   | 'subscription_cancelled'
   | 'subscription_renewed'
+  | 'subscription_restored'
   | 'trial_started'
   | 'trial_converted'
   | 'trial_expired'

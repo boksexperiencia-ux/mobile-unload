@@ -23,7 +23,8 @@ import { useFocusEffect } from '@react-navigation/native';
 import { useNavigation } from '@/utils/navigation';
 import { useI18n } from '@/i18n/hooks';
 import { fetchGoals, getGoalStats, updateGoal } from '@/features/gamification/services/goalService';
-import type { Goal, GoalStatistics } from '../types/goal';
+import type { Goal } from "@/types/goal";
+import type { GoalStatistics } from "@/features/gamification/types/goal";
 
 const colors = {
   background: '#1a1a2e',
@@ -102,7 +103,7 @@ export default function GoalsScreen(): React.ReactElement {
   });
 
   const renderGoalCard = ({ item: goal }: { item: Goal }) => {
-    const progressPercentage = goal.progress || 0;
+    const progressPercentage = goal.progress?.percentage || 0;
 
     return (
       <TouchableOpacity
@@ -142,8 +143,8 @@ export default function GoalsScreen(): React.ReactElement {
         <View style={styles.goalFooter}>
           <Text style={styles.daysLeft}>
             {t('budget:goalsScreen.daysLeft', '{{count}} days left', {
-              count: goal.endDate ? Math.ceil(
-                (new Date(goal.endDate).getTime() - new Date().getTime()) /
+              count: goal.targetDate ? Math.ceil(
+                (new Date(goal.targetDate).getTime() - new Date().getTime()) /
                   (1000 * 60 * 60 * 24)
               ) : 0
             })}

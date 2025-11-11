@@ -214,7 +214,7 @@ export default function CreateMissionScreen(): React.JSX.Element {
         description: formData.description.trim(),
         difficulty: formData.difficulty,
         category: formData.category,
-        status: 'active', // Default status for new missions
+        status: 'available', // Default status for new missions
         reward: {
           xp: formData.xpReward,
           tickets: formData.ticketReward,
@@ -318,7 +318,7 @@ export default function CreateMissionScreen(): React.JSX.Element {
             p={5}
             shadow={2}
             accessible={true}
-            accessibilityRole="form"
+            accessibilityRole="none"
             accessibilityLabel={t('missions:create.questDetails', 'Quest Details')}
           >
             <HStack alignItems="center" space={2} mb={4}>
@@ -540,7 +540,7 @@ export default function CreateMissionScreen(): React.JSX.Element {
             p={5}
             shadow={2}
             accessible={true}
-            accessibilityRole="group"
+            accessibilityRole="none"
             accessibilityLabel={t('missions:create.form.assignTo', 'Assign To')}
           >
             <HStack alignItems="center" space={2} mb={4}>
@@ -720,7 +720,7 @@ export default function CreateMissionScreen(): React.JSX.Element {
             p={5}
             shadow={2}
             accessible={true}
-            accessibilityRole="group"
+            accessibilityRole="none"
             accessibilityLabel={t('missions:create.questSteps', 'Quest Steps')}
           >
             <HStack alignItems="center" space={2} mb={4}>

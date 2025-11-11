@@ -690,7 +690,7 @@ export default function ImportExportScreen() {
                       </FormControl.Label>
                       <Select
                         selectedValue={newExport.format}
-                        onValueChange={(value: 'csv' | 'excel' | 'pdf') => setNewExport(prev => ({ ...prev, format: value }))}
+                        onValueChange={(value) => setNewExport(prev => ({ ...prev, format: value as 'csv' | 'excel' | 'pdf' }))}
                         _selectedItem={{
                           bg: 'primary.100',
                           endIcon: <CheckIcon size="5" />

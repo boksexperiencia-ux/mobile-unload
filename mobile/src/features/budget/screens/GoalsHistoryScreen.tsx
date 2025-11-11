@@ -585,7 +585,7 @@ export default function GoalsHistoryScreen() {
               </HStack>
               <Box bg="gray.200" h={2} rounded="full" overflow="hidden">
                 <LinearGradient
-                  colors={category.color}
+                  colors={category.color as [string, string, ...string[]]}
                   start={{ x: 0, y: 0 }}
                   end={{ x: 1, y: 0 }}
                   style={{
@@ -1124,7 +1124,7 @@ export default function GoalsHistoryScreen() {
 
   return (
     <KeyboardAvoidingView
-      flex={1}
+      style={{ flex: 1 }}
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
       <Box flex={1} bg="gray.50" safeArea>

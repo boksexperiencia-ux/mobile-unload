@@ -3,29 +3,46 @@
  * Defines the structure for the customizable app grid home screen
  */
 
-import { IconType } from '@expo/vector-icons';
 import { ImageSourcePropType } from 'react-native';
 
 /**
  * App feature identifiers matching the available features
+ * All 26 apps in NestQuest
  */
 export type AppFeatureId =
-  | 'budget'
+  // Organization (4)
   | 'calendar'
-  | 'meals'
-  | 'missions'
-  | 'chat'
+  | 'tasks'
+  | 'quests'
+  | 'reminders'
+  // Finance (4)
+  | 'budget'
+  | 'transactions'
+  | 'allowance'
+  | 'goals'
+  // Family (3)
   | 'family'
+  | 'chat'
+  | 'petcare'
+  // Health (3)
   | 'health'
+  | 'medication'
+  | 'emergency'
+  // Food (4)
+  | 'meals'
+  | 'recipes'
+  | 'shopping'
+  | 'pantry'
+  // Gamification (4)
+  | 'achievements'
+  | 'store'
+  | 'avatar'
   | 'arcade'
+  // Utility (4)
   | 'analytics'
+  | 'documents'
   | 'settings'
-  | 'help'
-  | 'notifications'
-  | 'gamification'
-  | 'sync'
-  | 'renewal'
-  | 'monetization';
+  | 'help';
 
 /**
  * App icon configuration
@@ -37,7 +54,7 @@ export interface AppIcon {
   icon: {
     type: 'vector' | 'image';
     name?: string; // For vector icons
-    family?: IconType; // Icon family (MaterialIcons, Ionicons, etc.)
+    family?: string; // Icon family (MaterialIcons, Ionicons, etc.)
     source?: ImageSourcePropType; // For image icons
   };
   route: string; // Navigation route
@@ -126,7 +143,7 @@ export interface DragState {
  */
 export interface EditModeState {
   isActive: boolean;
-  selectedApps: Set<AppFeatureId>;
+  selectedApps: AppFeatureId[]; // Changed from Set to array for Redux serialization
   isRearranging: boolean;
   showHiddenApps: boolean;
 }
@@ -137,7 +154,7 @@ export interface EditModeState {
 export interface AppGridState {
   apps: Record<AppFeatureId, AppIcon>;
   placements: AppPlacement[];
-  badges: Record<AppFeatureId, AppBadge>;
+  badges: Partial<Record<AppFeatureId, AppBadge>>; // Partial because not all apps have badges
   grid: GridConfiguration;
   dock: DockConfiguration;
   drag: DragState;
@@ -238,4 +255,14 @@ export interface AppGridTheme {
     danger: string;
   };
   animations: AnimationConfig;
+}
+
+/**
+ * Props for the AppGrid component
+ */
+export interface AppGridProps {
+  testID?: string;
+  onAppLaunch?: (appId: string) => void;
+  onEditModeChange?: (isEditMode: boolean) => void;
+  customTheme?: Partial<AppGridTheme>;
 }

@@ -342,7 +342,7 @@ const AddEditSubscriptionScreen: React.FC = () => {
       />
 
       <KeyboardAvoidingView
-        flex={1}
+        style={{ flex: 1 }}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
         <ScrollView
@@ -469,11 +469,13 @@ const AddEditSubscriptionScreen: React.FC = () => {
                           : 'coolGray.200'
                       }
                       overflow="hidden"
-                      transform={[
-                        {
-                          scale: isPressed ? 0.98 : 1,
-                        },
-                      ]}
+                      style={{
+                        transform: [
+                          {
+                            scale: isPressed ? 0.98 : 1,
+                          },
+                        ],
+                      }}
                     >
                       {plan.recommended && (
                         <Box bg={plan.color} py={1}>

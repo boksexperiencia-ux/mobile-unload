@@ -59,6 +59,7 @@ export interface ChatState {
   isLoading: boolean;
   error: string | null;
   connectionStatus: 'connected' | 'connecting' | 'disconnected';
+  unreadCount: number;
 }
 
 const initialState: ChatState = {
@@ -69,6 +70,7 @@ const initialState: ChatState = {
   isLoading: false,
   error: null,
   connectionStatus: 'disconnected',
+  unreadCount: 0,
 };
 
 const chatSlice = createSlice({
@@ -154,8 +156,12 @@ const chatSlice = createSlice({
     markChannelAsRead: (state, action: PayloadAction<string>) => {
       const channel = state.channels.find(c => c.id === action.payload);
       if (channel) {
+        state.unreadCount = Math.max(0, state.unreadCount - channel.unreadCount);
         channel.unreadCount = 0;
       }
+    },
+    updateUnreadCount: (state) => {
+      state.unreadCount = state.channels.reduce((total, channel) => total + channel.unreadCount, 0);
     },
     setError: (state, action: PayloadAction<string>) => {
       state.error = action.payload;
@@ -183,6 +189,7 @@ export const {
   removeTypingIndicator,
   setConnectionStatus,
   markChannelAsRead,
+  updateUnreadCount,
   setError,
   clearError,
 } = chatSlice.actions;

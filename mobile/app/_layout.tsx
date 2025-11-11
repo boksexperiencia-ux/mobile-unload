@@ -1,4 +1,6 @@
 import '../global.css'; // Import NativeWind styles
+// CRITICAL: Import Reanimated BEFORE any other imports to initialize native module
+import 'react-native-reanimated';
 // Import BackHandler polyfill BEFORE NativeBase to fix deprecated API usage
 import '../src/utils/backHandlerPolyfill';
 import { Slot } from 'expo-router';

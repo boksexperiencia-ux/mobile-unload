@@ -297,7 +297,7 @@ export default function ErrorScreen() {
       contentContainerStyle={{ flexGrow: 1 }}
       accessible={true}
       accessibilityLabel={t('monetization:error.screenLabel', 'Payment Error Screen')}
-      accessibilityRole="main"
+      accessibilityRole="none"
     >
       <VStack flex={1} space={6} px={4} py={6}>
         {/* Header - Back Button */}
@@ -516,7 +516,7 @@ export default function ErrorScreen() {
           borderRadius="lg"
           p={4}
           accessible={true}
-          accessibilityRole="region"
+          accessibilityRole="none"
           accessibilityLabel={t('monetization:error.support.title', 'Support Options')}
         >
           <HStack space={2} mb={3} alignItems="center">
@@ -684,7 +684,7 @@ export default function ErrorScreen() {
           borderRadius="lg"
           p={4}
           accessible={true}
-          accessibilityRole="region"
+          accessibilityRole="none"
           accessibilityLabel={t('monetization:error.commonIssues.title', 'Common Payment Issues')}
         >
           <Text
@@ -744,7 +744,7 @@ export default function ErrorScreen() {
           borderStyle="dashed"
           p={4}
           accessible={true}
-          accessibilityRole="note"
+          accessibilityRole="none"
           accessibilityLabel={t('monetization:error.security.title', 'Security Notice')}
         >
           <HStack space={3} alignItems="flex-start">

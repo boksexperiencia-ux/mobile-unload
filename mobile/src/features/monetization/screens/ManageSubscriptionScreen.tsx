@@ -36,8 +36,8 @@
  * @i18n All user-facing strings use monetization namespace
  */
 
-import React, { useState, useMemo, useCallback } from 'react';
-import { ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
+import React, { useState, useMemo, useCallback, useRef } from 'react';
+import { KeyboardAvoidingView, Platform } from 'react-native';
 import {
   Box,
   VStack,
@@ -55,6 +55,7 @@ import {
   useToast,
   TextArea,
   FormControl,
+  ScrollView,
 } from 'native-base';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -201,6 +202,10 @@ export default function ManageSubscriptionScreen(): React.JSX.Element {
   const [isProcessing, setIsProcessing] = useState(false);
   const [cancellationReason, setCancellationReason] = useState<CancellationReason | ''>('');
   const [cancellationFeedback, setCancellationFeedback] = useState('');
+
+  // Refs for AlertDialogs
+  const cancelRef = useRef(null);
+  const pauseRef = useRef(null);
 
   // Computed values
   const currentPlan = useMemo(() => plans.find((p) => p.id === subscription.planId), [subscription.planId]);
@@ -396,7 +401,7 @@ export default function ManageSubscriptionScreen(): React.JSX.Element {
   );
 
   return (
-    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} flex={1}>
+    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1 }}>
       <ScrollView
         flex={1}
         bg="gray.50"
@@ -990,7 +995,7 @@ export default function ManageSubscriptionScreen(): React.JSX.Element {
         <AlertDialog
           isOpen={showCancelDialog}
           onClose={() => setShowCancelDialog(false)}
-          leastDestructiveRef={undefined}
+          leastDestructiveRef={cancelRef}
         >
           <AlertDialog.Content>
             <AlertDialog.CloseButton />
@@ -1095,6 +1100,7 @@ export default function ManageSubscriptionScreen(): React.JSX.Element {
                     h={20}
                     maxLength={500}
                     accessibilityLabel={t('monetization:cancel.additionalFeedback', 'Additional feedback')}
+                    {...({} as any)}
                   />
                 </FormControl>
               </VStack>
@@ -1199,7 +1205,7 @@ export default function ManageSubscriptionScreen(): React.JSX.Element {
         <AlertDialog
           isOpen={showPauseDialog}
           onClose={() => setShowPauseDialog(false)}
-          leastDestructiveRef={undefined}
+          leastDestructiveRef={pauseRef}
         >
           <AlertDialog.Content>
             <AlertDialog.CloseButton />

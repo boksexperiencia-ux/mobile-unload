@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   UserSettings,
   Theme,
+  AppTheme,
   Language,
   LanguageInfo,
   AccessibilitySettings,
@@ -26,6 +27,15 @@ const DEFAULT_USER_SETTINGS: UserSettings = {
   timezone: 'America/New_York',
   autoSave: true,
   extendedAnalytics: true,
+  notifications: {
+    enabled: true,
+    sound: true,
+    vibration: true,
+  },
+  privacy: {
+    shareData: false,
+    analytics: true,
+  },
 };
 
 const DEFAULT_ACCESSIBILITY_SETTINGS: AccessibilitySettings = {
@@ -53,6 +63,7 @@ const DEFAULT_HOUSEHOLD_SETTINGS: HouseholdSettings = {
   currency: 'USD',
   dateFormat: 'MM/DD/YYYY',
   timeFormat: '12h',
+  weekStartsOn: 0,
   generalPrivacy: {
     allowAnalytics: true,
     allowThirdPartySharing: false,
@@ -128,13 +139,13 @@ export const getHouseholdSettings = async (): Promise<{ success: boolean; data?:
   }
 };
 
-export const updateTheme = async (theme: Theme): Promise<{ success: boolean; data?: UserSettings; error?: string }> => {
+export const updateTheme = async (theme: AppTheme): Promise<{ success: boolean; data?: UserSettings; error?: string }> => {
   try {
     const currentSettings = await getUserSettings();
     if (!currentSettings.success || !currentSettings.data) {
       return { success: false, error: 'Failed to load current settings' };
     }
-    
+
     const updatedSettings = { ...currentSettings.data, theme };
     await AsyncStorage.setItem(STORAGE_KEYS.USER_SETTINGS, JSON.stringify(updatedSettings));
     

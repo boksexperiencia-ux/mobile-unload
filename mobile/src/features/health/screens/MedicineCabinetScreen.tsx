@@ -157,7 +157,7 @@ export default function MedicineCabinetScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       style={{ flex: 1 }}
     >
-      <ScrollView bg="gray.50" contentContainerStyle={{ flexGrow: 1 }}>
+      <ScrollView style={{ backgroundColor: "#F9FAFB" }} contentContainerStyle={{ flexGrow: 1 }}>
         <VStack space={6} p={4} pb={8}>
           {/* Header */}
           <Box bg="white" p={6} rounded="lg" shadow="2" mt={4}>

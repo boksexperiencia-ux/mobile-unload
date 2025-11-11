@@ -18,7 +18,8 @@ import {
   getAvailableLanguages,
   getAvailableTimezones,
 } from '@/features/settings/services/settingsService';
-import type { Language, Theme } from '@/features/settings/types/settings';
+import type { Language } from '@/features/settings/types/settings';
+import type { AppTheme } from '@/types/settings';
 import { useI18n } from '@/i18n/hooks';
 
 type Step = 'welcome' | 'language' | 'theme' | 'notifications' | 'complete';
@@ -37,7 +38,7 @@ export default function SetupWizardScreen() {
   const { t } = useI18n();
   const [step, setStep] = useState<Step>('welcome');
   const [language, setLanguage] = useState<Language>('en');
-  const [theme, setTheme] = useState<Theme>('Play');
+  const [theme, setTheme] = useState<AppTheme>('Play');
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
   const [timezone, setTimezone] = useState('America/New_York');
   const languages = getAvailableLanguages();

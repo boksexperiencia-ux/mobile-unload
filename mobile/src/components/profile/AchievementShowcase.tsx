@@ -302,15 +302,15 @@ export function AchievementShowcase({
             <Text fontSize="md" fontWeight="600" color="gray.700" mb={2}>
               {t('profile:achievements.recent', 'Recent')}
             </Text>
-            <FlatList<AchievementWithProgress>
+            {/* @ts-ignore - FlatList type conflict with React 18 */}
+            <FlatList
               horizontal
               data={recentAchievements}
-              renderItem={({ item }) => (
+              renderItem={({ item }: { item: AchievementWithProgress }) => (
                 <Box mr={3}>{renderAchievementCard(item, 'medium')}</Box>
               )}
-              keyExtractor={(item) => item.id}
+              keyExtractor={(item: AchievementWithProgress) => item.id}
               showsHorizontalScrollIndicator={false}
-              {...({} as any)}
             />
           </Box>
         )}

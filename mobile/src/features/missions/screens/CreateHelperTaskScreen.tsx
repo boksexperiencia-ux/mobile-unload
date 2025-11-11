@@ -347,10 +347,10 @@ export default function CreateHelperTaskScreen() {
 
   return (
     <KeyboardAvoidingView
-      flex={1}
+      style={{ flex: 1 }}
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
-      <ScrollView bg="gray.50">
+      <ScrollView style={{ backgroundColor: "#F9FAFB" }}>
         <Box safeArea p={4}>
           {/* Header */}
           <VStack space={4} mb={6}>

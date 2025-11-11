@@ -326,16 +326,13 @@ export default function CheckoutScreen(): React.JSX.Element {
   }, [verificationCode, toast, t]);
 
   return (
-    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} flex={1}>
-      <ScrollView
-        flex={1}
-        bg="gray.50"
-        _dark={{ bg: 'gray.900' }}
-        contentContainerStyle={{ flexGrow: 1 }}
-        showsVerticalScrollIndicator={false}
-        accessibilityLabel={t('monetization:checkout.title', 'Checkout')}
-        accessibilityRole="scrollbar"
-      >
+    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1 }}>
+      <Box flex={1} bg="gray.50" _dark={{ bg: 'gray.900' }}>
+        <ScrollView
+          contentContainerStyle={{ flexGrow: 1 }}
+          showsVerticalScrollIndicator={false}
+          accessibilityLabel={t('monetization:checkout.title', 'Checkout')}
+        >
         <VStack flex={1} space={6} p={4} pb={8}>
           {/* Header */}
           <HStack alignItems="center" space={3}>
@@ -556,7 +553,7 @@ export default function CheckoutScreen(): React.JSX.Element {
                         placeholder={t('monetization:checkout.cityPlaceholder', 'New York')}
                         value={form.city}
                         onChangeText={(text) => updateForm('city', text)}
-                        autoComplete="address-level2"
+                        autoComplete="address-line2"
                         accessibilityLabel={t('monetization:checkout.city', 'City')}
                       />
                     </FormControl>
@@ -920,7 +917,8 @@ export default function CheckoutScreen(): React.JSX.Element {
             </Modal.Footer>
           </Modal.Content>
         </Modal>
-      </ScrollView>
+        </ScrollView>
+      </Box>
     </KeyboardAvoidingView>
   );
 }

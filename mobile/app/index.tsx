@@ -1,7 +1,7 @@
 import { Redirect } from 'expo-router';
 
 export default function Index() {
-  console.log('🔷 [index.tsx] Rendering - redirecting directly to dashboard');
-  // Direct redirect to dashboard to bypass route group resolution issues
-  return <Redirect href="/(drawer)/(tabs)/dashboard" />;
+  console.log('🔷 [index.tsx] Rendering - redirecting to drawer');
+  // Redirect to drawer, which will then handle the tab routing
+  return <Redirect href="/(drawer)" />;
 }

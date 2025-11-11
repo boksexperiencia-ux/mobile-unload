@@ -54,7 +54,7 @@ export const ParentalControlSettingsScreen: React.FC = () => {
 
   // Get child members (exclude parents/guardians)
   const childMembers = familyMembers.filter(
-    (member) => member.role === 'CHILD' || member.role === 'HELPER' || member.role === 'GUEST'
+    (member) => member.role === 'child'
   );
 
   // Set default selected member

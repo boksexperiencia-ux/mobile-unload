@@ -270,7 +270,7 @@ export default function SuccessScreen() {
                 textAlign="center"
                 color="white"
                 accessibilityRole="header"
-                accessibilityLevel={1}
+                
               >
                 {t('monetization:success.celebration', 'Magical!')}
               </Heading>
@@ -280,7 +280,6 @@ export default function SuccessScreen() {
                 textAlign="center"
                 color="white"
                 accessibilityRole="header"
-                accessibilityLevel={2}
               >
                 {t('monetization:success.titleCelebration', 'Welcome to NestQuest!')}
               </Heading>
@@ -331,13 +330,12 @@ export default function SuccessScreen() {
           {/* Order Summary Card */}
           <Box
             bg="white"
-            _dark={{ bg: 'gray.800' }}
+            _dark={{ bg: 'gray.800', borderColor: 'gray.700' }}
             borderRadius="xl"
             p={5}
             shadow={2}
             borderWidth={1}
             borderColor="gray.200"
-            _dark={{ borderColor: 'gray.700' }}
           >
             <VStack space={4}>
               {/* Header */}
@@ -510,13 +508,12 @@ export default function SuccessScreen() {
           {/* Next Steps Card */}
           <Box
             bg="white"
-            _dark={{ bg: 'gray.800' }}
+            _dark={{ bg: 'gray.800', borderColor: 'gray.700' }}
             borderRadius="xl"
             p={5}
             shadow={2}
             borderWidth={1}
             borderColor="gray.200"
-            _dark={{ borderColor: 'gray.700' }}
           >
             <VStack space={4}>
               {/* Header */}
@@ -620,13 +617,12 @@ export default function SuccessScreen() {
           {/* Email Confirmation Notice */}
           <Box
             bg="info.100"
-            _dark={{ bg: 'info.900' }}
+            _dark={{ bg: 'info.900', borderColor: 'info.700' }}
             borderRadius="lg"
             p={4}
             borderWidth={1}
             borderColor="info.300"
             borderStyle="dashed"
-            _dark={{ borderColor: 'info.700' }}
           >
             <HStack space={3} alignItems="flex-start">
               <Icon as={Ionicons} name="mail-outline" size={5} color="info.600" />
