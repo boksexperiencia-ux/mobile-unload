@@ -398,15 +398,16 @@ export const LazyScreens = {
   ),
 
   // Calendar screens with optimized loading
-  CalendarScreen: LazyLoader.createLazyComponent(
-    () => import('../../screens/CalendarScreen'),
-    {
-      fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Calendar" }),
-      cacheKey: 'CalendarScreen',
-      preload: true, // High priority screen
-      timeout: 7000
-    }
-  ),
+  // DEPRECATED: CalendarScreen moved to file-based routing in app/(drawer)/calendar.tsx
+  // CalendarScreen: LazyLoader.createLazyComponent(
+  //   () => import('../../screens/CalendarScreen'),
+  //   {
+  //     fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Calendar" }),
+  //     cacheKey: 'CalendarScreen',
+  //     preload: true, // High priority screen
+  //     timeout: 7000
+  //   }
+  // ),
   CreateEventScreen: LazyLoader.createLazyComponent(
     () => import('../../features/calendar/screens/CreateEventScreen'),
     {
@@ -681,43 +682,45 @@ export const LazyScreens = {
   ),
 
   // Core dashboard screens
-  SimpleDashboardScreen: LazyLoader.createLazyComponent(
-    () => import('../../screens/SimpleDashboardScreen'),
-    {
-      fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Dashboard" }),
-      cacheKey: 'SimpleDashboardScreen',
-      preload: true, // Critical home screen
-      timeout: 6000
-    }
-  ),
-  HomeDashboardScreen: LazyLoader.createLazyComponent(
-    () => import('../../screens/HomeDashboardScreen'),
-    {
-      fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Home" }),
-      cacheKey: 'HomeDashboardScreen',
-      preload: true, // Critical home screen
-      timeout: 6000
-    }
-  ),
-  ProfileScreen: LazyLoader.createLazyComponent(
-    () => import('../../screens/ProfileScreen'),
-    {
-      fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Profile" }),
-      cacheKey: 'ProfileScreen',
-      preload: true, // Frequently accessed
-      timeout: 5000
-    }
-  ),
+  // DEPRECATED: Dashboard and profile screens moved to file-based routing
+  // SimpleDashboardScreen: LazyLoader.createLazyComponent(
+  //   () => import('../../screens/SimpleDashboardScreen'),
+  //   {
+  //     fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Dashboard" }),
+  //     cacheKey: 'SimpleDashboardScreen',
+  //     preload: true, // Critical home screen
+  //     timeout: 6000
+  //   }
+  // ),
+  // HomeDashboardScreen: LazyLoader.createLazyComponent(
+  //   () => import('../../screens/HomeDashboardScreen'),
+  //   {
+  //     fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Home" }),
+  //     cacheKey: 'HomeDashboardScreen',
+  //     preload: true, // Critical home screen
+  //     timeout: 6000
+  //   }
+  // ),
+  // ProfileScreen: LazyLoader.createLazyComponent(
+  //   () => import('../../screens/ProfileScreen'),
+  //   {
+  //     fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Profile" }),
+  //     cacheKey: 'ProfileScreen',
+  //     preload: true, // Frequently accessed
+  //     timeout: 5000
+  //   }
+  // ),
 
   // Settings screens with configuration optimization
-  SettingsScreen: LazyLoader.createLazyComponent(
-    () => import('../../screens/SettingsScreen'),
-    {
-      fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Settings" }),
-      cacheKey: 'SettingsScreen',
-      timeout: 5000
-    }
-  ),
+  // DEPRECATED: SettingsScreen moved to file-based routing
+  // SettingsScreen: LazyLoader.createLazyComponent(
+  //   () => import('../../screens/SettingsScreen'),
+  //   {
+  //     fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Settings" }),
+  //     cacheKey: 'SettingsScreen',
+  //     timeout: 5000
+  //   }
+  // ),
   AdvancedSettingsScreen: LazyLoader.createLazyComponent(
     () => import('../../features/settings/screens/AdvancedSettingsScreen'),
     {
@@ -790,31 +793,32 @@ export const LazyScreens = {
   ),
 
   // Renewal screens
-  RenewalsScreen: LazyLoader.createLazyComponent(
-    () => import('../../screens/RenewalsScreen'),
-    {
-      fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Renewals" }),
-      cacheKey: 'RenewalsScreen',
-      timeout: 6000
-    }
-  ),
-  RenewalDetailScreen: LazyLoader.createLazyComponent(
-    () => import('../../screens/RenewalDetailScreen'),
-    {
-      fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Renewal Details" }),
-      cacheKey: 'RenewalDetailScreen',
-      timeout: 5000
-    }
-  ),
-
-  RenewalAlertsScreen: LazyLoader.createLazyComponent(
-    () => import('../../screens/RenewalAlertsScreen'),
-    {
-      fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Renewal Alerts" }),
-      cacheKey: 'RenewalAlertsScreen',
-      timeout: 5000
-    }
-  ),
+  // DEPRECATED: Renewal screens moved to file-based routing
+  // RenewalsScreen: LazyLoader.createLazyComponent(
+  //   () => import('../../screens/RenewalsScreen'),
+  //   {
+  //     fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Renewals" }),
+  //     cacheKey: 'RenewalsScreen',
+  //     timeout: 6000
+  //   }
+  // ),
+  // RenewalDetailScreen: LazyLoader.createLazyComponent(
+  //   () => import('../../screens/RenewalDetailScreen'),
+  //   {
+  //     fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Renewal Details" }),
+  //     cacheKey: 'RenewalDetailScreen',
+  //     timeout: 5000
+  //   }
+  // ),
+  //
+  // RenewalAlertsScreen: LazyLoader.createLazyComponent(
+  //   () => import('../../screens/RenewalAlertsScreen'),
+  //   {
+  //     fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Renewal Alerts" }),
+  //     cacheKey: 'RenewalAlertsScreen',
+  //     timeout: 5000
+  //   }
+  // ),
 };
 
 // Preload critical screens with priority levels
@@ -823,11 +827,12 @@ export const preloadCriticalScreens = async (): Promise<void> => {
     console.log('Starting critical screen preloading...');
 
     // Priority 1: Essential screens (load immediately)
+    // Note: Many screens moved to file-based routing and are now loaded via Expo Router
     const essentialScreens = [
-      () => import('../../screens/HomeDashboardScreen'),
-      () => import('../../screens/ProfileScreen'),
+      // () => import('../../screens/HomeDashboardScreen'), // Moved to file-based routing
+      // () => import('../../screens/ProfileScreen'), // Moved to file-based routing
       () => import('../../features/missions/screens/MissionBoardScreen'),
-      () => import('../../screens/CalendarScreen'),
+      // () => import('../../screens/CalendarScreen'), // Moved to file-based routing
     ];
 
     await Promise.all(essentialScreens.map(importFunc => importFunc()));
@@ -840,7 +845,7 @@ export const preloadCriticalScreens = async (): Promise<void> => {
           () => import('../../features/budget/screens/BudgetHubScreen'),
           () => import('../../features/chat/screens/ChatScreen'),
           () => import('../../features/chat/screens/ChannelListScreen'),
-          () => import('../../screens/SettingsScreen'),
+          // () => import('../../screens/SettingsScreen'), // Moved to file-based routing
         ];
 
         await Promise.all(frequentScreens.map(importFunc => importFunc()));
@@ -881,9 +886,10 @@ export const preloadBasedOnUsage = async (userPreferences: {
     const { mostUsedFeatures, recentlyUsedScreens } = userPreferences;
 
     // Create mapping of features to screen imports
+    // Note: Calendar screen moved to file-based routing
     const featureScreenMap: Record<string, () => Promise<any>> = {
       budget: () => import('../../features/budget/screens/BudgetHubScreen'),
-      calendar: () => import('../../screens/CalendarScreen'),
+      // calendar: () => import('../../screens/CalendarScreen'), // Moved to file-based routing
       chat: () => import('../../features/chat/screens/ChatScreen'),
       missions: () => import('../../features/missions/screens/MissionBoardScreen'),
       health: () => import('../../features/health/screens/HealthDashboardScreen'),

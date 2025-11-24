@@ -1,6 +1,8 @@
 import { configureStore, combineReducers } from '@reduxjs/toolkit';
 import { persistStore, persistReducer } from 'redux-persist';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useDispatch, useSelector } from 'react-redux';
+import type { TypedUseSelectorHook } from 'react-redux';
 
 // Feature slices
 import authSlice from '../features/auth/store/authSlice';
@@ -13,6 +15,8 @@ import familySlice from '../features/family/store/familySlice';
 import gamificationSlice from '../features/gamification/store/gamificationSlice';
 import healthSlice from '../features/health/store/healthSlice';
 import mealsSlice from '../features/meals/store/mealsSlice';
+import mealStatsSlice from '../features/meals/store/mealStatsSlice';
+import mealPreferencesSlice from '../features/meals/store/preferencesSlice';
 import syncSlice from './syncSlice';
 
 // App middlewares
@@ -42,6 +46,8 @@ const persistConfig = {
     'chat',
     'health',
     'meals',
+    'mealStats',
+    'mealPreferences',
     'sync',
   ],
 };
@@ -58,6 +64,8 @@ const rootReducer = combineReducers({
   gamification: gamificationSlice,
   health: healthSlice,
   meals: mealsSlice,
+  mealStats: mealStatsSlice,
+  mealPreferences: mealPreferencesSlice,
   sync: syncSlice,
 });
 
@@ -101,3 +109,8 @@ export const persistor = persistStore(store);
 // 8. EXPORTED DISPATCH TYPE
 // Now that store exists, we can safely derive AppDispatch.
 export type AppDispatch = typeof store.dispatch;
+
+// 9. TYPED HOOKS
+// These are the hooks you should use throughout the app instead of plain `useDispatch` and `useSelector`
+export const useAppDispatch = () => useDispatch<AppDispatch>();
+export const useAppSelector: TypedUseSelectorHook<RootState> = useSelector;
