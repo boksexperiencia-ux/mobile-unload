@@ -1,27 +1,49 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Stack } from 'expo-router';
+import { Stack, useRouter, useLocalSearchParams } from 'expo-router';
+// Using enhanced version with Phase 3 components
+import { GroceryListScreenEnhanced as GroceryListScreen } from '@/features/meals/screens/GroceryListScreenEnhanced';
+import { StyleSheet } from 'react-native';
+import { ScreenErrorBoundary } from '@/components/ui/ErrorBoundary';
+import { logger } from '@/utils/logger';
 
-export default function GroceryListScreen() {
+export default function GroceryListRoute() {
+  const router = useRouter();
+  const params = useLocalSearchParams();
+  const familyId = params.familyId as string | undefined;
+
+  const handleNavigate = (screen: string, navParams?: any) => {
+    switch (screen) {
+      case 'MealPlanDetail':
+        router.push({
+          pathname: '/meal-plan-detail',
+          params: navParams,
+        });
+        break;
+      case 'PantryManagement':
+        router.push('/pantry');
+        break;
+      default:
+        logger.warn(`Unknown navigation target: ${screen}`);
+    }
+  };
+
   return (
     <>
-      <Stack.Screen options={{ title: 'Grocery List' }} />
-      <SafeAreaView style={styles.container}>
-        <ScrollView style={styles.scrollView}>
-          <View style={styles.header}>
-            <Text style={styles.title}>Grocery List</Text>
-            <Text style={styles.subtitle}>Family shopping made easy</Text>
-          </View>
-
-          <View style={styles.content}>
-            <Text style={styles.placeholder}>
-              Grocery list interface will be implemented here. This will include
-              shared shopping lists, item categories, and smart suggestions.
-            </Text>
-          </View>
-        </ScrollView>
-      </SafeAreaView>
+      <Stack.Screen
+        options={{
+          title: 'Grocery List',
+          headerShown: true,
+        }}
+      />
+      <ScreenErrorBoundary>
+        <SafeAreaView style={styles.container} edges={['bottom', 'left', 'right']}>
+          <GroceryListScreen
+            familyId={familyId}
+            onNavigate={handleNavigate}
+          />
+        </SafeAreaView>
+      </ScreenErrorBoundary>
     </>
   );
 }
@@ -30,31 +52,5 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#f9fafb',
-  },
-  scrollView: {
-    flex: 1,
-  },
-  header: {
-    padding: 20,
-    alignItems: 'center',
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#1f2937',
-    marginBottom: 8,
-  },
-  subtitle: {
-    fontSize: 16,
-    color: '#6b7280',
-  },
-  content: {
-    padding: 20,
-  },
-  placeholder: {
-    fontSize: 14,
-    color: '#6b7280',
-    textAlign: 'center',
-    marginTop: 20,
   },
 });

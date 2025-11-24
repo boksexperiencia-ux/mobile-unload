@@ -1,28 +1,62 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Stack } from 'expo-router';
+import { Stack, useRouter } from 'expo-router';
+import { RecipeFinderScreen } from '@/features/meals/screens/RecipeFinderScreen';
+import { StyleSheet, TouchableOpacity } from 'react-native';
+import { ScreenErrorBoundary } from '@/components/ui/ErrorBoundary';
+import { logger } from '@/utils/logger';
+import { Ionicons } from '@expo/vector-icons';
 
-export default function RecipeFinderScreen() {
+export default function RecipeFinderRoute() {
+  const router = useRouter();
+
+  const handleNavigate = (screen: string, params?: any) => {
+    switch (screen) {
+      case 'RecipeDetail':
+        router.push({
+          pathname: '/recipe-detail',
+          params,
+        });
+        break;
+      case 'CreateRecipe':
+        router.push('/create-recipe');
+        break;
+      case 'EditRecipe':
+        router.push({
+          pathname: '/edit-recipe',
+          params,
+        });
+        break;
+      case 'ImportRecipe':
+        router.push('/import-recipe');
+        break;
+      default:
+        logger.warn(`Unknown navigation target: ${screen}`);
+    }
+  };
+
+  const handleImportPress = () => {
+    router.push('/import-recipe');
+  };
+
   return (
     <>
-      <Stack.Screen options={{ title: 'Recipe Finder' }} />
-      <SafeAreaView style={styles.container}>
-        <ScrollView style={styles.scrollView}>
-          <View style={styles.header}>
-            <Text style={styles.title}>Recipe Finder</Text>
-            <Text style={styles.subtitle}>Discover new family recipes</Text>
-          </View>
-
-          <View style={styles.content}>
-            <Text style={styles.placeholder}>
-              Recipe finder interface will be implemented here. This will
-              include recipe search, filters, favorites, and detailed recipe
-              views.
-            </Text>
-          </View>
-        </ScrollView>
-      </SafeAreaView>
+      <Stack.Screen
+        options={{
+          title: 'Recipe Finder',
+          headerShown: true,
+          headerRight: () => (
+            <TouchableOpacity onPress={handleImportPress} style={{ marginRight: 16 }}>
+              <Ionicons name="download-outline" size={24} color="#2196F3" />
+            </TouchableOpacity>
+          ),
+        }}
+      />
+      <ScreenErrorBoundary>
+        <SafeAreaView style={styles.container} edges={['bottom', 'left', 'right']}>
+          <RecipeFinderScreen onNavigate={handleNavigate} />
+        </SafeAreaView>
+      </ScreenErrorBoundary>
     </>
   );
 }
@@ -31,31 +65,5 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#f9fafb',
-  },
-  scrollView: {
-    flex: 1,
-  },
-  header: {
-    padding: 20,
-    alignItems: 'center',
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#1f2937',
-    marginBottom: 8,
-  },
-  subtitle: {
-    fontSize: 16,
-    color: '#6b7280',
-  },
-  content: {
-    padding: 20,
-  },
-  placeholder: {
-    fontSize: 14,
-    color: '#6b7280',
-    textAlign: 'center',
-    marginTop: 20,
   },
 });

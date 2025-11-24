@@ -1,28 +1,58 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Stack } from 'expo-router';
+import { Stack, useRouter } from 'expo-router';
+import { useAppSelector } from '@/store/hooks';
+// Using enhanced version with Phase 3 components
+import { MealPlannerScreenEnhanced as MealPlannerScreen } from '@/features/meals/screens/MealPlannerScreenEnhanced';
+import { StyleSheet } from 'react-native';
+import { ScreenErrorBoundary } from '@/components/ui/ErrorBoundary';
+import { logger } from '@/utils/logger';
 
-export default function MealPlannerScreen() {
+export default function MealPlannerRoute() {
+  const router = useRouter();
+  const familyId = useAppSelector((state) => state.auth?.user?.familyId || 'family-001');
+
+  const handleNavigate = (screen: string, params?: any) => {
+    switch (screen) {
+      case 'MealPlanDetail':
+        router.push({
+          pathname: '/meal-plan-detail',
+          params,
+        });
+        break;
+      case 'CreateMealPlan':
+        router.push('/create-meal-plan');
+        break;
+      case 'EditMealPlan':
+        router.push({
+          pathname: '/edit-meal-plan',
+          params,
+        });
+        break;
+      case 'GenerateMealPlan':
+        router.push('/generate-meal-plan');
+        break;
+      case 'RecipeFinder':
+        router.push('/recipe-finder');
+        break;
+      default:
+        logger.warn(`Unknown navigation target: ${screen}`);
+    }
+  };
+
   return (
     <>
-      <Stack.Screen options={{ title: 'Meal Planner' }} />
-      <SafeAreaView style={styles.container}>
-        <ScrollView style={styles.scrollView}>
-          <View style={styles.header}>
-            <Text style={styles.title}>Meal Planner</Text>
-            <Text style={styles.subtitle}>Plan your family meals</Text>
-          </View>
-
-          <View style={styles.content}>
-            <Text style={styles.placeholder}>
-              Meal planner interface will be implemented here. This will include
-              recipe finder, meal planning, grocery lists, and pantry
-              management.
-            </Text>
-          </View>
-        </ScrollView>
-      </SafeAreaView>
+      <Stack.Screen
+        options={{
+          title: 'Meal Planner',
+          headerShown: true,
+        }}
+      />
+      <ScreenErrorBoundary>
+        <SafeAreaView style={styles.container} edges={['bottom', 'left', 'right']}>
+          <MealPlannerScreen familyId={familyId} onNavigate={handleNavigate} />
+        </SafeAreaView>
+      </ScreenErrorBoundary>
     </>
   );
 }
@@ -30,32 +60,6 @@ export default function MealPlannerScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f9fafb',
-  },
-  scrollView: {
-    flex: 1,
-  },
-  header: {
-    padding: 20,
-    alignItems: 'center',
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#1f2937',
-    marginBottom: 8,
-  },
-  subtitle: {
-    fontSize: 16,
-    color: '#6b7280',
-  },
-  content: {
-    padding: 20,
-  },
-  placeholder: {
-    fontSize: 14,
-    color: '#6b7280',
-    textAlign: 'center',
-    marginTop: 20,
+    backgroundColor: '#f5f5f5',
   },
 });
