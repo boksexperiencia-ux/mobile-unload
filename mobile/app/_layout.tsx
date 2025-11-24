@@ -11,6 +11,11 @@ import '../src/i18n/config'; // Initialize i18n
 import { useEffect, useState } from 'react';
 import { initializeStorage } from '../src/services/storage/storageInitializer';
 import { View, Text, ActivityIndicator, StyleSheet } from 'react-native';
+import { XPNotification } from '../src/features/meals/components/XPNotification';
+import { AchievementUnlockModal } from '../src/features/meals/components/AchievementUnlockModal';
+import { useAppSelector } from '../src/store/hooks';
+import sounds from '../src/utils/sounds';
+import notifications from '../src/services/gamification/contextualNotifications';
 
 // Suppress SSRProvider warning from NativeBase in React 18
 const originalWarn = console.warn;
@@ -44,6 +49,17 @@ export default function RootLayout() {
             console.log('✅ [_layout.tsx] Offline queue processed');
           } catch (queueError) {
             console.warn('⚠️ [_layout.tsx] Could not process offline queue:', queueError);
+          }
+
+          // Initialize gamification systems
+          try {
+            console.log('🎮 [_layout.tsx] Initializing gamification systems...');
+            await sounds.initialize();
+            await notifications.initialize();
+            await sounds.preload(['xp', 'achievement', 'success']);
+            console.log('✅ [_layout.tsx] Gamification systems initialized');
+          } catch (gamificationError) {
+            console.warn('⚠️ [_layout.tsx] Could not initialize gamification:', gamificationError);
           }
 
           console.log('✅ [_layout.tsx] Setting storageReady to true');
@@ -88,7 +104,9 @@ export default function RootLayout() {
           <SafeAreaProvider>
             <ThemeProvider>
               <AuthProvider>
-                <Slot />
+                <GamificationOverlay>
+                  <Slot />
+                </GamificationOverlay>
                 <StatusBar style="auto" />
               </AuthProvider>
             </ThemeProvider>
@@ -96,6 +114,78 @@ export default function RootLayout() {
         </NativeBaseProvider>
       </PersistGate>
     </Provider>
+  );
+}
+
+// Gamification overlay component for global XP and Achievement notifications
+function GamificationOverlay({ children }: { children: React.ReactNode }) {
+  // Get gamification state from Redux
+  const mealStats = useAppSelector((state) => state.mealStats);
+  const [xpNotification, setXpNotification] = useState<{
+    visible: boolean;
+    amount: number;
+    description?: string;
+    multiplier?: number;
+  }>({ visible: false, amount: 0 });
+
+  const [achievementModal, setAchievementModal] = useState<{
+    visible: boolean;
+    achievement: any | null;
+  }>({ visible: false, achievement: null });
+
+  // Listen for XP changes and show notifications
+  useEffect(() => {
+    if (mealStats?.lastXPGain) {
+      setXpNotification({
+        visible: true,
+        amount: mealStats.lastXPGain.amount || 0,
+        description: mealStats.lastXPGain.description,
+        multiplier: mealStats.lastXPGain.multiplier,
+      });
+
+      // Play sound
+      sounds.playXP(mealStats.lastXPGain.amount).catch((err) => {
+        console.warn('Failed to play XP sound:', err);
+      });
+
+      // Auto-hide after 3 seconds
+      setTimeout(() => {
+        setXpNotification({ visible: false, amount: 0 });
+      }, 3000);
+    }
+  }, [mealStats?.lastXPGain]);
+
+  // Listen for achievement unlocks
+  useEffect(() => {
+    if (mealStats?.lastAchievementUnlocked) {
+      setAchievementModal({
+        visible: true,
+        achievement: mealStats.lastAchievementUnlocked,
+      });
+
+      // Play achievement sound
+      sounds.playAchievement().catch((err) => {
+        console.warn('Failed to play achievement sound:', err);
+      });
+    }
+  }, [mealStats?.lastAchievementUnlocked]);
+
+  return (
+    <>
+      {children}
+
+      {/* Global XP Notification */}
+      <XPNotification {...xpNotification} />
+
+      {/* Global Achievement Modal */}
+      {achievementModal.achievement && (
+        <AchievementUnlockModal
+          isOpen={achievementModal.visible}
+          onClose={() => setAchievementModal({ visible: false, achievement: null })}
+          achievement={achievementModal.achievement}
+        />
+      )}
+    </>
   );
 }
 
