@@ -3,6 +3,7 @@ import { MealsService } from '../services/mealsService';
 import {
   Recipe,
   MealPlan,
+  PlannedMeal,
   PantryItem,
   MealSuggestion,
   FamilyMealPreferences,
@@ -327,6 +328,59 @@ const mealsSlice = createSlice({
     setCurrentMealPlan: (state, action: PayloadAction<MealPlan | null>) => {
       state.currentMealPlan = action.payload;
     },
+    // New meal management actions
+    addMealToPlan: (state, action: PayloadAction<{ mealPlanId: string; meal: PlannedMeal }>) => {
+      const { mealPlanId, meal } = action.payload;
+      const planIndex = state.mealPlans.findIndex(plan => plan.id === mealPlanId);
+
+      if (planIndex !== -1) {
+        state.mealPlans[planIndex].meals.push(meal);
+      }
+
+      if (state.currentMealPlan?.id === mealPlanId) {
+        state.currentMealPlan.meals.push(meal);
+      }
+    },
+    removeMealFromPlan: (state, action: PayloadAction<{ mealPlanId: string; mealId: string }>) => {
+      const { mealPlanId, mealId } = action.payload;
+      const planIndex = state.mealPlans.findIndex(plan => plan.id === mealPlanId);
+
+      if (planIndex !== -1) {
+        state.mealPlans[planIndex].meals = state.mealPlans[planIndex].meals.filter(
+          meal => meal.id !== mealId
+        );
+      }
+
+      if (state.currentMealPlan?.id === mealPlanId) {
+        state.currentMealPlan.meals = state.currentMealPlan.meals.filter(
+          meal => meal.id !== mealId
+        );
+      }
+    },
+    updateMealInPlan: (state, action: PayloadAction<{ mealPlanId: string; mealId: string; updates: Partial<PlannedMeal> }>) => {
+      const { mealPlanId, mealId, updates } = action.payload;
+      const planIndex = state.mealPlans.findIndex(plan => plan.id === mealPlanId);
+
+      if (planIndex !== -1) {
+        const mealIndex = state.mealPlans[planIndex].meals.findIndex(meal => meal.id === mealId);
+        if (mealIndex !== -1) {
+          state.mealPlans[planIndex].meals[mealIndex] = {
+            ...state.mealPlans[planIndex].meals[mealIndex],
+            ...updates,
+          };
+        }
+      }
+
+      if (state.currentMealPlan?.id === mealPlanId) {
+        const mealIndex = state.currentMealPlan.meals.findIndex(meal => meal.id === mealId);
+        if (mealIndex !== -1) {
+          state.currentMealPlan.meals[mealIndex] = {
+            ...state.currentMealPlan.meals[mealIndex],
+            ...updates,
+          };
+        }
+      }
+    },
   },
   extraReducers: (builder) => {
     // Recipes
@@ -549,6 +603,9 @@ export const {
   setRecipeFilters,
   clearRecipeFilters,
   setCurrentMealPlan,
+  addMealToPlan,
+  removeMealFromPlan,
+  updateMealInPlan,
 } = mealsSlice.actions;
 
 export default mealsSlice.reducer;

@@ -10,22 +10,22 @@ import {
   TextInput,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import {
+  fetchPantryItems,
+  createPantryItem,
+  updatePantryItem,
+  deletePantryItem,
+  fetchLowStockItems,
+  fetchExpiringItems,
+} from '../store/mealsSlice';
+import { AddPantryItemModal, PantryItemInput } from '../components/Pantry/AddPantryItemModal';
+import { BarcodeScannerModal } from '../components/Pantry/BarcodeScannerModal';
+import { PantryItem } from '../types/meals';
 
 interface PantryManagementScreenProps {
   familyId?: string;
   onNavigate?: (screen: string, params?: any) => void;
-}
-
-interface PantryItem {
-  id: string;
-  name: string;
-  category: string;
-  quantity: number;
-  unit: string;
-  expirationDate: string;
-  location: string;
-  isLowStock: boolean;
-  addedBy: string;
 }
 
 interface PantryItemCardProps {
@@ -42,11 +42,15 @@ const PantryItemCard: React.FC<PantryItemCardProps> = ({
   onUse,
 }) => {
   const getExpirationStatus = () => {
+    if (!item.expirationDate) {
+      return { status: 'good', color: '#4CAF50', text: 'No expiration' };
+    }
+
     const today = new Date();
     const expDate = new Date(item.expirationDate);
     const diffTime = expDate.getTime() - today.getTime();
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    
+
     if (diffDays < 0) return { status: 'expired', color: '#F44336', text: 'Expired' };
     if (diffDays <= 3) return { status: 'expiring', color: '#FF9800', text: `${diffDays} days left` };
     if (diffDays <= 7) return { status: 'warning', color: '#FFC107', text: `${diffDays} days left` };
@@ -78,9 +82,9 @@ const PantryItemCard: React.FC<PantryItemCardProps> = ({
             </View>
           )}
         </View>
-        
+
         <Text style={styles.itemDetails}>
-          {item.quantity} {item.unit} • {item.category}
+          {item.amount} {item.unit} • {item.category}
         </Text>
         
         <Text style={styles.itemLocation}>
@@ -93,7 +97,9 @@ const PantryItemCard: React.FC<PantryItemCardProps> = ({
           </View>
         </View>
         
-        <Text style={styles.addedBy}>Added by {item.addedBy}</Text>
+        <Text style={styles.addedBy}>
+          Added {new Date(item.createdAt).toLocaleDateString()}
+        </Text>
       </View>
 
       <View style={styles.itemActions}>
@@ -115,44 +121,24 @@ export const PantryManagementScreen: React.FC<PantryManagementScreenProps> = ({
   familyId = 'default',
   onNavigate,
 }) => {
+  const dispatch = useAppDispatch();
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [filterCategory, setFilterCategory] = useState<string>('all');
-  const [pantryItems, setPantryItems] = useState<PantryItem[]>([
-    {
-      id: '1',
-      name: 'Rice',
-      category: 'Grains',
-      quantity: 2,
-      unit: 'lbs',
-      expirationDate: '2024-12-31',
-      location: 'Pantry Shelf 1',
-      isLowStock: false,
-      addedBy: 'Mom',
-    },
-    {
-      id: '2',
-      name: 'Milk',
-      category: 'Dairy',
-      quantity: 1,
-      unit: 'gallon',
-      expirationDate: '2024-11-05',
-      location: 'Refrigerator',
-      isLowStock: true,
-      addedBy: 'Dad',
-    },
-    {
-      id: '3',
-      name: 'Canned Tomatoes',
-      category: 'Canned Goods',
-      quantity: 3,
-      unit: 'cans',
-      expirationDate: '2025-06-15',
-      location: 'Pantry Shelf 2',
-      isLowStock: false,
-      addedBy: 'Sarah',
-    },
-  ]);
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [showScannerModal, setShowScannerModal] = useState(false);
+  const [editingItem, setEditingItem] = useState<PantryItem | null>(null);
+
+  // Get pantry items from Redux store
+  const pantryItems = useAppSelector((state) => state.meals.pantryItems);
+  const loading = useAppSelector((state) => state.meals.loading.pantry);
+
+  // Load pantry items on mount
+  useEffect(() => {
+    dispatch(fetchPantryItems(familyId));
+    dispatch(fetchLowStockItems(familyId));
+    dispatch(fetchExpiringItems({ familyId, days: 7 }));
+  }, [dispatch, familyId]);
 
   const categories = ['all', 'Produce', 'Dairy', 'Meat', 'Grains', 'Canned Goods', 'Frozen', 'Spices', 'Other'];
 
@@ -163,6 +149,7 @@ export const PantryManagementScreen: React.FC<PantryManagementScreenProps> = ({
   });
 
   const expiringItems = filteredItems.filter(item => {
+    if (!item.expirationDate) return false;
     const today = new Date();
     const expDate = new Date(item.expirationDate);
     const diffTime = expDate.getTime() - today.getTime();
@@ -174,18 +161,29 @@ export const PantryManagementScreen: React.FC<PantryManagementScreenProps> = ({
 
   const handleRefresh = async () => {
     setRefreshing(true);
-    // Simulate API call
-    setTimeout(() => {
+    try {
+      await dispatch(fetchPantryItems(familyId)).unwrap();
+      await dispatch(fetchLowStockItems(familyId)).unwrap();
+      await dispatch(fetchExpiringItems({ familyId, days: 7 })).unwrap();
+    } catch (error) {
+      Alert.alert('Error', 'Failed to refresh pantry items');
+    } finally {
       setRefreshing(false);
-    }, 1000);
+    }
   };
 
   const handleEditItem = (item: PantryItem) => {
-    console.log('Edit item:', item);
+    setEditingItem(item);
+    setShowAddModal(true);
   };
 
-  const handleDeleteItem = (itemId: string) => {
-    setPantryItems(items => items.filter(item => item.id !== itemId));
+  const handleDeleteItem = async (itemId: string) => {
+    try {
+      await dispatch(deletePantryItem(itemId)).unwrap();
+      Alert.alert('Success', 'Item removed from pantry');
+    } catch (error) {
+      Alert.alert('Error', 'Failed to remove item');
+    }
   };
 
   const handleUseItem = (itemId: string) => {
@@ -201,11 +199,67 @@ export const PantryManagementScreen: React.FC<PantryManagementScreenProps> = ({
   };
 
   const handleAddItem = () => {
-    console.log('Add new item');
+    setEditingItem(null);
+    setShowAddModal(true);
   };
 
   const handleScanBarcode = () => {
-    console.log('Scan barcode');
+    setShowScannerModal(true);
+  };
+
+  const handleAddPantryItem = async (itemInput: PantryItemInput) => {
+    try {
+      if (editingItem) {
+        // Update existing item
+        await dispatch(updatePantryItem({
+          id: editingItem.id,
+          updates: {
+            name: itemInput.name,
+            category: itemInput.category,
+            amount: itemInput.quantity,
+            unit: itemInput.unit,
+            expirationDate: itemInput.expirationDate.toISOString(),
+            location: itemInput.location,
+          },
+        })).unwrap();
+        Alert.alert('Success', `${itemInput.name} updated!`);
+      } else {
+        // Create new item
+        await dispatch(createPantryItem({
+          familyId,
+          name: itemInput.name,
+          category: itemInput.category,
+          amount: itemInput.quantity,
+          unit: itemInput.unit,
+          expirationDate: itemInput.expirationDate.toISOString(),
+          location: itemInput.location,
+          minimumAmount: Math.max(1, Math.floor(itemInput.quantity * 0.2)), // 20% of current amount as minimum
+        })).unwrap();
+        Alert.alert('Success', `${itemInput.name} added to pantry!`);
+      }
+      setEditingItem(null);
+    } catch (error) {
+      Alert.alert('Error', 'Failed to save item');
+    }
+  };
+
+  const handleBarcodeScan = async (barcode: string) => {
+    // In a real app, you would look up the barcode in a product database
+    // For now, we'll show a confirmation and let the user fill in details
+    Alert.alert(
+      'Barcode Scanned',
+      `Barcode: ${barcode}\n\nWould you like to add this item to your pantry?`,
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Add Item',
+          onPress: () => {
+            // Open add modal with barcode pre-filled (if we had product lookup)
+            setShowAddModal(true);
+          },
+        },
+      ]
+    );
   };
 
   return (
@@ -327,6 +381,20 @@ export const PantryManagementScreen: React.FC<PantryManagementScreenProps> = ({
           ))
         )}
       </ScrollView>
+
+      {/* Add Item Modal */}
+      <AddPantryItemModal
+        visible={showAddModal}
+        onClose={() => setShowAddModal(false)}
+        onAdd={handleAddPantryItem}
+      />
+
+      {/* Barcode Scanner Modal */}
+      <BarcodeScannerModal
+        visible={showScannerModal}
+        onClose={() => setShowScannerModal(false)}
+        onBarcodeScan={handleBarcodeScan}
+      />
     </View>
   );
 };

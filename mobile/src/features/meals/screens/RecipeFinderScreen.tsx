@@ -8,6 +8,7 @@ import {
   RefreshControl,
   TextInput,
   Image,
+  Alert,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useDispatch, useSelector } from 'react-redux';
@@ -21,6 +22,8 @@ import {
   clearRecipeFilters,
 } from '../store/mealsSlice';
 import { Recipe, RecipeFilters } from '../types/meals';
+import { AddToMealPlanModal } from '../components/AddToMealPlanModal';
+import * as Haptics from 'expo-haptics';
 
 interface RecipeFinderScreenProps {
   onNavigate: (screen: string, params?: any) => void;
@@ -30,13 +33,19 @@ interface RecipeCardProps {
   recipe: Recipe;
   onPress: () => void;
   onToggleFavorite: () => void;
+  onAddToMealPlan: () => void;
+  onLongPress: () => void;
 }
 
 const RecipeCard: React.FC<RecipeCardProps> = ({
   recipe,
   onPress,
   onToggleFavorite,
+  onAddToMealPlan,
+  onLongPress,
 }) => {
+  const [showAdded, setShowAdded] = useState(false);
+
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {
       case 'easy':
@@ -67,10 +76,21 @@ const RecipeCard: React.FC<RecipeCardProps> = ({
     }
   };
 
+  const handleAddToMealPlan = () => {
+    onAddToMealPlan();
+    setShowAdded(true);
+    setTimeout(() => setShowAdded(false), 2000);
+  };
+
   const totalTime = recipe.prepTime + recipe.cookTime;
 
   return (
-    <TouchableOpacity style={styles.recipeCard} onPress={onPress}>
+    <TouchableOpacity
+      style={styles.recipeCard}
+      onPress={onPress}
+      onLongPress={onLongPress}
+      delayLongPress={500}
+    >
       {recipe.imageUrl ? (
         <Image source={{ uri: recipe.imageUrl }} style={styles.recipeImage} />
       ) : (
@@ -157,6 +177,22 @@ const RecipeCard: React.FC<RecipeCardProps> = ({
           </View>
         )}
       </View>
+
+      {/* Quick Add Button */}
+      <TouchableOpacity
+        style={styles.quickAddButton}
+        onPress={handleAddToMealPlan}
+      >
+        <Ionicons name="add-circle" size={28} color="#4CAF50" />
+      </TouchableOpacity>
+
+      {/* Added Feedback */}
+      {showAdded && (
+        <View style={styles.addedOverlay}>
+          <Ionicons name="checkmark-circle" size={32} color="#fff" />
+          <Text style={styles.addedText}>Added!</Text>
+        </View>
+      )}
     </TouchableOpacity>
   );
 };
@@ -167,6 +203,8 @@ export const RecipeFinderScreen: React.FC<RecipeFinderScreenProps> = ({
   const dispatch = useDispatch<AppDispatch>();
   const [refreshing, setRefreshing] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
+  const [selectedRecipe, setSelectedRecipe] = useState<Recipe | null>(null);
+  const [showMealPlanModal, setShowMealPlanModal] = useState(false);
 
   const {
     recipes,
@@ -240,6 +278,18 @@ export const RecipeFinderScreen: React.FC<RecipeFinderScreenProps> = ({
   const handleClearFilters = () => {
     dispatch(clearRecipeFilters());
     dispatch(setSearchQuery(''));
+  };
+
+  const handleAddToMealPlan = (recipe: Recipe) => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    setSelectedRecipe(recipe);
+    setShowMealPlanModal(true);
+  };
+
+  const handleLongPress = (recipe: Recipe) => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
+    setSelectedRecipe(recipe);
+    setShowMealPlanModal(true);
   };
 
   const hasActiveFilters = Object.keys(recipeFilters).length > 0 || searchQuery.length > 0;
@@ -328,35 +378,45 @@ export const RecipeFinderScreen: React.FC<RecipeFinderScreenProps> = ({
             recipe={item}
             onPress={() => handleRecipePress(item)}
             onToggleFavorite={() => handleToggleFavorite(item)}
+            onAddToMealPlan={() => handleAddToMealPlan(item)}
+            onLongPress={() => handleLongPress(item)}
           />
         )}
         refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={handleRefresh}
+            colors={['#2196F3']}
+            tintColor="#2196F3"
+          />
         }
         contentContainerStyle={styles.listContainer}
         numColumns={2}
-        columnWrapperStyle={styles.row}
+        columnWrapperStyle={recipes.length > 0 ? styles.row : undefined}
+        key="recipe-grid"
         ListEmptyComponent={
-          <View style={styles.emptyState}>
-            <Ionicons name="restaurant" size={64} color="#E0E0E0" />
-            <Text style={styles.emptyText}>
-              {searchQuery ? 'No recipes found' : 'No recipes available'}
-            </Text>
-            <Text style={styles.emptySubtext}>
-              {searchQuery
-                ? 'Try adjusting your search or filters'
-                : 'Add recipes to start building your collection'
-              }
-            </Text>
-            {!searchQuery && (
-              <TouchableOpacity
-                style={styles.addButton}
-                onPress={() => onNavigate('AddRecipe')}
-              >
-                <Text style={styles.addButtonText}>Add Recipe</Text>
-              </TouchableOpacity>
-            )}
-          </View>
+          !loading ? (
+            <View style={styles.emptyState}>
+              <Ionicons name="restaurant" size={64} color="#E0E0E0" />
+              <Text style={styles.emptyText}>
+                {searchQuery ? 'No recipes found' : 'No recipes available'}
+              </Text>
+              <Text style={styles.emptySubtext}>
+                {searchQuery
+                  ? 'Try adjusting your search or filters'
+                  : 'Add recipes to start building your collection'
+                }
+              </Text>
+              {!searchQuery && (
+                <TouchableOpacity
+                  style={styles.addButton}
+                  onPress={() => onNavigate('AddRecipe')}
+                >
+                  <Text style={styles.addButtonText}>Add Recipe</Text>
+                </TouchableOpacity>
+              )}
+            </View>
+          ) : null
         }
       />
 
@@ -367,6 +427,18 @@ export const RecipeFinderScreen: React.FC<RecipeFinderScreenProps> = ({
       >
         <Ionicons name="add" size={24} color="#fff" />
       </TouchableOpacity>
+
+      {/* Add to Meal Plan Modal */}
+      {selectedRecipe && (
+        <AddToMealPlanModal
+          visible={showMealPlanModal}
+          recipe={selectedRecipe}
+          onClose={() => {
+            setShowMealPlanModal(false);
+            setSelectedRecipe(null);
+          }}
+        />
+      )}
     </View>
   );
 };
@@ -619,6 +691,36 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 8,
+  },
+  quickAddButton: {
+    position: 'absolute',
+    top: 8,
+    right: 8,
+    padding: 4,
+    backgroundColor: 'rgba(255, 255, 255, 0.95)',
+    borderRadius: 16,
+    elevation: 4,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
+  },
+  addedOverlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: 'rgba(76, 175, 80, 0.9)',
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  addedText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '700',
+    marginTop: 8,
   },
 });
 export default RecipeFinderScreen;

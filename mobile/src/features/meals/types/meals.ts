@@ -17,8 +17,8 @@ export interface Recipe {
   reviewCount: number;
   isFavorite: boolean;
   createdBy: string;
-  createdAt: Date;
-  updatedAt: Date;
+  createdAt: string; // ISO 8601 date string
+  updatedAt: string; // ISO 8601 date string
 }
 
 export interface RecipeIngredient {
@@ -52,19 +52,19 @@ export interface MealPlan {
   id: string;
   familyId: string;
   title: string;
-  startDate: Date;
-  endDate: Date;
+  startDate: string; // ISO 8601 date string
+  endDate: string; // ISO 8601 date string
   meals: PlannedMeal[];
   shoppingList: ShoppingListItem[];
   isActive: boolean;
   createdBy: string;
-  createdAt: Date;
-  updatedAt: Date;
+  createdAt: string; // ISO 8601 date string
+  updatedAt: string; // ISO 8601 date string
 }
 
 export interface PlannedMeal {
   id: string;
-  date: Date;
+  date: string; // ISO 8601 date string
   mealType: 'breakfast' | 'lunch' | 'dinner' | 'snack';
   recipeId?: string;
   recipe?: Recipe;
@@ -94,8 +94,8 @@ export interface PantryItem {
   category: string;
   amount: number;
   unit: string;
-  expirationDate?: Date;
-  purchaseDate: Date;
+  expirationDate?: string; // ISO 8601 date string
+  purchaseDate: string; // ISO 8601 date string
   location: string; // pantry, fridge, freezer
   isLowStock: boolean;
   minimumAmount: number;
@@ -103,8 +103,8 @@ export interface PantryItem {
   price?: number;
   store?: string;
   notes?: string;
-  createdAt: Date;
-  updatedAt: Date;
+  createdAt: string; // ISO 8601 date string
+  updatedAt: string; // ISO 8601 date string
 }
 
 export interface MealSuggestion {
@@ -128,15 +128,27 @@ export interface DietaryRestriction {
 export interface FamilyMealPreferences {
   id: string;
   familyId: string;
+  // Dietary Preferences
+  dietaryPreferences: ('omnivore' | 'vegetarian' | 'vegan' | 'pescatarian' | 'flexitarian' | 'keto' | 'paleo')[];
   dietaryRestrictions: DietaryRestriction[];
-  preferredCuisines: string[];
   dislikedIngredients: string[];
+  // Household Settings
+  householdSize: number; // number of people
+  defaultServings: number; // default servings for recipes
+  // Meal Planning Settings
+  preferredCuisines: string[];
   mealPlanningGoals: string[];
+  defaultPlanDuration: number; // days (e.g., 7 for weekly)
+  // Budget Settings
   budgetPerWeek?: number;
+  budgetAlertThreshold?: number; // percentage (e.g., 90 for 90%)
+  // Cooking Preferences
   cookingSkillLevel: 'beginner' | 'intermediate' | 'advanced';
   availableCookingTime: number; // average minutes per day
+  maxPrepTime?: number; // maximum prep time preference in minutes
+  // Kitchen Info
   kitchenEquipment: string[];
-  updatedAt: Date;
+  updatedAt: string; // ISO 8601 date string
 }
 
 export interface RecipeFilters {
@@ -171,8 +183,8 @@ export interface CreateRecipeRequest {
 export interface CreateMealPlanRequest {
   familyId: string;
   title: string;
-  startDate: Date;
-  endDate: Date;
+  startDate: string; // ISO 8601 date string
+  endDate: string; // ISO 8601 date string
   meals: Omit<PlannedMeal, 'id'>[];
 }
 
@@ -182,7 +194,7 @@ export interface CreatePantryItemRequest {
   category: string;
   amount: number;
   unit: string;
-  expirationDate?: Date;
+  expirationDate?: string; // ISO 8601 date string
   location: string;
   minimumAmount: number;
   barcode?: string;

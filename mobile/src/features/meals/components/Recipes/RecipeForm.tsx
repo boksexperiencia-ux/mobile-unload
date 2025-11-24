@@ -5,16 +5,24 @@ import { useTheme } from '../../../../../app/contexts/ThemeContext';
 interface RecipeFormProps {
   onSubmit?: (recipe: any) => void;
   onCancel?: () => void;
+  initialData?: {
+    name?: string;
+    description?: string;
+    ingredients?: string;
+    instructions?: string;
+    prepTime?: string;
+    cookTime?: string;
+  };
 }
 
-export const RecipeForm: React.FC<RecipeFormProps> = ({ onSubmit, onCancel }) => {
+export const RecipeForm: React.FC<RecipeFormProps> = ({ onSubmit, onCancel, initialData }) => {
   const { colors } = useTheme();
-  const [recipeName, setRecipeName] = useState('');
-  const [description, setDescription] = useState('');
-  const [ingredients, setIngredients] = useState('');
-  const [instructions, setInstructions] = useState('');
-  const [prepTime, setPrepTime] = useState('');
-  const [cookTime, setCookTime] = useState('');
+  const [recipeName, setRecipeName] = useState(initialData?.name || '');
+  const [description, setDescription] = useState(initialData?.description || '');
+  const [ingredients, setIngredients] = useState(initialData?.ingredients || '');
+  const [instructions, setInstructions] = useState(initialData?.instructions || '');
+  const [prepTime, setPrepTime] = useState(initialData?.prepTime || '');
+  const [cookTime, setCookTime] = useState(initialData?.cookTime || '');
 
   const handleSubmit = () => {
     if (!recipeName.trim()) {
@@ -37,7 +45,9 @@ export const RecipeForm: React.FC<RecipeFormProps> = ({ onSubmit, onCancel }) =>
   return (
     <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={styles.header}>
-        <Text style={[styles.title, { color: colors.text }]}>Add New Recipe</Text>
+        <Text style={[styles.title, { color: colors.text }]}>
+          {initialData ? 'Edit Recipe' : 'Add New Recipe'}
+        </Text>
       </View>
       
       <View style={styles.form}>
