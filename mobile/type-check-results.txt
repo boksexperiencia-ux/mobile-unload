@@ -1,0 +1,138 @@
+
+> gofam-mobile@1.0.0 type-check
+> tsc --noEmit
+
+src/features/meals/components/AchievementCard.tsx(72,11): error TS2322: Type '{ children: Element; bg: string; borderWidth: number; borderColor: string; borderRadius: "lg"; p: number; mb: number; opacity: 1 | 0.6; transform: { scale: number; }[]; shadow: number; }' is not assignable to type 'IntrinsicAttributes & InterfaceBoxProps<null> & { variant?: unknown; size?: unknown; colorScheme?: ColorSchemeType; } & RefAttributes<unknown>'.
+  Property 'transform' does not exist on type 'IntrinsicAttributes & InterfaceBoxProps<null> & { variant?: unknown; size?: unknown; colorScheme?: ColorSchemeType; } & RefAttributes<unknown>'.
+src/features/meals/components/AddToMealPlanModal.tsx(83,75): error TS2339: Property 'unwrap' does not exist on type '{ payload: { mealPlanId: string; meal: PlannedMeal; }; type: "meals/addMealToPlan"; }'.
+src/features/meals/components/AnimatedEmptyStates/AnimatedEmptyState.tsx(361,8): error TS2552: Cannot find name 'HStack'. Did you mean 'VStack'?
+src/features/meals/components/AnimatedEmptyStates/AnimatedEmptyState.tsx(364,9): error TS2552: Cannot find name 'HStack'. Did you mean 'VStack'?
+src/features/meals/components/AnimatedEmptyStates/AnimatedEmptyState.tsx(375,12): error TS2552: Cannot find name 'HStack'. Did you mean 'VStack'?
+src/features/meals/components/AnimatedEmptyStates/AnimatedEmptyState.tsx(381,13): error TS2552: Cannot find name 'HStack'. Did you mean 'VStack'?
+src/features/meals/components/CompetitionCard.tsx(58,11): error TS2322: Type '{ children: Element; bg: "white"; borderRadius: "lg"; borderWidth: number; borderColor: "primary.500" | "gray.200"; p: number; mb: number; shadow: number; transform: { scale: number; }[]; }' is not assignable to type 'IntrinsicAttributes & InterfaceBoxProps<null> & { variant?: unknown; size?: unknown; colorScheme?: ColorSchemeType; } & RefAttributes<unknown>'.
+  Property 'transform' does not exist on type 'IntrinsicAttributes & InterfaceBoxProps<null> & { variant?: unknown; size?: unknown; colorScheme?: ColorSchemeType; } & RefAttributes<unknown>'.
+src/features/meals/components/DraggableMealCard.tsx(186,14): error TS2304: Cannot find name 'TouchableOpacity'.
+src/features/meals/components/DraggableMealCard.tsx(190,15): error TS2304: Cannot find name 'TouchableOpacity'.
+src/features/meals/components/DraggableMealCard.tsx(437,8): error TS2304: Cannot find name 'ScrollView'.
+src/features/meals/components/DraggableMealCard.tsx(456,9): error TS2304: Cannot find name 'ScrollView'.
+src/features/meals/components/MealAchievementsScreen.tsx(187,17): error TS2322: Type 'boolean | undefined' is not assignable to type 'boolean'.
+  Type 'undefined' is not assignable to type 'boolean'.
+src/features/meals/components/MealCalendar/EnhancedMealCalendar.tsx(289,13): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(props: LinearGradientProps): LinearGradient', gave the following error.
+    Type 'string[]' is not assignable to type 'readonly [ColorValue, ColorValue, ...ColorValue[]]'.
+      Source provides no match for required element at position 0 in target.
+  Overload 2 of 2, '(props: LinearGradientProps, context: any): LinearGradient', gave the following error.
+    Type 'string[]' is not assignable to type 'readonly [ColorValue, ColorValue, ...ColorValue[]]'.
+      Source provides no match for required element at position 0 in target.
+src/features/meals/components/MealCalendar/EnhancedMealCalendar.tsx(457,46): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ breakfast: { primary: string; gradient: string[]; light: string; }; lunch: { primary: string; gradient: string[]; light: string; }; dinner: { primary: string; gradient: string[]; light: string; }; snack: { primary: string; gradient: string[]; light: string; }; }'.
+  No index signature with a parameter of type 'string' was found on type '{ breakfast: { primary: string; gradient: string[]; light: string; }; lunch: { primary: string; gradient: string[]; light: string; }; dinner: { primary: string; gradient: string[]; light: string; }; snack: { primary: string; gradient: string[]; light: string; }; }'.
+src/features/meals/components/MealCalendar/EnhancedMealCalendar.tsx(464,34): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ breakfast: { primary: string; gradient: string[]; light: string; }; lunch: { primary: string; gradient: string[]; light: string; }; dinner: { primary: string; gradient: string[]; light: string; }; snack: { primary: string; gradient: string[]; light: string; }; }'.
+  No index signature with a parameter of type 'string' was found on type '{ breakfast: { primary: string; gradient: string[]; light: string; }; lunch: { primary: string; gradient: string[]; light: string; }; dinner: { primary: string; gradient: string[]; light: string; }; snack: { primary: string; gradient: string[]; light: string; }; }'.
+src/features/meals/components/MealCalendar/MealCalendar.tsx(139,9): error TS2353: Object literal may only specify known properties, and 'status' does not exist in type 'IToastProps'.
+src/features/meals/components/MealPlanPreview.tsx(461,18): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(props: AbstractChartProps & BarChartProps): BarChart', gave the following error.
+    Type '{ data: { labels: string[]; datasets: { data: number[]; }[]; }; width: number; height: number; chartConfig: { backgroundColor: string; backgroundGradientFrom: string; backgroundGradientTo: string; decimalPlaces: number; color: (opacity?: number) => string; labelColor: (opacity?: number) => string; style: { ...; }; }...' is missing the following properties from type 'Readonly<AbstractChartProps & BarChartProps>': yAxisLabel, yAxisSuffix
+  Overload 2 of 2, '(props: AbstractChartProps & BarChartProps, context: any): BarChart', gave the following error.
+    Type '{ data: { labels: string[]; datasets: { data: number[]; }[]; }; width: number; height: number; chartConfig: { backgroundColor: string; backgroundGradientFrom: string; backgroundGradientTo: string; decimalPlaces: number; color: (opacity?: number) => string; labelColor: (opacity?: number) => string; style: { ...; }; }...' is missing the following properties from type 'Readonly<AbstractChartProps & BarChartProps>': yAxisLabel, yAxisSuffix
+src/features/meals/components/MealSwapSheet.tsx(166,40): error TS2339: Property 'name' does not exist on type 'Recipe'.
+src/features/meals/components/MealSwapSheet.tsx(269,63): error TS2561: Object literal may only specify known properties, but 'fats' does not exist in type 'NutritionInfo'. Did you mean to write 'fat'?
+src/features/meals/components/MealSwapSheet.tsx(284,63): error TS2561: Object literal may only specify known properties, but 'fats' does not exist in type 'NutritionInfo'. Did you mean to write 'fat'?
+src/features/meals/components/MealSwapSheet.tsx(299,63): error TS2561: Object literal may only specify known properties, but 'fats' does not exist in type 'NutritionInfo'. Did you mean to write 'fat'?
+src/features/meals/components/MealSwapSheet.tsx(326,9): error TS2353: Object literal may only specify known properties, and 'dayIndex' does not exist in type '{ mealPlanId: string; mealId: string; updates: Partial<PlannedMeal>; }'.
+src/features/meals/components/MealSwapSheet.tsx(391,34): error TS2339: Property 'name' does not exist on type 'Recipe'.
+src/features/meals/components/MealSwapSheet.tsx(452,17): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(props: ScrollViewProps): ScrollView', gave the following error.
+    Type '{ children: Element; maxHeight: number; showsVerticalScrollIndicator: false; }' is not assignable to type 'IntrinsicAttributes & IntrinsicClassAttributes<ScrollView> & Readonly<ScrollViewProps>'.
+      Property 'maxHeight' does not exist on type 'IntrinsicAttributes & IntrinsicClassAttributes<ScrollView> & Readonly<ScrollViewProps>'.
+  Overload 2 of 2, '(props: ScrollViewProps, context: any): ScrollView', gave the following error.
+    Type '{ children: Element; maxHeight: number; showsVerticalScrollIndicator: false; }' is not assignable to type 'IntrinsicAttributes & IntrinsicClassAttributes<ScrollView> & Readonly<ScrollViewProps>'.
+      Property 'maxHeight' does not exist on type 'IntrinsicAttributes & IntrinsicClassAttributes<ScrollView> & Readonly<ScrollViewProps>'.
+src/features/meals/components/Pantry/BarcodeScannerModal.tsx(156,33): error TS7006: Parameter 'barcode' implicitly has an 'any' type.
+src/features/meals/components/RecipeDiscovery/OptimizedRecipeCard.tsx(147,23): error TS2339: Property 'name' does not exist on type 'Recipe'.
+src/features/meals/components/RecipeDiscovery/OptimizedRecipeCard.tsx(167,27): error TS2339: Property 'totalTime' does not exist on type 'Recipe'.
+src/features/meals/components/RecipeDiscovery/VirtualizedRecipeList.tsx(147,7): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(props: FlatListProps<Recipe>): FlatList<Recipe>', gave the following error.
+    Type '(data: Recipe[] | null | undefined, index: number) => { length: number; offset: number; index: number; }' is not assignable to type '(data: ArrayLike<Recipe> | null | undefined, index: number) => { length: number; offset: number; index: number; }'.
+      Types of parameters 'data' and 'data' are incompatible.
+        Type 'ArrayLike<Recipe> | null | undefined' is not assignable to type 'Recipe[] | null | undefined'.
+          Type 'ArrayLike<Recipe>' is missing the following properties from type 'Recipe[]': pop, push, concat, join, and 34 more.
+  Overload 2 of 2, '(props: FlatListProps<Recipe>, context: any): FlatList<Recipe>', gave the following error.
+    Type '(data: Recipe[] | null | undefined, index: number) => { length: number; offset: number; index: number; }' is not assignable to type '(data: ArrayLike<Recipe> | null | undefined, index: number) => { length: number; offset: number; index: number; }'.
+      Types of parameters 'data' and 'data' are incompatible.
+        Type 'ArrayLike<Recipe> | null | undefined' is not assignable to type 'Recipe[] | null | undefined'.
+          Type 'ArrayLike<Recipe>' is missing the following properties from type 'Recipe[]': pop, push, concat, join, and 34 more.
+src/features/meals/components/ShoppingList/SmartShoppingList.tsx(151,9): error TS2353: Object literal may only specify known properties, and 'status' does not exist in type 'IToastProps'.
+src/features/meals/components/ShoppingList/SmartShoppingList.tsx(174,8): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(props: Partial<IPropsSwipeRow<unknown>>): SwipeRow<unknown>', gave the following error.
+    Type '{ children: Element[]; key: string; leftOpenValue: number; rightOpenValue: number; disableLeftSwipe: false; disableRightSwipe: false; }' is not assignable to type 'IntrinsicAttributes & IntrinsicClassAttributes<SwipeRow<unknown>> & Readonly<Partial<IPropsSwipeRow<unknown>>>'.
+      Property 'children' does not exist on type 'IntrinsicAttributes & IntrinsicClassAttributes<SwipeRow<unknown>> & Readonly<Partial<IPropsSwipeRow<unknown>>>'.
+  Overload 2 of 2, '(props: Partial<IPropsSwipeRow<unknown>>, context: any): SwipeRow<unknown>', gave the following error.
+    Type '{ children: Element[]; key: string; leftOpenValue: number; rightOpenValue: number; disableLeftSwipe: false; disableRightSwipe: false; }' is not assignable to type 'IntrinsicAttributes & IntrinsicClassAttributes<SwipeRow<unknown>> & Readonly<Partial<IPropsSwipeRow<unknown>>>'.
+      Property 'children' does not exist on type 'IntrinsicAttributes & IntrinsicClassAttributes<SwipeRow<unknown>> & Readonly<Partial<IPropsSwipeRow<unknown>>>'.
+src/features/meals/components/StreakIndicator.tsx(121,11): error TS2322: Type '{ children: Element; bg: "white"; borderRadius: "lg"; p: number; shadow: number; borderWidth: number; borderColor: "purple.500" | "yellow.500" | "orange.500" | "red.500" | "gray.200" | "gray.400"; transform: { ...; }[]; }' is not assignable to type 'IntrinsicAttributes & InterfaceBoxProps<null> & { variant?: unknown; size?: unknown; colorScheme?: ColorSchemeType; } & RefAttributes<unknown>'.
+  Property 'transform' does not exist on type 'IntrinsicAttributes & InterfaceBoxProps<null> & { variant?: unknown; size?: unknown; colorScheme?: ColorSchemeType; } & RefAttributes<unknown>'.
+src/features/meals/components/TemplateSelector.tsx(393,11): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(props: ScrollViewProps): ScrollView', gave the following error.
+    Type '{ children: Element | Element[]; flex: number; showsVerticalScrollIndicator: false; contentContainerStyle: { paddingHorizontal: number; paddingBottom: number; }; }' is not assignable to type 'IntrinsicAttributes & IntrinsicClassAttributes<ScrollView> & Readonly<ScrollViewProps>'.
+      Property 'flex' does not exist on type 'IntrinsicAttributes & IntrinsicClassAttributes<ScrollView> & Readonly<ScrollViewProps>'.
+  Overload 2 of 2, '(props: ScrollViewProps, context: any): ScrollView', gave the following error.
+    Type '{ children: Element | Element[]; flex: number; showsVerticalScrollIndicator: false; contentContainerStyle: { paddingHorizontal: number; paddingBottom: number; }; }' is not assignable to type 'IntrinsicAttributes & IntrinsicClassAttributes<ScrollView> & Readonly<ScrollViewProps>'.
+      Property 'flex' does not exist on type 'IntrinsicAttributes & IntrinsicClassAttributes<ScrollView> & Readonly<ScrollViewProps>'.
+src/features/meals/hooks/useMealGamification.ts(73,9): error TS2353: Object literal may only specify known properties, and 'status' does not exist in type 'IToastProps'.
+src/features/meals/hooks/useMealGamification.ts(102,11): error TS2353: Object literal may only specify known properties, and 'status' does not exist in type 'IToastProps'.
+src/features/meals/hooks/useMealGamification.ts(170,13): error TS2353: Object literal may only specify known properties, and 'status' does not exist in type 'IToastProps'.
+src/features/meals/hooks/useMealGamification.ts(200,11): error TS2353: Object literal may only specify known properties, and 'status' does not exist in type 'IToastProps'.
+src/features/meals/screens/EditMealPlanScreen.tsx(359,11): error TS2339: Property 'unwrap' does not exist on type '{ payload: { mealPlanId: string; mealId: string; }; type: "meals/removeMealFromPlan"; }'.
+src/features/meals/screens/GroceryListScreenEnhanced.tsx(128,11): error TS2322: Type '(items: GroceryItem[]) => void' is not assignable to type '(items: DraggableItem[]) => void'.
+  Types of parameters 'items' and 'items' are incompatible.
+    Type 'DraggableItem[]' is not assignable to type 'GroceryItem[]'.
+      Type 'DraggableItem' is missing the following properties from type 'GroceryItem': name, category, quantity, unit, and 3 more.
+src/features/meals/screens/GroceryListScreenEnhanced.tsx(229,22): error TS2322: Type '({ label: string; icon: string; onPress: () => void; destructive?: undefined; } | { label: string; icon: string; onPress: () => void; destructive: boolean; })[]' is not assignable to type 'MenuAction[]'.
+  Type '{ label: string; icon: string; onPress: () => void; destructive?: undefined; } | { label: string; icon: string; onPress: () => void; destructive: boolean; }' is not assignable to type 'MenuAction'.
+    Type '{ label: string; icon: string; onPress: () => void; destructive?: undefined; }' is not assignable to type 'MenuAction'.
+      Types of property 'icon' are incompatible.
+        Type 'string' is not assignable to type '"gift" | "warning" | "alert" | "cart" | "car" | "flash" | "home" | "medical" | "game-controller" | "basket" | "school" | "person" | "shield" | "card" | "ellipsis-horizontal" | ... 1342 more ... | undefined'.
+src/features/meals/screens/GroceryListScreenEnhanced.tsx(538,15): error TS2322: Type '"noSearchResults" | "noGroceries"' is not assignable to type 'EmptyStateType'.
+  Type '"noGroceries"' is not assignable to type 'EmptyStateType'.
+src/features/meals/screens/MealPlannerScreenEnhanced.tsx(42,10): error TS2724: '"../components/MealsSkeleton"' has no exported member named 'MealsSkeleton'. Did you mean 'MealPlanSkeleton'?
+src/features/meals/screens/MealPlannerScreenEnhanced.tsx(243,26): error TS2339: Property 'isFavorite' does not exist on type 'PlannedMeal'.
+src/features/meals/screens/MealPlannerScreenEnhanced.tsx(442,15): error TS2322: Type '"noActivePlans" | "noPlans"' is not assignable to type 'EmptyStateType'.
+  Type '"noActivePlans"' is not assignable to type 'EmptyStateType'.
+src/features/meals/screens/MealPlannerScreenEnhanced.tsx(471,9): error TS2322: Type '{ id: string; name: string; meals: never[]; }[]' is not assignable to type 'MealTemplate[]'.
+  Type '{ id: string; name: string; meals: never[]; }' is missing the following properties from type 'MealTemplate': description, icon, mealTypes, recipes
+src/features/meals/screens/MealPlannerScreenEnhanced.tsx(472,9): error TS2322: Type '{ id: string; name: string; meals: never[]; }[]' is not assignable to type 'SmartSuggestion[]'.
+  Type '{ id: string; name: string; meals: never[]; }' is missing the following properties from type 'SmartSuggestion': recipe, reason, confidence
+src/features/meals/screens/MealPlanOnboardingScreen.tsx(22,16): error TS2694: Namespace 'global.JSX' has no exported member 'Element'.
+src/features/meals/screens/MealPreferencesScreen.tsx(258,50): error TS7006: Parameter 'allergy' implicitly has an 'any' type.
+src/features/meals/screens/MealPreferencesScreen.tsx(476,27): error TS2322: Type 'unknown' is not assignable to type 'boolean | undefined'.
+src/features/meals/screens/ShoppingListScreen.tsx(108,35): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/features/meals/services/mealsApi.ts(114,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/features/meals/services/mealsApi.ts(115,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/features/meals/services/mealsApi.ts(138,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/features/meals/services/mealsApi.ts(175,7): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/features/meals/services/mealsApi.ts(258,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/features/meals/services/mealsApi.ts(259,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/features/meals/services/mealsApi.ts(282,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/features/meals/services/mealsApi.ts(318,11): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/features/meals/services/mealsApi.ts(348,11): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/features/meals/services/mealsApi.ts(357,11): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/features/meals/services/mealsApi.ts(366,11): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/features/meals/services/mealsApi.ts(378,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/features/meals/services/mealsApi.ts(379,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/features/meals/services/mealsApi.ts(384,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/features/meals/services/mealsApi.ts(385,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/features/meals/services/mealsApi.ts(500,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/features/meals/services/mealsApi.ts(502,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/features/meals/services/mealsApi.ts(503,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/features/meals/services/mealsApi.ts(526,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/features/meals/services/mealsApi.ts(675,9): error TS2322: Type 'Date' is not assignable to type 'string'.
+src/features/meals/services/mealSwapService.ts(32,16): error TS2339: Property 'mealType' does not exist on type 'Recipe'.
+src/features/meals/services/mealSwapService.ts(65,29): error TS2339: Property 'dietaryTags' does not exist on type 'Recipe'.
+src/features/meals/services/mealSwapService.ts(123,29): error TS2339: Property 'dietaryTags' does not exist on type 'Recipe'.
+src/features/meals/services/mealSwapService.ts(206,29): error TS2339: Property 'mealType' does not exist on type 'Recipe'.
+src/features/meals/services/mealSwapService.ts(297,9): error TS2352: Conversion of type '({ id: string; name: string; mealType: string; prepTime: number; cookTime: number; difficulty: "easy"; servings: number; ingredients: never[]; instructions: never[]; nutrition: { calories: number; protein: number; carbs: number; fats: number; fiber: number; }; ... 4 more ...; tags: string[]; } | { ...; })[]' to type 'Recipe[]' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Type '{ id: string; name: string; mealType: string; prepTime: number; cookTime: number; difficulty: "easy"; servings: number; ingredients: never[]; instructions: never[]; nutrition: { calories: number; protein: number; carbs: number; fats: number; fiber: number; }; ... 4 more ...; tags: string[]; } | { ...; }' is not comparable to type 'Recipe'.
+    Object literal may only specify known properties, and 'name' does not exist in type 'Recipe'.
+src/features/meals/services/mockMealsData.ts(907,14): error TS2739: Type '{ id: string; familyId: string; dietaryRestrictions: ({ id: string; name: string; type: "allergy"; severity: "severe"; description: string; } | { id: string; name: string; type: "intolerance"; severity: "mild"; description: string; })[]; ... 7 more ...; updatedAt: string; }' is missing the following properties from type 'FamilyMealPreferences': dietaryPreferences, householdSize, defaultServings, defaultPlanDuration
+src/features/meals/services/shoppingListService.ts(42,36): error TS1117: An object literal cannot have multiple properties with the same name.
+src/features/meals/services/shoppingListService.ts(50,3): error TS1117: An object literal cannot have multiple properties with the same name.
