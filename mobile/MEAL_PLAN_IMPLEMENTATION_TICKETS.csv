@@ -1,0 +1,474 @@
+Epic,Ticket ID,Title,Priority,Story Points,Description,Acceptance Criteria,Dependencies,Tags
+"Epic 1: Critical Meal Plan Builder",MP-101,Create Edit Meal Plan Screen,Critical,8,"Implement the /edit-meal-plan route and screen with interactive calendar view for adding/editing meals in a meal plan.
+
+This is the most critical missing piece - users can create meal plans but cannot add meals to them.","- Edit meal plan screen accessible via /edit-meal-plan route
+- Accepts mealPlanId as route param
+- Displays week view calendar grid
+- Shows Breakfast/Lunch/Dinner/Snacks columns
+- Empty slots show [+ Add] button
+- Occupied slots show meal card with title, time, calories
+- Each meal card has [...] menu (edit, delete, swap)
+- Bottom action bar with 'Generate Shopping List' button
+- Implements horizontal swipe between weeks
+- Loads meal plan data from Redux store
+- Updates are persisted to Redux + backend",None,"meal-planning,critical,ui,calendar"
+"Epic 1: Critical Meal Plan Builder",MP-102,Implement Meal Plan Calendar Component,Critical,5,"Create reusable MealPlanCalendar component that displays a weekly grid view of meals with support for adding, editing, and rearranging meals.","- Component accepts: startDate, endDate, meals[], onSlotPress, onMealPress callbacks
+- Renders week grid with days as rows
+- Columns: Breakfast, Lunch, Dinner, Snacks
+- Empty slots clickable to add meal
+- Existing meals show as cards with: image, title, prep time, calories
+- Supports drag-and-drop meal rearrangement (Phase 2)
+- Responsive layout for mobile screens
+- Shows current day indicator
+- Includes week navigation (prev/next arrows)
+- Handles loading and error states",None,"meal-planning,critical,component,calendar"
+"Epic 1: Critical Meal Plan Builder",MP-103,Create Meal Picker Bottom Sheet,Critical,8,"Implement modal/bottom sheet that allows users to select a recipe or quick-add a meal when tapping [+ Add] on calendar slots.","- Bottom sheet slides up from bottom
+- Header shows 'Add Meal - [Day] [MealType]'
+- Search bar at top to filter recipes
+- Quick Add section with common meal buttons (Salad, Pasta, Soup, etc.)
+- Recent Recipes section (last 10 used)
+- Favorites section (starred recipes)
+- Browse All Recipes button → navigates to RecipeFinder
+- Each recipe shows: image, title, time, servings, calories
+- Tap recipe → adds to meal plan slot
+- Success feedback (toast/animation)
+- Close button and backdrop dismiss
+- Handles empty states (no recent, no favorites)
+- Supports search with debouncing",None,"meal-planning,critical,modal,ui"
+"Epic 1: Critical Meal Plan Builder",MP-104,Implement Shopping List Generation,Critical,8,"Build service and UI to generate shopping lists from meal plans by aggregating all recipe ingredients, grouping by category, and calculating quantities.","- ShoppingListService.generateFromMealPlan(mealPlanId) function
+- Aggregates ingredients from all recipes in plan
+- Combines duplicate ingredients (e.g., 2 recipes need eggs → 1 line item)
+- Smart unit conversion (e.g., 2 cups + 1 pint = 3 cups)
+- Groups items by category (Produce, Dairy, Meat, Pantry, etc.)
+- Calculates estimated total cost (if price data available)
+- Shows item count per category
+- Items are checkable (mark as purchased)
+- Supports editing quantities
+- [Share] button exports to text/email
+- Persists checked state
+- Updates when meal plan changes
+- UI shows category sections with expand/collapse",None,"meal-planning,critical,service,shopping-list"
+"Epic 1: Critical Meal Plan Builder",MP-105,Replace Date Text Inputs with Native Date Picker,Critical,3,"Replace manual YYYY-MM-DD text input fields with native date picker for better mobile UX and error prevention.","- Replace TextInput with DateTimePicker from @react-native-community/datetimepicker
+- Works on both iOS and Android
+- Shows calendar icon button that triggers picker
+- Selected date displays in readable format (e.g., 'Mon, Jan 20, 2025')
+- Start date picker
+- End date picker
+- Validates end date > start date
+- Shows error message for invalid range
+- Maintains existing functionality
+- Applied in: create-meal-plan.tsx, generate-meal-plan.tsx, any other date inputs",None,"meal-planning,critical,ui,date-picker"
+"Epic 1: Critical Meal Plan Builder",MP-106,Add 'Add to Meal Plan' from Recipe Detail,Critical,5,"Enable users to add a recipe directly to a meal plan from the Recipe Detail screen.","- Recipe Detail screen shows [+ Add to Meal Plan] button prominently
+- Button opens Quick Add Modal
+- Modal shows:
+  - Dropdown to select existing meal plan (or 'Create New')
+  - Date picker (defaults to today)
+  - Meal type selector (Breakfast/Lunch/Dinner/Snack chips)
+  - Servings adjuster (defaults to recipe servings)
+- [Add] button adds recipe to selected plan
+- Success toast: 'Added to [Plan Name]' with [View Plan] action
+- If 'Create New' selected → navigates to create-meal-plan with recipeId param
+- Handles no existing plans (shows 'Create your first plan' message)
+- Updates Redux store optimistically",None,"meal-planning,critical,recipe,modal"
+"Epic 1: Critical Meal Plan Builder",MP-107,Connect Recipe Finder to Meal Plans,Critical,3,"Add ability to add recipes from Recipe Finder grid directly to meal plans without opening detail view.","- Each recipe card in RecipeFinder shows quick action button [+]
+- Long-press recipe card shows action menu with 'Add to Meal Plan'
+- Opens same Quick Add Modal as Recipe Detail
+- Maintains context (user stays in Recipe Finder)
+- Adds haptic feedback on long-press
+- Success indicator on recipe card after adding
+- Updates recent recipes in meal picker
+- Works with search results and filtered recipes",MP-106,"meal-planning,critical,recipe-finder"
+"Epic 2: Core UX Enhancements",MP-201,Create Onboarding Flow for Meal Planning,High,5,"Implement first-time user onboarding with coach marks explaining meal planning features.","- Detects first time user visits /meal-planner
+- Shows 3-step coach marks overlay:
+  1. 'Create meal plans manually or with AI'
+  2. 'Add recipes to calendar'
+  3. 'Generate shopping lists automatically'
+- Uses spotlight effect highlighting relevant UI
+- [Next] [Skip] buttons
+- Final step has [Get Started] button
+- Marks onboarding as completed in AsyncStorage
+- Can be re-triggered from settings
+- Animated transitions between steps
+- Works on different screen sizes","MP-101,MP-103","meal-planning,high,onboarding,tutorial"
+"Epic 2: Core UX Enhancements",MP-202,Implement Meal Plan Templates,High,8,"Create system for pre-built meal plan templates that users can use as starting points.","- Template selection UI in create flow
+- 4 built-in templates:
+  1. 'Busy Week' - 7 days, quick/easy meals (< 30 min)
+  2. 'Family Favorites' - popular family-friendly recipes
+  3. 'Budget Friendly' - low-cost meals
+  4. 'Healthy & Balanced' - nutritionally optimized
+- Each template card shows: preview image, description, # meals, est. cost, prep time
+- User can select template → customizes → creates plan
+- Template data stored in /constants/mealPlanTemplates.ts
+- Includes sample recipes for each template
+- User can save custom plans as personal templates
+- Templates stored in Redux + backend
+- Filtering templates by dietary preference","MP-101,MP-103","meal-planning,high,templates"
+"Epic 2: Core UX Enhancements",MP-203,Create User Preferences Screen,High,5,"Build preferences screen for dietary restrictions, allergies, household size, and meal planning settings.","- New route: /meal-preferences
+- Accessible from meal planner settings
+- Sections:
+  1. Dietary Preferences (Vegetarian, Vegan, Pescatarian, etc.)
+  2. Allergies & Restrictions (multi-select: nuts, dairy, gluten, etc.)
+  3. Household Size (number of people, default servings)
+  4. Meal Planning Settings (default plan duration, preferred cuisines)
+  5. Budget Settings (weekly budget, price alerts)
+- Multi-select chips for preferences
+- Number input for household size
+- Slider for budget
+- Save button persists to Redux + backend
+- AI meal generation uses these preferences
+- Recipe recommendations filtered by preferences
+- Shows impact preview (X recipes match your preferences)",None,"meal-planning,high,settings,preferences"
+"Epic 2: Core UX Enhancements",MP-204,Add Meal Plan Preview Before Creation,High,3,"Show preview of meal plan with summary stats before user commits to creating it (especially for AI-generated plans).","- After AI generation completes → shows preview screen
+- Preview displays:
+  - Mini calendar view of all meals
+  - Nutrition summary (total calories, protein, carbs, fats per day avg)
+  - Estimated total cost
+  - Cuisine variety chart
+  - Prep time distribution
+- Action buttons: [Accept & Create] [Regenerate] [Customize]
+- [Accept] → creates plan, navigates to edit view
+- [Regenerate] → runs AI again with same params
+- [Customize] → goes to edit view in draft mode
+- Preview also shown for template-based plans
+- Swipeable carousel to preview each day",MP-101,"meal-planning,high,preview,ai"
+"Epic 2: Core UX Enhancements",MP-205,Implement Drag & Drop Meal Rearrangement,High,8,"Add drag-and-drop functionality to calendar view for easy meal rearrangement.","- Uses react-native-gesture-handler and react-native-reanimated
+- Long-press meal card enters drag mode
+- Visual feedback: card lifts with shadow, other slots highlight
+- Can drag to any slot in calendar
+- Swaps meals if target slot occupied (or shows swap confirmation)
+- Auto-scroll when dragging near screen edges
+- Releases outside calendar → cancels (snaps back)
+- Haptic feedback on grab, drop, invalid drop
+- Works across different days and meal types
+- Updates Redux store on drop
+- Undo toast appears after rearrangement
+- Disabled during loading states","MP-101,MP-102","meal-planning,high,gestures,drag-drop"
+"Epic 2: Core UX Enhancements",MP-206,Create Meal Swap Feature,High,5,"Allow users to swap a meal with AI-suggested alternatives based on similar characteristics.","- [...] menu on meal card includes 'Swap Meal'
+- Opens Meal Swap Sheet showing 3-5 alternatives
+- Alternatives match: meal type, difficulty, prep time range, dietary prefs
+- Each alternative shows: image, title, time, match score %
+- Tap alternative → replaces original meal
+- [Find More] button opens full recipe finder with filters pre-applied
+- Swap reasons: 'Already had this week', 'Don't have ingredients', 'Want variety'
+- Tracks swap patterns to improve suggestions
+- Swap history saved (can undo)
+- Updates shopping list automatically",MP-103,"meal-planning,high,ai,smart-features"
+"Epic 2: Core UX Enhancements",MP-207,Enhance AI Generation with Advanced Options,High,5,"Add more customization options to AI meal plan generation for better personalization.","- Existing generate screen gets expandable 'Advanced Options' section
+- Options include:
+  - Budget constraint ($ per day slider)
+  - Cuisine preferences (multi-select: Italian, Mexican, Asian, etc.)
+  - Cooking skill level (Beginner/Intermediate/Advanced)
+  - Max prep time (slider: 15-120 min)
+  - Leftover preference (minimize/balance/maximize)
+  - Variety vs favorites (slider)
+- Uses preferences from MP-203 as defaults
+- Each option has info icon with explanation
+- [Reset to Defaults] button
+- Options persist for next generation
+- AI model weights generation based on options
+- Shows estimated plan quality score before generating",MP-203,"meal-planning,high,ai,preferences"
+"Epic 3: Gamification System",MP-301,Implement XP and Leveling System,Medium,8,"Create core gamification engine with XP points, levels, and progression tracking for meal planning activities.","- XP system with actions:
+  - Complete meal (checked off): +10 XP
+  - Upload meal photo: +20 XP
+  - Rate a meal: +5 XP
+  - Complete full day: +25 XP
+  - Complete full week: +100 XP
+  - Try new recipe: +15 XP
+- Level system: 100 XP per level (exponential curve)
+- User profile shows: Level, XP bar, next level requirement
+- XP gain animations with floating +10 text
+- Level up modal with confetti animation
+- Tracks lifetime XP and current level
+- XP multipliers for streaks (2x at 7 days, 3x at 30 days)
+- Leaderboard shows family member levels
+- Redux slice: mealStatsSlice.ts for XP/level state
+- Backend API to persist and sync XP",None,"gamification,medium,xp,leveling"
+"Epic 3: Gamification System",MP-302,Create Achievement Badge System,Medium,8,"Implement achievement/badge system with unlockable badges for reaching meal planning milestones.","- Achievement types:
+  - 🔥 Meal Streak (7, 14, 30, 100 days)
+  - 👨‍🍳 Master Chef (complete 50, 100, 500 meals)
+  - 💰 Budget Hero (save $100, $500, $1000)
+  - 🌍 World Cuisine (try 5, 10, 20 cuisines)
+  - 📸 Food Photographer (upload 25, 50, 100 photos)
+  - 🥗 Healthy Habits (complete 30 healthy meals)
+  - 👨‍👩‍👧‍👦 Family Chef (cook with 3+ family members)
+- Each badge has 3 tiers (Bronze/Silver/Gold)
+- Achievement unlock modal with animation
+- Achievements screen shows all badges (locked/unlocked)
+- Progress bars for in-progress achievements
+- Rarity indicators (common, rare, epic, legendary)
+- Share achievement to family chat
+- Backend tracks achievement progress
+- Push notification on unlock","MP-301","gamification,medium,achievements,badges"
+"Epic 3: Gamification System",MP-303,Implement Streak Tracking,Medium,5,"Build streak tracking system that monitors consecutive days of meal plan completion.","- Tracks daily streak (consecutive days with completed meals)
+- Minimum: 1 meal completed per day to maintain streak
+- Streak counter visible on dashboard
+- Flame emoji indicator: 🔥 × 7 (days)
+- Streak freeze feature (1 free day skip, earned at 30-day streak)
+- Daily reminder notification if streak at risk
+- Weekly summary of streak performance
+- Streak recovery window (grace period of 4 hours past midnight)
+- Longest streak achievement saved
+- Streak milestone celebrations (7, 14, 30, 60, 100 days)
+- Streak indicator on meal planner header
+- Family streak competition leaderboard","MP-301","gamification,medium,streaks,engagement"
+"Epic 3: Gamification System",MP-304,Create Weekly Challenges System,Medium,8,"Implement weekly challenges that encourage specific meal planning behaviors with bonus XP rewards.","- New weekly challenge generated every Monday
+- Challenge types:
+  - 🎯 Complete full week plan: +100 XP
+  - 💰 Stay under budget: +50 XP
+  - 🥗 Try 3 new recipes: +75 XP
+  - 🏆 Zero food waste: +150 XP
+  - 🌶️ Cook 5 different cuisines: +80 XP
+  - 📸 Photo all meals: +100 XP
+- Challenge card on dashboard shows progress
+- Push notification when challenge available
+- Progress tracked automatically
+- Completion modal with reward animation
+- Challenges tab shows: current, upcoming, completed
+- Family challenges (collaborative goals)
+- Bonus XP multiplier for completing all challenges in month
+- Challenge history and statistics",MP-301,"gamification,medium,challenges,engagement"
+"Epic 3: Gamification System",MP-305,Build Family Competition Leaderboard,Medium,5,"Create family leaderboard showing XP rankings, achievements, and friendly competition features.","- Leaderboard screen accessible from meal planner
+- Shows family members ranked by:
+  - Total XP (default)
+  - Current streak
+  - Achievements unlocked
+  - Meals completed this week
+- Each entry shows: avatar, name, level, XP, badges
+- User's position highlighted
+- Toggle between weekly and all-time rankings
+- Crown emoji for #1 position
+- Animated position changes
+- [View Profile] taps show member's stats
+- Weekly winner announcement (Sunday night)
+- Family total stats section (combined XP, meals, etc.)
+- Filter options: This Week / This Month / All Time
+- Confetti animation for taking #1 spot","MP-301,MP-302","gamification,medium,leaderboard,family"
+"Epic 3: Gamification System",MP-306,Implement Reward Unlocks System,Medium,5,"Create reward system where users unlock premium features, recipes, and customization options through progression.","- Rewards unlock at specific levels:
+  - Level 5: Premium recipe collection 1
+  - Level 10: Custom meal plan themes
+  - Level 15: Advanced nutrition analytics
+  - Level 20: Premium recipe collection 2
+  - Level 25: Meal prep optimizer
+  - Level 30: Recipe creation tools
+- Rewards screen shows locked/unlocked items
+- Lock icon on premium features with level requirement
+- Progress bar showing level to next unlock
+- Unlock modal with description of reward
+- Some rewards unlock via achievements (not just level)
+- Premium recipes marked with ✨ icon
+- Family pool rewards (all members contribute to unlock)
+- Reward preview (demo before unlock)
+- Share unlocks with family","MP-301,MP-302","gamification,medium,rewards,progression"
+"Epic 4: Polish & Optimization",MP-401,Add Meal Completion Photo Upload,Medium,5,"Allow users to upload photos when marking meals as complete for visual history and engagement.","- When checking off completed meal → shows camera option
+- Options: Take Photo / Choose from Library / Skip
+- Photo attached to meal completion record
+- Thumbnail appears on calendar view
+- Tap thumbnail → full screen image view
+- Image stored in AsyncStorage + cloud backup
+- Compression before upload (optimize size)
+- Meal photo gallery screen (all photos in grid)
+- Share photo to family chat
+- Photo earns +20 XP (bonus for engagement)
+- Photos included in weekly summary
+- Delete photo option","MP-301","meal-planning,medium,photos,engagement"
+"Epic 4: Polish & Optimization",MP-402,Create Meal Rating System,Medium,3,"Enable users to rate completed meals to improve future recommendations.","- After marking meal complete → optional rating prompt
+- 5-star rating system
+- Quick feedback options: 'Too hard', 'Took too long', 'Delicious!', 'Would make again'
+- Optional text note field
+- Ratings stored per meal instance (can rate same recipe differently)
+- Average rating shown on recipe cards
+- AI uses ratings for future suggestions
+- Family ratings aggregated (family favorites)
+- [Rate Later] option (notification reminder)
+- Rating history in user profile
+- Export ratings for recipe discovery","MP-301","meal-planning,medium,rating,feedback"
+"Epic 4: Polish & Optimization",MP-403,Implement Smart Meal Suggestions,Medium,8,"Build AI-powered suggestion engine that recommends meals based on history, preferences, and context.","- Suggestions shown in meal picker as top section
+- Factors considered:
+  - Previously highly-rated recipes
+  - Meal type and time of day
+  - Ingredients already in pantry
+  - Recently purchased groceries
+  - Seasonal ingredients
+  - Weather (comfort food on cold days)
+  - Day of week patterns (Taco Tuesday)
+  - Time since last made
+- 'Why this suggestion?' tooltip explains reasoning
+- 3-5 suggestions per slot
+- Refresh button for new suggestions
+- Improves over time with more data
+- Uses collaborative filtering (family preferences)
+- Fallback to popular recipes for new users
+- Cache suggestions for offline use","MP-103,MP-203","meal-planning,medium,ai,recommendations"
+"Epic 4: Polish & Optimization",MP-404,Add Nutrition Tracking Dashboard,Medium,8,"Create nutrition analytics dashboard showing daily/weekly nutritional data from meal plans.","- Nutrition tab in meal planner
+- Shows daily breakdown:
+  - Calories (target vs actual)
+  - Macros: Protein, Carbs, Fat (pie chart)
+  - Micronutrients: Vitamins, Minerals
+- Weekly trends (line charts)
+- Color coding: green (on target), yellow (close), red (off target)
+- Set personal nutrition goals
+- Compares to recommended daily values
+- Export nutrition report (PDF)
+- Integration with Apple Health / Google Fit
+- Meal-by-meal contribution view
+- Nutrition score (0-100) based on balance
+- Tips for improving nutrition","MP-203","meal-planning,medium,nutrition,analytics"
+"Epic 4: Polish & Optimization",MP-405,Implement Meal Prep Planning,Medium,5,"Add meal prep mode that groups recipes by prep steps and optimizes cooking workflow.","- [Meal Prep Mode] toggle on weekly view
+- Groups meals by:
+  - Prep day (batch cook Sunday)
+  - Shared ingredients
+  - Similar techniques (all oven meals together)
+- Generates prep timeline:
+  - Sunday: Chop vegetables, marinate chicken
+  - Monday: Assemble salads
+- Shows time savings vs cooking daily
+- Batch cooking indicators on recipes
+- Container recommendations for storage
+- Reheating instructions per meal
+- Prep checklist with checkboxes
+- Optimized shopping for prep (bulk quantities)
+- Meal prep tips and tricks","MP-101,MP-104","meal-planning,medium,meal-prep,optimization"
+"Epic 4: Polish & Optimization",MP-406,Add Share Meal Plan Feature,Medium,3,"Enable users to share meal plans with family members or export to external apps.","- [Share] button on meal plan detail
+- Share options:
+  - Share with family member (in-app)
+  - Export to calendar app (iCal format)
+  - Export as PDF (printable)
+  - Share link (view-only web URL)
+  - Share to social media (Pinterest-style image)
+- PDF includes: calendar view, recipes, shopping list
+- Calendar export creates events with recipe links
+- Shared plans have collaboration options (family can edit)
+- Track who views shared plans
+- Share individual recipes from plan
+- QR code for quick sharing",MP-101,"meal-planning,medium,sharing,export"
+"Epic 4: Polish & Optimization",MP-407,Create Meal Plan History & Analytics,Medium,5,"Build history view showing past meal plans with statistics and insights.","- History tab in meal planner
+- List of past meal plans (most recent first)
+- Each shows: date range, completion %, favorite meals
+- Filter by: completed, in-progress, archived
+- Search past plans
+- Analytics page:
+  - Total meals planned vs completed
+  - Favorite recipes (most cooked)
+  - Average weekly spend
+  - Cuisine diversity chart
+  - Cooking time trends
+  - Waste reduction stats
+- [Repeat Plan] button to recreate past plan
+- Compare periods (this month vs last month)
+- Export history data (CSV)","MP-101","meal-planning,medium,history,analytics"
+"Epic 4: Polish & Optimization",MP-408,Optimize Performance & Offline Support,Medium,8,"Improve app performance, add offline capabilities, and optimize for low-end devices.","- Implement virtualized lists for recipe scrolling
+- Lazy load images with progressive loading
+- Cache meal plans and recipes in Redux Persist
+- Offline mode indicator
+- Queue actions when offline (sync when back online)
+- Optimize bundle size (code splitting)
+- Reduce re-renders with React.memo
+- Debounce search inputs
+- Preload next week's meal data
+- Optimize images (WebP format, responsive sizes)
+- Background sync for meal completions
+- Performance monitoring (track FPS, load times)
+- Works on devices from 2GB RAM
+- Fast startup (< 3 seconds to interactive)","MP-101,MP-103","meal-planning,medium,performance,offline"
+"Epic 4: Polish & Optimization",MP-409,Add Cooking Timer & Assistant,Medium,5,"Integrate cooking timers and step-by-step cooking assistant within meal detail view.","- When viewing meal detail → [Start Cooking] button
+- Cooking mode screen:
+  - Step-by-step instructions (large text)
+  - Timer buttons for timed steps
+  - [Next Step] / [Previous Step] navigation
+  - Hands-free mode (voice commands)
+  - Keep screen awake during cooking
+- Multiple simultaneous timers (pasta + sauce)
+- Timer notifications (sound + vibration)
+- Pause/resume timers
+- Ingredient checklist (tick off as used)
+- Tips and techniques per step
+- Video tutorials for complex steps
+- Mark step complete → progress indicator
+- [Done Cooking] → prompts for photo + rating","MP-101","meal-planning,medium,cooking,timers"
+"Epic 4: Polish & Optimization",MP-410,Implement Budget Tracking & Alerts,Medium,5,"Add budget tracking for meal plans with cost estimates, alerts, and cost-saving suggestions.","- Set weekly/monthly meal budget in preferences
+- Each recipe has estimated cost (from ingredient prices)
+- Meal plan shows running total cost
+- Budget indicator: progress bar with current spend
+- Color coding: green (under budget), yellow (near limit), red (over)
+- Cost breakdown by category (produce, meat, etc.)
+- [Optimize Budget] suggests cheaper alternatives
+- Alert when adding meal exceeds budget
+- Historical spending trends
+- Cost per serving calculations
+- Compare plan costs (this week vs avg)
+- Tips for reducing costs without sacrificing nutrition
+- Store price comparison (if available)","MP-104,MP-203","meal-planning,medium,budget,finance"
+"Epic 5: Testing & Quality",MP-501,Write Unit Tests for Meal Planning Logic,High,8,"Create comprehensive unit test suite for meal planning business logic, reducers, and utilities.","- Test coverage > 80% for:
+  - mealsSlice reducers
+  - Shopping list generation logic
+  - Date utilities
+  - Meal suggestion algorithms
+  - XP calculation functions
+  - Achievement unlock logic
+- Tests for edge cases:
+  - Empty meal plans
+  - Duplicate ingredients aggregation
+  - Invalid date ranges
+  - Offline state handling
+- Mock API calls
+- Test async thunks
+- Snapshot tests for complex objects
+- Run with: npm test features/meals/",All meal planning tickets,"meal-planning,testing,unit-tests"
+"Epic 5: Testing & Quality",MP-502,Write Integration Tests for Meal Planning Flows,High,8,"Create integration tests for critical user flows through meal planning features.","- Test complete flows:
+  1. Create meal plan → add meals → generate list
+  2. AI generation → preview → customize → save
+  3. Recipe finder → add to plan → view plan
+  4. Complete meal → rate → earn XP
+  5. Weekly challenge → complete → earn reward
+- Tests use React Native Testing Library
+- Mock Redux store with realistic data
+- Test navigation between screens
+- Verify Redux state updates
+- Test error scenarios
+- Async operation handling
+- Run with: npm test features/meals/__tests__/integration/",MP-501,"meal-planning,testing,integration-tests"
+"Epic 5: Testing & Quality",MP-503,Write E2E Tests for Meal Planning,High,8,"Create end-to-end tests using Detox for critical meal planning user journeys.","- E2E test scenarios:
+  1. First-time user onboarding flow
+  2. Create weekly meal plan manually
+  3. Generate meal plan with AI
+  4. Add recipe from finder to plan
+  5. Generate and export shopping list
+  6. Complete meals and track streak
+  7. Earn achievement unlock
+- Tests run on both iOS and Android
+- Use realistic test data
+- Verify UI elements appear correctly
+- Test offline/online transitions
+- Screenshot tests for visual regression
+- Performance benchmarks (load times)
+- Run with: npm run e2e:test:ios",MP-501,"meal-planning,testing,e2e-tests"
+"Epic 5: Testing & Quality",MP-504,Accessibility Audit & Improvements,High,5,"Audit meal planning features for accessibility and implement improvements for screen readers and assistive technologies.","- All interactive elements have accessibilityLabel
+- Proper heading hierarchy
+- Color contrast ratio > 4.5:1
+- Touch targets > 44x44 pts
+- Screen reader announces:
+  - Meal additions
+  - XP gains
+  - Achievement unlocks
+  - Navigation changes
+- Keyboard navigation support (Android)
+- Reduced motion support (respects OS setting)
+- Dynamic type support (text scaling)
+- Semantic HTML roles where applicable
+- Test with VoiceOver (iOS) and TalkBack (Android)
+- Accessibility checklist documented","MP-101,MP-103","meal-planning,accessibility,a11y"
+"Epic 5: Testing & Quality",MP-505,Performance Testing & Optimization,Medium,5,"Conduct performance testing and optimize bottlenecks in meal planning features.","- Metrics to test:
+  - Screen load time (< 500ms)
+  - Calendar render time with 30+ meals
+  - Shopping list generation time (< 1s)
+  - Search response time (< 200ms)
+  - Image load time (< 1s)
+- Profile with React DevTools Profiler
+- Identify expensive re-renders
+- Optimize large lists (FlatList optimization)
+- Reduce bundle size (lazy load components)
+- Optimize Redux selectors (memoization)
+- Test on low-end device (iPhone 8, Pixel 4)
+- Memory leak detection
+- Battery usage testing
+- Document performance budgets",MP-408,"meal-planning,testing,performance"

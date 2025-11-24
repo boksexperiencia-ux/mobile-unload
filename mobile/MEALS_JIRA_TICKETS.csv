@@ -1,0 +1,144 @@
+Issue Key,Summary,Issue Type,Priority,Story Points,Sprint,Assignee,Epic Link,Labels,Description,Acceptance Criteria
+MEAL-001,Connect Route Placeholders to Screens,Story,P0,5,Week 1,Frontend Dev,MEAL-PHASE1,"foundation,routing","Replace placeholder content in meal routes with actual screen components and establish proper navigation flow.","- /app/(drawer)/meal-planner.tsx renders MealPlannerScreen
+- /app/(drawer)/recipe-finder.tsx renders RecipeFinderScreen
+- /app/(drawer)/grocery-list.tsx renders GroceryListScreen
+- Redux state properly connected via hooks
+- Navigation between screens works seamlessly
+- Loading states display during data fetch
+- Error boundaries catch and display errors"
+MEAL-002,Create Pantry Management Route,Story,P0,2,Week 1,Frontend Dev,MEAL-PHASE1,"foundation,routing","Create new route for pantry management screen and add to drawer navigation.","- New route file created at /app/(drawer)/pantry.tsx
+- PantryManagementScreen properly connected
+- Route added to drawer navigation menu
+- Navigation params configured for item selection
+- Screen displays in drawer menu with icon"
+MEAL-003,Implement Basic Gamification Hooks,Story,P1,5,Week 1,Frontend Dev,MEAL-PHASE1,"foundation,gamification","Create custom hook for meal gamification that integrates with existing XP and achievement systems.","- useMealGamification hook created
+- XP events constant defined (10 events)
+- Achievement constants defined
+- Integration with gamificationSlice
+- XP awards trigger on meal actions
+- Visual feedback (toast) on XP gain
+- Achievement checking logic implemented"
+MEAL-004,Build Navigation Flow and Deep Linking,Story,P1,5,Week 1,Frontend Dev,MEAL-PHASE1,"foundation,navigation","Establish comprehensive navigation system for meals feature with deep linking support.","- Meal-specific navigation helpers created
+- Deep linking for recipes implemented
+- Navigation stack for meal flows configured
+- Navigation types defined
+- All navigation patterns working"
+MEAL-005,Create Empty States and Loading Components,Story,P1,5,Week 1,Frontend Dev,MEAL-PHASE1,"foundation,ui","Build reusable empty state and loading components for all meal screens.","- EmptyStates.tsx created with 4+ states
+- LoadingStates.tsx created
+- MealsSkeleton.tsx for skeleton screens
+- All screens use appropriate empty states
+- Loading states display correctly"
+MEAL-006,Verify Mock Data Integration,Task,P0,2,Week 1,Frontend Dev,MEAL-PHASE1,"foundation,testing","Verify all screens properly connect to mock API and data flows correctly.","- All screens connect to MealsApi
+- Data flow from Redux verified
+- All CRUD operations tested
+- Error handling implemented
+- Loading states working"
+MEAL-007,Build Meal Calendar Component,Story,P0,8,Week 2,Frontend Dev,MEAL-PHASE2,"core,calendar","Create visual meal calendar with drag-and-drop functionality for meal planning.","- Calendar displays current month with meal indicators
+- Drag-and-drop works for meal assignment
+- Week/month view toggle functional
+- Nutritional summary displayed per day
+- Color coding by meal type
+- Smooth animations for interactions"
+MEAL-008,Enhance Recipe Discovery,Story,P1,8,Week 2,Frontend Dev,MEAL-PHASE2,"core,recipes","Build comprehensive recipe discovery system with search filters and categories.","- Search bar with autocomplete
+- Filter by cuisine difficulty time calories
+- Recipe categories displayed as chips
+- Favorite toggle works on each card
+- Recipe ratings visible
+- Search debounced (300ms)
+- Results update reactively"
+MEAL-009,Build Smart Shopping List,Story,P0,5,Week 2,Frontend Dev,MEAL-PHASE2,"core,shopping","Implement smart shopping list with auto-generation and aisle grouping.","- Auto-generation from meal plans
+- Aisle-based grouping
+- Quantity consolidation
+- Check-off with animations
+- Price tracking
+- Share functionality"
+MEAL-010,Implement Pantry Management,Story,P1,5,Week 2,Frontend Dev,MEAL-PHASE2,"core,pantry","Build pantry inventory tracking with expiration alerts.","- Item tracking with quantities
+- Expiration date monitoring
+- Low stock alerts
+- Barcode scanning placeholder
+- Category organization
+- Quick add from shopping list"
+MEAL-011,Create Recipe Detail View,Story,P0,8,Week 2,Frontend Dev,MEAL-PHASE2,"core,recipes","Build comprehensive recipe detail screen with ingredients instructions and nutrition.","- Recipe detail screen complete
+- Ingredients list with scaling
+- Step-by-step instructions
+- Nutritional information display
+- Add to meal plan action
+- Cooking timers
+- Share recipe functionality"
+MEAL-012,Add Gesture-Based Interactions,Story,P2,8,Week 3,Frontend Dev,MEAL-PHASE3,"ux,gestures","Implement mobile-first gesture interactions across meal screens.","- Swipe to delete meals
+- Drag to reorder lists
+- Pull-to-refresh on all screens
+- Long press for quick actions
+- Swipe actions (left/right)
+- Haptic feedback on gestures"
+MEAL-013,Create Visual Meal Calendar,Story,P1,5,Week 3,Frontend Dev,MEAL-PHASE3,"ux,calendar","Enhance calendar with visual indicators and smooth transitions.","- Month/week/day views
+- Meal type color coding
+- Visual indicators for completion
+- Nutritional badges
+- Smooth view transitions"
+MEAL-014,Implement Quick-Add Patterns,Story,P2,5,Week 3,Frontend Dev,MEAL-PHASE3,"ux,productivity","Build quick-add UI patterns for faster meal planning.","- Recent meals section
+- Favorite meals carousel
+- Meal templates
+- Smart suggestions
+- Voice input placeholder
+- One-tap meal addition"
+MEAL-015,Add Animated Empty States,Story,P2,3,Week 3,Frontend Dev,MEAL-PHASE3,"ux,animations","Create Lottie animations for empty states across screens.","- Lottie animations for 4 empty states
+- Onboarding animations
+- Success celebrations
+- Loading skeletons
+- All animations smooth and performant"
+MEAL-016,Integrate Haptic Feedback,Story,P2,2,Week 3,Frontend Dev,MEAL-PHASE3,"ux,feedback","Add haptic feedback for user actions throughout meals feature.","- Success vibrations on completions
+- Action confirmations
+- Drag feedback
+- Error notifications
+- Settings to disable haptics"
+MEAL-017,Integrate XP System,Story,P0,5,Week 4,Frontend Dev,MEAL-PHASE4,"gamification,xp","Fully integrate XP rewards across all meal-related actions.","- XP awarded for all 10 meal events
+- XP events properly tracked in Redux
+- Visual feedback on XP gain
+- XP integrates with user stats
+- XP displayed in profile"
+MEAL-018,Implement Meal Achievement System,Story,P1,8,Week 4,Frontend Dev,MEAL-PHASE4,"gamification,achievements","Create comprehensive achievement system for meal-related milestones.","- 10+ achievements defined
+- Achievement unlock logic works
+- Progress tracked accurately
+- Unlock modal displays with animation
+- Achievements visible in profile
+- Notifications sent on unlock"
+MEAL-019,Add Meal Streaks,Story,P2,5,Week 4,Frontend Dev,MEAL-PHASE4,"gamification,streaks","Implement streak tracking for consistent meal planning.","- Daily meal prep streaks tracked
+- Weekly planning streaks work
+- Streak bonuses applied
+- Streak recovery mechanism
+- Visual streak indicators
+- Streak milestones celebrated"
+MEAL-020,Build Progress Dashboard,Story,P1,5,Week 4,Frontend Dev,MEAL-PHASE4,"gamification,analytics","Create dashboard showing meal planning progress and statistics.","- Stats dashboard screen created
+- All key metrics displayed
+- Charts for visual representation
+- Historical data shown
+- Export stats functionality
+- Share achievements"
+MEAL-021,Add Family Competitions,Story,P2,3,Week 4,Frontend Dev,MEAL-PHASE4,"gamification,social","Implement family cooking competitions and challenges.","- 4 competition types created
+- Leaderboard functional
+- Competition creation works
+- Rewards distributed correctly
+- Notifications for competition events"
+MEAL-022,Add Internationalization,Story,P1,5,Week 5,Frontend Dev,MEAL-PHASE5,"production,i18n","Add i18n support for meals feature in English Spanish and French.","- All hardcoded strings replaced with t() calls
+- Translation files created for en es fr
+- Date/number formatting localized
+- App language switch works
+- No missing translation warnings"
+MEAL-023,Create Comprehensive Test Suite,Story,P0,8,Week 5,QA + Frontend,MEAL-PHASE5,"production,testing","Create full test coverage including unit integration and E2E tests.","- Unit tests for Redux slices (80% coverage)
+- Unit tests for services/hooks (80% coverage)
+- Component tests for major components
+- Integration tests for workflows
+- E2E tests for critical paths
+- All tests pass in CI"
+MEAL-024,Implement Offline Support,Story,P2,5,Week 5,Frontend Dev,MEAL-PHASE5,"production,offline","Add offline functionality for viewing and editing meals without internet.","- Recipes viewable offline
+- Meal plans editable offline
+- Changes sync when online
+- Conflict resolution works
+- Offline indicator displays
+- Queue shows pending actions"
+MEAL-025,Performance Optimization,Story,P2,5,Week 5,Frontend Dev,MEAL-PHASE5,"production,performance","Optimize meals feature for fast load times and smooth interactions.","- Screen load time < 2 seconds
+- Virtualized lists for recipes
+- Images lazy loaded
+- No frame drops on scroll
+- Bundle size reduced"

@@ -1,0 +1,383 @@
+ID,Title,Epic,Priority,Story Points,Sprint,Description,Acceptance Criteria,Dependencies,Estimate
+TICKET-001,Implement Feature Flag System,Foundation & Cleanup,Critical,3,Sprint 1,"Create a feature flag system to control visibility of gamification elements and enable new mental load features","- [ ] Create feature flag configuration file at src/config/featureFlags.ts
+- [ ] Implement FeatureFlagProvider context
+- [ ] Add feature flag checks to all gaming components
+- [ ] Create feature flag toggle UI for development
+- [ ] Test feature flag persistence in AsyncStorage
+- [ ] Document feature flag usage pattern","None",1 day
+TICKET-002,Remove Gamification UI Elements,Foundation & Cleanup,Critical,5,Sprint 1,"Hide all gamification elements including points badges leaderboards and achievements using feature flags","- [ ] Hide achievements tab from navigation
+- [ ] Remove store tab from bottom navigation
+- [ ] Hide quest/mission gaming terminology
+- [ ] Remove leaderboard screen from drawer
+- [ ] Hide XP and points displays
+- [ ] Remove arcade room from navigation
+- [ ] Preserve data structure for potential re-enablement
+- [ ] Update navigation tests","TICKET-001",2 days
+TICKET-003,Update App Copy and Terminology,Foundation & Cleanup,High,3,Sprint 1,"Replace all gaming terminology with mental load management language throughout the app","- [ ] Replace 'quests' with 'delegated tasks'
+- [ ] Replace 'missions' with 'responsibilities'
+- [ ] Replace 'achievements' with 'milestones'
+- [ ] Replace 'XP/points' with 'time saved'
+- [ ] Update all i18n translation files (EN ES FR)
+- [ ] Update component prop names and types
+- [ ] Update Redux action names
+- [ ] Verify no gaming terms remain in UI","TICKET-002",1.5 days
+TICKET-004,Simplify Navigation Structure,Foundation & Cleanup,High,5,Sprint 1,"Restructure navigation to focus on mental load management removing gaming-focused screens","- [ ] Update bottom tab navigation to: Mental Load | Delegate | Daily Brief | Meals
+- [ ] Reorganize drawer menu items
+- [ ] Remove arcade room route
+- [ ] Remove leaderboard route
+- [ ] Update navigation type definitions
+- [ ] Update deep linking configuration
+- [ ] Test navigation flow end-to-end
+- [ ] Update navigation documentation","TICKET-002",2 days
+TICKET-005,Create Mental Load Redux Slice,Core Feature Enhancements,Critical,8,Sprint 1,"Implement new Redux slice for mental load tracking and management","- [ ] Create mentalLoadSlice.ts in src/features/mentalLoad/store/
+- [ ] Define MentalLoadState interface with dashboard metrics and categories
+- [ ] Implement actions: updateDailyLoad setInvisibleTasks addDelegationOpportunity
+- [ ] Create selectors: selectTodayLoad selectWeeklyTrend selectLoadCategories
+- [ ] Implement load calculation algorithm
+- [ ] Add persistence configuration
+- [ ] Write unit tests for all actions and reducers
+- [ ] Integrate with store configuration","TICKET-001",3 days
+TICKET-006,Create Daily Briefing Redux Slice,Core Feature Enhancements,High,5,Sprint 1,"Implement Redux slice for daily briefing feature","- [ ] Create dailyBriefingSlice.ts in src/features/briefing/store/
+- [ ] Define DailyBriefingState interface
+- [ ] Implement actions: generateBriefing updateSettings scheduleDelivery
+- [ ] Create selectors for briefing content
+- [ ] Add notification scheduling logic
+- [ ] Configure persistence
+- [ ] Write comprehensive tests
+- [ ] Document briefing generation algorithm","TICKET-005",2 days
+TICKET-007,Transform Missions to Delegation System,Feature Adaptations,Critical,8,Sprint 1,"Convert existing missions system into delegation-focused task management","- [ ] Rename missionSlice.ts to delegationSlice.ts
+- [ ] Update all mission-related types to delegation types
+- [ ] Add assignee tracking to task structure
+- [ ] Implement delegation templates
+- [ ] Add follow-up reminder system
+- [ ] Update all imports throughout codebase
+- [ ] Migrate existing mission data to delegation format
+- [ ] Test backward compatibility","TICKET-005",3 days
+TICKET-008,Implement Meal Rotation Presets,Core Feature Enhancements,High,5,Sprint 1,"Add meal rotation presets feature to existing meals system","- [ ] Add rotation preset types to meals.ts
+- [ ] Update mealsSlice with rotation actions
+- [ ] Create MealRotationManager component
+- [ ] Implement preset CRUD operations
+- [ ] Add preset application to meal planner
+- [ ] Update grocery list generation for presets
+- [ ] Add preset templates (Taco Tuesday etc)
+- [ ] Test offline functionality
+- [ ] Update i18n files","None",2 days
+TICKET-009,Create Mental Load Dashboard Screen,Core Feature Enhancements,Critical,8,Sprint 1,"Implement the main mental load dashboard with visual load meter and category breakdown","- [ ] Create mental-load-dashboard.tsx in app/(drawer)/(tabs)/
+- [ ] Implement visual load meter component
+- [ ] Create category breakdown charts
+- [ ] Add invisible task tracker section
+- [ ] Implement quick delegation actions
+- [ ] Connect to mentalLoadSlice
+- [ ] Add pull-to-refresh functionality
+- [ ] Implement loading and error states
+- [ ] Add accessibility labels
+- [ ] Write screen tests","TICKET-005",3 days
+TICKET-010,Redesign Onboarding Flow,Core Feature Enhancements,High,8,Sprint 1,"Create new onboarding flow focused on mental load assessment and partner setup","- [ ] Create mental load assessment quiz component
+- [ ] Implement load calculation from quiz results
+- [ ] Create partner invitation screen
+- [ ] Add delegation preference setup
+- [ ] Implement automation configuration screens
+- [ ] Update onboarding navigation flow
+- [ ] Add progress indicator
+- [ ] Store onboarding completion state
+- [ ] Test full onboarding flow
+- [ ] Add skip options where appropriate","TICKET-005,TICKET-007",3 days
+TICKET-011,Add Calendar Mental Load View,Core Feature Enhancements,Medium,5,Sprint 1,"Enhance calendar to visualize mental load distribution across days and weeks","- [ ] Add load intensity to calendar events
+- [ ] Create heat map view for weekly load
+- [ ] Implement load calculation per day
+- [ ] Add mental load legend/key
+- [ ] Create load distribution analytics
+- [ ] Update calendarSlice with load metrics
+- [ ] Add filtering by load level
+- [ ] Test calendar performance
+- [ ] Update calendar documentation","TICKET-005",2 days
+TICKET-012,Implement Medication Reminder Improvements,Core Feature Enhancements,Medium,3,Sprint 1,"Enhance medication tracking with better reminders and family member management","- [ ] Add recurring reminder templates
+- [ ] Implement smart reminder timing
+- [ ] Add family member medication profiles
+- [ ] Create medication dashboard widget
+- [ ] Add refill reminders
+- [ ] Implement medication history view
+- [ ] Test notification delivery
+- [ ] Update health documentation","None",1.5 days
+TICKET-013,Create Delegation Center Screen,Core Feature Enhancements,Critical,8,Sprint 2,"Build the main delegation center for task assignment and tracking","- [ ] Create delegation-center.tsx screen
+- [ ] Implement task assignment interface
+- [ ] Add assignee selection component
+- [ ] Create delegation templates section
+- [ ] Add accountability tracking view
+- [ ] Implement delegation analytics
+- [ ] Connect to delegationSlice
+- [ ] Add filtering and sorting
+- [ ] Test delegation workflows
+- [ ] Write component tests","TICKET-007",3 days
+TICKET-014,Implement Daily Briefing System,New Features,Critical,13,Sprint 2,"Create complete daily briefing generation and delivery system","- [ ] Create briefing generation service
+- [ ] Implement priority calculation algorithm
+- [ ] Add content aggregation from all features
+- [ ] Create briefing display screen
+- [ ] Implement notification scheduling
+- [ ] Add briefing customization settings
+- [ ] Create morning/evening briefing variants
+- [ ] Test briefing delivery timing
+- [ ] Add briefing history
+- [ ] Write comprehensive tests","TICKET-006",5 days
+TICKET-015,Build Mental Load Transfer Wizard,New Features,High,8,Sprint 2,"Create step-by-step wizard for transferring responsibilities to partners","- [ ] Create transfer wizard flow screens
+- [ ] Implement task selection interface
+- [ ] Add partner capability assessment
+- [ ] Create instruction generation
+- [ ] Add handoff checklist component
+- [ ] Implement follow-up scheduling
+- [ ] Create transfer templates
+- [ ] Add progress tracking
+- [ ] Test full transfer flow
+- [ ] Document transfer process","TICKET-007,TICKET-013",3 days
+TICKET-016,Transform Chat to Coordination Hub,Feature Adaptations,High,5,Sprint 2,"Adapt chat feature to become coordination hub with task assignment capabilities","- [ ] Add task creation from chat messages
+- [ ] Implement @mention system for delegation
+- [ ] Add quick action buttons for common tasks
+- [ ] Create task assignment UI in chat
+- [ ] Add delegation status indicators
+- [ ] Implement chat-to-task conversion
+- [ ] Update chatSlice with coordination features
+- [ ] Test message-to-task flow
+- [ ] Update chat documentation","TICKET-007",2 days
+TICKET-017,Implement Bill Autopilot System,Feature Adaptations,High,8,Sprint 2,"Transform budget feature into automated bill management system","- [ ] Add recurring bill detection algorithm
+- [ ] Create autopay suggestion interface
+- [ ] Implement bill calendar view
+- [ ] Add payment reminder system
+- [ ] Create bill categorization
+- [ ] Add autopilot configuration screen
+- [ ] Update budgetSlice with autopilot features
+- [ ] Test bill detection accuracy
+- [ ] Add bill analytics dashboard
+- [ ] Write feature tests","None",3 days
+TICKET-018,Create Meal Auto-Pilot Mode,Core Feature Enhancements,High,5,Sprint 2,"Implement automated meal planning with minimal user input","- [ ] Create auto-pilot algorithm for meal selection
+- [ ] Add family preference learning system
+- [ ] Implement automatic grocery list generation
+- [ ] Create quick swap interface for meals
+- [ ] Add nutrition balancing logic
+- [ ] Update mealsSlice with auto-pilot actions
+- [ ] Test meal generation accuracy
+- [ ] Add auto-pilot settings screen
+- [ ] Document algorithm logic","TICKET-008",2 days
+TICKET-019,Implement Mental Load Metrics Tracking,New Features,High,8,Sprint 2,"Create comprehensive metrics tracking for mental load analysis","- [ ] Create metrics collection service
+- [ ] Implement daily/weekly/monthly aggregation
+- [ ] Add stress point detection
+- [ ] Create analytics dashboard components
+- [ ] Implement trend analysis
+- [ ] Add comparison visualizations
+- [ ] Store metrics in Redux and AsyncStorage
+- [ ] Create metrics export functionality
+- [ ] Test metrics accuracy
+- [ ] Document metrics calculation","TICKET-005,TICKET-009",3 days
+TICKET-020,Create Mental Load Service Layer,New Features,High,5,Sprint 2,"Implement service layer for mental load calculations and analysis","- [ ] Create mentalLoadService.ts
+- [ ] Implement task weight calculation algorithm
+- [ ] Add invisible labor detection logic
+- [ ] Create load distribution analysis
+- [ ] Add delegation opportunity detection
+- [ ] Implement load prediction algorithm
+- [ ] Write comprehensive service tests
+- [ ] Document service methods
+- [ ] Add performance monitoring","TICKET-005,TICKET-019",2 days
+TICKET-021,Build Partner Collaboration Tools,New Features,Medium,5,Sprint 2,"Create tools for partner onboarding and collaboration","- [ ] Create partner invitation system
+- [ ] Implement partner dashboard view
+- [ ] Add task visibility controls
+- [ ] Create shared responsibility view
+- [ ] Add partner performance tracking
+- [ ] Implement partner communication tools
+- [ ] Test multi-user scenarios
+- [ ] Add partner permissions system
+- [ ] Document collaboration features","TICKET-007,TICKET-015",2 days
+TICKET-022,Implement Smart Notifications,Integration & Polish,High,5,Sprint 2,"Create intelligent notification system for mental load management","- [ ] Update notification service for mental load alerts
+- [ ] Implement smart timing for notifications
+- [ ] Add notification preferences screen
+- [ ] Create notification templates
+- [ ] Add do-not-disturb scheduling
+- [ ] Implement notification grouping
+- [ ] Test notification delivery on iOS/Android
+- [ ] Add notification analytics
+- [ ] Document notification strategy","TICKET-014,TICKET-019",2 days
+TICKET-023,Create Automation Recommendations Engine,New Features,Medium,8,Sprint 2,"Build system to suggest automation opportunities to users","- [ ] Create recommendation algorithm
+- [ ] Implement pattern detection in user behavior
+- [ ] Add automation suggestion UI
+- [ ] Create automation templates
+- [ ] Add success tracking for recommendations
+- [ ] Implement A/B testing framework
+- [ ] Test recommendation accuracy
+- [ ] Add user feedback collection
+- [ ] Document recommendation logic","TICKET-019,TICKET-020",3 days
+TICKET-024,Update App Theme and Styling,Integration & Polish,Medium,3,Sprint 3,"Update visual design to reflect mental load management focus","- [ ] Update color scheme to calming palette
+- [ ] Redesign icons for new features
+- [ ] Update typography for better readability
+- [ ] Create new loading states
+- [ ] Update empty state illustrations
+- [ ] Implement dark mode properly
+- [ ] Test theme on various devices
+- [ ] Update theme documentation","None",1.5 days
+TICKET-025,Implement Performance Optimizations,Integration & Polish,High,8,Sprint 3,"Optimize app performance for smooth user experience","- [ ] Profile app performance with React DevTools
+- [ ] Implement lazy loading for heavy screens
+- [ ] Optimize Redux selectors with reselect
+- [ ] Add React.memo to expensive components
+- [ ] Optimize image loading and caching
+- [ ] Reduce bundle size by removing unused code
+- [ ] Implement code splitting where appropriate
+- [ ] Test performance on low-end devices
+- [ ] Document performance improvements","None",3 days
+TICKET-026,Add Comprehensive Error Handling,Integration & Polish,High,5,Sprint 3,"Implement robust error handling throughout the application","- [ ] Add error boundaries to all screens
+- [ ] Implement offline error handling
+- [ ] Create user-friendly error messages
+- [ ] Add error reporting service integration
+- [ ] Implement retry mechanisms for failed requests
+- [ ] Create error recovery flows
+- [ ] Test error scenarios
+- [ ] Document error handling patterns","None",2 days
+TICKET-027,Create End-to-End Tests,Integration & Polish,High,8,Sprint 3,"Write comprehensive E2E tests for critical user flows","- [ ] Write E2E test for onboarding flow
+- [ ] Test mental load dashboard interactions
+- [ ] Test delegation flow end-to-end
+- [ ] Test daily briefing delivery
+- [ ] Test meal planning with auto-pilot
+- [ ] Test bill autopilot setup
+- [ ] Test partner collaboration flow
+- [ ] Test offline/online synchronization
+- [ ] Document E2E test scenarios","All feature tickets",3 days
+TICKET-028,Implement Accessibility Improvements,Integration & Polish,High,5,Sprint 3,"Ensure app is fully accessible to users with disabilities","- [ ] Add screen reader labels to all interactive elements
+- [ ] Implement proper focus management
+- [ ] Ensure sufficient color contrast ratios
+- [ ] Add keyboard navigation support
+- [ ] Test with VoiceOver (iOS) and TalkBack (Android)
+- [ ] Add accessibility hints and traits
+- [ ] Create accessibility documentation
+- [ ] Test with accessibility tools","None",2 days
+TICKET-029,Update i18n Translations,Integration & Polish,Medium,5,Sprint 3,"Update all translations for English Spanish and French languages","- [ ] Extract all new strings to translation files
+- [ ] Translate mental load terminology
+- [ ] Update Spanish translations
+- [ ] Update French translations
+- [ ] Add context comments for translators
+- [ ] Test all languages thoroughly
+- [ ] Add missing pluralization rules
+- [ ] Document translation process","TICKET-003",2 days
+TICKET-030,Create User Migration Scripts,Integration & Polish,Critical,5,Sprint 3,"Implement data migration for existing users to new mental load system","- [ ] Create backup mechanism for user data
+- [ ] Write mission to delegation data transformer
+- [ ] Implement gradual migration strategy
+- [ ] Add rollback capability
+- [ ] Test migration with sample data
+- [ ] Create migration progress tracking
+- [ ] Document migration process
+- [ ] Add migration success metrics","TICKET-007",2 days
+TICKET-031,Implement Analytics Tracking,Integration & Polish,Medium,5,Sprint 3,"Add comprehensive analytics for user behavior and feature usage","- [ ] Integrate analytics SDK (Amplitude/Mixpanel)
+- [ ] Add event tracking to all key actions
+- [ ] Implement funnel tracking for onboarding
+- [ ] Add performance metrics tracking
+- [ ] Create custom dashboard for metrics
+- [ ] Add A/B testing capability
+- [ ] Test analytics data accuracy
+- [ ] Document analytics events","TICKET-019",2 days
+TICKET-032,Create App Store Assets,Launch Preparation,High,3,Sprint 3,"Prepare all assets needed for app store submission","- [ ] Create new app icon reflecting mental load focus
+- [ ] Design app store screenshots for iPhone/iPad
+- [ ] Write compelling app store description
+- [ ] Create app preview video
+- [ ] Update keywords for ASO
+- [ ] Prepare promotional graphics
+- [ ] Create feature graphics for Google Play
+- [ ] Write update release notes","None",1.5 days
+TICKET-033,Write User Documentation,Launch Preparation,Medium,5,Sprint 3,"Create comprehensive documentation for users","- [ ] Write getting started guide
+- [ ] Create feature tutorials
+- [ ] Document delegation best practices
+- [ ] Create FAQ section
+- [ ] Write troubleshooting guide
+- [ ] Create video tutorials
+- [ ] Set up help center
+- [ ] Add in-app help tooltips","None",2 days
+TICKET-034,Conduct Security Audit,Launch Preparation,High,3,Sprint 3,"Perform security review of the application","- [ ] Review authentication implementation
+- [ ] Audit data encryption methods
+- [ ] Check for sensitive data exposure
+- [ ] Review API security
+- [ ] Test for common vulnerabilities
+- [ ] Implement security headers
+- [ ] Review third-party dependencies
+- [ ] Document security measures","None",1.5 days
+TICKET-035,Prepare Launch Campaign,Launch Preparation,Medium,3,Sprint 3,"Prepare marketing materials for app relaunch","- [ ] Create launch announcement email
+- [ ] Prepare social media posts
+- [ ] Write blog post about pivot
+- [ ] Create user testimonials
+- [ ] Prepare press release
+- [ ] Design promotional graphics
+- [ ] Plan launch week activities
+- [ ] Schedule communications","TICKET-032",1.5 days
+TICKET-036,Set Up Production Monitoring,Launch Preparation,High,3,Sprint 3,"Implement production monitoring and alerting","- [ ] Set up crash reporting (Sentry)
+- [ ] Configure performance monitoring
+- [ ] Create alerting rules
+- [ ] Set up uptime monitoring
+- [ ] Configure log aggregation
+- [ ] Create monitoring dashboard
+- [ ] Test alerting system
+- [ ] Document monitoring setup","None",1.5 days
+TICKET-037,Conduct Beta Testing,Launch Preparation,High,5,Sprint 3,"Run beta testing program with selected users","- [ ] Recruit beta testers
+- [ ] Set up TestFlight/Play Console beta
+- [ ] Create beta testing guide
+- [ ] Collect and analyze feedback
+- [ ] Fix critical issues found
+- [ ] Iterate on UX based on feedback
+- [ ] Document beta findings
+- [ ] Thank beta testers","TICKET-027",2 days
+TICKET-038,Implement Feature Tutorials,Integration & Polish,Medium,5,Sprint 3,"Create in-app tutorials for new features","- [ ] Create mental load dashboard tutorial
+- [ ] Build delegation flow walkthrough
+- [ ] Add daily briefing setup guide
+- [ ] Create meal auto-pilot tutorial
+- [ ] Implement bill autopilot guide
+- [ ] Add interactive tooltips
+- [ ] Test tutorial completion rates
+- [ ] Allow tutorial replay option","All feature tickets",2 days
+TICKET-039,Optimize Offline Functionality,Integration & Polish,High,5,Sprint 3,"Ensure all core features work offline with proper sync","- [ ] Test offline mental load tracking
+- [ ] Implement offline delegation creation
+- [ ] Cache daily briefing content
+- [ ] Enable offline meal planning
+- [ ] Add sync status indicators
+- [ ] Implement conflict resolution
+- [ ] Test sync after extended offline
+- [ ] Document offline capabilities","None",2 days
+TICKET-040,Create Release Checklist,Launch Preparation,Critical,2,Sprint 3,"Compile comprehensive checklist for production release","- [ ] Create pre-release testing checklist
+- [ ] Document deployment process
+- [ ] List all environment variables needed
+- [ ] Create rollback plan
+- [ ] Document monitoring checks
+- [ ] List stakeholder approvals needed
+- [ ] Create post-release validation steps
+- [ ] Schedule release window","None",1 day
+TICKET-041,Fix Critical Bugs from Testing,Integration & Polish,Critical,8,Sprint 3,"Reserve time for fixing critical bugs discovered during testing","- [ ] Triage bugs by severity
+- [ ] Fix all critical/blocker issues
+- [ ] Fix high-priority bugs
+- [ ] Address performance issues
+- [ ] Resolve UI/UX issues
+- [ ] Fix localization problems
+- [ ] Verify fixes don't introduce regressions
+- [ ] Update test coverage for fixed bugs","TICKET-027,TICKET-037",3 days
+TICKET-042,Implement User Feedback Collection,Integration & Polish,Medium,3,Sprint 3,"Create system for collecting and analyzing user feedback","- [ ] Add in-app feedback form
+- [ ] Implement NPS survey
+- [ ] Create feature request system
+- [ ] Add crash report context collection
+- [ ] Implement feedback analytics
+- [ ] Create feedback triage process
+- [ ] Test feedback submission flow
+- [ ] Document feedback handling","None",1.5 days
+TICKET-043,Update Redux DevTools Configuration,Foundation & Cleanup,Low,2,Sprint 1,"Configure Redux DevTools for better debugging in development","- [ ] Update store configuration for DevTools
+- [ ] Add action sanitization for sensitive data
+- [ ] Configure trace options
+- [ ] Add custom monitors
+- [ ] Test DevTools in development
+- [ ] Ensure DevTools disabled in production
+- [ ] Document DevTools usage
+- [ ] Add DevTools to developer guide","TICKET-005",1 day
+TICKET-044,Create Component Library Documentation,Launch Preparation,Low,3,Sprint 3,"Document all reusable components for future development","- [ ] Document all UI components
+- [ ] Create component usage examples
+- [ ] Add prop type documentation
+- [ ] Create style guide
+- [ ] Document component patterns
+- [ ] Add Storybook setup (optional)
+- [ ] Create component playground
+- [ ] Update developer onboarding","None",1.5 days
+TICKET-045,Implement Deep Linking,Integration & Polish,Medium,3,Sprint 3,"Set up deep linking for key app features","- [ ] Configure URL schemes
+- [ ] Implement link handling for mental load dashboard
+- [ ] Add deep links for delegation tasks
+- [ ] Create shareable daily briefing links
+- [ ] Test deep linking on iOS/Android
+- [ ] Add universal links support
+- [ ] Document deep link structure
+- [ ] Test with marketing campaigns","None",1.5 days
