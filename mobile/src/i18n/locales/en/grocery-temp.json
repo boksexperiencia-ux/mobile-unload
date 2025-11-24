@@ -1,0 +1,34 @@
+  "grocery": {
+    "searchPlaceholder": "Search grocery items...",
+    "addItem": "Add Item",
+    "fromMealPlan": "From Meal Plan",
+    "clearDone": "Clear Done",
+    "pullToRefresh": "Pull to refresh grocery list",
+    "itemsCompleted": "{{completed}} of {{total}} items completed",
+    "deleteItem": "Delete Item",
+    "deleteItemConfirm": "Remove \"{{name}}\" from the grocery list?",
+    "clearCompleted": "Clear Completed Items",
+    "clearCompletedConfirm": "Remove all completed items from the list?",
+    "noSearchResults": "No items match your search",
+    "emptyList": "Your grocery list is empty",
+    "tryDifferentSearch": "Try searching for something else",
+    "addItemsToStart": "Add items to your grocery list to get started",
+    "addFirstItem": "Add First Item",
+    "markUrgent": "Mark as Urgent",
+    "addNote": "Add Note",
+    "addedBy": "Added by {{name}}",
+    "priority": {
+      "low": "Low",
+      "medium": "Med",
+      "high": "High"
+    },
+    "categories": {
+      "produce": "Produce",
+      "dairy": "Dairy",
+      "meat": "Meat",
+      "bakery": "Bakery",
+      "pantry": "Pantry",
+      "frozen": "Frozen",
+      "other": "Other"
+    }
+  },
