@@ -23,9 +23,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">7.96% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/113</span>
+                <span class='fraction'>9/113</span>
             </div>
         
             
@@ -37,16 +37,16 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">7.4% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>0/27</span>
+                <span class='fraction'>2/27</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">8.33% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>0/108</span>
+                <span class='fraction'>9/108</span>
             </div>
         
             
@@ -432,11 +432,11 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -460,19 +460,19 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -783,7 +783,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { sqliteHelpers } from './offlineStorage';
+<span class="cline-any cline-yes">4x</span></td><td class="text"><pre class="prettyprint lang-js">import { sqliteHelpers } from './offlineStorage';
 import NetInfo from '@react-native-community/netinfo';
 // TODO: Re-enable when implementing API services for mobile-only architecture
 // import { missionApi } from '../../features/missions/services/missionApi';
@@ -792,7 +792,7 @@ import NetInfo from '@react-native-community/netinfo';
 // import { ChatApi } from '../../features/chat/services/chatApi';
 &nbsp;
 // Generate UUID manually to avoid import issues
-const generateUUID = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >()</span>: string =&gt; {</span>
+const generateUUID = <span class="fstat-no" title="function not covered" >()</span>: string =&gt; {
 <span class="cstat-no" title="statement not covered" >  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, <span class="fstat-no" title="function not covered" >fu</span>nction(c) {</span>
     const r = <span class="cstat-no" title="statement not covered" >Math.random() * 16 | 0;</span>
     const v = <span class="cstat-no" title="statement not covered" >c === 'x' ? r : (r &amp; 0x3 | 0x8);</span>
@@ -820,19 +820,19 @@ export interface QueueStats {
 }
 &nbsp;
 class OfflineQueueManager {
-  private isProcessing = <span class="cstat-no" title="statement not covered" >false;</span>
-  private maxRetries = <span class="cstat-no" title="statement not covered" >3;</span>
-  private retryDelay = <span class="cstat-no" title="statement not covered" >1000;</span> // Start with 1 second
-  private maxRetryDelay = <span class="cstat-no" title="statement not covered" >30000;</span> // Max 30 seconds
-  private listeners: Array&lt;(stats: QueueStats) =&gt; void&gt; = <span class="cstat-no" title="statement not covered" >[];</span>
+  private isProcessing = false;
+  private maxRetries = 3;
+  private retryDelay = 1000; // Start with 1 second
+  private maxRetryDelay = 30000; // Max 30 seconds
+  private listeners: Array&lt;(stats: QueueStats) =&gt; void&gt; = [];
 &nbsp;
-<span class="fstat-no" title="function not covered" >  co</span>nstructor() {
-<span class="cstat-no" title="statement not covered" >    this.setupNetworkListener();</span>
+  constructor() {
+    this.setupNetworkListener();
   }
 &nbsp;
   // Setup network connectivity listener
-<span class="fstat-no" title="function not covered" >  pr</span>ivate setupNetworkListener(): void {
-<span class="cstat-no" title="statement not covered" >    NetInfo.addEventListener(<span class="fstat-no" title="function not covered" >st</span>ate =&gt; {</span>
+  private setupNetworkListener(): void {
+    NetInfo.addEventListener(<span class="fstat-no" title="function not covered" >st</span>ate =&gt; {
 <span class="cstat-no" title="statement not covered" >      if (state.isConnected &amp;&amp; !this.isProcessing) {</span>
 <span class="cstat-no" title="statement not covered" >        this.processQueue();</span>
       }
@@ -1143,14 +1143,14 @@ class OfflineQueueManager {
 }
 &nbsp;
 // Export singleton instance
-export const offlineQueue = <span class="cstat-no" title="statement not covered" >new OfflineQueueManager();</span></pre></td></tr></table></pre>
+export const offlineQueue = new OfflineQueueManager();</pre></td></tr></table></pre>
 
                 <div class='push'></div><!-- for sticky footer -->
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-11-22T02:47:25.941Z
+                at 2025-11-25T23:14:17.841Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

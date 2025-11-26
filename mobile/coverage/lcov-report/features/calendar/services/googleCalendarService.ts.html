@@ -25,14 +25,14 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/60</span>
+                <span class='fraction'>0/51</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>0/66</span>
+                <span class='fraction'>0/54</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>0/60</span>
+                <span class='fraction'>0/51</span>
             </div>
         
             
@@ -320,29 +320,7 @@
 <a name='L255'></a><a href='#L255'>255</a>
 <a name='L256'></a><a href='#L256'>256</a>
 <a name='L257'></a><a href='#L257'>257</a>
-<a name='L258'></a><a href='#L258'>258</a>
-<a name='L259'></a><a href='#L259'>259</a>
-<a name='L260'></a><a href='#L260'>260</a>
-<a name='L261'></a><a href='#L261'>261</a>
-<a name='L262'></a><a href='#L262'>262</a>
-<a name='L263'></a><a href='#L263'>263</a>
-<a name='L264'></a><a href='#L264'>264</a>
-<a name='L265'></a><a href='#L265'>265</a>
-<a name='L266'></a><a href='#L266'>266</a>
-<a name='L267'></a><a href='#L267'>267</a>
-<a name='L268'></a><a href='#L268'>268</a>
-<a name='L269'></a><a href='#L269'>269</a>
-<a name='L270'></a><a href='#L270'>270</a>
-<a name='L271'></a><a href='#L271'>271</a>
-<a name='L272'></a><a href='#L272'>272</a>
-<a name='L273'></a><a href='#L273'>273</a>
-<a name='L274'></a><a href='#L274'>274</a>
-<a name='L275'></a><a href='#L275'>275</a>
-<a name='L276'></a><a href='#L276'>276</a>
-<a name='L277'></a><a href='#L277'>277</a>
-<a name='L278'></a><a href='#L278'>278</a>
-<a name='L279'></a><a href='#L279'>279</a>
-<a name='L280'></a><a href='#L280'>280</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L258'></a><a href='#L258'>258</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -386,34 +364,12 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -665,37 +621,15 @@ export class GoogleCalendarService {
   }
 &nbsp;
 <span class="fstat-no" title="function not covered" >  st</span>atic async authenticate(): Promise&lt;{ success: boolean; accessToken?: string; error?: string }&gt; {
-<span class="cstat-no" title="statement not covered" >    try {</span>
-      const [request, , promptAsync] = <span class="cstat-no" title="statement not covered" >Google.useAuthRequest({</span>
-        clientId: this.config.clientId,
-        scopes: ['https://www.googleapis.com/auth/calendar'],
-        redirectUri: this.config.redirectUri,
-      });
-&nbsp;
-<span class="cstat-no" title="statement not covered" >      if (!request) {</span>
-<span class="cstat-no" title="statement not covered" >        return { success: false, error: 'Failed to create auth request' };</span>
-      }
-&nbsp;
-      const result = <span class="cstat-no" title="statement not covered" >await promptAsync();</span>
-&nbsp;
-<span class="cstat-no" title="statement not covered" >      if (result.type === 'success') {</span>
-<span class="cstat-no" title="statement not covered" >        this.accessToken = result.authentication?.accessToken || null;</span>
-<span class="cstat-no" title="statement not covered" >        return {</span>
-          success: true,
-          accessToken: this.accessToken || undefined,
-        };
-      } else {
-<span class="cstat-no" title="statement not covered" >        return {</span>
-          success: false,
-          error: result.type === 'cancel' ? 'Authentication cancelled' : 'Authentication failed',
-        };
-      }
-    } catch (error) {
-<span class="cstat-no" title="statement not covered" >      return {</span>
-        success: false,
-        error: error instanceof Error ? error.message : 'Unknown error',
-      };
-    }
+    // Note: Google Calendar authentication needs to be implemented using
+    // a React component that calls useAuthRequest hook, not in a static class method.
+    // This is a placeholder that returns an error until properly implemented.
+    // TODO: Move this to a React component that uses:
+    // const [request, response, promptAsync] = Google.useAuthRequest({...});
+<span class="cstat-no" title="statement not covered" >    return {</span>
+      success: false,
+      error: 'Google Calendar authentication requires UI implementation with useAuthRequest hook',
+    };
   }
 &nbsp;
 <span class="fstat-no" title="function not covered" >  st</span>atic async getCalendars(): Promise&lt;Array&lt;{ id: string; summary: string; primary?: boolean }&gt;&gt; {
@@ -907,7 +841,7 @@ export class GoogleCalendarService {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-11-22T02:47:25.941Z
+                at 2025-11-25T23:14:17.841Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

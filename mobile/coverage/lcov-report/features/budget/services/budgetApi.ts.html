@@ -25,7 +25,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/23</span>
+                <span class='fraction'>0/17</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>0/23</span>
+                <span class='fraction'>0/17</span>
             </div>
         
             
@@ -139,17 +139,7 @@
 <a name='L74'></a><a href='#L74'>74</a>
 <a name='L75'></a><a href='#L75'>75</a>
 <a name='L76'></a><a href='#L76'>76</a>
-<a name='L77'></a><a href='#L77'>77</a>
-<a name='L78'></a><a href='#L78'>78</a>
-<a name='L79'></a><a href='#L79'>79</a>
-<a name='L80'></a><a href='#L80'>80</a>
-<a name='L81'></a><a href='#L81'>81</a>
-<a name='L82'></a><a href='#L82'>82</a>
-<a name='L83'></a><a href='#L83'>83</a>
-<a name='L84'></a><a href='#L84'>84</a>
-<a name='L85'></a><a href='#L85'>85</a>
-<a name='L86'></a><a href='#L86'>86</a>
-<a name='L87'></a><a href='#L87'>87</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L77'></a><a href='#L77'>77</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -164,13 +154,8 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -222,17 +207,12 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">export interface Transaction {
@@ -250,13 +230,8 @@
 &nbsp;
 export const budgetApi = <span class="cstat-no" title="statement not covered" >{</span>
   getTransactions: <span class="fstat-no" title="function not covered" >as</span>ync (familyId: string): Promise&lt;Transaction[]&gt; =&gt; {
-<span class="cstat-no" title="statement not covered" >    try {</span>
-      // For now, return mock data - replace with actual API call
-<span class="cstat-no" title="statement not covered" >      return [];</span>
-    } catch (error) {
-<span class="cstat-no" title="statement not covered" >      console.error('Error fetching transactions:', error);</span>
-<span class="cstat-no" title="statement not covered" >      return [];</span>
-    }
+    // For now, return mock data - replace with actual API call
+<span class="cstat-no" title="statement not covered" >    return [];</span>
   },
 &nbsp;
   createTransaction: <span class="fstat-no" title="function not covered" >as</span>ync (transaction: Omit&lt;Transaction, 'id' | 'createdAt' | 'updatedAt'&gt;): Promise&lt;Transaction&gt; =&gt; {
@@ -308,18 +283,13 @@ export const budgetApi = <span class="cstat-no" title="statement not covered" >{
   },
 &nbsp;
   getBudgetSummary: <span class="fstat-no" title="function not covered" >as</span>ync (familyId: string): Promise&lt;any&gt; =&gt; {
-<span class="cstat-no" title="statement not covered" >    try {</span>
-      // For now, return mock data - replace with actual API call
-<span class="cstat-no" title="statement not covered" >      return {</span>
-        totalIncome: 0,
-        totalExpenses: 0,
-        balance: 0,
-        categories: {},
-      };
-    } catch (error) {
-<span class="cstat-no" title="statement not covered" >      console.error('Error fetching budget summary:', error);</span>
-<span class="cstat-no" title="statement not covered" >      return null;</span>
-    }
+    // For now, return mock data - replace with actual API call
+<span class="cstat-no" title="statement not covered" >    return {</span>
+      totalIncome: 0,
+      totalExpenses: 0,
+      balance: 0,
+      categories: {},
+    };
   },
 };</pre></td></tr></table></pre>
 
@@ -328,7 +298,7 @@ export const budgetApi = <span class="cstat-no" title="statement not covered" >{
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-11-22T02:47:25.941Z
+                at 2025-11-25T23:14:17.841Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

@@ -25,7 +25,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/153</span>
+                <span class='fraction'>0/149</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>0/137</span>
+                <span class='fraction'>0/133</span>
             </div>
         
             
@@ -394,15 +394,7 @@
 <a name='L329'></a><a href='#L329'>329</a>
 <a name='L330'></a><a href='#L330'>330</a>
 <a name='L331'></a><a href='#L331'>331</a>
-<a name='L332'></a><a href='#L332'>332</a>
-<a name='L333'></a><a href='#L333'>333</a>
-<a name='L334'></a><a href='#L334'>334</a>
-<a name='L335'></a><a href='#L335'>335</a>
-<a name='L336'></a><a href='#L336'>336</a>
-<a name='L337'></a><a href='#L337'>337</a>
-<a name='L338'></a><a href='#L338'>338</a>
-<a name='L339'></a><a href='#L339'>339</a>
-<a name='L340'></a><a href='#L340'>340</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L332'></a><a href='#L332'>332</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -724,23 +716,15 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Renewal, RenewalStats, RenewalAlert, UpdateRenewalInput } from '../types/renewal';
 &nbsp;
@@ -931,7 +915,7 @@ export const markAsPaid = <span class="cstat-no" title="statement not covered" >
         const now = <span class="cstat-no" title="statement not covered" >new Date();</span>
 &nbsp;
         // Calculate next due date based on frequency
-        let nextDueDate = <span class="cstat-no" title="statement not covered" >new Date(renewal.nextDueDate);</span>
+        const nextDueDate = <span class="cstat-no" title="statement not covered" >new Date(renewal.nextDueDate);</span>
 <span class="cstat-no" title="statement not covered" >        switch (renewal.frequency) {</span>
             case 'monthly':
 <span class="cstat-no" title="statement not covered" >                nextDueDate.setMonth(nextDueDate.getMonth() + 1);</span>
@@ -1044,7 +1028,7 @@ export const checkAlertsToSend = <span class="cstat-no" title="statement not cov
                     type: daysRemaining === 0 ? 'overdue' : 'upcoming',
                     message: `Your ${renewal.title} renewal is ${daysRemaining === 0 ? 'due today' : `due in ${daysRemaining} day${daysRemaining &gt; 1 ? 's' : ''}`}`,
                     daysUntilDue: daysRemaining,
-                    daysRemaining: daysRemaining,
+                    daysRemaining,
                     dismissed: false,
                     createdAt: now.toISOString(),
                     title: renewal.title,
@@ -1063,23 +1047,15 @@ export const checkAlertsToSend = <span class="cstat-no" title="statement not cov
 };
 &nbsp;
 export const muteAlerts = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >as</span>ync (renewalId: string, muteUntilDate: string): Promise&lt;{ success: boolean; error?: string }&gt; =&gt; {</span>
-<span class="cstat-no" title="statement not covered" >    try {</span>
-        // In a real implementation, this would update alert preferences
-        // For now, we'll just simulate success
-<span class="cstat-no" title="statement not covered" >        return { success: true };</span>
-    } catch (error) {
-<span class="cstat-no" title="statement not covered" >        return { success: false, error: 'Failed to mute alerts' };</span>
-    }
+    // In a real implementation, this would update alert preferences
+    // For now, we'll just simulate success
+<span class="cstat-no" title="statement not covered" >    return { success: true };</span>
 };
 &nbsp;
 export const unmuteAlerts = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >as</span>ync (renewalId: string): Promise&lt;{ success: boolean; error?: string }&gt; =&gt; {</span>
-<span class="cstat-no" title="statement not covered" >    try {</span>
-        // In a real implementation, this would update alert preferences
-        // For now, we'll just simulate success
-<span class="cstat-no" title="statement not covered" >        return { success: true };</span>
-    } catch (error) {
-<span class="cstat-no" title="statement not covered" >        return { success: false, error: 'Failed to unmute alerts' };</span>
-    }
+    // In a real implementation, this would update alert preferences
+    // For now, we'll just simulate success
+<span class="cstat-no" title="statement not covered" >    return { success: true };</span>
 };</pre></td></tr></table></pre>
 
                 <div class='push'></div><!-- for sticky footer -->
@@ -1087,7 +1063,7 @@ export const unmuteAlerts = <span class="cstat-no" title="statement not covered"
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-11-22T02:47:25.941Z
+                at 2025-11-25T23:14:17.841Z
             </div>
         <script src="../prettify.js"></script>
         <script>

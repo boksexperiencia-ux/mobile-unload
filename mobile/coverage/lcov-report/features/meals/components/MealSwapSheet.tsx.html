@@ -32,7 +32,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>0/23</span>
+                <span class='fraction'>0/25</span>
             </div>
         
             
@@ -564,7 +564,33 @@
 <a name='L499'></a><a href='#L499'>499</a>
 <a name='L500'></a><a href='#L500'>500</a>
 <a name='L501'></a><a href='#L501'>501</a>
-<a name='L502'></a><a href='#L502'>502</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L502'></a><a href='#L502'>502</a>
+<a name='L503'></a><a href='#L503'>503</a>
+<a name='L504'></a><a href='#L504'>504</a>
+<a name='L505'></a><a href='#L505'>505</a>
+<a name='L506'></a><a href='#L506'>506</a>
+<a name='L507'></a><a href='#L507'>507</a>
+<a name='L508'></a><a href='#L508'>508</a>
+<a name='L509'></a><a href='#L509'>509</a>
+<a name='L510'></a><a href='#L510'>510</a>
+<a name='L511'></a><a href='#L511'>511</a>
+<a name='L512'></a><a href='#L512'>512</a>
+<a name='L513'></a><a href='#L513'>513</a>
+<a name='L514'></a><a href='#L514'>514</a>
+<a name='L515'></a><a href='#L515'>515</a>
+<a name='L516'></a><a href='#L516'>516</a>
+<a name='L517'></a><a href='#L517'>517</a>
+<a name='L518'></a><a href='#L518'>518</a>
+<a name='L519'></a><a href='#L519'>519</a>
+<a name='L520'></a><a href='#L520'>520</a>
+<a name='L521'></a><a href='#L521'>521</a>
+<a name='L522'></a><a href='#L522'>522</a>
+<a name='L523'></a><a href='#L523'>523</a>
+<a name='L524'></a><a href='#L524'>524</a>
+<a name='L525'></a><a href='#L525'>525</a>
+<a name='L526'></a><a href='#L526'>526</a>
+<a name='L527'></a><a href='#L527'>527</a>
+<a name='L528'></a><a href='#L528'>528</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -869,10 +895,34 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -888,6 +938,8 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -1325,48 +1377,72 @@ export const MealSwapSheet: React.FC&lt;MealSwapSheetProps&gt; = <span class="cs
       const mockRecipes: Recipe[] = <span class="cstat-no" title="statement not covered" >[</span>
         {
           id: 'swap-1',
+          title: 'Grilled Vegetable Pasta',
           name: 'Grilled Vegetable Pasta',
-          mealType,
+          description: 'Delicious grilled vegetable pasta',
+          category: mealType as Recipe['category'],
+          cuisine: 'Italian',
           prepTime: currentMeal.prepTime - 5,
           cookTime: 20,
           difficulty: currentMeal.difficulty,
           servings: 4,
           ingredients: [],
           instructions: [],
-          nutrition: { calories: 420, protein: 15, carbs: 55, fats: 12, fiber: 8 },
+          nutrition: { calories: 420, protein: 15, carbs: 55, fat: 12, fiber: 8, sugar: 5, sodium: 480 },
           imageUrl: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9',
           rating: 4.7,
+          reviewCount: 50,
+          isFavorite: false,
           tags: ['vegetarian', 'pasta'],
+          createdBy: 'system',
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
         },
         {
           id: 'swap-2',
+          title: 'Asian Chicken Salad',
           name: 'Asian Chicken Salad',
-          mealType,
+          description: 'Healthy Asian-style chicken salad',
+          category: mealType as Recipe['category'],
+          cuisine: 'Asian',
           prepTime: currentMeal.prepTime + 5,
           cookTime: 0,
           difficulty: 'easy',
           servings: 4,
           ingredients: [],
           instructions: [],
-          nutrition: { calories: 380, protein: 28, carbs: 25, fats: 18, fiber: 6 },
+          nutrition: { calories: 380, protein: 28, carbs: 25, fat: 18, fiber: 6, sugar: 8, sodium: 520 },
           imageUrl: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd',
           rating: 4.5,
+          reviewCount: 35,
+          isFavorite: false,
           tags: ['healthy', 'salad'],
+          createdBy: 'system',
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
         },
         {
           id: 'swap-3',
+          title: 'Mediterranean Bowl',
           name: 'Mediterranean Bowl',
-          mealType,
+          description: 'Fresh Mediterranean-style bowl',
+          category: mealType as Recipe['category'],
+          cuisine: 'Mediterranean',
           prepTime: currentMeal.prepTime,
           cookTime: 15,
           difficulty: currentMeal.difficulty,
           servings: 4,
           ingredients: [],
           instructions: [],
-          nutrition: { calories: 450, protein: 20, carbs: 48, fats: 22, fiber: 12 },
+          nutrition: { calories: 450, protein: 20, carbs: 48, fat: 22, fiber: 12, sugar: 6, sodium: 450 },
           imageUrl: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c',
           rating: 4.8,
+          reviewCount: 60,
+          isFavorite: false,
           tags: ['mediterranean', 'bowl'],
+          createdBy: 'system',
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
         },
       ];
 &nbsp;
@@ -1387,12 +1463,14 @@ export const MealSwapSheet: React.FC&lt;MealSwapSheetProps&gt; = <span class="cs
       selectedReason
     );
 &nbsp;
-    // Update meal plan
+    // Update meal plan - pass mealPlanId, mealId, and recipe as updates
 <span class="cstat-no" title="statement not covered" >    dispatch(</span>
       updateMealInPlan({
-        dayIndex,
-        mealType,
-        recipe: suggestion.recipe,
+        mealPlanId: currentMeal.id || 'default-plan',
+        mealId: currentMeal.id,
+        updates: {
+          recipeId: suggestion.recipe.id,
+        },
       })
     );
 &nbsp;
@@ -1516,7 +1594,7 @@ export const MealSwapSheet: React.FC&lt;MealSwapSheetProps&gt; = <span class="cs
               &lt;/Center&gt;
             ) : suggestions.length &gt; 0 ? (
               &lt;ScrollView
-                maxHeight={300}
+                style={{ maxHeight: 300 }}
                 showsVerticalScrollIndicator={false}
               &gt;
                 &lt;VStack space={3}&gt;
@@ -1573,7 +1651,7 @@ export default MealSwapSheet;</pre></td></tr></table></pre>
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-11-22T02:47:25.941Z
+                at 2025-11-25T23:14:17.841Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>
