@@ -55,7 +55,7 @@ export const CompetitionCard: React.FC<CompetitionCardProps> = ({
           p={4}
           mb={3}
           shadow={isActive ? 3 : 1}
-          transform={[{ scale: isPressed ? 0.98 : 1 }]}
+          style={{ transform: [{ scale: isPressed ? 0.98 : 1 }] }}
         >
           <VStack space={3}>
             {/* Header */}

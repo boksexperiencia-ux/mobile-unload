@@ -66,14 +66,14 @@ export class CategoryHelpers {
    * Get icon for a category
    */
   static getIcon(category: string): string {
-    return CATEGORY_ICONS[category] || CATEGORY_ICONS['Other'];
+    return CATEGORY_ICONS[category] || CATEGORY_ICONS.Other;
   }
 
   /**
    * Get color for a category
    */
   static getColor(category: string): string {
-    return CATEGORY_COLORS[category] || CATEGORY_COLORS['Other'];
+    return CATEGORY_COLORS[category] || CATEGORY_COLORS.Other;
   }
 
   /**

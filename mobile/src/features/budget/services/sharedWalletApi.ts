@@ -18,25 +18,32 @@ import {
 } from '../types/sharedWallet';
 
 /**
- * Shared Wallet API - Local storage implementation
- * This provides a complete API interface for shared wallet operations
+ * Shared Wallet API - Stub Implementation
+ *
+ * MVP placeholder for shared wallet operations. Functions return empty data
+ * or throw errors for unimplemented operations. Console warnings indicate
+ * which operations are not yet implemented.
+ *
+ * @remarks
+ * This API defines the contract for shared wallet features. Implement with
+ * actual local storage or backend API calls when feature is prioritized.
  */
 export const SharedWalletApi = {
   // Shared Wallet Management
   async getSharedWallets(familyId: string): Promise<SharedWallet[]> {
-    // TODO: Implement local storage retrieval
+
     console.warn('SharedWalletApi.getSharedWallets not fully implemented');
     return [];
   },
 
   async getSharedWallet(familyId: string, walletId: string): Promise<SharedWallet> {
-    // TODO: Implement local storage retrieval
+
     console.warn('SharedWalletApi.getSharedWallet not fully implemented');
     throw new Error('Shared wallet not found');
   },
 
   async createSharedWallet(familyId: string, wallet: CreateSharedWalletRequest): Promise<SharedWallet> {
-    // TODO: Implement local storage creation
+
     console.warn('SharedWalletApi.createSharedWallet not fully implemented');
     const now = new Date().toISOString();
     const newWallet: SharedWallet = {
@@ -69,13 +76,13 @@ export const SharedWalletApi = {
     walletId: string,
     updates: UpdateSharedWalletRequest
   ): Promise<SharedWallet> {
-    // TODO: Implement local storage update
+
     console.warn('SharedWalletApi.updateSharedWallet not fully implemented');
     throw new Error('Shared wallet update not implemented');
   },
 
   async deleteSharedWallet(familyId: string, walletId: string): Promise<void> {
-    // TODO: Implement local storage deletion
+
     console.warn('SharedWalletApi.deleteSharedWallet not fully implemented');
   },
 
@@ -85,7 +92,7 @@ export const SharedWalletApi = {
     walletId: string,
     participant: AddParticipantRequest
   ): Promise<SharedWallet> {
-    // TODO: Implement participant addition
+
     console.warn('SharedWalletApi.addParticipant not fully implemented');
     throw new Error('Add participant not implemented');
   },
@@ -96,20 +103,20 @@ export const SharedWalletApi = {
     userId: string,
     updates: UpdateParticipantRequest
   ): Promise<SharedWallet> {
-    // TODO: Implement participant update
+
     console.warn('SharedWalletApi.updateParticipant not fully implemented');
     throw new Error('Update participant not implemented');
   },
 
   async removeParticipant(familyId: string, walletId: string, userId: string): Promise<SharedWallet> {
-    // TODO: Implement participant removal
+
     console.warn('SharedWalletApi.removeParticipant not fully implemented');
     throw new Error('Remove participant not implemented');
   },
 
   // Wallet Rules Management
   async getWalletRules(familyId: string, walletId: string): Promise<WalletRule[]> {
-    // TODO: Implement rules retrieval
+
     console.warn('SharedWalletApi.getWalletRules not fully implemented');
     return [];
   },
@@ -119,7 +126,7 @@ export const SharedWalletApi = {
     walletId: string,
     rule: CreateWalletRuleRequest
   ): Promise<WalletRule> {
-    // TODO: Implement rule creation
+
     console.warn('SharedWalletApi.createWalletRule not fully implemented');
     const now = new Date().toISOString();
     const newRule: WalletRule = {
@@ -142,13 +149,13 @@ export const SharedWalletApi = {
     ruleId: string,
     updates: Partial<CreateWalletRuleRequest>
   ): Promise<WalletRule> {
-    // TODO: Implement rule update
+
     console.warn('SharedWalletApi.updateWalletRule not fully implemented');
     throw new Error('Update wallet rule not implemented');
   },
 
   async deleteWalletRule(familyId: string, walletId: string, ruleId: string): Promise<void> {
-    // TODO: Implement rule deletion
+
     console.warn('SharedWalletApi.deleteWalletRule not fully implemented');
   },
 
@@ -158,7 +165,7 @@ export const SharedWalletApi = {
     ruleId: string,
     active: boolean
   ): Promise<WalletRule> {
-    // TODO: Implement rule toggle
+
     console.warn('SharedWalletApi.toggleWalletRule not fully implemented');
     throw new Error('Toggle wallet rule not implemented');
   },
@@ -176,7 +183,7 @@ export const SharedWalletApi = {
       createdBy?: string;
     }
   ): Promise<SharedTransaction[]> {
-    // TODO: Implement transactions retrieval
+
     console.warn('SharedWalletApi.getSharedTransactions not fully implemented');
     return [];
   },
@@ -186,7 +193,7 @@ export const SharedWalletApi = {
     walletId: string,
     transaction: CreateSharedTransactionRequest
   ): Promise<SharedTransaction> {
-    // TODO: Implement transaction creation
+
     console.warn('SharedWalletApi.createSharedTransaction not fully implemented');
     const now = new Date().toISOString();
     const newTransaction: SharedTransaction = {
@@ -216,7 +223,7 @@ export const SharedWalletApi = {
     transactionId: string,
     updates: Partial<CreateSharedTransactionRequest>
   ): Promise<SharedTransaction> {
-    // TODO: Implement transaction update
+
     console.warn('SharedWalletApi.updateSharedTransaction not fully implemented');
     throw new Error('Update shared transaction not implemented');
   },
@@ -226,7 +233,7 @@ export const SharedWalletApi = {
     walletId: string,
     transactionId: string
   ): Promise<void> {
-    // TODO: Implement transaction deletion
+
     console.warn('SharedWalletApi.deleteSharedTransaction not fully implemented');
   },
 
@@ -236,7 +243,7 @@ export const SharedWalletApi = {
     transactionId: string,
     comment?: string
   ): Promise<SharedTransaction> {
-    // TODO: Implement transaction approval
+
     console.warn('SharedWalletApi.approveTransaction not fully implemented');
     throw new Error('Approve transaction not implemented');
   },
@@ -247,7 +254,7 @@ export const SharedWalletApi = {
     transactionId: string,
     comment?: string
   ): Promise<SharedTransaction> {
-    // TODO: Implement transaction rejection
+
     console.warn('SharedWalletApi.rejectTransaction not fully implemented');
     throw new Error('Reject transaction not implemented');
   },
@@ -258,7 +265,7 @@ export const SharedWalletApi = {
     walletId: string,
     transactionId: string
   ): Promise<SharedTransaction> {
-    // TODO: Implement expense split acceptance
+
     console.warn('SharedWalletApi.acceptExpenseSplit not fully implemented');
     throw new Error('Accept expense split not implemented');
   },
@@ -269,7 +276,7 @@ export const SharedWalletApi = {
     transactionId: string,
     reason: string
   ): Promise<SharedTransaction> {
-    // TODO: Implement expense split dispute
+
     console.warn('SharedWalletApi.disputeExpenseSplit not fully implemented');
     throw new Error('Dispute expense split not implemented');
   },
@@ -280,7 +287,7 @@ export const SharedWalletApi = {
     walletId: string,
     userId?: string
   ): Promise<WalletContribution[]> {
-    // TODO: Implement contributions retrieval
+
     console.warn('SharedWalletApi.getContributions not fully implemented');
     return [];
   },
@@ -290,7 +297,7 @@ export const SharedWalletApi = {
     walletId: string,
     contribution: CreateContributionRequest
   ): Promise<WalletContribution> {
-    // TODO: Implement contribution creation
+
     console.warn('SharedWalletApi.createContribution not fully implemented');
     const now = new Date().toISOString();
     const newContribution: WalletContribution = {
@@ -313,7 +320,7 @@ export const SharedWalletApi = {
     walletId: string,
     status?: 'pending' | 'approved' | 'rejected'
   ): Promise<BudgetApprovalRequest[]> {
-    // TODO: Implement approval requests retrieval
+
     console.warn('SharedWalletApi.getApprovalRequests not fully implemented');
     return [];
   },
@@ -323,7 +330,7 @@ export const SharedWalletApi = {
     walletId: string,
     request: CreateApprovalRequest
   ): Promise<BudgetApprovalRequest> {
-    // TODO: Implement approval request creation
+
     console.warn('SharedWalletApi.createApprovalRequest not fully implemented');
     const now = new Date().toISOString();
     const newRequest: BudgetApprovalRequest = {
@@ -352,7 +359,7 @@ export const SharedWalletApi = {
     response: 'approved' | 'rejected',
     comment?: string
   ): Promise<BudgetApprovalRequest> {
-    // TODO: Implement approval request response
+
     console.warn('SharedWalletApi.respondToApprovalRequest not fully implemented');
     throw new Error('Respond to approval request not implemented');
   },
@@ -363,7 +370,7 @@ export const SharedWalletApi = {
     walletId: string,
     period: 'week' | 'month' | 'quarter' | 'year'
   ): Promise<WalletAnalytics> {
-    // TODO: Implement analytics calculation
+
     console.warn('SharedWalletApi.getWalletAnalytics not fully implemented');
     const analytics: WalletAnalytics = {
       walletId,
@@ -388,7 +395,7 @@ export const SharedWalletApi = {
     startDate?: string,
     endDate?: string
   ): Promise<Blob> {
-    // TODO: Implement report export
+
     console.warn('SharedWalletApi.exportWalletReport not fully implemented');
     return new Blob([''], { 
       type: format === 'csv' ? 'text/csv' : 
@@ -399,7 +406,7 @@ export const SharedWalletApi = {
 
   // Spending Limits
   async getSpendingLimits(familyId: string, walletId: string): Promise<SpendingLimit[]> {
-    // TODO: Implement spending limits retrieval
+
     console.warn('SharedWalletApi.getSpendingLimits not fully implemented');
     return [];
   },
@@ -409,7 +416,7 @@ export const SharedWalletApi = {
     walletId: string,
     limit: Omit<SpendingLimit, 'id' | 'currentSpent' | 'resetDate'>
   ): Promise<SpendingLimit> {
-    // TODO: Implement spending limit creation
+
     console.warn('SharedWalletApi.createSpendingLimit not fully implemented');
     const now = new Date().toISOString();
     const newLimit: SpendingLimit = {
@@ -432,19 +439,19 @@ export const SharedWalletApi = {
     limitId: string,
     updates: Partial<SpendingLimit>
   ): Promise<SpendingLimit> {
-    // TODO: Implement spending limit update
+
     console.warn('SharedWalletApi.updateSpendingLimit not fully implemented');
     throw new Error('Update spending limit not implemented');
   },
 
   async deleteSpendingLimit(familyId: string, walletId: string, limitId: string): Promise<void> {
-    // TODO: Implement spending limit deletion
+
     console.warn('SharedWalletApi.deleteSpendingLimit not fully implemented');
   },
 
   // Parental Controls
   async getParentalControls(familyId: string, walletId: string): Promise<ParentalControl[]> {
-    // TODO: Implement parental controls retrieval
+
     console.warn('SharedWalletApi.getParentalControls not fully implemented');
     return [];
   },
@@ -454,7 +461,7 @@ export const SharedWalletApi = {
     walletId: string,
     control: Omit<ParentalControl, 'id' | 'createdAt' | 'updatedAt'>
   ): Promise<ParentalControl> {
-    // TODO: Implement parental control creation
+
     console.warn('SharedWalletApi.createParentalControl not fully implemented');
     const now = new Date().toISOString();
     const newControl: ParentalControl = {
@@ -476,13 +483,13 @@ export const SharedWalletApi = {
     controlId: string,
     updates: Partial<ParentalControl>
   ): Promise<ParentalControl> {
-    // TODO: Implement parental control update
+
     console.warn('SharedWalletApi.updateParentalControl not fully implemented');
     throw new Error('Update parental control not implemented');
   },
 
   async deleteParentalControl(familyId: string, walletId: string, controlId: string): Promise<void> {
-    // TODO: Implement parental control deletion
+
     console.warn('SharedWalletApi.deleteParentalControl not fully implemented');
   },
 };

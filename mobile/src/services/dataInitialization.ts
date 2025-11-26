@@ -1,6 +1,9 @@
 import { store } from '../store';
 import { setFamily, setMembers } from '../features/family/store/familySlice';
+// Keep missions imports for backward compatibility
 import { setMissions, setAchievements } from '../features/missions/store/missionSlice';
+// New delegation imports for future migration
+import { setTasks, setAchievements as setDelegationAchievements } from '../features/delegation/store/delegationSlice';
 import { setEvents } from '../features/calendar/store/calendarSlice';
 import { 
   setUserStats, 

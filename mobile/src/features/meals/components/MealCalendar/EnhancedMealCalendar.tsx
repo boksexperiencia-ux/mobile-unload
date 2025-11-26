@@ -66,7 +66,7 @@ interface EnhancedMealCalendarProps {
   density?: CalendarDensity;
 }
 
-const MEAL_TYPE_COLORS = {
+const MEAL_TYPE_COLORS: Record<string, { primary: string; gradient: [string, string]; light: string }> = {
   breakfast: {
     primary: '#fbbf24', // Warm yellow
     gradient: ['#fde68a', '#fbbf24'],

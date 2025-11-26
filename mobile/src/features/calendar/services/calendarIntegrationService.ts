@@ -313,15 +313,8 @@ export class CalendarIntegrationService {
   }
 
   static async deleteBackup(backupId: string): Promise<{ success: boolean; error?: string }> {
-    try {
-      // Would call API to delete backup
-      return { success: true };
-    } catch (error) {
-      return {
-        success: false,
-        error: error instanceof Error ? error.message : 'Unknown error',
-      };
-    }
+    // Would call API to delete backup
+    return { success: true };
   }
 
   // Private helper methods

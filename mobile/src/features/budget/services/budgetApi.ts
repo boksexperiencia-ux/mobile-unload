@@ -13,13 +13,8 @@ export interface Transaction {
 
 export const budgetApi = {
   getTransactions: async (familyId: string): Promise<Transaction[]> => {
-    try {
-      // For now, return mock data - replace with actual API call
-      return [];
-    } catch (error) {
-      console.error('Error fetching transactions:', error);
-      return [];
-    }
+    // For now, return mock data - replace with actual API call
+    return [];
   },
 
   createTransaction: async (transaction: Omit<Transaction, 'id' | 'createdAt' | 'updatedAt'>): Promise<Transaction> => {
@@ -71,17 +66,12 @@ export const budgetApi = {
   },
 
   getBudgetSummary: async (familyId: string): Promise<any> => {
-    try {
-      // For now, return mock data - replace with actual API call
-      return {
-        totalIncome: 0,
-        totalExpenses: 0,
-        balance: 0,
-        categories: {},
-      };
-    } catch (error) {
-      console.error('Error fetching budget summary:', error);
-      return null;
-    }
+    // For now, return mock data - replace with actual API call
+    return {
+      totalIncome: 0,
+      totalExpenses: 0,
+      balance: 0,
+      categories: {},
+    };
   },
 };

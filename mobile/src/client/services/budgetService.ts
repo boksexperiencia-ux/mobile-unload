@@ -1,8 +1,13 @@
 /**
  * Budget Service
  *
- * Mock service for budget operations.
- * TODO: Replace with actual API calls when backend is ready.
+ * MVP mock service for budget operations. All functions simulate API delays
+ * and return mock data for offline-first functionality.
+ *
+ * @remarks
+ * When backend API is ready, replace mock implementations with actual
+ * fetch calls to the budget API endpoints. The function signatures
+ * and return types are designed to match the expected API contract.
  */
 
 import type {
@@ -62,7 +67,7 @@ export const INCOME_CATEGORIES: Array<{
 // Mock Data
 // ============================================================================
 
-let mockTransactions: BudgetTransaction[] = [
+const mockTransactions: BudgetTransaction[] = [
   {
     id: 'txn_1',
     householdId: 'household_1',
@@ -89,7 +94,7 @@ let mockTransactions: BudgetTransaction[] = [
   },
 ];
 
-let mockGoals: FinancialGoal[] = [
+const mockGoals: FinancialGoal[] = [
   {
     id: 'goal_1',
     householdId: 'household_1',
@@ -121,7 +126,6 @@ export async function getTransactions(
     endDate?: string;
   }
 ): Promise<BudgetTransaction[]> {
-  // TODO: Replace with actual API call
   await new Promise((resolve) => setTimeout(resolve, 300));
 
   let filtered = mockTransactions.filter(
@@ -152,7 +156,6 @@ export async function getTransactions(
 export async function getTransaction(
   id: string
 ): Promise<BudgetTransaction | null> {
-  // TODO: Replace with actual API call
   await new Promise((resolve) => setTimeout(resolve, 200));
 
   return mockTransactions.find((t) => t.id === id) || null;
@@ -161,7 +164,6 @@ export async function getTransaction(
 export async function createTransaction(
   input: CreateTransactionInput
 ): Promise<BudgetTransaction> {
-  // TODO: Replace with actual API call
   await new Promise((resolve) => setTimeout(resolve, 300));
 
   const newTransaction: BudgetTransaction = {
@@ -178,7 +180,6 @@ export async function createTransaction(
 export async function updateTransaction(
   input: UpdateTransactionInput
 ): Promise<BudgetTransaction> {
-  // TODO: Replace with actual API call
   await new Promise((resolve) => setTimeout(resolve, 300));
 
   const index = mockTransactions.findIndex((t) => t.id === input.id);
@@ -196,7 +197,6 @@ export async function updateTransaction(
 }
 
 export async function deleteTransaction(id: string): Promise<void> {
-  // TODO: Replace with actual API call
   await new Promise((resolve) => setTimeout(resolve, 300));
 
   const index = mockTransactions.findIndex((t) => t.id === id);
@@ -216,7 +216,6 @@ export async function getGoals(
     type?: string;
   }
 ): Promise<FinancialGoal[]> {
-  // TODO: Replace with actual API call
   await new Promise((resolve) => setTimeout(resolve, 300));
 
   let filtered = mockGoals.filter((g) => g.householdId === householdId);
@@ -236,7 +235,6 @@ export async function getGoals(
 }
 
 export async function getGoal(id: string): Promise<FinancialGoal | null> {
-  // TODO: Replace with actual API call
   await new Promise((resolve) => setTimeout(resolve, 200));
 
   return mockGoals.find((g) => g.id === id) || null;
@@ -245,7 +243,6 @@ export async function getGoal(id: string): Promise<FinancialGoal | null> {
 export async function createGoal(
   input: CreateGoalInput
 ): Promise<FinancialGoal> {
-  // TODO: Replace with actual API call
   await new Promise((resolve) => setTimeout(resolve, 300));
 
   const newGoal: FinancialGoal = {
@@ -264,7 +261,6 @@ export async function createGoal(
 }
 
 export async function updateGoal(input: UpdateGoalInput): Promise<FinancialGoal> {
-  // TODO: Replace with actual API call
   await new Promise((resolve) => setTimeout(resolve, 300));
 
   const index = mockGoals.findIndex((g) => g.id === input.id);
@@ -297,7 +293,6 @@ export async function updateGoal(input: UpdateGoalInput): Promise<FinancialGoal>
 }
 
 export async function deleteGoal(id: string): Promise<void> {
-  // TODO: Replace with actual API call
   await new Promise((resolve) => setTimeout(resolve, 300));
 
   const index = mockGoals.findIndex((g) => g.id === id);
@@ -314,7 +309,6 @@ export async function getBudgetStats(
   householdId: string,
   period: 'day' | 'week' | 'month' | 'year' = 'month'
 ): Promise<BudgetStats> {
-  // TODO: Replace with actual API call
   await new Promise((resolve) => setTimeout(resolve, 400));
 
   const transactions = await getTransactions(householdId);
@@ -352,7 +346,6 @@ export async function getBudgetProjections(
   householdId: string,
   months: number = 6
 ): Promise<BudgetProjection[]> {
-  // TODO: Replace with actual API call
   await new Promise((resolve) => setTimeout(resolve, 400));
 
   const projections: BudgetProjection[] = [];
@@ -379,7 +372,6 @@ export async function getBudgetProjections(
 export async function getBudgetCategories(
   householdId: string
 ): Promise<BudgetCategory[]> {
-  // TODO: Replace with actual API call
   await new Promise((resolve) => setTimeout(resolve, 300));
 
   return EXPENSE_CATEGORIES.slice(0, 5).map((cat, idx) => ({

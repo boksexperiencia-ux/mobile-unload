@@ -49,13 +49,13 @@ class AuthService {
   }
 
   async isBiometricEnabled(): Promise<boolean> {
-    // TODO: Check user preferences for biometric authentication
+
     // This would typically check a user setting stored locally
     return true; // Default to enabled if biometric hardware is available
   }
 
   async getStoredCredentials(): Promise<{ token?: string; refreshToken?: string }> {
-    // TODO: Implement secure credential storage retrieval
+
     // This would typically use expo-secure-store or similar
     return {
       token: undefined,
@@ -64,13 +64,13 @@ class AuthService {
   }
 
   async validateToken(token: string): Promise<any> {
-    // TODO: Implement token validation logic
+
     // This would typically make an API call to validate the token
     throw new Error('Token validation not implemented yet');
   }
 
   async signIn(request: SignInRequest): Promise<AuthResponse> {
-    // TODO: Implement actual sign-in logic
+
     return {
       success: false,
       error: 'Sign-in not implemented yet'
@@ -78,7 +78,7 @@ class AuthService {
   }
 
   async signUp(request: SignUpRequest): Promise<AuthResponse> {
-    // TODO: Implement actual sign-up logic
+
     return {
       success: false,
       error: 'Sign-up not implemented yet'
@@ -86,7 +86,7 @@ class AuthService {
   }
 
   async signOut(): Promise<void> {
-    // TODO: Implement sign-out logic
+
   }
 }
 

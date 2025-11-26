@@ -78,18 +78,11 @@ export const missionApi = {
     },
     deleteMission: {
       initiate: async (id: string) => {
-        try {
-          // For now, just return success - replace with actual API call
-          return {
-            data: { success: true },
-            error: null,
-          };
-        } catch (error) {
-          return {
-            data: null,
-            error: error instanceof Error ? error.message : 'Failed to delete mission',
-          };
-        }
+        // For now, just return success - replace with actual API call
+        return {
+          data: { success: true },
+          error: null,
+        };
       },
     },
   },

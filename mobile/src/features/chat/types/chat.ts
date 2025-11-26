@@ -12,6 +12,7 @@ export interface Message {
   replyTo?: string;
   isEdited: boolean;
   readBy: string[];
+  mentions?: MessageMention[];
 }
 
 export interface MessageReaction {
@@ -64,6 +65,21 @@ export interface SendMessageRequest {
   type: 'text' | 'image' | 'file';
   attachments?: MessageAttachment[];
   replyTo?: string;
+  mentions?: MessageMention[];
+}
+
+export interface MessageMention {
+  userId: string;
+  userName: string;
+  startIndex: number;
+  endIndex: number;
+}
+
+export interface MentionSuggestion {
+  id: string;
+  name: string;
+  avatar?: string;
+  isOnline?: boolean;
 }
 
 export interface WebSocketMessage {

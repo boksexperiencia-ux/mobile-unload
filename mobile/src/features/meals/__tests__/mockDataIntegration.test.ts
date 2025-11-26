@@ -231,7 +231,7 @@ describe('Meals Mock Data Integration', () => {
     it('should import recipe from URL', async () => {
       const imported = await MealsApi.importRecipeFromUrl('https://example.com/recipe');
       expect(imported).toBeDefined();
-      expect(imported.title).toBe('Imported Recipe');
+      expect(imported.title).toBe('Homestyle Chicken and Rice');
     });
   });
 

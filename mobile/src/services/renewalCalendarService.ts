@@ -1,17 +1,13 @@
 import { updateEvent, createEvent, deleteEvent } from '../features/calendar/services/calendarService';
 
 export const updateCalendarEvent = async (renewalId: string, eventData: any): Promise<{ success: boolean; error?: string }> => {
-  try {
-    // In a real implementation, this would:
-    // 1. Find the calendar event associated with the renewal
-    // 2. Update the event with new renewal data
-    // 3. Handle recurring events if needed
-    
-    // For now, we'll simulate success
-    return { success: true };
-  } catch (error) {
-    return { success: false, error: 'Failed to update calendar event' };
-  }
+  // In a real implementation, this would:
+  // 1. Find the calendar event associated with the renewal
+  // 2. Update the event with new renewal data
+  // 3. Handle recurring events if needed
+
+  // For now, we'll simulate success
+  return { success: true };
 };
 
 export const createRenewalCalendarEvent = async (renewalId: string, renewalData: any): Promise<{ success: boolean; error?: string }> => {
@@ -33,11 +29,7 @@ export const createRenewalCalendarEvent = async (renewalId: string, renewalData:
 };
 
 export const deleteRenewalCalendarEvent = async (renewalId: string): Promise<{ success: boolean; error?: string }> => {
-  try {
-    // In a real implementation, find and delete the associated calendar event
-    // For now, simulate success
-    return { success: true };
-  } catch (error) {
-    return { success: false, error: 'Failed to delete calendar event' };
-  }
+  // In a real implementation, find and delete the associated calendar event
+  // For now, simulate success
+  return { success: true };
 };

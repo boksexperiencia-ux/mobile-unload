@@ -69,8 +69,8 @@ export const AchievementCard: React.FC<AchievementCardProps> = ({
           p={4}
           mb={3}
           opacity={isUnlocked ? 1 : 0.6}
-          transform={[{ scale: isPressed ? 0.98 : 1 }]}
           shadow={isUnlocked ? 3 : 1}
+          style={{ transform: [{ scale: isPressed ? 0.98 : 1 }] }}
         >
           <HStack space={4} alignItems="center">
             {/* Icon */}

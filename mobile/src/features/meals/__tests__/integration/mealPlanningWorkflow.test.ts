@@ -11,8 +11,8 @@ import mealsReducer, {
   fetchMealPlans,
 } from '../../store/mealsSlice';
 import mealStatsReducer, {
-  incrementMealPlanned,
-  incrementWeeklyPlanCompleted,
+  incrementStat,
+  initializeUserStats,
 } from '../../store/mealStatsSlice';
 import gamificationReducer from '@/features/gamification/store/gamificationSlice';
 import authReducer from '@/features/auth/store/authSlice';
@@ -62,11 +62,14 @@ describe('Meal Planning Workflow Integration', () => {
         updatedAt: new Date().toISOString(),
       };
 
+      // Initialize stats first
+      store.dispatch(initializeUserStats({ userId: 'test-user-001', familyId: 'test-family-001' }));
+
       // Add meal to plan
       store.dispatch(addPlannedMeal(newMeal));
 
       // Increment stats
-      store.dispatch(incrementMealPlanned('test-user-001'));
+      store.dispatch(incrementStat({ userId: 'test-user-001', stat: 'mealPlansCreated' }));
 
       const state = store.getState();
 
@@ -74,7 +77,7 @@ describe('Meal Planning Workflow Integration', () => {
       expect(state.meals.plannedMeals).toContainEqual(newMeal);
 
       // Verify stats were updated
-      expect(state.mealStats.userStats['test-user-001'].mealsPlanned).toBe(1);
+      expect(state.mealStats.stats['test-user-001'].mealPlansCreated).toBe(1);
     });
 
     it('should update an existing meal plan', () => {
@@ -96,12 +99,13 @@ describe('Meal Planning Workflow Integration', () => {
       store.dispatch(addPlannedMeal(meal));
 
       // Update meal
-      const updatedMeal = {
-        ...meal,
-        servings: 6,
-        status: 'completed' as const,
-      };
-      store.dispatch(updatePlannedMeal(updatedMeal));
+      store.dispatch(updatePlannedMeal({
+        id: meal.id,
+        updates: {
+          servings: 6,
+          status: 'completed' as const,
+        }
+      }));
 
       const state = store.getState();
       const foundMeal = state.meals.plannedMeals.find((m) => m.id === 'meal-1');
@@ -137,6 +141,9 @@ describe('Meal Planning Workflow Integration', () => {
     });
 
     it('should complete a weekly meal plan and update stats', () => {
+      // Initialize stats first
+      store.dispatch(initializeUserStats({ userId: 'test-user-001', familyId: 'test-family-001' }));
+
       const weekStart = new Date('2025-11-17'); // Monday
       const meals: PlannedMeal[] = [];
 
@@ -163,21 +170,21 @@ describe('Meal Planning Workflow Integration', () => {
       // Add all meals
       meals.forEach((meal) => {
         store.dispatch(addPlannedMeal(meal));
-        store.dispatch(incrementMealPlanned('test-user-001'));
+        store.dispatch(incrementStat({ userId: 'test-user-001', stat: 'mealPlansCreated' }));
       });
 
       // Mark all as completed
       meals.forEach((meal) => {
         store.dispatch(
           updatePlannedMeal({
-            ...meal,
-            status: 'completed',
+            id: meal.id,
+            updates: { status: 'completed' }
           })
         );
       });
 
       // Increment weekly plan completed
-      store.dispatch(incrementWeeklyPlanCompleted('test-user-001'));
+      store.dispatch(incrementStat({ userId: 'test-user-001', stat: 'weeklyPlansCompleted' }));
 
       const state = store.getState();
 
@@ -188,13 +195,17 @@ describe('Meal Planning Workflow Integration', () => {
       expect(completedMeals).toHaveLength(7);
 
       // Verify stats
-      expect(state.mealStats.userStats['test-user-001'].mealsPlanned).toBe(7);
+      expect(state.mealStats.stats['test-user-001'].mealPlansCreated).toBe(7);
       expect(
-        state.mealStats.userStats['test-user-001'].weeklyPlansCompleted
+        state.mealStats.stats['test-user-001'].weeklyPlansCompleted
       ).toBe(1);
     });
 
     it('should handle meal planning for multiple family members', () => {
+      // Initialize stats for both users
+      store.dispatch(initializeUserStats({ userId: 'user-001', familyId: 'test-family-001' }));
+      store.dispatch(initializeUserStats({ userId: 'user-002', familyId: 'test-family-001' }));
+
       const user1Meal: PlannedMeal = {
         id: 'meal-1',
         recipeId: 'recipe-1',
@@ -226,14 +237,14 @@ describe('Meal Planning Workflow Integration', () => {
       store.dispatch(addPlannedMeal(user1Meal));
       store.dispatch(addPlannedMeal(user2Meal));
 
-      store.dispatch(incrementMealPlanned('user-001'));
-      store.dispatch(incrementMealPlanned('user-002'));
+      store.dispatch(incrementStat({ userId: 'user-001', stat: 'mealPlansCreated' }));
+      store.dispatch(incrementStat({ userId: 'user-002', stat: 'mealPlansCreated' }));
 
       const state = store.getState();
 
       expect(state.meals.plannedMeals).toHaveLength(2);
-      expect(state.mealStats.userStats['user-001'].mealsPlanned).toBe(1);
-      expect(state.mealStats.userStats['user-002'].mealsPlanned).toBe(1);
+      expect(state.mealStats.stats['user-001'].mealPlansCreated).toBe(1);
+      expect(state.mealStats.stats['user-002'].mealPlansCreated).toBe(1);
     });
 
     it('should filter meals by date range', () => {

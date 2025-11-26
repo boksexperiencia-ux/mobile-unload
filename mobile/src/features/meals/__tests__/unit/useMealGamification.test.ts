@@ -221,7 +221,6 @@ describe('useMealGamification', () => {
         expect.objectContaining({
           title: '+50 XP',
           description: 'Created a new recipe',
-          status: 'success',
           duration: 2000,
           placement: 'top',
         })
@@ -586,7 +585,6 @@ describe('useMealGamification', () => {
         expect.objectContaining({
           title: 'Achievement Unlocked!',
           duration: 4000,
-          status: 'success',
         })
       );
     });
@@ -603,7 +601,6 @@ describe('useMealGamification', () => {
       expect(mockToastShow).toHaveBeenCalledWith(
         expect.objectContaining({
           title: 'Badge Earned!',
-          status: 'info',
         })
       );
     });

@@ -173,7 +173,7 @@ const mealStatsSlice = createSlice({
     // Streak Actions
     initializeStreak: (
       state,
-      action: PayloadAction<{ userId: string; familyId: string; type: StreakTypeKey }>
+      action: PayloadAction<{ userId: string; familyId?: string; type: StreakTypeKey }>
     ) => {
       const { userId, familyId, type } = action.payload;
       if (!state.streaks[userId]) {
@@ -185,7 +185,7 @@ const mealStatsSlice = createSlice({
         state.streaks[userId][type] = {
           id: `${userId}_${type}_${Date.now()}`,
           userId,
-          familyId,
+          familyId: familyId || 'default-family',
           type,
           currentStreak: 0,
           longestStreak: 0,
@@ -217,16 +217,22 @@ const mealStatsSlice = createSlice({
           (currentActivity.getTime() - lastActivity.getTime()) / (1000 * 60 * 60 * 24)
         );
 
-        if (daysDiff === 1 || daysDiff === 0) {
-          // Consecutive day or same day
-          if (daysDiff === 1) {
-            streak.currentStreak += 1;
-          }
-
+        // First activity after initialization
+        if (streak.currentStreak === 0) {
+          streak.currentStreak = 1;
+          streak.longestStreak = 1;
+          streak.streakStartDate = activityDate;
+          streak.lastActivityDate = activityDate;
+          streak.isActive = true;
+        } else if (daysDiff === 1) {
+          // Consecutive day
+          streak.currentStreak += 1;
           if (streak.currentStreak > streak.longestStreak) {
             streak.longestStreak = streak.currentStreak;
           }
-
+          streak.lastActivityDate = activityDate;
+        } else if (daysDiff === 0) {
+          // Same day - update lastActivityDate but don't increment
           streak.lastActivityDate = activityDate;
         } else if (daysDiff > 1) {
           // Streak broken

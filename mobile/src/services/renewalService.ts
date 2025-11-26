@@ -188,7 +188,7 @@ export const markAsPaid = async (renewalId: string): Promise<{ success: boolean;
         const now = new Date();
 
         // Calculate next due date based on frequency
-        let nextDueDate = new Date(renewal.nextDueDate);
+        const nextDueDate = new Date(renewal.nextDueDate);
         switch (renewal.frequency) {
             case 'monthly':
                 nextDueDate.setMonth(nextDueDate.getMonth() + 1);
@@ -301,7 +301,7 @@ export const checkAlertsToSend = async (): Promise<{ success: boolean; data?: Re
                     type: daysRemaining === 0 ? 'overdue' : 'upcoming',
                     message: `Your ${renewal.title} renewal is ${daysRemaining === 0 ? 'due today' : `due in ${daysRemaining} day${daysRemaining > 1 ? 's' : ''}`}`,
                     daysUntilDue: daysRemaining,
-                    daysRemaining: daysRemaining,
+                    daysRemaining,
                     dismissed: false,
                     createdAt: now.toISOString(),
                     title: renewal.title,
@@ -320,21 +320,13 @@ export const checkAlertsToSend = async (): Promise<{ success: boolean; data?: Re
 };
 
 export const muteAlerts = async (renewalId: string, muteUntilDate: string): Promise<{ success: boolean; error?: string }> => {
-    try {
-        // In a real implementation, this would update alert preferences
-        // For now, we'll just simulate success
-        return { success: true };
-    } catch (error) {
-        return { success: false, error: 'Failed to mute alerts' };
-    }
+    // In a real implementation, this would update alert preferences
+    // For now, we'll just simulate success
+    return { success: true };
 };
 
 export const unmuteAlerts = async (renewalId: string): Promise<{ success: boolean; error?: string }> => {
-    try {
-        // In a real implementation, this would update alert preferences
-        // For now, we'll just simulate success
-        return { success: true };
-    } catch (error) {
-        return { success: false, error: 'Failed to unmute alerts' };
-    }
+    // In a real implementation, this would update alert preferences
+    // For now, we'll just simulate success
+    return { success: true };
 };

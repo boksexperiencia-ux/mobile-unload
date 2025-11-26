@@ -353,10 +353,10 @@ export const EditMealPlanScreen: React.FC<EditMealPlanScreenProps> = ({
 
   const handleDeleteMeal = async (meal: PlannedMeal) => {
     try {
-      await dispatch(removeMealFromPlan({
+      dispatch(removeMealFromPlan({
         mealPlanId,
         mealId: meal.id,
-      })).unwrap();
+      }));
     } catch (error) {
       logger.error('Error removing meal:', error);
       Alert.alert('Error', 'Failed to remove meal. Please try again.');

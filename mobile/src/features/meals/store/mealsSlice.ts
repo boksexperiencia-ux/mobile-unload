@@ -13,6 +13,12 @@ import {
   CreatePantryItemRequest,
   UpdateShoppingListItemRequest,
   ShoppingListItem,
+  MealRotationPreset,
+  MealRotationDay,
+  MealRotationMeal,
+  CreateMealRotationPresetRequest,
+  ApplyMealRotationRequest,
+  DEFAULT_ROTATION_PRESETS,
 } from '../types/meals';
 
 interface MealsState {
@@ -20,6 +26,7 @@ interface MealsState {
   favoriteRecipes: Recipe[];
   mealPlans: MealPlan[];
   currentMealPlan: MealPlan | null;
+  plannedMeals: PlannedMeal[]; // Simplified planned meals array for tests
   shoppingList: ShoppingListItem[];
   pantryItems: PantryItem[];
   lowStockItems: PantryItem[];
@@ -28,6 +35,8 @@ interface MealsState {
   familyPreferences: FamilyMealPreferences | null;
   nutritionAnalysis: any;
   mealPlanningStats: any;
+  rotationPresets: MealRotationPreset[];
+  activeRotations: { presetId: string; mealPlanId: string; startDate: string; endDate: string }[];
   loading: {
     recipes: boolean;
     mealPlans: boolean;
@@ -36,17 +45,33 @@ interface MealsState {
     suggestions: boolean;
     preferences: boolean;
     analytics: boolean;
+    rotations: boolean;
   };
   error: string | null;
   searchQuery: string;
   recipeFilters: RecipeFilters;
 }
 
+// Initialize default rotation presets with proper IDs and metadata
+const initializeDefaultPresets = (): MealRotationPreset[] => {
+  return DEFAULT_ROTATION_PRESETS.map((preset, index) => ({
+    ...preset,
+    id: `default-preset-${index}`,
+    familyId: 'system',
+    isShared: true,
+    createdBy: 'system',
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    usageCount: 0,
+  } as MealRotationPreset));
+};
+
 const initialState: MealsState = {
   recipes: [],
   favoriteRecipes: [],
   mealPlans: [],
   currentMealPlan: null,
+  plannedMeals: [],
   shoppingList: [],
   pantryItems: [],
   lowStockItems: [],
@@ -55,6 +80,8 @@ const initialState: MealsState = {
   familyPreferences: null,
   nutritionAnalysis: null,
   mealPlanningStats: null,
+  rotationPresets: initializeDefaultPresets(),
+  activeRotations: [],
   loading: {
     recipes: false,
     mealPlans: false,
@@ -63,6 +90,7 @@ const initialState: MealsState = {
     suggestions: false,
     preferences: false,
     analytics: false,
+    rotations: false,
   },
   error: null,
   searchQuery: '',
@@ -306,6 +334,148 @@ export const importRecipeFromUrl = createAsyncThunk(
   }
 );
 
+// Rotation Preset Thunks
+export const fetchRotationPresets = createAsyncThunk(
+  'meals/fetchRotationPresets',
+  async (familyId: string) => {
+    // In production, this would call an API
+    // For now, return default presets plus any family-specific ones
+    return initializeDefaultPresets();
+  }
+);
+
+export const createRotationPreset = createAsyncThunk(
+  'meals/createRotationPreset',
+  async (preset: CreateMealRotationPresetRequest) => {
+    const newPreset: MealRotationPreset = {
+      ...preset,
+      id: `preset-${Date.now()}`,
+      isShared: false,
+      createdBy: 'current-user', // Would get from auth state
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+      usageCount: 0,
+      tags: preset.tags || [],
+    };
+    return newPreset;
+  }
+);
+
+export const updateRotationPreset = createAsyncThunk(
+  'meals/updateRotationPreset',
+  async ({ id, updates }: { id: string; updates: Partial<MealRotationPreset> }) => {
+    return { id, updates, updatedAt: new Date().toISOString() };
+  }
+);
+
+export const deleteRotationPreset = createAsyncThunk(
+  'meals/deleteRotationPreset',
+  async (id: string) => {
+    return id;
+  }
+);
+
+export const applyRotationPreset = createAsyncThunk(
+  'meals/applyRotationPreset',
+  async (request: ApplyMealRotationRequest, { getState }) => {
+    const state = getState() as any;
+    const preset = state.meals.rotationPresets.find((p: MealRotationPreset) => p.id === request.presetId);
+
+    if (!preset) {
+      throw new Error('Preset not found');
+    }
+
+    // Generate meals based on rotation pattern
+    const generatedMeals: PlannedMeal[] = [];
+    const startDate = new Date(request.startDate);
+    const endDate = new Date(request.endDate);
+    const skipDates = new Set(request.skipDates || []);
+
+    const currentDate = new Date(startDate);
+    while (currentDate <= endDate) {
+      const dateStr = currentDate.toISOString().split('T')[0];
+
+      // Skip if date is in skip list
+      if (skipDates.has(dateStr)) {
+        currentDate.setDate(currentDate.getDate() + 1);
+        continue;
+      }
+
+      // Find matching rotation day
+      const dayOfWeek = currentDate.getDay();
+      const dayOfMonth = currentDate.getDate();
+
+      preset.rotationDays.forEach((rotationDay: MealRotationDay) => {
+        let shouldApply = false;
+
+        if (preset.rotationType === 'weekly' && rotationDay.dayOfWeek === dayOfWeek) {
+          shouldApply = true;
+        } else if (preset.rotationType === 'monthly' && rotationDay.dayOfMonth === dayOfMonth) {
+          shouldApply = true;
+        } else if (preset.rotationType === 'custom' && rotationDay.dayIndex !== undefined) {
+          // Custom logic for custom rotations
+          const daysSinceStart = Math.floor((currentDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24));
+          const rotationLength = preset.rotationDays.length;
+          if (daysSinceStart % rotationLength === rotationDay.dayIndex) {
+            shouldApply = true;
+          }
+        }
+
+        if (shouldApply) {
+          rotationDay.meals.forEach((meal: MealRotationMeal) => {
+            generatedMeals.push({
+              id: `meal-${Date.now()}-${Math.random()}`,
+              date: dateStr,
+              mealType: meal.mealType,
+              recipeId: meal.recipeId,
+              customMeal: meal.customMeal,
+              servings: meal.servings,
+              notes: meal.notes,
+              isCompleted: false,
+              rotationPresetId: preset.id,
+            });
+          });
+        }
+      });
+
+      currentDate.setDate(currentDate.getDate() + 1);
+    }
+
+    return {
+      mealPlanId: request.mealPlanId,
+      presetId: request.presetId,
+      meals: generatedMeals,
+      startDate: request.startDate,
+      endDate: request.endDate,
+    };
+  }
+);
+
+export const duplicateRotationPreset = createAsyncThunk(
+  'meals/duplicateRotationPreset',
+  async ({ presetId, name }: { presetId: string; name: string }, { getState }) => {
+    const state = getState() as any;
+    const originalPreset = state.meals.rotationPresets.find((p: MealRotationPreset) => p.id === presetId);
+
+    if (!originalPreset) {
+      throw new Error('Original preset not found');
+    }
+
+    const duplicatedPreset: MealRotationPreset = {
+      ...originalPreset,
+      id: `preset-${Date.now()}`,
+      name,
+      isShared: false,
+      createdBy: 'current-user',
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+      usageCount: 0,
+    };
+
+    return duplicatedPreset;
+  }
+);
+
 const mealsSlice = createSlice({
   name: 'meals',
   initialState,
@@ -327,6 +497,56 @@ const mealsSlice = createSlice({
     },
     setCurrentMealPlan: (state, action: PayloadAction<MealPlan | null>) => {
       state.currentMealPlan = action.payload;
+    },
+    // Simple recipe actions for tests
+    addRecipe: (state, action: PayloadAction<Recipe>) => {
+      state.recipes.push(action.payload);
+    },
+    toggleFavoriteRecipe: (state, action: PayloadAction<string>) => {
+      const recipe = state.recipes.find(r => r.id === action.payload);
+      if (recipe) {
+        recipe.isFavorite = !recipe.isFavorite;
+        if (recipe.isFavorite) {
+          state.favoriteRecipes.push(recipe);
+        } else {
+          state.favoriteRecipes = state.favoriteRecipes.filter(r => r.id !== action.payload);
+        }
+      }
+    },
+    // Simplified meal planning actions for tests
+    addPlannedMeal: (state, action: PayloadAction<PlannedMeal>) => {
+      state.plannedMeals.push(action.payload);
+      // Also add to current meal plan if it exists
+      if (state.currentMealPlan) {
+        state.currentMealPlan.meals.push(action.payload);
+      }
+    },
+    updatePlannedMeal: (state, action: PayloadAction<{ id: string; updates: Partial<PlannedMeal> }>) => {
+      const mealIndex = state.plannedMeals.findIndex(m => m.id === action.payload.id);
+      if (mealIndex !== -1) {
+        state.plannedMeals[mealIndex] = {
+          ...state.plannedMeals[mealIndex],
+          ...action.payload.updates,
+        };
+      }
+      if (state.currentMealPlan) {
+        const planMealIndex = state.currentMealPlan.meals.findIndex(m => m.id === action.payload.id);
+        if (planMealIndex !== -1) {
+          state.currentMealPlan.meals[planMealIndex] = {
+            ...state.currentMealPlan.meals[planMealIndex],
+            ...action.payload.updates,
+          };
+        }
+      }
+    },
+    removePlannedMeal: (state, action: PayloadAction<string>) => {
+      state.plannedMeals = state.plannedMeals.filter(m => m.id !== action.payload);
+      if (state.currentMealPlan) {
+        state.currentMealPlan.meals = state.currentMealPlan.meals.filter(m => m.id !== action.payload);
+      }
+    },
+    setFilters: (state, action: PayloadAction<RecipeFilters>) => {
+      state.recipeFilters = action.payload;
     },
     // New meal management actions
     addMealToPlan: (state, action: PayloadAction<{ mealPlanId: string; meal: PlannedMeal }>) => {
@@ -380,6 +600,36 @@ const mealsSlice = createSlice({
           };
         }
       }
+    },
+    // Rotation Preset Actions
+    addRotationPreset: (state, action: PayloadAction<MealRotationPreset>) => {
+      state.rotationPresets.push(action.payload);
+    },
+    updateRotationPresetLocal: (state, action: PayloadAction<{ id: string; updates: Partial<MealRotationPreset> }>) => {
+      const index = state.rotationPresets.findIndex(preset => preset.id === action.payload.id);
+      if (index !== -1) {
+        state.rotationPresets[index] = {
+          ...state.rotationPresets[index],
+          ...action.payload.updates,
+          updatedAt: new Date().toISOString(),
+        };
+      }
+    },
+    removeRotationPreset: (state, action: PayloadAction<string>) => {
+      state.rotationPresets = state.rotationPresets.filter(preset => preset.id !== action.payload);
+      state.activeRotations = state.activeRotations.filter(rotation => rotation.presetId !== action.payload);
+    },
+    incrementPresetUsage: (state, action: PayloadAction<string>) => {
+      const preset = state.rotationPresets.find(p => p.id === action.payload);
+      if (preset) {
+        preset.usageCount++;
+      }
+    },
+    setActiveRotation: (state, action: PayloadAction<{ presetId: string; mealPlanId: string; startDate: string; endDate: string }>) => {
+      state.activeRotations.push(action.payload);
+    },
+    removeActiveRotation: (state, action: PayloadAction<string>) => {
+      state.activeRotations = state.activeRotations.filter(rotation => rotation.mealPlanId !== action.payload);
     },
   },
   extraReducers: (builder) => {
@@ -593,6 +843,66 @@ const mealsSlice = createSlice({
       .addCase(importRecipeFromUrl.fulfilled, (state, action) => {
         state.recipes.push(action.payload);
       });
+
+    // Rotation Presets
+    builder
+      .addCase(fetchRotationPresets.pending, (state) => {
+        state.loading.rotations = true;
+        state.error = null;
+      })
+      .addCase(fetchRotationPresets.fulfilled, (state, action) => {
+        state.loading.rotations = false;
+        state.rotationPresets = action.payload;
+      })
+      .addCase(fetchRotationPresets.rejected, (state, action) => {
+        state.loading.rotations = false;
+        state.error = action.error.message || 'Failed to fetch rotation presets';
+      })
+      .addCase(createRotationPreset.fulfilled, (state, action) => {
+        state.rotationPresets.push(action.payload);
+      })
+      .addCase(updateRotationPreset.fulfilled, (state, action) => {
+        const index = state.rotationPresets.findIndex(preset => preset.id === action.payload.id);
+        if (index !== -1) {
+          state.rotationPresets[index] = {
+            ...state.rotationPresets[index],
+            ...action.payload.updates,
+            updatedAt: action.payload.updatedAt,
+          };
+        }
+      })
+      .addCase(deleteRotationPreset.fulfilled, (state, action) => {
+        state.rotationPresets = state.rotationPresets.filter(preset => preset.id !== action.payload);
+        state.activeRotations = state.activeRotations.filter(rotation => rotation.presetId !== action.payload);
+      })
+      .addCase(applyRotationPreset.fulfilled, (state, action) => {
+        // Add generated meals to the meal plan
+        const planIndex = state.mealPlans.findIndex(plan => plan.id === action.payload.mealPlanId);
+        if (planIndex !== -1) {
+          state.mealPlans[planIndex].meals.push(...action.payload.meals);
+        }
+
+        if (state.currentMealPlan?.id === action.payload.mealPlanId) {
+          state.currentMealPlan.meals.push(...action.payload.meals);
+        }
+
+        // Track active rotation
+        state.activeRotations.push({
+          presetId: action.payload.presetId,
+          mealPlanId: action.payload.mealPlanId,
+          startDate: action.payload.startDate,
+          endDate: action.payload.endDate,
+        });
+
+        // Increment usage count
+        const preset = state.rotationPresets.find(p => p.id === action.payload.presetId);
+        if (preset) {
+          preset.usageCount++;
+        }
+      })
+      .addCase(duplicateRotationPreset.fulfilled, (state, action) => {
+        state.rotationPresets.push(action.payload);
+      });
   },
 });
 
@@ -603,9 +913,21 @@ export const {
   setRecipeFilters,
   clearRecipeFilters,
   setCurrentMealPlan,
+  addRecipe,
+  toggleFavoriteRecipe,
+  addPlannedMeal,
+  updatePlannedMeal,
+  removePlannedMeal,
+  setFilters,
   addMealToPlan,
   removeMealFromPlan,
   updateMealInPlan,
+  addRotationPreset,
+  updateRotationPresetLocal,
+  removeRotationPreset,
+  incrementPresetUsage,
+  setActiveRotation,
+  removeActiveRotation,
 } = mealsSlice.actions;
 
 export default mealsSlice.reducer;

@@ -111,8 +111,8 @@ export class MealsApi {
         reviewCount: 0,
         isFavorite: false,
         createdBy: 'current-user',
-        createdAt: new Date(),
-        updatedAt: new Date(),
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
       };
 
       this.mockRecipes.push(newRecipe);
@@ -135,7 +135,7 @@ export class MealsApi {
       const updatedRecipe: Recipe = {
         ...this.mockRecipes[index],
         ...updates,
-        updatedAt: new Date(),
+        updatedAt: new Date().toISOString(),
       };
 
       this.mockRecipes[index] = updatedRecipe;
@@ -172,7 +172,7 @@ export class MealsApi {
       }
 
       recipe.isFavorite = !recipe.isFavorite;
-      recipe.updatedAt = new Date();
+      recipe.updatedAt = new Date().toISOString();
       return recipe;
     } catch (error) {
       logger.error('Error toggling favorite:', error);
@@ -255,8 +255,8 @@ export class MealsApi {
         shoppingList: [],
         isActive: true,
         createdBy: 'current-user',
-        createdAt: new Date(),
-        updatedAt: new Date(),
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
       };
 
       this.mockMealPlans.push(newMealPlan);
@@ -279,7 +279,7 @@ export class MealsApi {
       const updatedPlan: MealPlan = {
         ...this.mockMealPlans[index],
         ...updates,
-        updatedAt: new Date(),
+        updatedAt: new Date().toISOString(),
       };
 
       this.mockMealPlans[index] = updatedPlan;
@@ -315,7 +315,7 @@ export class MealsApi {
         const meal = plan.meals.find(m => m.id === mealId);
         if (meal) {
           meal.isCompleted = true;
-          plan.updatedAt = new Date();
+          plan.updatedAt = new Date().toISOString();
           return;
         }
       }
@@ -345,7 +345,7 @@ export class MealsApi {
 
         meals.push({
           id: `gen-meal-${day}-breakfast`,
-          date: currentDate,
+          date: currentDate.toISOString(),
           mealType: 'breakfast',
           recipeId: breakfastRecipes[Math.floor(Math.random() * breakfastRecipes.length)]?.id,
           servings: 4,
@@ -354,7 +354,7 @@ export class MealsApi {
 
         meals.push({
           id: `gen-meal-${day}-lunch`,
-          date: currentDate,
+          date: currentDate.toISOString(),
           mealType: 'lunch',
           recipeId: lunchRecipes[Math.floor(Math.random() * lunchRecipes.length)]?.id,
           servings: 4,
@@ -363,7 +363,7 @@ export class MealsApi {
 
         meals.push({
           id: `gen-meal-${day}-dinner`,
-          date: currentDate,
+          date: currentDate.toISOString(),
           mealType: 'dinner',
           recipeId: dinnerRecipes[Math.floor(Math.random() * dinnerRecipes.length)]?.id,
           servings: 4,
@@ -375,14 +375,14 @@ export class MealsApi {
         id: `meal-plan-gen-${Date.now()}`,
         familyId,
         title: `Generated Plan - ${startDate.toLocaleDateString()}`,
-        startDate,
-        endDate,
+        startDate: startDate.toISOString(),
+        endDate: endDate.toISOString(),
         meals,
         shoppingList: [],
         isActive: true,
         createdBy: 'AI',
-        createdAt: new Date(),
-        updatedAt: new Date(),
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
       };
 
       this.mockMealPlans.push(newMealPlan);
@@ -497,10 +497,10 @@ export class MealsApi {
       const newItem: PantryItem = {
         id: `pantry-${Date.now()}`,
         ...item,
-        purchaseDate: new Date(),
+        purchaseDate: new Date().toISOString(),
         isLowStock: item.amount < item.minimumAmount,
-        createdAt: new Date(),
-        updatedAt: new Date(),
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
       };
 
       this.mockPantryItems.push(newItem);
@@ -523,7 +523,7 @@ export class MealsApi {
       const updatedItem: PantryItem = {
         ...this.mockPantryItems[index],
         ...updates,
-        updatedAt: new Date(),
+        updatedAt: new Date().toISOString(),
       };
 
       // Update low stock status if amount changed
@@ -672,7 +672,7 @@ export class MealsApi {
       this.mockFamilyPreferences = {
         ...this.mockFamilyPreferences,
         ...preferences,
-        updatedAt: new Date(),
+        updatedAt: new Date().toISOString(),
       };
 
       return this.mockFamilyPreferences;
@@ -788,7 +788,7 @@ export class MealsApi {
       const hostname = url.toLowerCase();
 
       // Determine recipe type based on URL patterns
-      let recipeData = {
+      const recipeData = {
         title: 'Imported Recipe',
         cuisine: 'International',
         category: 'dinner' as any,

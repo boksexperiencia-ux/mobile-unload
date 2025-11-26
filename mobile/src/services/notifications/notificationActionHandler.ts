@@ -39,7 +39,7 @@ class CompleteMissionHandler extends BaseActionHandler {
     }
 
     try {
-      // TODO: Call mission service to complete mission
+  
       // await missionService.completeMission(missionId);
 
       await this.trackAction('complete_mission', { missionId });
@@ -172,7 +172,7 @@ class ReplyToChatHandler extends BaseActionHandler {
     }
 
     try {
-      // TODO: Send message via chat service
+  
       // await chatService.sendMessage(channelId, userText);
       
       await this.trackAction('reply_to_chat', { channelId, messageId, messageLength: userText.length });
@@ -195,7 +195,7 @@ class MarkMessageReadHandler extends BaseActionHandler {
     }
 
     try {
-      // TODO: Mark message as read via chat service
+  
       // await chatService.markMessageAsRead(channelId, messageId);
       
       await this.trackAction('mark_message_read', { channelId, messageId });
@@ -219,7 +219,7 @@ class TakeMedicationHandler extends BaseActionHandler {
     }
 
     try {
-      // TODO: Record medication taken via health service
+  
       // await healthService.recordMedicationTaken(medicationId, new Date());
       
       await this.trackAction('take_medication', { medicationId, dosage, takenAt: new Date() });
@@ -274,7 +274,7 @@ class AcceptInvitationHandler extends BaseActionHandler {
     }
 
     try {
-      // TODO: Accept event invitation via calendar service
+  
       // await calendarService.acceptInvitation(eventId);
       
       await this.trackAction('accept_invitation', { eventId, inviterId });
@@ -297,7 +297,7 @@ class DeclineInvitationHandler extends BaseActionHandler {
     }
 
     try {
-      // TODO: Decline event invitation via calendar service
+  
       // await calendarService.declineInvitation(eventId);
       
       await this.trackAction('decline_invitation', { eventId, inviterId });

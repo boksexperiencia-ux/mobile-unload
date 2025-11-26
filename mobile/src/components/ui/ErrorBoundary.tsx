@@ -7,6 +7,7 @@ import {
   ScrollView,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { captureException, addBreadcrumb } from '@/services/sentry';
 
 interface Props {
   children: ReactNode;
@@ -44,9 +45,26 @@ export class ErrorBoundary extends Component<Props, State> {
       errorInfo,
     });
 
-    // Log error to crash reporting service
-    console.error('ErrorBoundary caught an error:', error, errorInfo);
-    
+    // Log error to console in development
+    if (__DEV__) {
+      console.error('ErrorBoundary caught an error:', error, errorInfo);
+    }
+
+    // Send error to Sentry with component stack
+    addBreadcrumb({
+      category: 'error-boundary',
+      message: 'Error caught by ErrorBoundary',
+      level: 'error',
+      data: {
+        componentStack: errorInfo.componentStack,
+      },
+    });
+
+    captureException(error, {
+      componentStack: errorInfo.componentStack,
+      errorBoundary: true,
+    });
+
     // Call custom error handler if provided
     if (this.props.onError) {
       this.props.onError(error, errorInfo);

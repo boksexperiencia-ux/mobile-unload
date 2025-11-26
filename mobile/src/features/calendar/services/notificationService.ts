@@ -169,7 +169,7 @@ export class EventNotificationService {
     const startDate = new Date(event.startDate);
     const now = new Date();
     
-    let occurrenceDate = new Date(startDate);
+    const occurrenceDate = new Date(startDate);
     let occurrenceCount = 0;
     const maxOccurrences = count || 52; // Default to 1 year of occurrences
 

@@ -12,9 +12,8 @@ import mealsReducer, {
   setFilters,
 } from '../../store/mealsSlice';
 import mealStatsReducer, {
-  incrementRecipeCreated,
-  incrementMealPlanned,
-  incrementRecipeFavorited,
+  incrementStat,
+  initializeUserStats,
 } from '../../store/mealStatsSlice';
 import gamificationReducer from '@/features/gamification/store/gamificationSlice';
 import authReducer from '@/features/auth/store/authSlice';
@@ -88,6 +87,9 @@ describe('Recipe Discovery to Meal Plan Flow Integration', () => {
 
   describe('Complete Recipe Discovery Flow', () => {
     it('should search for recipes and add to favorites', () => {
+      // Initialize stats first
+      store.dispatch(initializeUserStats({ userId: 'test-user-001', familyId: 'test-family-001' }));
+
       // Set search query
       store.dispatch(setSearchQuery('pasta'));
 
@@ -98,7 +100,7 @@ describe('Recipe Discovery to Meal Plan Flow Integration', () => {
       store.dispatch(toggleFavoriteRecipe('recipe-1'));
 
       // Increment stats
-      store.dispatch(incrementRecipeFavorited('test-user-001'));
+      store.dispatch(incrementStat({ userId: 'test-user-001', stat: 'favoriteRecipes' }));
 
       const state = store.getState();
 
@@ -110,7 +112,7 @@ describe('Recipe Discovery to Meal Plan Flow Integration', () => {
       expect(recipe?.isFavorite).toBe(true);
 
       // Verify stats
-      expect(state.mealStats.userStats['test-user-001'].recipesFavorited).toBe(
+      expect(state.mealStats.stats['test-user-001'].favoriteRecipes).toBe(
         1
       );
     });
@@ -137,7 +139,7 @@ describe('Recipe Discovery to Meal Plan Flow Integration', () => {
 
       // Apply filters
       const filteredRecipes = state.meals.recipes.filter((recipe) => {
-        const filters = state.meals.filters;
+        const filters = state.meals.recipeFilters;
         const matchesCuisine =
           !filters.cuisine?.length || filters.cuisine.includes(recipe.cuisine);
         const matchesDifficulty =
@@ -151,9 +153,12 @@ describe('Recipe Discovery to Meal Plan Flow Integration', () => {
     });
 
     it('should add discovered recipe to meal plan', () => {
+      // Initialize stats first
+      store.dispatch(initializeUserStats({ userId: 'test-user-001', familyId: 'test-family-001' }));
+
       // Add recipe
       store.dispatch(addRecipe(mockRecipe));
-      store.dispatch(incrementRecipeCreated('test-user-001'));
+      store.dispatch(incrementStat({ userId: 'test-user-001', stat: 'recipesCreated' }));
 
       // Create meal plan from recipe
       const plannedMeal: PlannedMeal = {
@@ -172,7 +177,7 @@ describe('Recipe Discovery to Meal Plan Flow Integration', () => {
       };
 
       store.dispatch(addPlannedMeal(plannedMeal));
-      store.dispatch(incrementMealPlanned('test-user-001'));
+      store.dispatch(incrementStat({ userId: 'test-user-001', stat: 'mealPlansCreated' }));
 
       const state = store.getState();
 
@@ -184,11 +189,14 @@ describe('Recipe Discovery to Meal Plan Flow Integration', () => {
       expect(state.meals.plannedMeals[0].recipeId).toBe('recipe-1');
 
       // Verify stats
-      expect(state.mealStats.userStats['test-user-001'].recipesCreated).toBe(1);
-      expect(state.mealStats.userStats['test-user-001'].mealsPlanned).toBe(1);
+      expect(state.mealStats.stats['test-user-001'].recipesCreated).toBe(1);
+      expect(state.mealStats.stats['test-user-001'].mealPlansCreated).toBe(1);
     });
 
     it('should add multiple recipe instances to different dates', () => {
+      // Initialize stats first
+      store.dispatch(initializeUserStats({ userId: 'test-user-001', familyId: 'test-family-001' }));
+
       // Add recipe
       store.dispatch(addRecipe(mockRecipe));
 
@@ -210,7 +218,7 @@ describe('Recipe Discovery to Meal Plan Flow Integration', () => {
 
       meals.forEach((meal) => {
         store.dispatch(addPlannedMeal(meal));
-        store.dispatch(incrementMealPlanned('test-user-001'));
+        store.dispatch(incrementStat({ userId: 'test-user-001', stat: 'mealPlansCreated' }));
       });
 
       const state = store.getState();
@@ -227,13 +235,16 @@ describe('Recipe Discovery to Meal Plan Flow Integration', () => {
     });
 
     it('should handle favorite recipe workflow', () => {
+      // Initialize stats first
+      store.dispatch(initializeUserStats({ userId: 'test-user-001', familyId: 'test-family-001' }));
+
       // Add recipe
       store.dispatch(addRecipe(mockRecipe));
 
       // Search and favorite
       store.dispatch(setSearchQuery('chicken'));
       store.dispatch(toggleFavoriteRecipe('recipe-1'));
-      store.dispatch(incrementRecipeFavorited('test-user-001'));
+      store.dispatch(incrementStat({ userId: 'test-user-001', stat: 'favoriteRecipes' }));
 
       // Add favorited recipe to meal plan
       const plannedMeal: PlannedMeal = {
@@ -251,7 +262,7 @@ describe('Recipe Discovery to Meal Plan Flow Integration', () => {
       };
 
       store.dispatch(addPlannedMeal(plannedMeal));
-      store.dispatch(incrementMealPlanned('test-user-001'));
+      store.dispatch(incrementStat({ userId: 'test-user-001', stat: 'mealPlansCreated' }));
 
       const state = store.getState();
 
@@ -263,10 +274,10 @@ describe('Recipe Discovery to Meal Plan Flow Integration', () => {
       expect(state.meals.plannedMeals[0].recipeId).toBe('recipe-1');
 
       // Verify stats
-      expect(state.mealStats.userStats['test-user-001'].recipesFavorited).toBe(
+      expect(state.mealStats.stats['test-user-001'].favoriteRecipes).toBe(
         1
       );
-      expect(state.mealStats.userStats['test-user-001'].mealsPlanned).toBe(1);
+      expect(state.mealStats.stats['test-user-001'].mealPlansCreated).toBe(1);
     });
 
     it('should filter by nutrition thresholds', () => {

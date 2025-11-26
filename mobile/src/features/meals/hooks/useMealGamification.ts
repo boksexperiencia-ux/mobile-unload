@@ -70,7 +70,6 @@ export const useMealGamification = () => {
       toast.show({
         title: `+${xpAmount} XP`,
         description: event.description,
-        status: 'success',
         duration: 2000,
         placement: 'top',
         accessibilityLabel: `Earned ${xpAmount} experience points for ${event.description}`,
@@ -99,7 +98,6 @@ export const useMealGamification = () => {
         toast.show({
           title: `${milestone.name} Achieved!`,
           description: `Streak bonus: +${milestone.xpBonus} XP`,
-          status: 'success',
           duration: 3000,
           placement: 'top',
           accessibilityLabel: `Achieved ${milestone.name}. Earned ${milestone.xpBonus} bonus experience points.`,
@@ -167,7 +165,6 @@ export const useMealGamification = () => {
           toast.show({
             title: `Achievement Unlocked!`,
             description: `${achievement.name}: ${achievement.description}`,
-            status: 'success',
             duration: 4000,
             placement: 'top',
             accessibilityLabel: `Achievement unlocked: ${achievement.name}. ${achievement.description}. Earned ${achievement.xpReward} experience points.`,
@@ -197,7 +194,6 @@ export const useMealGamification = () => {
         toast.show({
           title: `Badge Earned!`,
           description: `${badge.name}: ${badge.description}`,
-          status: 'info',
           duration: 3000,
           placement: 'top',
           accessibilityLabel: `Badge earned: ${badge.name}. ${badge.description}`,

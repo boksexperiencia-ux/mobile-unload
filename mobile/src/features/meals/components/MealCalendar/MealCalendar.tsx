@@ -135,8 +135,7 @@ export const MealCalendar: React.FC<MealCalendarProps> = ({
       }
 
       toast.show({
-        title: t('meals.mealMoved'),
-        status: 'success',
+        description: t('meals.mealMoved'),
         duration: 2000,
       });
     }

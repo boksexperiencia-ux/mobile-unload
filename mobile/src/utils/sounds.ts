@@ -77,7 +77,7 @@ export const initializeSounds = async (): Promise<void> => {
 /**
  * Load a sound into cache
  */
-const loadSound = async (type: SoundType): Promise<Audio.Sound | null> => {
+const loadSound = async (type: SoundType): Promise<Audio.Sound | undefined> => {
   try {
     const config = SOUND_CONFIGS[type];
 
@@ -98,7 +98,7 @@ const loadSound = async (type: SoundType): Promise<Audio.Sound | null> => {
     return sound;
   } catch (error) {
     console.warn(`[Sounds] Failed to load sound: ${type}`, error);
-    return null;
+    return undefined;
   }
 };
 

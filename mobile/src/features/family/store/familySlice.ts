@@ -306,3 +306,11 @@ export const {
 } = familySlice.actions;
 
 export default familySlice.reducer;
+
+// Selectors
+export const selectFamily = (state: { family: FamilyState }) => state.family.family;
+export const selectCurrentFamily = (state: { family: FamilyState }) => state.family.currentFamily;
+export const selectMembers = (state: { family: FamilyState }) => state.family.members;
+export const selectInvitations = (state: { family: FamilyState }) => state.family.invitations;
+export const selectFamilyLoading = (state: { family: FamilyState }) => state.family.isLoading;
+export const selectFamilyError = (state: { family: FamilyState }) => state.family.error;

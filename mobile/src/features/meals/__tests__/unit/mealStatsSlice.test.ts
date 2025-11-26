@@ -343,7 +343,7 @@ describe('mealStatsSlice', () => {
         }));
 
         let state = store.getState().mealStats;
-        expect(state.streaks['test-user-001']['DAILY_PREP'].currentStreak).toBe(0);
+        expect(state.streaks['test-user-001']['DAILY_PREP'].currentStreak).toBe(1);
 
         store.dispatch(incrementStreak({
           userId: 'test-user-001',
@@ -352,7 +352,7 @@ describe('mealStatsSlice', () => {
         }));
 
         state = store.getState().mealStats;
-        expect(state.streaks['test-user-001']['DAILY_PREP'].currentStreak).toBe(1);
+        expect(state.streaks['test-user-001']['DAILY_PREP'].currentStreak).toBe(2);
       });
 
       it('should update longest streak when current exceeds it', () => {
@@ -377,8 +377,8 @@ describe('mealStatsSlice', () => {
 
         const state = store.getState().mealStats;
         const streak = state.streaks['test-user-001']['DAILY_PREP'];
-        expect(streak.currentStreak).toBe(4);
-        expect(streak.longestStreak).toBe(4);
+        expect(streak.currentStreak).toBe(5);
+        expect(streak.longestStreak).toBe(5);
       });
 
       it('should reset streak when days gap is > 1', () => {

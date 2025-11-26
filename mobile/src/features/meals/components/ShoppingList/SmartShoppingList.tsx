@@ -148,7 +148,6 @@ export const SmartShoppingList: React.FC<SmartShoppingListProps> = ({
       onDeleteItem(id);
       toast.show({
         title: t('meals.itemRemoved'),
-        status: 'info',
         duration: 2000,
       });
     },
@@ -171,6 +170,7 @@ export const SmartShoppingList: React.FC<SmartShoppingListProps> = ({
     };
 
     return (
+      // @ts-ignore - SwipeRow children prop works at runtime but types are outdated
       <SwipeRow
         key={item.id}
         leftOpenValue={75}

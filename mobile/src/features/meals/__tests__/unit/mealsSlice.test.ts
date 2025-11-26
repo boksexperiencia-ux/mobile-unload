@@ -135,7 +135,7 @@ describe('mealsSlice', () => {
       const state = store.getState().meals;
 
       expect(state.loading.recipes).toBe(false);
-      expect(state.error).toBe('Failed to fetch recipes');
+      expect(state.error).toBe('Network error');
       expect(state.recipes).toEqual([]);
     });
   });

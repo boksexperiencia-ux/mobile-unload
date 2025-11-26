@@ -123,10 +123,10 @@ const CategoryGroup: React.FC<CategoryGroupProps> = ({
 
       {isExpanded && (
         <DraggableList
-          data={items}
+          items={items as any}
           keyExtractor={(item) => item.id}
-          onReorder={onReorder}
-          renderItem={({ item }) => (
+          onReorder={onReorder as (items: any[]) => void}
+          renderItem={(item: any) => (
             <GroceryItemCard
               item={item}
               onToggle={() => onToggle(item.id)}
@@ -198,7 +198,7 @@ const GroceryItemCard: React.FC<GroceryItemCardProps> = ({
   };
 
   // Long press menu actions
-  const longPressActions = [
+  const longPressActions: Array<{ label: string; icon: any; onPress: () => void; destructive?: boolean }> = [
     { label: t('grocery.markUrgent'), icon: 'alert-circle', onPress: () => console.log('Mark urgent') },
     { label: t('grocery.addNote'), icon: 'create', onPress: () => console.log('Add note') },
     { label: t('grocery.duplicate'), icon: 'copy', onPress: () => console.log('Duplicate') },
@@ -541,7 +541,7 @@ export const GroceryListScreenEnhanced: React.FC<GroceryListScreenProps> = ({
                   ? t('grocery.noSearchResults')
                   : t('grocery.emptyList')
               }
-              message={
+              description={
                 searchQuery
                   ? t('grocery.tryDifferentSearch')
                   : t('grocery.addItemsToStart')

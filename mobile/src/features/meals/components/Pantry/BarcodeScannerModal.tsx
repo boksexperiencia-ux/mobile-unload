@@ -153,7 +153,7 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
                     { text: 'Cancel', style: 'cancel' },
                     {
                       text: 'OK',
-                      onPress: (barcode) => {
+                      onPress: (barcode: string | undefined) => {
                         if (barcode && barcode.trim()) {
                           onBarcodeScan(barcode.trim());
                         }

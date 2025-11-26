@@ -245,7 +245,7 @@ class MealSwapService {
     criteria: SwapCriteria
   ): Promise<Recipe[]> {
     // Mock implementation - would fetch from actual API
-    return [
+    return ([
       {
         id: 'alt-1',
         name: 'Quick Veggie Stir Fry',
@@ -315,7 +315,7 @@ class MealSwapService {
         rating: 4.8,
         tags: ['protein-rich', 'flavorful'],
       },
-    ] as Recipe[];
+    ] as unknown as Recipe[]);
   }
 
   /**

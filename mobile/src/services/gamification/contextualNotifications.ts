@@ -4,6 +4,7 @@
  */
 
 import * as Notifications from 'expo-notifications';
+import { SchedulableTriggerInputTypes } from 'expo-notifications';
 import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
@@ -123,6 +124,8 @@ export const initializeNotifications = async (): Promise<void> => {
         shouldShowAlert: true,
         shouldPlaySound: true,
         shouldSetBadge: false,
+        shouldShowBanner: true,
+        shouldShowList: true,
       }),
     });
 
@@ -225,7 +228,7 @@ export const sendContextualNotification = async (
         sound: true,
       },
       trigger: options?.delay
-        ? { seconds: Math.ceil(options.delay / 1000) }
+        ? { type: SchedulableTriggerInputTypes.TIME_INTERVAL, seconds: Math.ceil(options.delay / 1000) }
         : null,
     });
 
@@ -270,9 +273,9 @@ export const scheduleMorningNotification = async (
 
     // Schedule new notification
     const trigger: Notifications.NotificationTriggerInput = {
+      type: SchedulableTriggerInputTypes.DAILY,
       hour: settings.morningTime.hour,
       minute: settings.morningTime.minute,
-      repeats: true,
     };
 
     await Notifications.scheduleNotificationAsync({

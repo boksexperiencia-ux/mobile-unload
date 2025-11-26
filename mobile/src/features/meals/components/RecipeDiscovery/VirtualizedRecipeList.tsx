@@ -67,7 +67,7 @@ export const VirtualizedRecipeList: React.FC<VirtualizedRecipeListProps> = ({
    * Prevents expensive layout calculations
    */
   const getItemLayout = useCallback(
-    (data: Recipe[] | null | undefined, index: number) => ({
+    (_data: ArrayLike<Recipe> | null | undefined, index: number) => ({
       length: ITEM_HEIGHT,
       offset: ITEM_HEIGHT * index,
       index,

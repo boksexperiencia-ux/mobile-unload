@@ -105,7 +105,7 @@ const CategorySection: React.FC<CategorySectionProps> = ({
                       { text: 'Cancel', style: 'cancel' },
                       {
                         text: 'Save',
-                        onPress: (value) => {
+                        onPress: (value: string | undefined) => {
                           const newAmount = parseFloat(value || '0');
                           if (newAmount > 0) {
                             onEditQuantity(item.id, newAmount);

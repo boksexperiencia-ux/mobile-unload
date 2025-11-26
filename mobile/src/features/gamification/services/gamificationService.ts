@@ -38,7 +38,7 @@ export class GamificationService {
     const currentActivity = new Date(activityDate);
     const daysDiff = Math.floor((currentActivity.getTime() - lastActivity.getTime()) / (1000 * 60 * 60 * 24));
     
-    let newStreak = { ...currentStreak };
+    const newStreak = { ...currentStreak };
     
     if (daysDiff === 1) {
       // Consecutive day

@@ -11,12 +11,16 @@ import sharedWalletSlice from '../features/budget/store/sharedWalletSlice';
 import calendarSlice from '../features/calendar/store/calendarSlice';
 import chatSlice from '../features/chat/store/chatSlice';
 import missionSlice from '../features/missions/store/missionSlice';
+import delegationSlice from '../features/delegation/store/delegationSlice';
 import familySlice from '../features/family/store/familySlice';
 import gamificationSlice from '../features/gamification/store/gamificationSlice';
 import healthSlice from '../features/health/store/healthSlice';
 import mealsSlice from '../features/meals/store/mealsSlice';
 import mealStatsSlice from '../features/meals/store/mealStatsSlice';
 import mealPreferencesSlice from '../features/meals/store/preferencesSlice';
+import mentalLoadSlice from '../features/mentalLoad/store/mentalLoadSlice';
+import dailyBriefingSlice from '../features/briefing/store/dailyBriefingSlice';
+import onboardingSlice from '../features/onboarding/store/onboardingSlice';
 import syncSlice from './syncSlice';
 
 // App middlewares
@@ -31,6 +35,9 @@ import {
 // ✅ NEW lightweight logger that won't blow up Expo logs
 import { lightweightLoggerMiddleware } from './lightweightLoggerMiddleware';
 
+// DevTools sanitizers for secure debugging
+import { devToolsConfig } from './devToolsSanitizers';
+
 // 1. PERSIST CONFIG
 const persistConfig = {
   key: 'root',
@@ -41,6 +48,7 @@ const persistConfig = {
     'sharedWallet',
     'calendar',
     'missions',
+    'delegation',
     'family',
     'gamification',
     'chat',
@@ -48,6 +56,9 @@ const persistConfig = {
     'meals',
     'mealStats',
     'mealPreferences',
+    'mentalLoad',
+    'dailyBriefing',
+    'onboarding',
     'sync',
   ],
 };
@@ -59,13 +70,17 @@ const rootReducer = combineReducers({
   sharedWallet: sharedWalletSlice,
   calendar: calendarSlice,
   chat: chatSlice,
-  missions: missionSlice,
+  missions: missionSlice, // Keep for backward compatibility during transition
+  delegation: delegationSlice,
   family: familySlice,
   gamification: gamificationSlice,
   health: healthSlice,
   meals: mealsSlice,
   mealStats: mealStatsSlice,
   mealPreferences: mealPreferencesSlice,
+  mentalLoad: mentalLoadSlice,
+  dailyBriefing: dailyBriefingSlice,
+  onboarding: onboardingSlice,
   sync: syncSlice,
 });
 
@@ -94,13 +109,17 @@ const devMiddleware: any[] = __DEV__
 // 6. CREATE STORE
 export const store = configureStore({
   reducer: persistedReducer,
+  // @ts-expect-error - Type widening issue with concat and custom middleware, works at runtime
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
       serializableCheck: {
         ignoredActions: ['persist/PERSIST', 'persist/REHYDRATE'],
       },
     }).concat(devMiddleware),
-  devTools: __DEV__,
+  // Enable DevTools in development with action/state sanitization
+  // to prevent sensitive data (tokens, passwords, PII) from being exposed
+  // @ts-expect-error - DevToolsEnhancerOptions generic type mismatch, sanitizers work correctly
+  devTools: __DEV__ ? devToolsConfig : false,
 });
 
 // 7. PERSISTOR

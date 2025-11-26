@@ -38,8 +38,8 @@ const CATEGORY_MAP: { [key: string]: string } = {
   salmon: 'Seafood', tuna: 'Seafood', shrimp: 'Seafood', cod: 'Seafood',
 
   // Pantry
-  rice: 'Pantry', pasta: 'Pantry', bread: 'Bakery', flour: 'Pantry',
-  sugar: 'Pantry', salt: 'Pantry', pepper: 'Pantry', oil: 'Pantry',
+  rice: 'Pantry', pasta: 'Pantry', flour: 'Pantry',
+  sugar: 'Pantry', salt: 'Pantry', oil: 'Pantry',
   vinegar: 'Pantry', sauce: 'Pantry', beans: 'Pantry', lentils: 'Pantry',
 
   // Spices & Seasonings
@@ -48,7 +48,7 @@ const CATEGORY_MAP: { [key: string]: string } = {
 
   // Bakery
   bread: 'Bakery', bagel: 'Bakery', muffin: 'Bakery', croissant: 'Bakery',
-  tortilla: 'Bakery', roll: 'Bakery', bun: 'Bakery',
+  tortilla: 'Bakery', roll: 'Bakery', bun: 'Bakery', pita: 'Bakery',
 
   // Frozen
   'frozen vegetables': 'Frozen', 'ice cream': 'Frozen', 'frozen fruit': 'Frozen',

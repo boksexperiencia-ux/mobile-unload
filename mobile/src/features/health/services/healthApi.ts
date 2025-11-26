@@ -1,3 +1,13 @@
+/**
+ * Health API - Stub Implementation
+ *
+ * MVP placeholder for health tracking operations. Functions return empty data
+ * or stub objects for unimplemented operations.
+ *
+ * @remarks
+ * Implement with actual backend API calls when health feature is prioritized.
+ */
+
 import {
   HealthRecord,
   Medication,
@@ -17,18 +27,13 @@ export class HealthApi {
 
   // Health Records
   static async getHealthRecords(familyMemberId: string): Promise<HealthRecord[]> {
-    try {
-      // TODO: Implement actual API call
-      return [];
-    } catch (error) {
-      console.error('Error fetching health records:', error);
-      return [];
-    }
+
+    return [];
   }
 
   static async createHealthRecord(record: CreateHealthRecordRequest): Promise<HealthRecord> {
     try {
-      // TODO: Implement actual API call
+  
       const healthRecord: HealthRecord = {
         ...record,
         id: Date.now().toString(),
@@ -45,7 +50,7 @@ export class HealthApi {
 
   static async updateHealthRecord(recordId: string, updates: Partial<HealthRecord>): Promise<HealthRecord> {
     try {
-      // TODO: Implement actual API call
+  
       const healthRecord: HealthRecord = {
         id: recordId,
         familyMemberId: updates.familyMemberId || 'current-member',
@@ -68,7 +73,7 @@ export class HealthApi {
 
   static async deleteHealthRecord(recordId: string): Promise<void> {
     try {
-      // TODO: Implement actual API call
+  
       console.log('Deleting health record:', recordId);
     } catch (error) {
       console.error('Error deleting health record:', error);
@@ -78,27 +83,26 @@ export class HealthApi {
 
   // Medications
   static async getMedications(memberId: string): Promise<Medication[]> {
-    try {
-      // TODO: Implement actual API call
-      return [];
-    } catch (error) {
-      console.error('Error fetching medications:', error);
-      return [];
-    }
+
+    return [];
   }
 
   static async createMedication(medication: CreateMedicationRequest): Promise<Medication> {
     try {
-      // TODO: Implement actual API call
+  
+      const medicationId = Date.now().toString();
       const newMedication: Medication = {
         ...medication,
-        id: Date.now().toString(),
+        id: medicationId,
         reminders: medication.reminders.map((reminder, index) => ({
           ...reminder,
-          id: `${Date.now()}-${index}`,
-          medicationId: Date.now().toString(),
+          id: `${medicationId}-${index}`,
+          medicationId,
           skipped: false,
         })),
+        medicationProfile: medication.medicationProfile
+          ? { ...medication.medicationProfile, id: `profile-${medicationId}` }
+          : undefined,
         isActive: true,
         createdAt: new Date(),
         updatedAt: new Date(),
@@ -112,7 +116,7 @@ export class HealthApi {
 
   static async updateMedication(medicationId: string, updates: Partial<Medication>): Promise<Medication> {
     try {
-      // TODO: Implement actual API call
+  
       const medication: Medication = {
         id: medicationId,
         familyMemberId: updates.familyMemberId || 'current-member',
@@ -136,7 +140,7 @@ export class HealthApi {
 
   static async deleteMedication(medicationId: string): Promise<void> {
     try {
-      // TODO: Implement actual API call
+  
       console.log('Deleting medication:', medicationId);
     } catch (error) {
       console.error('Error deleting medication:', error);
@@ -146,7 +150,7 @@ export class HealthApi {
 
   static async markMedicationTaken(medicationId: string, reminderId: string): Promise<void> {
     try {
-      // TODO: Implement actual API call
+  
       console.log('Marking medication as taken:', medicationId, reminderId);
     } catch (error) {
       console.error('Error marking medication as taken:', error);
@@ -156,7 +160,7 @@ export class HealthApi {
 
   static async skipMedicationReminder(medicationId: string, reminderId: string): Promise<void> {
     try {
-      // TODO: Implement actual API call
+  
       console.log('Skipping medication reminder:', medicationId, reminderId);
     } catch (error) {
       console.error('Error skipping medication reminder:', error);
@@ -166,18 +170,13 @@ export class HealthApi {
 
   // Emergency Contacts
   static async getEmergencyContacts(familyId: string): Promise<EmergencyContact[]> {
-    try {
-      // TODO: Implement actual API call
-      return [];
-    } catch (error) {
-      console.error('Error fetching emergency contacts:', error);
-      return [];
-    }
+
+    return [];
   }
 
   static async createEmergencyContact(contact: CreateEmergencyContactRequest): Promise<EmergencyContact> {
     try {
-      // TODO: Implement actual API call
+  
       const newContact: EmergencyContact = {
         ...contact,
         id: Date.now().toString(),
@@ -193,7 +192,7 @@ export class HealthApi {
 
   static async updateEmergencyContact(contactId: string, updates: Partial<EmergencyContact>): Promise<EmergencyContact> {
     try {
-      // TODO: Implement actual API call
+  
       const contact: EmergencyContact = {
         id: contactId,
         familyId: updates.familyId || 'current-family',
@@ -213,7 +212,7 @@ export class HealthApi {
 
   static async deleteEmergencyContact(contactId: string): Promise<void> {
     try {
-      // TODO: Implement actual API call
+  
       console.log('Deleting emergency contact:', contactId);
     } catch (error) {
       console.error('Error deleting emergency contact:', error);
@@ -223,18 +222,13 @@ export class HealthApi {
 
   // Health Goals
   static async getHealthGoals(familyMemberId: string): Promise<HealthGoal[]> {
-    try {
-      // TODO: Implement actual API call
-      return [];
-    } catch (error) {
-      console.error('Error fetching health goals:', error);
-      return [];
-    }
+
+    return [];
   }
 
   static async createHealthGoal(goal: CreateHealthGoalRequest): Promise<HealthGoal> {
     try {
-      // TODO: Implement actual API call
+  
       const newGoal: HealthGoal = {
         ...goal,
         id: Date.now().toString(),
@@ -253,7 +247,7 @@ export class HealthApi {
 
   static async updateHealthGoal(goalId: string, updates: Partial<HealthGoal>): Promise<HealthGoal> {
     try {
-      // TODO: Implement actual API call
+  
       const goal: HealthGoal = {
         id: goalId,
         familyMemberId: updates.familyMemberId || 'current-member',
@@ -279,7 +273,7 @@ export class HealthApi {
 
   static async deleteHealthGoal(goalId: string): Promise<void> {
     try {
-      // TODO: Implement actual API call
+  
       console.log('Deleting health goal:', goalId);
     } catch (error) {
       console.error('Error deleting health goal:', error);
@@ -289,7 +283,7 @@ export class HealthApi {
 
   static async updateHealthGoalProgress(progress: UpdateHealthGoalProgressRequest): Promise<void> {
     try {
-      // TODO: Implement actual API call
+  
       console.log('Updating health goal progress:', progress);
     } catch (error) {
       console.error('Error updating health goal progress:', error);
@@ -300,7 +294,7 @@ export class HealthApi {
   // Wellness Activities
   static async getWellnessActivities(familyMemberId: string, startDate?: Date, endDate?: Date): Promise<WellnessActivity[]> {
     try {
-      // TODO: Implement actual API call
+  
       console.log('Fetching wellness activities:', familyMemberId, startDate, endDate);
       return [];
     } catch (error) {
@@ -311,7 +305,7 @@ export class HealthApi {
 
   static async createWellnessActivity(activity: Omit<WellnessActivity, 'id'>): Promise<WellnessActivity> {
     try {
-      // TODO: Implement actual API call
+  
       const newActivity: WellnessActivity = {
         ...activity,
         id: Date.now().toString(),
@@ -325,7 +319,7 @@ export class HealthApi {
 
   static async updateWellnessActivity(activityId: string, updates: Partial<WellnessActivity>): Promise<WellnessActivity> {
     try {
-      // TODO: Implement actual API call
+  
       const activity: WellnessActivity = {
         id: activityId,
         familyMemberId: updates.familyMemberId || 'current-member',
@@ -343,7 +337,7 @@ export class HealthApi {
 
   static async deleteWellnessActivity(activityId: string): Promise<void> {
     try {
-      // TODO: Implement actual API call
+  
       console.log('Deleting wellness activity:', activityId);
     } catch (error) {
       console.error('Error deleting wellness activity:', error);
@@ -354,7 +348,7 @@ export class HealthApi {
   // Analytics
   static async getHealthAnalytics(memberId: string, period: 'week' | 'month' | 'year'): Promise<HealthAnalytics> {
     try {
-      // TODO: Implement actual API call
+  
       const analytics: HealthAnalytics = {
         memberId,
         period,
@@ -374,22 +368,12 @@ export class HealthApi {
 
   // Reminders
   static async getUpcomingReminders(familyId: string): Promise<any[]> {
-    try {
-      // TODO: Implement actual API call
-      return [];
-    } catch (error) {
-      console.error('Error fetching upcoming reminders:', error);
-      return [];
-    }
+
+    return [];
   }
 
   static async getOverdueReminders(familyId: string): Promise<any[]> {
-    try {
-      // TODO: Implement actual API call
-      return [];
-    } catch (error) {
-      console.error('Error fetching overdue reminders:', error);
-      return [];
-    }
+
+    return [];
   }
 }

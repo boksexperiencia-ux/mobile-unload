@@ -1,41 +1,19 @@
-import { createSlice, PayloadAction, createAsyncThunk } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction, createAsyncThunk, createSelector } from '@reduxjs/toolkit';
 import { LocalCalendarService } from '../services/localCalendarService';
+import { MentalLoadCalculationService } from '../services/mentalLoadCalculationService';
+import {
+  DailyLoadMetrics,
+  WeeklyLoadMetrics,
+  LoadIntensity,
+  MentalLoadMetrics,
+  CalendarEvent,
+  RecurrenceRule,
+  Reminder,
+} from '../types/calendar';
+import { RootState } from '@/store';
 
-export interface RecurrenceRule {
-  frequency: 'daily' | 'weekly' | 'monthly' | 'yearly';
-  interval: number;
-  endDate?: string;
-  count?: number;
-  daysOfWeek?: number[];
-  dayOfMonth?: number;
-  weekOfMonth?: number;
-}
-
-export interface CalendarEvent {
-  id: string;
-  title: string;
-  description?: string;
-  startDate: string;
-  endDate: string;
-  location?: string;
-  category: string;
-  color?: string;
-  familyId: string;
-  createdBy: string;
-  attendees: string[];
-  reminders: Reminder[];
-  isRecurring: boolean;
-  recurrenceRule?: RecurrenceRule;
-  isAllDay?: boolean;
-}
-
-export interface Reminder {
-  id: string;
-  eventId: string;
-  type: 'notification' | 'email' | 'sms';
-  minutesBefore: number;
-  isActive: boolean;
-}
+// Re-export for backwards compatibility
+export type { CalendarEvent, RecurrenceRule, Reminder };
 
 export interface CalendarState {
   events: CalendarEvent[];
@@ -46,6 +24,17 @@ export interface CalendarState {
   isLoading: boolean;
   error: string | null;
   syncStatus: 'idle' | 'syncing' | 'success' | 'error';
+
+  // Mental Load metrics
+  loadFilters: {
+    intensity?: LoadIntensity[];
+    showOnlyHighLoad: boolean;
+    loadThreshold: number;
+    heatMapView?: boolean;
+  };
+  dailyLoadCache: Record<string, DailyLoadMetrics>; // date -> metrics
+  weeklyLoadCache: Record<string, WeeklyLoadMetrics>; // week start date -> metrics
+  heatMapView: boolean;
 }
 
 const initialState: CalendarState = {
@@ -66,6 +55,16 @@ const initialState: CalendarState = {
   isLoading: false,
   error: null,
   syncStatus: 'idle',
+
+  // Mental Load initial state
+  loadFilters: {
+    intensity: undefined,
+    showOnlyHighLoad: false,
+    loadThreshold: 50,
+  },
+  dailyLoadCache: {},
+  weeklyLoadCache: {},
+  heatMapView: false,
 };
 
 // Async thunks for local storage operations
@@ -180,6 +179,36 @@ const calendarSlice = createSlice({
     clearError: (state) => {
       state.error = null;
     },
+
+    // Mental Load reducers
+    setLoadFilters: (state, action: PayloadAction<Partial<CalendarState['loadFilters']>>) => {
+      state.loadFilters = { ...state.loadFilters, ...action.payload };
+    },
+    toggleHeatMapView: (state) => {
+      state.heatMapView = !state.heatMapView;
+    },
+    setHeatMapView: (state, action: PayloadAction<boolean>) => {
+      state.heatMapView = action.payload;
+    },
+    cacheDailyLoad: (state, action: PayloadAction<{ date: string; metrics: DailyLoadMetrics }>) => {
+      state.dailyLoadCache[action.payload.date] = action.payload.metrics;
+    },
+    cacheWeeklyLoad: (state, action: PayloadAction<{ startDate: string; metrics: WeeklyLoadMetrics }>) => {
+      state.weeklyLoadCache[action.payload.startDate] = action.payload.metrics;
+    },
+    clearLoadCache: (state) => {
+      state.dailyLoadCache = {};
+      state.weeklyLoadCache = {};
+    },
+    setLoadThreshold: (state, action: PayloadAction<number>) => {
+      state.loadFilters.loadThreshold = action.payload;
+    },
+    setLoadIntensityFilter: (state, action: PayloadAction<LoadIntensity[] | undefined>) => {
+      state.loadFilters.intensity = action.payload;
+    },
+    toggleHighLoadFilter: (state) => {
+      state.loadFilters.showOnlyHighLoad = !state.loadFilters.showOnlyHighLoad;
+    },
   },
   extraReducers: (builder) => {
     // Fetch events
@@ -262,6 +291,112 @@ export const {
   setSyncStatus,
   setError,
   clearError,
+  // Mental Load actions
+  setLoadFilters,
+  toggleHeatMapView,
+  setHeatMapView,
+  cacheDailyLoad,
+  cacheWeeklyLoad,
+  clearLoadCache,
+  setLoadThreshold,
+  setLoadIntensityFilter,
+  toggleHighLoadFilter,
 } = calendarSlice.actions;
+
+// Base selectors
+export const selectCalendarState = (state: RootState) => state.calendar;
+export const selectEvents = (state: RootState) => state.calendar.events;
+export const selectSelectedDate = (state: RootState) => state.calendar.selectedDate;
+export const selectViewMode = (state: RootState) => state.calendar.viewMode;
+export const selectLoadFilters = (state: RootState) => state.calendar.loadFilters;
+export const selectHeatMapView = (state: RootState) => state.calendar.heatMapView;
+export const selectDailyLoadCache = (state: RootState) => state.calendar.dailyLoadCache;
+export const selectWeeklyLoadCache = (state: RootState) => state.calendar.weeklyLoadCache;
+
+// Mental Load Selectors with memoization
+export const selectFilteredEventsByLoad = createSelector(
+  [selectEvents, selectLoadFilters, (state: RootState) => state.mentalLoad?.invisibleTasks || []],
+  (events, filters, invisibleTasks) => {
+    if (!filters.intensity && !filters.showOnlyHighLoad) {
+      return events;
+    }
+
+    return events.filter(event => {
+      const loadMetrics = MentalLoadCalculationService.calculateEventLoad(event, invisibleTasks);
+
+      if (filters.showOnlyHighLoad && loadMetrics.score < filters.loadThreshold) {
+        return false;
+      }
+
+      if (filters.intensity && filters.intensity.length > 0) {
+        return filters.intensity.includes(loadMetrics.intensity);
+      }
+
+      return true;
+    });
+  }
+);
+
+export const selectDailyLoadMetrics = createSelector(
+  [
+    selectEvents,
+    selectSelectedDate,
+    selectDailyLoadCache,
+    (state: RootState) => state.mentalLoad?.invisibleTasks || [],
+    (state: RootState) => state.mentalLoad?.categories || []
+  ],
+  (events, selectedDate, cache, invisibleTasks, categories) => {
+    // Check cache first
+    if (cache[selectedDate]) {
+      return cache[selectedDate];
+    }
+
+    // Calculate fresh metrics
+    return MentalLoadCalculationService.calculateDailyLoad(
+      selectedDate,
+      events,
+      invisibleTasks,
+      categories
+    );
+  }
+);
+
+export const selectWeeklyLoadMetrics = createSelector(
+  [
+    selectEvents,
+    selectSelectedDate,
+    selectWeeklyLoadCache,
+    (state: RootState) => state.mentalLoad?.invisibleTasks || [],
+    (state: RootState) => state.mentalLoad?.categories || []
+  ],
+  (events, selectedDate, cache, invisibleTasks, categories) => {
+    const weekStart = new Date(selectedDate);
+    weekStart.setDate(weekStart.getDate() - weekStart.getDay());
+    const weekStartStr = weekStart.toISOString().split('T')[0];
+
+    // Check cache first
+    if (cache[weekStartStr]) {
+      return cache[weekStartStr];
+    }
+
+    // Calculate fresh metrics
+    return MentalLoadCalculationService.calculateWeeklyLoad(
+      weekStart,
+      events,
+      invisibleTasks,
+      categories
+    );
+  }
+);
+
+export const selectEventsWithLoad = createSelector(
+  [selectEvents, (state: RootState) => state.mentalLoad?.invisibleTasks || []],
+  (events, invisibleTasks) => {
+    return events.map(event => ({
+      ...event,
+      mentalLoad: event.mentalLoad || MentalLoadCalculationService.calculateEventLoad(event, invisibleTasks)
+    }));
+  }
+);
 
 export default calendarSlice.reducer;

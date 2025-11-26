@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { View, Dimensions, Vibration, Platform } from 'react-native';
+import { View, Dimensions, Vibration, Platform, TouchableOpacity, ScrollView } from 'react-native';
 import {
   Box,
   Text,

@@ -39,7 +39,7 @@ import { QuickAddFAB } from '../components/QuickAdd/QuickAddFAB';
 import { PullToRefresh } from '../components/Gestures/PullToRefresh';
 import { SwipeableRow } from '../components/Gestures/SwipeableRow';
 import { AnimatedEmptyState } from '../components/AnimatedEmptyStates/AnimatedEmptyState';
-import { MealsSkeleton } from '../components/MealsSkeleton';
+import { MealPlanSkeleton } from '../components/MealsSkeleton';
 import {
   lightHaptic,
   mediumHaptic,
@@ -242,12 +242,12 @@ export const MealPlannerScreenEnhanced: React.FC<MealPlannerScreenProps> = ({
     .flatMap(plan => plan.meals)
     .filter(meal => meal.isFavorite)
     .slice(0, 5);
-  const mealTemplates = [
-    { id: 'template-1', name: 'Healthy Week', meals: [] },
-    { id: 'template-2', name: 'Quick & Easy', meals: [] },
+  const mealTemplates: any[] = [
+    { id: 'template-1', name: 'Healthy Week', description: 'A week of healthy meals', icon: 'leaf', mealTypes: ['breakfast', 'lunch', 'dinner'], recipes: [] },
+    { id: 'template-2', name: 'Quick & Easy', description: 'Quick and easy meals', icon: 'clock', mealTypes: ['breakfast', 'lunch', 'dinner'], recipes: [] },
   ];
-  const smartSuggestions = [
-    { id: 'suggest-1', name: 'Based on your preferences', meals: [] },
+  const smartSuggestions: any[] = [
+    { id: 'suggest-1', name: 'Based on your preferences', recipe: null, reason: 'Based on your preferences', confidence: 0.8 },
   ];
 
   useEffect(() => {
@@ -329,7 +329,7 @@ export const MealPlannerScreenEnhanced: React.FC<MealPlannerScreenProps> = ({
 
   // Show skeleton while loading
   if (loading.mealPlans && mealPlans.length === 0) {
-    return <MealsSkeleton />;
+    return <MealPlanSkeleton />;
   }
 
   return (
@@ -445,7 +445,7 @@ export const MealPlannerScreenEnhanced: React.FC<MealPlannerScreenProps> = ({
                   ? t('meals.noActiveMealPlans')
                   : t('meals.noMealPlans')
               }
-              message={t('meals.createFirstMealPlan')}
+              description={t('meals.createFirstMealPlan')}
               actionLabel={t('meals.createMealPlan')}
               onAction={handleCreateMealPlan}
             />

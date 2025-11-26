@@ -530,7 +530,7 @@ class UserFeedbackManager {
         metadata: {
           prompt_id: promptId,
           prompt_type: prompt.type,
-          responses: responses,
+          responses,
         },
       });
     }

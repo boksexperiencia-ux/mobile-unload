@@ -3,10 +3,12 @@ export {
   MessageList,
   MessageItem,
   MessageInput,
+  MessageInputWithMentions,
   TypingIndicator as TypingIndicatorComponent,
 } from './components/ChatRoom';
 export * from './components/Channels';
 export * from './components/Media';
+export * from './components/Mentions';
 
 // Screens
 export * from './screens';
@@ -31,6 +33,8 @@ export type {
   ChatSettings,
   MessageSearchResult,
   ChatMember,
+  MessageMention,
+  MentionSuggestion,
 } from './types/chat';
 
 // Store - exports all types and actions from chatSlice

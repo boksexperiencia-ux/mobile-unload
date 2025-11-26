@@ -19,7 +19,7 @@ interface OnboardingStep {
   title: string;
   description: string;
   icon: keyof typeof Ionicons.glyphMap;
-  content: JSX.Element;
+  content: React.ReactNode;
 }
 
 const MealPlanOnboardingScreen: React.FC = () => {
@@ -70,7 +70,7 @@ const MealPlanOnboardingScreen: React.FC = () => {
       dietaryPreferences: dietaryPrefs,
       budgetPerWeek: budget,
       cookingSkillLevel: skillLevel,
-      householdSize: householdSize,
+      householdSize,
     };
 
     console.log({ message: 'Onboarding completed with preferences', data: preferences });

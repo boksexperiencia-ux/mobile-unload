@@ -279,14 +279,9 @@ export class EventSharingService {
    * Copy to clipboard
    */
   private static async copyToClipboard(content: string): Promise<{ success: boolean }> {
-    try {
-      // This would use Expo's Clipboard API
-      // For now, we'll simulate success
-      return { success: true };
-    } catch (error) {
-      console.error('Failed to copy to clipboard:', error);
-      return { success: false };
-    }
+    // This would use Expo's Clipboard API
+    // For now, we'll simulate success
+    return { success: true };
   }
 
   /**

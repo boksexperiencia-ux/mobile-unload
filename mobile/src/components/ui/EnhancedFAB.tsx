@@ -10,6 +10,7 @@ import { Ionicons } from '@expo/vector-icons';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
+  useAnimatedProps,
   withSpring,
   withTiming,
   interpolate,
@@ -77,7 +78,7 @@ export const EnhancedFAB: React.FC<EnhancedFABProps> = ({
   }, [progress]);
 
   // Animated progress ring
-  const animatedProps = useAnimatedStyle(() => {
+  const animatedProps = useAnimatedProps(() => {
     const strokeDashoffset = interpolate(
       progressValue.value,
       [0, 100],

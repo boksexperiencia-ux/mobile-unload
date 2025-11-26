@@ -2,8 +2,25 @@
  * Logger utility for NestQuest Mobile
  *
  * Provides centralized logging with different log levels
- * and automatic production safety (no logs in production)
+ * and automatic production safety (no logs in production).
+ * Integrates with Sentry for error tracking in production.
  */
+
+// Lazy import to avoid circular dependencies
+let SentryService: typeof import('@/services/sentry').SentryService | null = null;
+
+async function getSentryService() {
+  if (SentryService === null) {
+    try {
+      const module = await import('@/services/sentry');
+      SentryService = module.SentryService;
+    } catch {
+      // Sentry not available
+      SentryService = undefined as any;
+    }
+  }
+  return SentryService;
+}
 
 type LogLevel = 'debug' | 'info' | 'warn' | 'error';
 
@@ -91,7 +108,8 @@ class Logger {
 
   /**
    * Error level logging - for errors and exceptions
-   * Always logs in production to capture critical issues
+   * Always logs in production to capture critical issues.
+   * Sends errors to Sentry in production for crash reporting.
    */
   error(message: string, error?: Error | unknown, context?: Record<string, any>) {
     // Errors should always be logged, even in production
@@ -106,10 +124,53 @@ class Logger {
     const formatted = this.formatMessage('error', message, errorContext);
     console.error(formatted);
 
-    // TODO: In production, send to error tracking service (e.g., Sentry, Bugsnag)
-    // if (!__DEV__ && errorTrackingService) {
-    //   errorTrackingService.captureException(error, { extra: context });
-    // }
+    // Send to Sentry in production (or dev if explicitly enabled)
+    this.sendToSentry(message, error, context);
+  }
+
+  /**
+   * Send error to Sentry for tracking
+   */
+  private async sendToSentry(
+    message: string,
+    error?: Error | unknown,
+    context?: Record<string, any>
+  ) {
+    try {
+      const sentry = await getSentryService();
+      if (!sentry || !sentry.isInitialized()) {
+        return;
+      }
+
+      // Add breadcrumb for context
+      sentry.addBreadcrumb({
+        category: 'logger',
+        message,
+        level: 'error',
+        data: context,
+      });
+
+      // Capture the exception or message
+      if (error instanceof Error) {
+        sentry.captureException(error, {
+          message,
+          ...context,
+        });
+      } else if (error) {
+        sentry.captureException(new Error(String(error)), {
+          message,
+          originalError: error,
+          ...context,
+        });
+      } else {
+        sentry.captureMessage(message, 'error', context);
+      }
+    } catch (sentryError) {
+      // Silently fail - don't cause additional errors from error handling
+      if (__DEV__) {
+        console.warn('[Logger] Failed to send to Sentry:', sentryError);
+      }
+    }
   }
 
   /**

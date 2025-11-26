@@ -1,5 +1,6 @@
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
 import { HealthService } from '../services/healthService';
+import { enhancedMedicationService } from '../services/medicationService';
 import {
   HealthRecord,
   Medication,
@@ -12,6 +13,12 @@ import {
   CreateEmergencyContactRequest,
   CreateHealthGoalRequest,
   UpdateHealthGoalProgressRequest,
+  MedicationDashboardData,
+  RecordMedicationTakenRequest,
+  RecordMissedDoseRequest,
+  FamilyMemberMedicationProfile,
+  MedicationHistory,
+  SmartTimingPreferences,
 } from '../types/health';
 
 interface HealthState {
@@ -23,6 +30,10 @@ interface HealthState {
   analytics: { [memberId: string]: HealthAnalytics };
   upcomingReminders: any[];
   overdueReminders: any[];
+  medicationDashboard: MedicationDashboardData | null;
+  familyMedicationProfiles: FamilyMemberMedicationProfile[];
+  medicationHistory: MedicationHistory[];
+  smartTimingPreferences: SmartTimingPreferences | null;
   loading: {
     healthRecords: boolean;
     medications: boolean;
@@ -31,6 +42,8 @@ interface HealthState {
     wellnessActivities: boolean;
     analytics: boolean;
     reminders: boolean;
+    dashboard: boolean;
+    profiles: boolean;
   };
   error: string | null;
 }
@@ -44,6 +57,10 @@ const initialState: HealthState = {
   analytics: {},
   upcomingReminders: [],
   overdueReminders: [],
+  medicationDashboard: null,
+  familyMedicationProfiles: [],
+  medicationHistory: [],
+  smartTimingPreferences: null,
   loading: {
     healthRecords: false,
     medications: false,
@@ -52,6 +69,8 @@ const initialState: HealthState = {
     wellnessActivities: false,
     analytics: false,
     reminders: false,
+    dashboard: false,
+    profiles: false,
   },
   error: null,
 };
@@ -127,6 +146,77 @@ export const markMedicationTaken = createAsyncThunk(
   async ({ medicationId, reminderId }: { medicationId: string; reminderId: string }) => {
     await HealthService.markMedicationTaken(medicationId, reminderId);
     return { medicationId, reminderId };
+  }
+);
+
+// Enhanced Medication Thunks
+export const recordMedicationTaken = createAsyncThunk(
+  'health/recordMedicationTaken',
+  async (request: RecordMedicationTakenRequest) => {
+    await enhancedMedicationService.recordMedicationTaken(request);
+    return request;
+  }
+);
+
+export const recordMissedDose = createAsyncThunk(
+  'health/recordMissedDose',
+  async (request: RecordMissedDoseRequest) => {
+    await enhancedMedicationService.recordMissedDose(request);
+    return request;
+  }
+);
+
+export const fetchMedicationDashboard = createAsyncThunk(
+  'health/fetchMedicationDashboard',
+  async (familyId: string) => {
+    return await enhancedMedicationService.getMedicationDashboard(familyId);
+  }
+);
+
+export const fetchFamilyMedicationProfiles = createAsyncThunk(
+  'health/fetchFamilyMedicationProfiles',
+  async (familyId: string) => {
+    return await enhancedMedicationService.getFamilyMedicationProfiles(familyId);
+  }
+);
+
+export const saveFamilyMemberProfile = createAsyncThunk(
+  'health/saveFamilyMemberProfile',
+  async (profile: FamilyMemberMedicationProfile) => {
+    await enhancedMedicationService.saveFamilyMemberProfile(profile);
+    return profile;
+  }
+);
+
+export const fetchMedicationHistory = createAsyncThunk(
+  'health/fetchMedicationHistory',
+  async ({ medicationId, familyMemberId }: { medicationId?: string; familyMemberId?: string }) => {
+    return await enhancedMedicationService.getMedicationHistory(medicationId, familyMemberId);
+  }
+);
+
+export const exportMedicationHistory = createAsyncThunk(
+  'health/exportMedicationHistory',
+  async ({ familyMemberId, startDate, endDate }: {
+    familyMemberId: string;
+    startDate: Date;
+    endDate: Date;
+  }) => {
+    return await enhancedMedicationService.exportMedicationHistory(
+      familyMemberId,
+      startDate,
+      endDate
+    );
+  }
+);
+
+export const createEnhancedMedication = createAsyncThunk(
+  'health/createEnhancedMedication',
+  async ({ medication, smartTimingEnabled }: {
+    medication: Medication;
+    smartTimingEnabled: boolean;
+  }) => {
+    return await enhancedMedicationService.createMedication(medication, smartTimingEnabled);
   }
 );
 
@@ -418,6 +508,90 @@ const healthSlice = createSlice({
       .addCase(fetchReminders.rejected, (state, action) => {
         state.loading.reminders = false;
         state.error = action.error.message || 'Failed to fetch reminders';
+      });
+
+    // Enhanced Medication Features
+    builder
+      .addCase(fetchMedicationDashboard.pending, (state) => {
+        state.loading.dashboard = true;
+        state.error = null;
+      })
+      .addCase(fetchMedicationDashboard.fulfilled, (state, action) => {
+        state.loading.dashboard = false;
+        state.medicationDashboard = action.payload;
+      })
+      .addCase(fetchMedicationDashboard.rejected, (state, action) => {
+        state.loading.dashboard = false;
+        state.error = action.error.message || 'Failed to fetch medication dashboard';
+      })
+      .addCase(fetchFamilyMedicationProfiles.pending, (state) => {
+        state.loading.profiles = true;
+        state.error = null;
+      })
+      .addCase(fetchFamilyMedicationProfiles.fulfilled, (state, action) => {
+        state.loading.profiles = false;
+        state.familyMedicationProfiles = action.payload;
+      })
+      .addCase(fetchFamilyMedicationProfiles.rejected, (state, action) => {
+        state.loading.profiles = false;
+        state.error = action.error.message || 'Failed to fetch family medication profiles';
+      })
+      .addCase(saveFamilyMemberProfile.fulfilled, (state, action) => {
+        const index = state.familyMedicationProfiles.findIndex(
+          p => p.familyMemberId === action.payload.familyMemberId
+        );
+        if (index >= 0) {
+          state.familyMedicationProfiles[index] = action.payload;
+        } else {
+          state.familyMedicationProfiles.push(action.payload);
+        }
+      })
+      .addCase(fetchMedicationHistory.fulfilled, (state, action) => {
+        state.medicationHistory = action.payload;
+      })
+      .addCase(createEnhancedMedication.fulfilled, (state, action) => {
+        const memberId = action.payload.familyMemberId;
+        if (!state.medications[memberId]) {
+          state.medications[memberId] = [];
+        }
+        state.medications[memberId].push(action.payload);
+      })
+      .addCase(recordMedicationTaken.fulfilled, (state, action) => {
+        // Update medication dashboard if loaded
+        if (state.medicationDashboard) {
+          // Update the status of the relevant medication item
+          const updateStatus = (items: any[]) => {
+            items.forEach(item => {
+              if (item.medicationId === action.payload.medicationId &&
+                  item.reminderId === action.payload.reminderId) {
+                item.status = 'taken';
+                item.takenAt = action.payload.takenTime;
+                item.confirmedBy = action.payload.confirmedBy;
+              }
+            });
+          };
+
+          Object.values(state.medicationDashboard.todaysMedications).forEach(updateStatus);
+          updateStatus(state.medicationDashboard.upcomingDoses);
+        }
+      })
+      .addCase(recordMissedDose.fulfilled, (state, action) => {
+        // Update medication dashboard if loaded
+        if (state.medicationDashboard) {
+          // Could update missed doses list
+          state.medicationDashboard.missedDoses = [
+            ...state.medicationDashboard.missedDoses,
+            {
+              medicationId: action.payload.medicationId,
+              medicationName: 'Unknown', // Would need to look up
+              dosage: '',
+              time: '',
+              familyMemberId: '',
+              familyMemberName: '',
+              status: 'missed' as const,
+            }
+          ].slice(0, 5); // Keep only last 5
+        }
       });
   },
 });

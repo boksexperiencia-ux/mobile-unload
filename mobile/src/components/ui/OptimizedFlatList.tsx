@@ -35,9 +35,12 @@ export function OptimizedFlatList<T>({
   onDataChange,
   ...flatListProps
 }: OptimizedFlatListProps<T>) {
-  const pagination = enableInfiniteScroll
-    ? useInfiniteScroll(fetchData, paginationConfig)
-    : usePagination(fetchData, paginationConfig);
+  // Call hooks unconditionally - always call both but only use one
+  const infiniteScrollPagination = useInfiniteScroll(fetchData, paginationConfig);
+  const standardPagination = usePagination(fetchData, paginationConfig);
+
+  // Select which pagination to use after hooks are called
+  const pagination = enableInfiniteScroll ? infiniteScrollPagination : standardPagination;
 
   // Register cleanup task for memory management
   React.useEffect(() => {

@@ -118,7 +118,7 @@ export const StreakIndicator: React.FC<StreakIndicatorProps> = ({
           shadow={3}
           borderWidth={2}
           borderColor={isActive && days > 0 ? `${streakColor}` : 'gray.200'}
-          transform={[{ scale: isPressed ? 0.98 : 1 }]}
+          style={{ transform: [{ scale: isPressed ? 0.98 : 1 }] }}
         >
           <VStack space={3}>
             {/* Header */}

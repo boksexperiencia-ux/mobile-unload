@@ -258,48 +258,72 @@ export const MealSwapSheet: React.FC<MealSwapSheetProps> = ({
       const mockRecipes: Recipe[] = [
         {
           id: 'swap-1',
+          title: 'Grilled Vegetable Pasta',
           name: 'Grilled Vegetable Pasta',
-          mealType,
+          description: 'Delicious grilled vegetable pasta',
+          category: mealType as Recipe['category'],
+          cuisine: 'Italian',
           prepTime: currentMeal.prepTime - 5,
           cookTime: 20,
           difficulty: currentMeal.difficulty,
           servings: 4,
           ingredients: [],
           instructions: [],
-          nutrition: { calories: 420, protein: 15, carbs: 55, fats: 12, fiber: 8 },
+          nutrition: { calories: 420, protein: 15, carbs: 55, fat: 12, fiber: 8, sugar: 5, sodium: 480 },
           imageUrl: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9',
           rating: 4.7,
+          reviewCount: 50,
+          isFavorite: false,
           tags: ['vegetarian', 'pasta'],
+          createdBy: 'system',
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
         },
         {
           id: 'swap-2',
+          title: 'Asian Chicken Salad',
           name: 'Asian Chicken Salad',
-          mealType,
+          description: 'Healthy Asian-style chicken salad',
+          category: mealType as Recipe['category'],
+          cuisine: 'Asian',
           prepTime: currentMeal.prepTime + 5,
           cookTime: 0,
           difficulty: 'easy',
           servings: 4,
           ingredients: [],
           instructions: [],
-          nutrition: { calories: 380, protein: 28, carbs: 25, fats: 18, fiber: 6 },
+          nutrition: { calories: 380, protein: 28, carbs: 25, fat: 18, fiber: 6, sugar: 8, sodium: 520 },
           imageUrl: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd',
           rating: 4.5,
+          reviewCount: 35,
+          isFavorite: false,
           tags: ['healthy', 'salad'],
+          createdBy: 'system',
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
         },
         {
           id: 'swap-3',
+          title: 'Mediterranean Bowl',
           name: 'Mediterranean Bowl',
-          mealType,
+          description: 'Fresh Mediterranean-style bowl',
+          category: mealType as Recipe['category'],
+          cuisine: 'Mediterranean',
           prepTime: currentMeal.prepTime,
           cookTime: 15,
           difficulty: currentMeal.difficulty,
           servings: 4,
           ingredients: [],
           instructions: [],
-          nutrition: { calories: 450, protein: 20, carbs: 48, fats: 22, fiber: 12 },
+          nutrition: { calories: 450, protein: 20, carbs: 48, fat: 22, fiber: 12, sugar: 6, sodium: 450 },
           imageUrl: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c',
           rating: 4.8,
+          reviewCount: 60,
+          isFavorite: false,
           tags: ['mediterranean', 'bowl'],
+          createdBy: 'system',
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
         },
       ];
 
@@ -320,12 +344,14 @@ export const MealSwapSheet: React.FC<MealSwapSheetProps> = ({
       selectedReason
     );
 
-    // Update meal plan
+    // Update meal plan - pass mealPlanId, mealId, and recipe as updates
     dispatch(
       updateMealInPlan({
-        dayIndex,
-        mealType,
-        recipe: suggestion.recipe,
+        mealPlanId: currentMeal.id || 'default-plan',
+        mealId: currentMeal.id,
+        updates: {
+          recipeId: suggestion.recipe.id,
+        },
       })
     );
 
@@ -449,7 +475,7 @@ export const MealSwapSheet: React.FC<MealSwapSheetProps> = ({
               </Center>
             ) : suggestions.length > 0 ? (
               <ScrollView
-                maxHeight={300}
+                style={{ maxHeight: 300 }}
                 showsVerticalScrollIndicator={false}
               >
                 <VStack space={3}>

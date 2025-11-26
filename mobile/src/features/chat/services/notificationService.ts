@@ -71,13 +71,8 @@ export class ChatNotificationService {
   }
 
   async getUnreadNotificationCount(userId: string): Promise<number> {
-    try {
-      // For now, return 0 - implement actual count logic
-      return 0;
-    } catch (error) {
-      console.error('Error getting unread notification count:', error);
-      return 0;
-    }
+    // For now, return 0 - implement actual count logic
+    return 0;
   }
 
   static showMessageNotification(message: Message, channel: ChatChannel, userId: string): void {

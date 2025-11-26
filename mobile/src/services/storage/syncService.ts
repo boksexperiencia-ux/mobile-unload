@@ -146,7 +146,7 @@ class DataSyncService {
     return this.performFullSync();
   }
 
-  // Sync missions data
+  // Sync missions data (legacy - kept for backward compatibility)
   private async syncMissions(result: SyncResult): Promise<void> {
     try {
       // Import mission API

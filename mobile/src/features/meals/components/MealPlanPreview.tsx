@@ -478,6 +478,8 @@ export const MealPlanPreview: React.FC<MealPlanPreviewProps> = ({
                   }}
                   fromZero
                   showBarTops={false}
+                  yAxisLabel=""
+                  yAxisSuffix=" min"
                 />
               )}
             </Box>

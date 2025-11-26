@@ -255,7 +255,7 @@ export const MealPreferencesScreen: React.FC = () => {
                       Active restrictions:
                     </Text>
                     <HStack flexWrap="wrap" space={2}>
-                      {preferences.allergies.map(allergy => (
+                      {preferences.allergies.map((allergy: string) => (
                         <Badge
                           key={allergy}
                           variant="solid"
@@ -473,8 +473,8 @@ export const MealPreferencesScreen: React.FC = () => {
                       <HStack justifyContent="space-between" alignItems="center" py={1}>
                         <Text>{key.replace('include', '').replace(/([A-Z])/g, ' $1').trim()}</Text>
                         <Switch
-                          isChecked={value}
-                          onToggle={() => dispatch(setMealType({ type: key as any, value: !value }))}
+                          isChecked={value as boolean}
+                          onToggle={() => dispatch(setMealType({ type: key as any, value: !(value as boolean) }))}
                           colorScheme="primary"
                         />
                       </HStack>

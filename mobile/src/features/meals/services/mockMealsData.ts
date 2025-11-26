@@ -907,6 +907,10 @@ export const MOCK_PANTRY_ITEMS: PantryItem[] = [
 export const MOCK_FAMILY_PREFERENCES: FamilyMealPreferences = {
   id: 'pref-001',
   familyId: 'family-001',
+  dietaryPreferences: ['flexitarian', 'omnivore'],
+  householdSize: 4,
+  defaultServings: 4,
+  defaultPlanDuration: 7,
   dietaryRestrictions: [
     {
       id: 'rest-001',

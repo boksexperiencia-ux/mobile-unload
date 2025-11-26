@@ -150,7 +150,7 @@ export class MobileCalendarService {
       if (event.isRecurring && event.recurrenceRule) {
         const { frequency, interval } = event.recurrenceRule;
 
-        let recurrenceRule: Calendar.RecurrenceRule = {
+        const recurrenceRule: Calendar.RecurrenceRule = {
           frequency: this.convertFrequency(frequency),
           interval,
         };

@@ -37,7 +37,7 @@ interface AnimatedStatCardProps {
   size?: 'sm' | 'md' | 'lg';
 }
 
-const COLOR_SCHEMES = {
+const COLOR_SCHEMES: Record<string, { gradient: [string, string]; lightBg: string; textColor: string }> = {
   blue: {
     gradient: ['#3b82f6', '#2563eb'],
     lightBg: '#eff6ff',

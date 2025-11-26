@@ -42,37 +42,15 @@ export class GoogleCalendarService {
   }
 
   static async authenticate(): Promise<{ success: boolean; accessToken?: string; error?: string }> {
-    try {
-      const [request, , promptAsync] = Google.useAuthRequest({
-        clientId: this.config.clientId,
-        scopes: ['https://www.googleapis.com/auth/calendar'],
-        redirectUri: this.config.redirectUri,
-      });
-
-      if (!request) {
-        return { success: false, error: 'Failed to create auth request' };
-      }
-
-      const result = await promptAsync();
-
-      if (result.type === 'success') {
-        this.accessToken = result.authentication?.accessToken || null;
-        return {
-          success: true,
-          accessToken: this.accessToken || undefined,
-        };
-      } else {
-        return {
-          success: false,
-          error: result.type === 'cancel' ? 'Authentication cancelled' : 'Authentication failed',
-        };
-      }
-    } catch (error) {
-      return {
-        success: false,
-        error: error instanceof Error ? error.message : 'Unknown error',
-      };
-    }
+    // Note: Google Calendar authentication needs to be implemented using
+    // a React component that calls useAuthRequest hook, not in a static class method.
+    // This is a placeholder that returns an error until properly implemented.
+    // TODO: Move this to a React component that uses:
+    // const [request, response, promptAsync] = Google.useAuthRequest({...});
+    return {
+      success: false,
+      error: 'Google Calendar authentication requires UI implementation with useAuthRequest hook',
+    };
   }
 
   static async getCalendars(): Promise<Array<{ id: string; summary: string; primary?: boolean }>> {

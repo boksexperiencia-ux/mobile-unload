@@ -184,7 +184,7 @@ export const MealAchievementsScreen: React.FC = () => {
                 achievement={item.achievement}
                 progress={item.progress}
                 total={item.total}
-                isUnlocked={item.isUnlocked}
+                isUnlocked={item.isUnlocked ?? false}
               />
             ))}
           </VStack>

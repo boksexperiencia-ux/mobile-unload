@@ -484,7 +484,7 @@ export const LazyScreens = {
     }
   ),
 
-  // Mission screens with gamification optimization
+  // Mission screens with gamification optimization (legacy - kept for backward compatibility)
   MissionBoardScreen: LazyLoader.createLazyComponent(
     () => import('../../features/missions/screens/MissionBoardScreen'),
     {
@@ -507,6 +507,33 @@ export const LazyScreens = {
     {
       fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Mission Form" }),
       cacheKey: 'CreateMissionScreen',
+      timeout: 5000
+    }
+  ),
+
+  // Delegation screens (new mental load reduction system)
+  DelegationBoardScreen: LazyLoader.createLazyComponent(
+    () => import('../../features/delegation/screens/DelegationBoardScreen'),
+    {
+      fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Delegations" }),
+      cacheKey: 'DelegationBoardScreen',
+      preload: true, // Core mental load feature
+      timeout: 6000
+    }
+  ),
+  DelegationDetailScreen: LazyLoader.createLazyComponent(
+    () => import('../../features/delegation/screens/DelegationDetailScreen'),
+    {
+      fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Task" }),
+      cacheKey: 'DelegationDetailScreen',
+      timeout: 5000
+    }
+  ),
+  CreateDelegationScreen: LazyLoader.createLazyComponent(
+    () => import('../../features/delegation/screens/CreateDelegationScreen'),
+    {
+      fallback: () => React.createElement(ScreenLoadingFallback, { title: "Loading Delegation Form" }),
+      cacheKey: 'CreateDelegationScreen',
       timeout: 5000
     }
   ),
@@ -831,7 +858,8 @@ export const preloadCriticalScreens = async (): Promise<void> => {
     const essentialScreens = [
       // () => import('../../screens/HomeDashboardScreen'), // Moved to file-based routing
       // () => import('../../screens/ProfileScreen'), // Moved to file-based routing
-      () => import('../../features/missions/screens/MissionBoardScreen'),
+      () => import('../../features/missions/screens/MissionBoardScreen'), // Legacy - kept for compatibility
+      () => import('../../features/delegation/screens/DelegationBoardScreen'), // New delegation system
       // () => import('../../screens/CalendarScreen'), // Moved to file-based routing
     ];
 
@@ -891,7 +919,8 @@ export const preloadBasedOnUsage = async (userPreferences: {
       budget: () => import('../../features/budget/screens/BudgetHubScreen'),
       // calendar: () => import('../../screens/CalendarScreen'), // Moved to file-based routing
       chat: () => import('../../features/chat/screens/ChatScreen'),
-      missions: () => import('../../features/missions/screens/MissionBoardScreen'),
+      missions: () => import('../../features/missions/screens/MissionBoardScreen'), // Legacy
+      delegation: () => import('../../features/delegation/screens/DelegationBoardScreen'), // New system
       health: () => import('../../features/health/screens/HealthDashboardScreen'),
       meals: () => import('../../features/meals/screens/MealPlannerScreen'),
       arcade: () => import('../../features/arcade/screens/ArcadeRoomScreen'),
@@ -931,6 +960,10 @@ export const preloadRelatedScreens = async (currentScreen: string): Promise<void
     'MissionBoardScreen': [
       () => import('../../features/missions/screens/MissionDetailScreen'),
       () => import('../../features/missions/screens/CreateMissionScreen'),
+    ],
+    'DelegationBoardScreen': [
+      () => import('../../features/delegation/screens/DelegationDetailScreen'),
+      () => import('../../features/delegation/screens/CreateDelegationScreen'),
     ],
     'ArcadeRoomScreen': [
       () => import('../../features/arcade/screens/ClawQuestGameScreen'),
@@ -1005,6 +1038,14 @@ export const LazyComponents = {
     () => import('../../features/missions/components/Creation/CreateMissionForm'),
     {
       cacheKey: 'CreateMissionForm',
+      timeout: 5000,
+      fallback: () => React.createElement(DefaultLoadingFallback)
+    }
+  ),
+  CreateDelegationForm: LazyLoader.createLazyComponent(
+    () => import('../../features/delegation/components/CreateDelegationForm'),
+    {
+      cacheKey: 'CreateDelegationForm',
       timeout: 5000,
       fallback: () => React.createElement(DefaultLoadingFallback)
     }

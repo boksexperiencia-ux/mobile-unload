@@ -216,7 +216,7 @@ export class EventManagementService {
     const instances: CalendarEvent[] = [];
     const { frequency, interval, count, endDate: ruleEndDate } = event.recurrenceRule;
     
-    let currentDate = new Date(event.startDate);
+    const currentDate = new Date(event.startDate);
     let instanceCount = 0;
     const maxInstances = count || 100; // Reasonable limit
     const ruleEnd = ruleEndDate ? new Date(ruleEndDate) : endDate;

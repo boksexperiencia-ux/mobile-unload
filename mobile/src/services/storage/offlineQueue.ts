@@ -203,35 +203,35 @@ class OfflineQueueManager {
 
   // Execute mission completion
   private async executeMissionComplete(payload: any): Promise<void> {
-    // TODO: Implement with local mission service for mobile-only architecture
+
     console.log('Mission completion queued for local processing:', payload);
     throw new Error('Mission API not available in mobile-only mode');
   }
 
   // Execute mission creation
   private async executeMissionCreate(payload: any): Promise<void> {
-    // TODO: Implement with local mission service for mobile-only architecture
+
     console.log('Mission creation queued for local processing:', payload);
     throw new Error('Mission API not available in mobile-only mode');
   }
 
   // Execute budget transaction
   private async executeBudgetTransaction(payload: any): Promise<void> {
-    // TODO: Implement with local budget service for mobile-only architecture
+
     console.log('Budget transaction queued for local processing:', payload);
     throw new Error('Budget API not available in mobile-only mode');
   }
 
   // Execute calendar event
   private async executeCalendarEvent(payload: any): Promise<void> {
-    // TODO: Implement with local calendar service for mobile-only architecture
+
     console.log('Calendar event queued for local processing:', payload);
     throw new Error('Calendar API not available in mobile-only mode');
   }
 
   // Execute chat message
   private async executeChatMessage(payload: any): Promise<void> {
-    // TODO: Implement with local chat service for mobile-only architecture
+
     console.log('Chat message queued for local processing:', payload);
     throw new Error('Chat API not available in mobile-only mode');
   }

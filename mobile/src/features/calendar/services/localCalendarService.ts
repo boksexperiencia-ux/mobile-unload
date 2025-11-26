@@ -286,7 +286,7 @@ export class LocalCalendarService {
     const eventEnd = new Date(event.endDate);
     const eventDuration = eventEnd.getTime() - eventStart.getTime();
 
-    let currentDate = new Date(eventStart);
+    const currentDate = new Date(eventStart);
     let count = 0;
     const maxCount = rule.count || 100; // Limit to prevent infinite loops
 

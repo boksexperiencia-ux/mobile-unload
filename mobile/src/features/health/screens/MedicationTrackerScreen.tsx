@@ -156,11 +156,11 @@ const MedicationItem: React.FC<MedicationItemProps> = ({
       </View>
 
       {/* Refill Reminder */}
-      {medication.refillReminder && (
+      {medication.refillReminder?.refillDate && (
         <View style={styles.refillSection}>
           <Ionicons name="warning" size={14} color="#FF9800" />
           <Text style={styles.refillText}>
-            Refill by {new Date(medication.refillReminder).toLocaleDateString()}
+            Refill by {new Date(medication.refillReminder.refillDate).toLocaleDateString()}
           </Text>
         </View>
       )}

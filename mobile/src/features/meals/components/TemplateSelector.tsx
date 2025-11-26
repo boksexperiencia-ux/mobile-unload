@@ -390,7 +390,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
 
         {/* Templates List */}
         <ScrollView
-          flex={1}
+          style={{ flex: 1 }}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 20 }}
         >

@@ -9,7 +9,7 @@
 
 import React, { useRef, useEffect, useState } from 'react';
 import { View, StyleSheet, Platform, AccessibilityInfo } from 'react-native';
-import { Box, VStack, Text, Button, Icon } from 'native-base';
+import { Box, VStack, HStack, Text, Button, Icon } from 'native-base';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import LottieView from 'lottie-react-native';
@@ -32,6 +32,9 @@ export type EmptyStateType =
   | 'emptyPantry'
   | 'noSearchResults'
   | 'noFavorites'
+  | 'noGroceries'
+  | 'noActivePlans'
+  | 'noPlans'
   | 'loading'
   | 'success';
 
@@ -77,6 +80,21 @@ const LOTTIE_ANIMATIONS = {
     // Empty heart with pulse
     description: 'Heart outline with gentle pulse',
     fallbackIcon: 'heart-outline' as keyof typeof MaterialCommunityIcons.glyphMap,
+  },
+  noGroceries: {
+    // Empty grocery bag
+    description: 'Empty grocery bag',
+    fallbackIcon: 'basket-outline' as keyof typeof MaterialCommunityIcons.glyphMap,
+  },
+  noActivePlans: {
+    // Empty meal plan
+    description: 'No active meal plans',
+    fallbackIcon: 'calendar-blank-outline' as keyof typeof MaterialCommunityIcons.glyphMap,
+  },
+  noPlans: {
+    // No meal plans
+    description: 'No meal plans yet',
+    fallbackIcon: 'calendar-plus' as keyof typeof MaterialCommunityIcons.glyphMap,
   },
   loading: {
     // Cooking pot with steam
