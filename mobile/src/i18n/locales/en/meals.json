@@ -147,17 +147,17 @@
     "recipeFinder": "Recipe Finder",
     "groceryList": "Grocery List",
     "pantryManagement": "Pantry Management",
-    "mealAchievements": "Meal Achievements",
+    "mealAchievements": "Meal Milestones",
     "mealStreaks": "Meal Streaks",
     "mealProgress": "Progress Dashboard",
-    "familyCompetitions": "Family Competitions"
+    "familyCompetitions": "Family Challenges"
   },
 
   "achievements": {
-    "title": "Meal Achievements",
+    "title": "Meal Milestones",
     "unlocked": "Unlocked",
     "locked": "Locked",
-    "totalXP": "Total XP",
+    "totalXP": "Total Time Saved",
     "filterByStatus": "Filter by status",
     "allCategories": "All Categories",
     "cooking": "Cooking",
@@ -168,10 +168,10 @@
     "variety": "Variety",
     "health": "Health",
     "efficiency": "Efficiency",
-    "noAchievementsFound": "No achievements found",
-    "achievementUnlocked": "Achievement Unlocked!",
+    "noAchievementsFound": "No milestones found",
+    "achievementUnlocked": "Milestone Achieved!",
     "progress": "Progress",
-    "xpReward": "XP Reward"
+    "xpReward": "Time Saved"
   },
 
   "streaks": {
@@ -190,7 +190,7 @@
     "cookingStreak": "Cooking Streak",
     "maintainStreak": "Keep cooking daily to maintain your streak!",
     "streakMilestone": "Streak Milestone!",
-    "bonusXP": "Bonus XP"
+    "bonusXP": "Bonus Time Saved"
   },
 
   "progress": {
@@ -203,45 +203,45 @@
     "mealsPlanned": "Meals Planned",
     "mealsCooked": "Meals Cooked",
     "completionRate": "Completion Rate",
-    "xpEarned": "XP Earned",
+    "xpEarned": "Time Saved",
     "currentStreak": "Current Streak",
     "mealsByDayOfWeek": "Meals by Day of Week",
     "cookingActivity": "Your cooking activity throughout the week",
     "favoriteCuisines": "Favorite Cuisines",
     "whatYouveBeenCooking": "What you've been cooking",
     "mealTypes": "Meal Types",
-    "achievementsSummary": "Achievements",
+    "achievementsSummary": "Milestones",
     "toUnlock": "To Unlock",
     "insights": "Insights",
     "excellent": "excellent",
-    "loadingAchievements": "Loading achievements..."
+    "loadingAchievements": "Loading milestones..."
   },
 
   "competitions": {
-    "title": "Family Competitions",
+    "title": "Family Challenges",
     "active": "Active",
     "upcoming": "Upcoming",
     "completed": "Completed",
-    "noCompetitions": "No competitions available",
-    "createCompetition": "Create Competition",
-    "leaderboard": "Leaderboard",
+    "noCompetitions": "No challenges available",
+    "createCompetition": "Create Challenge",
+    "leaderboard": "Progress Board",
     "position": "Position",
-    "points": "Points",
-    "prize": "Prize",
+    "points": "Progress Points",
+    "prize": "Reward",
     "endsIn": "Ends in",
     "startDate": "Start Date",
     "endDate": "End Date",
     "participants": "Participants",
-    "rules": "Rules",
-    "joinCompetition": "Join Competition",
-    "leaveCompetition": "Leave Competition",
-    "winner": "Winner",
+    "rules": "Guidelines",
+    "joinCompetition": "Join Challenge",
+    "leaveCompetition": "Leave Challenge",
+    "winner": "Top Performer",
     "secondPlace": "2nd Place",
     "thirdPlace": "3rd Place"
   },
 
   "xp": {
-    "earned": "+{{amount}} XP",
+    "earned": "+{{amount}} min saved",
     "recipeCreated": "Recipe created",
     "mealPlanned": "Meal planned",
     "mealCompleted": "Meal completed",
@@ -443,6 +443,92 @@
     "preferencesUpdated": "Preferences updated successfully"
   },
 
+  "rotation": {
+    "title": "Meal Rotation",
+    "subtitle": "Automate your meal planning with rotations",
+    "patterns": {
+      "weekly": "Weekly",
+      "biweekly": "Bi-weekly",
+      "monthly": "Monthly",
+      "custom": "Custom"
+    },
+    "presets": {
+      "title": "Rotation Presets",
+      "tacoTuesday": "Taco Tuesday",
+      "pizzaFriday": "Pizza Friday",
+      "sundayRoast": "Sunday Roast",
+      "meatlessMonday": "Meatless Monday",
+      "pastaThursday": "Pasta Thursday",
+      "breakfastForDinner": "Breakfast for Dinner",
+      "asianWednesday": "Asian Wednesday",
+      "soupSaturday": "Soup Saturday",
+      "bbqSunday": "BBQ Sunday",
+      "fishFriday": "Fish Friday",
+      "comfortFoodMonday": "Comfort Food Monday",
+      "internationalNight": "International Night"
+    },
+    "presetDescriptions": {
+      "tacoTuesday": "Mexican-inspired meals every Tuesday",
+      "pizzaFriday": "Pizza night every Friday",
+      "sundayRoast": "Traditional roast dinner on Sundays",
+      "meatlessMonday": "Vegetarian meals to start the week",
+      "pastaThursday": "Italian pasta dishes on Thursdays",
+      "breakfastForDinner": "Breakfast foods for dinner night",
+      "asianWednesday": "Asian cuisine mid-week",
+      "soupSaturday": "Warm, comforting soups on Saturdays",
+      "bbqSunday": "Grilled and barbecue meals on Sundays",
+      "fishFriday": "Seafood-focused meals on Fridays",
+      "comfortFoodMonday": "Comfort foods to start the week",
+      "internationalNight": "Explore different world cuisines"
+    },
+    "management": {
+      "title": "Manage Rotations",
+      "create": "Create Rotation",
+      "edit": "Edit Rotation",
+      "delete": "Delete Rotation",
+      "apply": "Apply Rotation",
+      "applyToCalendar": "Apply to Calendar",
+      "applyFromDate": "Apply from Date",
+      "applyToDate": "Apply until Date",
+      "skipHolidays": "Skip Holidays",
+      "skipWeekends": "Skip Weekends",
+      "overwriteExisting": "Overwrite Existing Meals"
+    },
+    "messages": {
+      "rotationCreated": "Rotation created successfully",
+      "rotationUpdated": "Rotation updated successfully",
+      "rotationDeleted": "Rotation deleted successfully",
+      "rotationApplied": "Rotation applied to calendar",
+      "rotationAppliedWithConflicts": "Rotation applied with {{count}} conflicts",
+      "confirmOverwrite": "This will overwrite existing meals. Continue?",
+      "confirmDelete": "Delete this rotation pattern?"
+    },
+    "ui": {
+      "selectDays": "Select Days",
+      "selectMeals": "Select Meals",
+      "rotationName": "Rotation Name",
+      "rotationDescription": "Description",
+      "frequency": "Frequency",
+      "startDate": "Start Date",
+      "endDate": "End Date (Optional)",
+      "enabled": "Rotation Enabled",
+      "preview": "Preview Rotation",
+      "viewCalendar": "View in Calendar"
+    },
+    "empty": {
+      "title": "No Rotations",
+      "description": "Create rotation patterns to automate your meal planning",
+      "action": "Create First Rotation"
+    },
+    "errors": {
+      "invalidPattern": "Invalid rotation pattern",
+      "conflictDetected": "Conflicts detected with existing meals",
+      "dateRangeInvalid": "End date must be after start date",
+      "noMealsSelected": "Please select at least one meal",
+      "noDaysSelected": "Please select at least one day"
+    }
+  },
+
   "validation": {
     "required": "This field is required",
     "invalidEmail": "Invalid email address",
@@ -490,7 +576,7 @@
     "expiringItems": "{{count}} item expiring soon",
     "expiringItems_plural": "{{count}} items expiring soon",
     "lowStockAlert": "{{itemName}} is running low",
-    "achievementUnlocked": "Achievement unlocked: {{achievementName}}!",
+    "achievementUnlocked": "Milestone achieved: {{achievementName}}!",
     "competitionUpdate": "{{userName}} is leading in {{competitionName}}!",
     "weeklyPlanReminder": "Plan your meals for next week"
   },
@@ -501,9 +587,9 @@
     "ingredientItem": "Ingredient: {{ingredientName}}, quantity {{quantity}}",
     "shoppingListItem": "Shopping list item: {{itemName}}, {{quantity}} {{unit}}",
     "pantryItem": "Pantry item: {{itemName}}, {{quantity}} {{unit}}, expires {{date}}",
-    "achievementCard": "Achievement: {{achievementName}}, {{percentage}}% complete",
+    "achievementCard": "Milestone: {{achievementName}}, {{percentage}}% complete",
     "streakIndicator": "{{days}} day streak, {{freezes}} freezes available",
-    "competitionCard": "Competition: {{competitionName}}, {{participants}} participants",
+    "competitionCard": "Challenge: {{competitionName}}, {{participants}} participants",
     "tapToView": "Tap to view details",
     "tapToEdit": "Tap to edit",
     "tapToDelete": "Tap to delete",

@@ -1,0 +1,331 @@
+{
+  "title": "Mental Load",
+  "dashboard": {
+    "title": "Mental Load Dashboard",
+    "subtitle": "Monitor and manage your family's mental burden",
+    "overallLoad": "Overall Mental Load",
+    "todayLoad": "Today's Load",
+    "weeklyTrend": "Weekly Trend",
+    "monthlyTrend": "Monthly Trend",
+    "lastUpdated": "Last updated {{time}} ago"
+  },
+  "meter": {
+    "title": "Load Meter",
+    "current": "Current Load",
+    "peak": "Peak Load",
+    "average": "Average Load",
+    "baseline": "Baseline"
+  },
+  "levels": {
+    "low": "Low",
+    "lowDesc": "You're managing well",
+    "moderate": "Moderate",
+    "moderateDesc": "Some areas need attention",
+    "high": "High",
+    "highDesc": "Consider delegating tasks",
+    "overwhelming": "Overwhelming",
+    "overwhelmingDesc": "Immediate action needed",
+    "critical": "Critical",
+    "criticalDesc": "Seek support immediately"
+  },
+  "categories": {
+    "household": "Household",
+    "householdDesc": "Cleaning, organizing, maintenance",
+    "childcare": "Childcare",
+    "childcareDesc": "Kids' needs, schedules, activities",
+    "planning": "Planning",
+    "planningDesc": "Scheduling, coordinating, organizing",
+    "emotional": "Emotional",
+    "emotionalDesc": "Family relationships, support",
+    "administrative": "Administrative",
+    "administrativeDesc": "Paperwork, bills, appointments",
+    "meals": "Meals",
+    "mealsDesc": "Planning, shopping, cooking",
+    "health": "Health",
+    "healthDesc": "Medical, wellness, fitness",
+    "financial": "Financial",
+    "financialDesc": "Budget, savings, expenses",
+    "social": "Social",
+    "socialDesc": "Events, relationships, obligations",
+    "work": "Work",
+    "workDesc": "Career, professional responsibilities"
+  },
+  "quickActions": {
+    "title": "Quick Actions",
+    "delegate": "Delegate Task",
+    "automate": "Automate",
+    "simplify": "Simplify",
+    "eliminate": "Eliminate",
+    "schedule": "Schedule for Later",
+    "share": "Share Responsibility",
+    "requestHelp": "Request Help",
+    "takeBreak": "Take a Break"
+  },
+  "insights": {
+    "title": "Insights",
+    "peakTimes": "Your peak load times",
+    "topContributors": "Top load contributors",
+    "reductionOpportunities": "Reduction opportunities",
+    "weeklyPattern": "Weekly pattern analysis",
+    "comparison": "Family comparison",
+    "trends": "Load trends"
+  },
+  "recommendations": {
+    "title": "Recommendations",
+    "delegateMore": "Consider delegating more tasks",
+    "automateRoutines": "Automate routine activities",
+    "simplifyProcesses": "Simplify complex processes",
+    "shareResponsibilities": "Share responsibilities equally",
+    "scheduleBetter": "Optimize your schedule",
+    "takeBreaks": "Schedule regular breaks",
+    "seekSupport": "Seek additional support",
+    "reduceCommitments": "Reduce non-essential commitments"
+  },
+  "tips": {
+    "title": "Tips & Strategies",
+    "tip1": "Break large tasks into smaller, manageable pieces",
+    "tip2": "Use the 2-minute rule for quick tasks",
+    "tip3": "Batch similar activities together",
+    "tip4": "Set boundaries and learn to say no",
+    "tip5": "Practice the art of 'good enough'",
+    "tip6": "Delegate before you're overwhelmed",
+    "tip7": "Automate repetitive tasks",
+    "tip8": "Schedule 'worry time' to contain anxiety",
+    "tip9": "Keep a 'done list' to track accomplishments",
+    "tip10": "Prioritize self-care without guilt"
+  },
+  "analysis": {
+    "title": "Load Analysis",
+    "breakdown": "Category Breakdown",
+    "timeline": "Load Timeline",
+    "contributors": "Contributing Factors",
+    "comparison": "Compare Periods",
+    "forecast": "Load Forecast",
+    "heatmap": "Activity Heatmap"
+  },
+  "sharing": {
+    "title": "Load Sharing",
+    "currentDistribution": "Current Distribution",
+    "suggestedDistribution": "Suggested Distribution",
+    "familyMembers": "Family Members",
+    "loadPerPerson": "Load per Person",
+    "rebalance": "Rebalance Load",
+    "fairShare": "Fair Share Analysis"
+  },
+  "alerts": {
+    "highLoad": "Your mental load is high",
+    "overloadWarning": "Mental overload warning",
+    "sustainedHigh": "Sustained high load detected",
+    "imbalance": "Load imbalance in family",
+    "improvement": "Mental load improved",
+    "milestone": "Load reduction milestone"
+  },
+  "history": {
+    "title": "Load History",
+    "daily": "Daily History",
+    "weekly": "Weekly History",
+    "monthly": "Monthly History",
+    "yearly": "Yearly History",
+    "compare": "Compare Periods",
+    "export": "Export Data"
+  },
+  "goals": {
+    "title": "Load Reduction Goals",
+    "setGoal": "Set Goal",
+    "currentGoals": "Current Goals",
+    "achieved": "Goals Achieved",
+    "progress": "Progress",
+    "targetLoad": "Target Load Level",
+    "deadline": "Target Date",
+    "strategies": "Reduction Strategies"
+  },
+  "empty": {
+    "title": "No Data Available",
+    "description": "Start tracking your mental load to see insights",
+    "action": "Start Tracking",
+    "noHistory": "No history available yet",
+    "noGoals": "No goals set",
+    "noRecommendations": "No recommendations available"
+  },
+  "messages": {
+    "loadReduced": "Great job! Your mental load decreased by {{percent}}%",
+    "goalAchieved": "Congratulations! You achieved your load reduction goal",
+    "delegationSuccess": "Task successfully delegated",
+    "automationEnabled": "Automation enabled successfully",
+    "settingsSaved": "Mental load settings saved",
+    "analysisComplete": "Analysis complete",
+    "reportGenerated": "Report generated successfully"
+  },
+  "errors": {
+    "loadFailed": "Failed to load mental load data",
+    "analysisF failed": "Analysis failed. Please try again",
+    "saveFailed": "Failed to save settings",
+    "delegationFailed": "Failed to delegate task",
+    "networkError": "Network error. Data may be outdated",
+    "unauthorized": "You don't have permission to view this data"
+  },
+  "settings": {
+    "title": "Paramètres de Charge Mentale",
+    "notifications": "Notifications de Charge",
+    "thresholds": "Seuils d'Alerte",
+    "tracking": "Préférences de Suivi",
+    "privacy": "Paramètres de Confidentialité",
+    "autoTracking": "Suivi Automatique",
+    "manualEntry": "Autoriser la Saisie Manuelle",
+    "shareWithFamily": "Partager avec la Famille",
+    "anonymousMode": "Mode Anonyme"
+  },
+  "metrics": {
+    "trendChart": {
+      "title": "Tendance de la Charge Mentale",
+      "trend": {
+        "increasing": "En hausse",
+        "stable": "Stable",
+        "decreasing": "En baisse"
+      },
+      "selectPeriod": "Sélectionner la période",
+      "actualLoad": "Charge Réelle",
+      "movingAverage": "Moyenne Mobile",
+      "noData": "Aucune donnée de tendance disponible",
+      "average": "Moyenne",
+      "peak": "Pic",
+      "lowest": "Minimum",
+      "highLoadWarning": "La charge mentale augmente. Envisagez des stratégies de délégation."
+    },
+    "period": {
+      "daily": "Quotidien",
+      "weekly": "Hebdomadaire",
+      "monthly": "Mensuel"
+    },
+    "categoryBreakdown": {
+      "title": "Charge par Catégorie",
+      "pieView": "Vue en camembert",
+      "barView": "Vue en barres",
+      "tasks": "Tâches",
+      "loadPoints": "Points de charge",
+      "noData": "Aucune donnée de catégorie disponible",
+      "insights": "Perspectives",
+      "topCategory": "{{category}} domine à {{percentage}}%",
+      "imbalanceWarning": "Envisagez de redistribuer les tâches de cette catégorie",
+      "wellBalanced": "Les catégories sont bien équilibrées"
+    },
+    "stressPoints": {
+      "title": "Points de Stress",
+      "subtitle": "{{count}} points de stress détectés",
+      "severity": {
+        "low": "Faible",
+        "medium": "Moyen",
+        "high": "Élevé",
+        "critical": "Critique"
+      },
+      "causes": {
+        "overlapping_tasks": "Tâches qui se chevauchent",
+        "load_spike": "Pic de charge",
+        "sustained_high_load": "Charge élevée soutenue",
+        "category_overload": "Surcharge de catégorie",
+        "time_conflicts": "Conflits de temps",
+        "invisible_labor_accumulation": "Accumulation de travail invisible",
+        "delegation_failure": "Échec de délégation",
+        "deadline_pressure": "Pression des délais",
+        "coordination_burden": "Charge de coordination"
+      },
+      "occurrences": "S'est produit {{count}} fois auparavant",
+      "viewInterventions": "Voir les interventions",
+      "suggestedActions": "Actions suggérées",
+      "markAddressed": "Marquer comme traité",
+      "addressed": "Traité",
+      "noStressPoints": "Aucun point de stress détecté",
+      "keepItUp": "Excellent travail pour maintenir l'équilibre !",
+      "critical": "Critique",
+      "high": "Élevé"
+    },
+    "delegation": {
+      "title": "Impact de la Délégation",
+      "reduced": "Réduit",
+      "tasksDelegated": "Tâches Déléguées",
+      "successRate": "Taux de Réussite",
+      "impact": {
+        "high_impact": "Impact Élevé",
+        "moderate_impact": "Impact Modéré",
+        "low_impact": "Impact Faible"
+      },
+      "effectiveness": "Efficacité",
+      "significantReduction": "Réduction de {{percentage}}% de la charge mentale atteinte",
+      "improveDelegation": "Envisagez d'améliorer le processus de délégation",
+      "decliningTrend": "L'efficacité de la délégation diminue",
+      "excellentPerformance": "Excellente performance de délégation !",
+      "viewDetails": "Voir les détails"
+    },
+    "invisibleLabor": {
+      "title": "Travail Invisible",
+      "invisible": "Invisible",
+      "visible": "Visible",
+      "ofTotalLoad": "de la charge mentale totale",
+      "critical": "Niveau critique",
+      "high": "Niveau élevé",
+      "manageable": "Niveau gérable",
+      "topCategories": "Catégories principales",
+      "categories": {
+        "planning": "Planification",
+        "remembering": "Mémorisation",
+        "coordinating": "Coordination",
+        "tracking": "Suivi",
+        "emotional": "Émotionnel",
+        "anticipating": "Anticipation",
+        "researching": "Recherche",
+        "decision_making": "Prise de décision",
+        "household_management": "Gestion du foyer"
+      },
+      "highAlert": "Niveau élevé de travail invisible détecté",
+      "alertMessage": "Une grande partie de votre travail mental passe inaperçue. Envisagez de le rendre visible.",
+      "recommendations": "Recommandations",
+      "makeVisible": "Créez des listes partagées pour rendre le travail invisible visible",
+      "shareResponsibility": "Partagez la responsabilité mentale avec les membres de la famille",
+      "useTools": "Utilisez des outils de planification pour externaliser le travail mental",
+      "viewBreakdown": "Voir la répartition"
+    },
+    "weeklyComparison": {
+      "title": "Semaine après Semaine",
+      "subtitle": "Comparer avec la semaine dernière",
+      "thisWeek": "Cette Semaine",
+      "lastWeek": "Semaine Dernière",
+      "improving": "En amélioration",
+      "stable": "Stable",
+      "worsening": "En détérioration",
+      "dailyBreakdown": "Répartition quotidienne",
+      "insights": "Perspectives hebdomadaires",
+      "recommendation": "Recommandation",
+      "considerDelegating": "Envisagez de déléguer des tâches à forte charge pour équilibrer la semaine",
+      "greatProgress": "Excellent progrès ! Vous avez considérablement réduit votre charge mentale",
+      "viewDetails": "Voir l'analyse complète"
+    },
+    "export": {
+      "button": "Exporter",
+      "exporting": "Exportation...",
+      "configureExport": "Configurer l'Exportation",
+      "format": "Format",
+      "selectFormat": "Sélectionner le format d'exportation",
+      "dateRange": "Plage de Dates",
+      "selectDateRange": "Sélectionner la plage de dates",
+      "lastWeek": "7 derniers jours",
+      "lastMonth": "30 derniers jours",
+      "custom": "Plage personnalisée",
+      "preview": "Aperçu de l'exportation",
+      "formatLabel": "Format",
+      "periodLabel": "Période",
+      "includesLabel": "Inclut",
+      "allMetrics": "Toutes les données de métriques",
+      "formats": {
+        "json": "Données brutes pour analyse",
+        "csv": "Compatible tableur",
+        "analytics": "Optimisé pour les outils d'analyse"
+      },
+      "info": "Les données exportées peuvent être utilisées pour une analyse externe ou un archivage",
+      "success": "Métriques exportées avec succès",
+      "savedLocally": "Enregistré sous {{filename}}",
+      "error": "Échec de l'exportation. Veuillez réessayer",
+      "shareTitle": "Métriques de Charge Mentale",
+      "analytics": "Format Analytique"
+    }
+  }
+}

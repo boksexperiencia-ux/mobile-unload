@@ -1,0 +1,202 @@
+{
+  "title": "Bienvenue sur NestQuest",
+  "skip": "Passer",
+  "back": "Retour",
+  "continue": "Continuer",
+  "completed": "Configuration initiale terminée avec succès !",
+  "completionError": "Échec de la configuration initiale",
+  "stepSkipped": "Étape ignorée - vous pouvez la configurer plus tard dans les paramètres",
+
+  "steps": {
+    "welcome": "Bienvenue",
+    "assessment": "Évaluation de la Charge Mentale",
+    "partner": "Inviter un Partenaire",
+    "delegation": "Préférences de Délégation",
+    "automation": "Configuration d'Automatisation"
+  },
+
+  "progress": {
+    "step": "Étape {{current}} sur {{total}}"
+  },
+
+  "skipModal": {
+    "title": "Passer Cette Étape ?",
+    "message": "Vous pourrez toujours configurer ceci plus tard dans le menu des paramètres.",
+    "canSetupLater": "Cette fonction peut être configurée à tout moment dans Paramètres",
+    "confirm": "Passer l'Étape"
+  },
+
+  "welcome": {
+    "title": "Bienvenue sur NestQuest",
+    "subtitle": "Configurons votre système de gestion familiale",
+    "whatToExpect": "À quoi s'attendre :",
+    "expectations": {
+      "assessMentalLoad": "Évaluer votre charge mentale actuelle",
+      "invitePartner": "Inviter votre partenaire ou membres de la famille",
+      "setupDelegation": "Configurer les préférences de délégation des tâches",
+      "configureAutomation": "Configurer l'automatisation des tâches routinières"
+    },
+    "timeEstimate": "Cela prendra environ 10-15 minutes",
+    "getStarted": "Commencer"
+  },
+
+  "quiz": {
+    "question": "Question {{current}} sur {{total}}",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "finish": "Terminer l'Évaluation",
+    "skip": "Passer l'Évaluation",
+    "highImpact": "Impact Élevé",
+    "noMoreQuestions": "Évaluation Terminée !",
+    "viewResults": "Voir les Résultats",
+    "error": "Échec de l'enregistrement de la réponse"
+  },
+
+  "partner": {
+    "title": "Invitez Votre Partenaire",
+    "subtitle": "Partagez la charge mentale avec votre partenaire ou les membres de votre famille",
+    "highLoadDetected": "Votre évaluation montre que vous pourriez bénéficier d'un soutien",
+    "partnerCanHelp": "Inviter un partenaire peut aider à répartir les responsabilités",
+    "viewDiscussionPoints": "Voir les Points de Discussion",
+
+    "sentInvitations": "Invitations Envoyées",
+    "inviteCode": "Code",
+    "codeCopied": "Code d'invitation copié !",
+    "invitePartner": "Envoyer une Nouvelle Invitation",
+    "skipForNow": "Passer pour l'Instant",
+    "continue": "Continuer",
+
+    "inviteModalTitle": "Envoyer une Invitation",
+    "inviteMethod": "Comment souhaitez-vous inviter ?",
+    "method": {
+      "email": "Email",
+      "sms": "SMS",
+      "link": "Partager le Lien"
+    },
+    "emailLabel": "Adresse Email",
+    "emailPlaceholder": "partenaire@exemple.com",
+    "phoneLabel": "Numéro de Téléphone",
+    "phonePlaceholder": "(555) 123-4567",
+    "nameLabel": "Nom (Optionnel)",
+    "namePlaceholder": "Jean/Marie",
+    "roleLabel": "Son Rôle",
+    "role": {
+      "partner": "Partenaire/Conjoint",
+      "co-parent": "Co-parent",
+      "caregiver": "Aidant",
+      "helper": "Aide Familiale"
+    },
+    "sendInvitation": "Envoyer l'Invitation",
+    "invitationSent": "Invitation envoyée avec succès !",
+    "canContinue": "Vous pouvez continuer à l'étape suivante",
+    "invalidEmail": "Veuillez entrer une adresse email valide",
+    "invalidPhone": "Veuillez entrer un numéro de téléphone valide",
+    "sendError": "Échec de l'envoi de l'invitation",
+
+    "status": {
+      "pending": "En Attente",
+      "accepted": "Acceptée",
+      "declined": "Refusée",
+      "expired": "Expirée"
+    },
+
+    "benefitsTitle": "Avantages de la Collaboration",
+    "benefits": {
+      "sharedResponsibility": "Partager équitablement les responsabilités familiales",
+      "betterCommunication": "Améliorer la communication sur les tâches ménagères",
+      "reducedStress": "Réduire le stress et prévenir l'épuisement",
+      "balancedWorkload": "Créer une charge de travail équilibrée pour tous"
+    },
+
+    "discussionPointsTitle": "Points à Discuter",
+    "discussionPointsSubtitle": "Basé sur votre évaluation, envisagez de discuter ces sujets :",
+    "inviteMessage": "J'utilise NestQuest pour mieux gérer nos responsabilités familiales. Rejoins-moi : {{link}}",
+    "inviteTitle": "Rejoins-moi sur NestQuest"
+  },
+
+  "delegation": {
+    "title": "Préférences de Délégation",
+    "subtitle": "Choisissez les tâches que vous êtes prêt à déléguer",
+    "willingnessScore": "Volonté de Déléguer",
+    "scoreDescription": "Pourcentage de catégories que vous êtes prêt à déléguer",
+    "currentLoad": "Charge Actuelle",
+
+    "suggestionsTitle": "Basé sur votre évaluation",
+    "highLoadRecommendation": "Charge élevée détectée - délégation fortement recommandée",
+    "moderateLoadRecommendation": "Envisagez de déléguer pour réduire le stress",
+
+    "frequencyLabel": "À quelle fréquence délégueriez-vous ?",
+    "frequency": {
+      "always": "Toujours",
+      "sometimes": "Parfois",
+      "rarely": "Rarement",
+      "never": "Jamais"
+    },
+
+    "addNotes": "Ajouter des Notes",
+    "notesPlaceholder": "Préférences ou instructions spécifiques...",
+    "save": "Enregistrer les Préférences",
+    "saved": "Préférences de délégation enregistrées !",
+    "saveError": "Échec de l'enregistrement des préférences",
+    "skipForNow": "Passer pour l'Instant",
+
+    "tipsTitle": "Conseils pour une Délégation Réussie",
+    "tips": {
+      "startSmall": "Commencez par de petites tâches à faible enjeu",
+      "clearInstructions": "Fournissez des instructions et attentes claires",
+      "regularCheckIns": "Planifiez des points réguliers pour examiner les progrès",
+      "showAppreciation": "Montrez votre appréciation pour l'aide reçue"
+    }
+  },
+
+  "automation": {
+    "title": "Configuration de l'Automatisation",
+    "subtitle": "Automatisez les tâches routinières pour gagner du temps",
+    "potentialSavings": "Temps Potentiel Économisé",
+    "minutesPerWeek": "{{minutes}} minutes/semaine",
+    "hoursPerWeek": "{{hours}} heures/semaine",
+    "hoursAndMinutesPerWeek": "{{hours}}h {{minutes}}m/semaine",
+    "minWeek": "min/semaine",
+
+    "recommendedTitle": "Recommandé pour Vous",
+    "recommendedDescription": "Basé sur votre évaluation de charge mentale",
+    "recommended": "Recommandé",
+
+    "allCategories": "Toutes",
+    "viewDetails": "Voir les Détails",
+    "save": "Enregistrer la Configuration",
+    "savedWithCount": "{{count}} automatisations sélectionnées - économisant {{time}} !",
+    "savedNoSelection": "Configuration enregistrée - vous pouvez ajouter des automatisations plus tard",
+    "saveError": "Échec de l'enregistrement de la configuration",
+    "skipForNow": "Configurer Plus Tard",
+
+    "tools": "Outils",
+    "suggestedTools": "Outils Suggérés",
+    "estimatedSavings": "Temps Estimé Économisé",
+    "difficultyLevel": "Difficulté de Configuration",
+    "costLevel": "Coût",
+    "select": "Sélectionner",
+    "deselect": "Retirer",
+
+    "difficulty": {
+      "easy": "Facile",
+      "medium": "Moyen",
+      "hard": "Avancé"
+    },
+
+    "cost": {
+      "free": "Gratuit",
+      "low": "$",
+      "medium": "$$",
+      "high": "$$$"
+    },
+
+    "benefitsTitle": "Pourquoi Automatiser ?",
+    "benefits": {
+      "moreTime": "Libérez du temps pour ce qui compte le plus",
+      "reducedStress": "Réduisez le fardeau mental des tâches routinières",
+      "consistency": "Assurez-vous que les tâches sont effectuées régulièrement",
+      "efficiency": "Améliorez l'efficacité familiale globale"
+    }
+  }
+}

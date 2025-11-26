@@ -1,0 +1,331 @@
+{
+  "title": "Mental Load",
+  "dashboard": {
+    "title": "Mental Load Dashboard",
+    "subtitle": "Monitor and manage your family's mental burden",
+    "overallLoad": "Overall Mental Load",
+    "todayLoad": "Today's Load",
+    "weeklyTrend": "Weekly Trend",
+    "monthlyTrend": "Monthly Trend",
+    "lastUpdated": "Last updated {{time}} ago"
+  },
+  "meter": {
+    "title": "Load Meter",
+    "current": "Current Load",
+    "peak": "Peak Load",
+    "average": "Average Load",
+    "baseline": "Baseline"
+  },
+  "levels": {
+    "low": "Low",
+    "lowDesc": "You're managing well",
+    "moderate": "Moderate",
+    "moderateDesc": "Some areas need attention",
+    "high": "High",
+    "highDesc": "Consider delegating tasks",
+    "overwhelming": "Overwhelming",
+    "overwhelmingDesc": "Immediate action needed",
+    "critical": "Critical",
+    "criticalDesc": "Seek support immediately"
+  },
+  "categories": {
+    "household": "Household",
+    "householdDesc": "Cleaning, organizing, maintenance",
+    "childcare": "Childcare",
+    "childcareDesc": "Kids' needs, schedules, activities",
+    "planning": "Planning",
+    "planningDesc": "Scheduling, coordinating, organizing",
+    "emotional": "Emotional",
+    "emotionalDesc": "Family relationships, support",
+    "administrative": "Administrative",
+    "administrativeDesc": "Paperwork, bills, appointments",
+    "meals": "Meals",
+    "mealsDesc": "Planning, shopping, cooking",
+    "health": "Health",
+    "healthDesc": "Medical, wellness, fitness",
+    "financial": "Financial",
+    "financialDesc": "Budget, savings, expenses",
+    "social": "Social",
+    "socialDesc": "Events, relationships, obligations",
+    "work": "Work",
+    "workDesc": "Career, professional responsibilities"
+  },
+  "quickActions": {
+    "title": "Quick Actions",
+    "delegate": "Delegate Task",
+    "automate": "Automate",
+    "simplify": "Simplify",
+    "eliminate": "Eliminate",
+    "schedule": "Schedule for Later",
+    "share": "Share Responsibility",
+    "requestHelp": "Request Help",
+    "takeBreak": "Take a Break"
+  },
+  "insights": {
+    "title": "Insights",
+    "peakTimes": "Your peak load times",
+    "topContributors": "Top load contributors",
+    "reductionOpportunities": "Reduction opportunities",
+    "weeklyPattern": "Weekly pattern analysis",
+    "comparison": "Family comparison",
+    "trends": "Load trends"
+  },
+  "recommendations": {
+    "title": "Recommendations",
+    "delegateMore": "Consider delegating more tasks",
+    "automateRoutines": "Automate routine activities",
+    "simplifyProcesses": "Simplify complex processes",
+    "shareResponsibilities": "Share responsibilities equally",
+    "scheduleBetter": "Optimize your schedule",
+    "takeBreaks": "Schedule regular breaks",
+    "seekSupport": "Seek additional support",
+    "reduceCommitments": "Reduce non-essential commitments"
+  },
+  "tips": {
+    "title": "Tips & Strategies",
+    "tip1": "Break large tasks into smaller, manageable pieces",
+    "tip2": "Use the 2-minute rule for quick tasks",
+    "tip3": "Batch similar activities together",
+    "tip4": "Set boundaries and learn to say no",
+    "tip5": "Practice the art of 'good enough'",
+    "tip6": "Delegate before you're overwhelmed",
+    "tip7": "Automate repetitive tasks",
+    "tip8": "Schedule 'worry time' to contain anxiety",
+    "tip9": "Keep a 'done list' to track accomplishments",
+    "tip10": "Prioritize self-care without guilt"
+  },
+  "analysis": {
+    "title": "Load Analysis",
+    "breakdown": "Category Breakdown",
+    "timeline": "Load Timeline",
+    "contributors": "Contributing Factors",
+    "comparison": "Compare Periods",
+    "forecast": "Load Forecast",
+    "heatmap": "Activity Heatmap"
+  },
+  "sharing": {
+    "title": "Load Sharing",
+    "currentDistribution": "Current Distribution",
+    "suggestedDistribution": "Suggested Distribution",
+    "familyMembers": "Family Members",
+    "loadPerPerson": "Load per Person",
+    "rebalance": "Rebalance Load",
+    "fairShare": "Fair Share Analysis"
+  },
+  "alerts": {
+    "highLoad": "Your mental load is high",
+    "overloadWarning": "Mental overload warning",
+    "sustainedHigh": "Sustained high load detected",
+    "imbalance": "Load imbalance in family",
+    "improvement": "Mental load improved",
+    "milestone": "Load reduction milestone"
+  },
+  "history": {
+    "title": "Load History",
+    "daily": "Daily History",
+    "weekly": "Weekly History",
+    "monthly": "Monthly History",
+    "yearly": "Yearly History",
+    "compare": "Compare Periods",
+    "export": "Export Data"
+  },
+  "goals": {
+    "title": "Load Reduction Goals",
+    "setGoal": "Set Goal",
+    "currentGoals": "Current Goals",
+    "achieved": "Goals Achieved",
+    "progress": "Progress",
+    "targetLoad": "Target Load Level",
+    "deadline": "Target Date",
+    "strategies": "Reduction Strategies"
+  },
+  "empty": {
+    "title": "No Data Available",
+    "description": "Start tracking your mental load to see insights",
+    "action": "Start Tracking",
+    "noHistory": "No history available yet",
+    "noGoals": "No goals set",
+    "noRecommendations": "No recommendations available"
+  },
+  "messages": {
+    "loadReduced": "Great job! Your mental load decreased by {{percent}}%",
+    "goalAchieved": "Congratulations! You achieved your load reduction goal",
+    "delegationSuccess": "Task successfully delegated",
+    "automationEnabled": "Automation enabled successfully",
+    "settingsSaved": "Mental load settings saved",
+    "analysisComplete": "Analysis complete",
+    "reportGenerated": "Report generated successfully"
+  },
+  "errors": {
+    "loadFailed": "Failed to load mental load data",
+    "analysisF failed": "Analysis failed. Please try again",
+    "saveFailed": "Failed to save settings",
+    "delegationFailed": "Failed to delegate task",
+    "networkError": "Network error. Data may be outdated",
+    "unauthorized": "You don't have permission to view this data"
+  },
+  "settings": {
+    "title": "Mental Load Settings",
+    "notifications": "Load Notifications",
+    "thresholds": "Alert Thresholds",
+    "tracking": "Tracking Preferences",
+    "privacy": "Privacy Settings",
+    "autoTracking": "Automatic Tracking",
+    "manualEntry": "Allow Manual Entry",
+    "shareWithFamily": "Share with Family",
+    "anonymousMode": "Anonymous Mode"
+  },
+  "metrics": {
+    "trendChart": {
+      "title": "Mental Load Trend",
+      "trend": {
+        "increasing": "Increasing",
+        "stable": "Stable",
+        "decreasing": "Decreasing"
+      },
+      "selectPeriod": "Select period",
+      "actualLoad": "Actual Load",
+      "movingAverage": "Moving Average",
+      "noData": "No trend data available",
+      "average": "Average",
+      "peak": "Peak",
+      "lowest": "Lowest",
+      "highLoadWarning": "Mental load is trending upward. Consider delegation strategies."
+    },
+    "period": {
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "monthly": "Monthly"
+    },
+    "categoryBreakdown": {
+      "title": "Load by Category",
+      "pieView": "Pie chart view",
+      "barView": "Bar chart view",
+      "tasks": "Tasks",
+      "loadPoints": "Load points",
+      "noData": "No category data available",
+      "insights": "Insights",
+      "topCategory": "{{category}} dominates at {{percentage}}%",
+      "imbalanceWarning": "Consider redistributing tasks from this category",
+      "wellBalanced": "Categories are well balanced"
+    },
+    "stressPoints": {
+      "title": "Stress Points",
+      "subtitle": "{{count}} stress points detected",
+      "severity": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High",
+        "critical": "Critical"
+      },
+      "causes": {
+        "overlapping_tasks": "Overlapping tasks",
+        "load_spike": "Load spike",
+        "sustained_high_load": "Sustained high load",
+        "category_overload": "Category overload",
+        "time_conflicts": "Time conflicts",
+        "invisible_labor_accumulation": "Invisible labor accumulation",
+        "delegation_failure": "Delegation failure",
+        "deadline_pressure": "Deadline pressure",
+        "coordination_burden": "Coordination burden"
+      },
+      "occurrences": "Occurred {{count}} times before",
+      "viewInterventions": "View interventions",
+      "suggestedActions": "Suggested actions",
+      "markAddressed": "Mark as addressed",
+      "addressed": "Addressed",
+      "noStressPoints": "No stress points detected",
+      "keepItUp": "Great job maintaining balance!",
+      "critical": "Critical",
+      "high": "High"
+    },
+    "delegation": {
+      "title": "Delegation Impact",
+      "reduced": "Reduced",
+      "tasksDelegated": "Tasks Delegated",
+      "successRate": "Success Rate",
+      "impact": {
+        "high_impact": "High Impact",
+        "moderate_impact": "Moderate Impact",
+        "low_impact": "Low Impact"
+      },
+      "effectiveness": "Effectiveness",
+      "significantReduction": "Achieved {{percentage}}% mental load reduction",
+      "improveDelegation": "Consider improving delegation process",
+      "decliningTrend": "Delegation effectiveness is declining",
+      "excellentPerformance": "Excellent delegation performance!",
+      "viewDetails": "View details"
+    },
+    "invisibleLabor": {
+      "title": "Invisible Labor",
+      "invisible": "Invisible",
+      "visible": "Visible",
+      "ofTotalLoad": "of total mental load",
+      "critical": "Critical level",
+      "high": "High level",
+      "manageable": "Manageable level",
+      "topCategories": "Top categories",
+      "categories": {
+        "planning": "Planning",
+        "remembering": "Remembering",
+        "coordinating": "Coordinating",
+        "tracking": "Tracking",
+        "emotional": "Emotional",
+        "anticipating": "Anticipating",
+        "researching": "Researching",
+        "decision_making": "Decision making",
+        "household_management": "Household management"
+      },
+      "highAlert": "High invisible labor detected",
+      "alertMessage": "Much of your mental work goes unrecognized. Consider making it visible.",
+      "recommendations": "Recommendations",
+      "makeVisible": "Create shared lists to make invisible work visible",
+      "shareResponsibility": "Share mental responsibility with family members",
+      "useTools": "Use planning tools to externalize mental work",
+      "viewBreakdown": "View breakdown"
+    },
+    "weeklyComparison": {
+      "title": "Week-over-Week",
+      "subtitle": "Compare with last week",
+      "thisWeek": "This Week",
+      "lastWeek": "Last Week",
+      "improving": "Improving",
+      "stable": "Stable",
+      "worsening": "Worsening",
+      "dailyBreakdown": "Daily breakdown",
+      "insights": "Weekly insights",
+      "recommendation": "Recommendation",
+      "considerDelegating": "Consider delegating high-load tasks to balance the week",
+      "greatProgress": "Great progress! You've significantly reduced your mental load",
+      "viewDetails": "View full analysis"
+    },
+    "export": {
+      "button": "Export",
+      "exporting": "Exporting...",
+      "configureExport": "Configure Export",
+      "format": "Format",
+      "selectFormat": "Select export format",
+      "dateRange": "Date Range",
+      "selectDateRange": "Select date range",
+      "lastWeek": "Last 7 days",
+      "lastMonth": "Last 30 days",
+      "custom": "Custom range",
+      "preview": "Export preview",
+      "formatLabel": "Format",
+      "periodLabel": "Period",
+      "includesLabel": "Includes",
+      "allMetrics": "All metrics data",
+      "formats": {
+        "json": "Raw data for analysis",
+        "csv": "Spreadsheet compatible",
+        "analytics": "Optimized for analytics tools"
+      },
+      "info": "Exported data can be used for external analysis or record keeping",
+      "success": "Metrics exported successfully",
+      "savedLocally": "Saved as {{filename}}",
+      "error": "Export failed. Please try again",
+      "shareTitle": "Mental Load Metrics",
+      "analytics": "Analytics Format"
+    }
+  }
+}

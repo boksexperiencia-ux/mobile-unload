@@ -80,7 +80,7 @@ export default function CreateMealPlanRoute() {
         meals: recipeId ? [{
           date: startDate.toISOString(),
           mealType: 'dinner',
-          recipeId: recipeId,
+          recipeId,
           servings: 4,
           isCompleted: false,
         }] : [],

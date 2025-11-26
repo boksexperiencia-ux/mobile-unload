@@ -1,0 +1,144 @@
+{
+  "title": {
+    "morning": "Briefing du Matin",
+    "evening": "Briefing du Soir"
+  },
+  "description": "Obtenez un résumé personnalisé de votre journée",
+  "generated": "Briefing généré avec succès",
+  "generating": "Génération de votre briefing...",
+  "generatedAt": "Généré à {{time}}",
+  "readTime": "{{minutes}} min de lecture",
+  "noBriefing": "Aucun briefing disponible",
+  "generate": "Générer le Briefing",
+  "scheduled": "Notifications programmées avec succès",
+  "schedule": "Programmer les Notifications",
+  "nextScheduled": "Prochain briefing: {{time}}",
+  "allClear": {
+    "title": "Tout est Clair!",
+    "message": "Aucun élément urgent pour aujourd'hui. Profitez de votre journée!"
+  },
+  "disabled": {
+    "title": "Briefings Désactivés",
+    "message": "Activez les briefings quotidiens pour recevoir des résumés personnalisés de votre journée"
+  },
+  "permissions": {
+    "title": "Permission de Notification Requise",
+    "message": "Veuillez activer les notifications pour recevoir les briefings quotidiens"
+  },
+  "error": {
+    "generation": "Échec de la génération du briefing",
+    "scheduling": "Échec de la programmation des notifications"
+  },
+  "settings": {
+    "title": "Paramètres du Briefing",
+    "subtitle": "Personnalisez vos briefings quotidiens",
+    "enable": "Activer les Briefings Quotidiens",
+    "enableDescription": "Recevez des résumés quotidiens personnalisés",
+    "variants": "Types de Briefing",
+    "morningBriefing": "Briefing du Matin",
+    "eveningBriefing": "Briefing du Soir",
+    "deliveryTime": "Heure de Livraison",
+    "deliveryMethod": "Méthode de Livraison",
+    "notification": "Notification Push",
+    "email": "Email",
+    "both": "Les Deux",
+    "length": "Longueur du Briefing",
+    "short": "Court (3-5 sections)",
+    "medium": "Moyen (5-8 sections)",
+    "detailed": "Détaillé (Toutes les sections)",
+    "shortDescription": "Aperçu rapide avec seulement les éléments essentiels",
+    "mediumDescription": "Briefing équilibré avec des détails importants",
+    "detailedDescription": "Briefing complet avec toutes les informations",
+    "contentSections": "Sections de Contenu",
+    "templates": "Modèles Rapides",
+    "selectTemplate": "Sélectionner un modèle",
+    "applyTemplate": "Appliquer le Modèle",
+    "weekendSchedule": "Briefings du Week-end",
+    "weekendDescription": "Continuer à recevoir des briefings le week-end",
+    "save": "Enregistrer les Paramètres",
+    "cancel": "Annuler",
+    "reset": "Réinitialiser aux Valeurs par Défaut"
+  },
+  "sections": {
+    "tasks": "Tâches d'Aujourd'hui",
+    "events": "Événements à Venir",
+    "mentalLoad": "Charge Mentale",
+    "delegations": "Tâches Déléguées",
+    "meals": "Plan de Repas",
+    "budget": "Mise à Jour du Budget",
+    "family": "Mises à Jour Familiales",
+    "health": "Rappels de Santé",
+    "weather": "Informations Météo"
+  },
+  "history": {
+    "title": "Historique des Briefings",
+    "search": "Rechercher des briefings...",
+    "variant": "Type",
+    "priority": "Priorité",
+    "status": "Statut",
+    "all": "Tous",
+    "morning": "Matin",
+    "evening": "Soir",
+    "critical": "Critique",
+    "high": "Élevé",
+    "medium": "Moyen",
+    "low": "Faible",
+    "read": "Lu",
+    "unread": "Non lu",
+    "clearFilters": "Effacer les Filtres",
+    "noResults": "Aucun Briefing Correspondant",
+    "tryDifferentSearch": "Essayez d'ajuster votre recherche ou vos filtres",
+    "empty": "Aucun Historique de Briefing",
+    "startGenerating": "Générez votre premier briefing pour commencer",
+    "clearAll": "Effacer Tout l'Historique"
+  },
+  "templates": {
+    "minimal": "Minimal",
+    "minimalDesc": "Aperçu rapide avec seulement les informations essentielles",
+    "comprehensive": "Complet",
+    "comprehensiveDesc": "Briefing détaillé avec toutes les informations disponibles",
+    "weekend": "Mode Week-end",
+    "weekendDesc": "Format détendu pour les week-ends et jours fériés",
+    "family": "Focus Famille",
+    "familyDesc": "Met l'accent sur les activités et événements familiaux",
+    "custom": "Personnalisé",
+    "customDesc": "Créez votre propre format de briefing"
+  },
+  "timeOfDay": {
+    "morning": "Matin",
+    "evening": "Soir",
+    "both": "Matin et Soir",
+    "custom": "Heure Personnalisée"
+  },
+  "delivery": {
+    "push": "Notification Push",
+    "email": "Email",
+    "inApp": "Dans l'App Seulement",
+    "sms": "SMS (Premium)"
+  },
+  "preview": {
+    "title": "Aperçu du Briefing",
+    "sample": "Exemple de Briefing",
+    "loading": "Chargement de l'aperçu...",
+    "error": "Impossible de charger l'aperçu"
+  },
+  "messages": {
+    "settingsSaved": "Paramètres du briefing enregistrés avec succès",
+    "settingsError": "Échec de l'enregistrement des paramètres du briefing",
+    "briefingGenerated": "Votre briefing quotidien est prêt",
+    "briefingError": "Échec de la génération du briefing",
+    "subscriptionRequired": "Abonnement premium requis pour cette fonctionnalité"
+  },
+  "empty": {
+    "title": "Aucun Briefing Disponible",
+    "description": "Votre briefing quotidien apparaîtra ici une fois configuré",
+    "action": "Configurer le Briefing"
+  },
+  "errors": {
+    "loadFailed": "Échec du chargement du briefing",
+    "generateFailed": "Échec de la génération du briefing",
+    "settingsFailed": "Échec de la mise à jour des paramètres",
+    "networkError": "Erreur réseau. Veuillez réessayer plus tard",
+    "unauthorized": "Vous n'avez pas la permission d'accéder à cette fonctionnalité"
+  }
+}

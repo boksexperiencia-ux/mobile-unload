@@ -1,21 +1,21 @@
 {
-  "title": "Missions",
+  "title": "Responsibilities",
   "create": {
-    "title": "Create Mission",
+    "title": "Create Responsibility",
     "form": {
-      "title": "Mission Title",
+      "title": "Responsibility Title",
       "description": "Description",
-      "difficulty": "Difficulty Level",
-      "reward": "Reward",
+      "difficulty": "Complexity Level",
+      "reward": "Time Saved",
       "dueDate": "Due Date",
       "assignedMembers": "Assigned Members",
       "recurring": "Recurring"
     },
     "difficulty": {
-      "easy": "Easy",
-      "medium": "Medium",
-      "hard": "Hard",
-      "expert": "Expert"
+      "easy": "Simple",
+      "medium": "Moderate",
+      "hard": "Complex",
+      "expert": "Advanced"
     }
   },
   "status": {
@@ -27,14 +27,14 @@
   },
   "actions": {
     "complete": "Complete",
-    "assign": "Assign",
+    "assign": "Delegate",
     "edit": "Edit",
     "delete": "Delete",
     "duplicate": "Duplicate"
   },
   "rewards": {
-    "xp": "XP",
-    "tickets": "Tickets",
+    "xp": "Time Saved",
+    "tickets": "Progress",
     "bonus": "Bonus"
   }
 }

@@ -1,80 +1,127 @@
+// Polyfill BackHandler.removeEventListener for React Native 0.80+ compatibility
+// Must be imported BEFORE NativeBase to fix Modal compatibility issues
+import '../src/utils/backHandlerPolyfill';
+
 import { Slot } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
 import { NativeBaseProvider } from 'native-base';
-import { ThemeProvider } from './contexts/ThemeContext';
-import { AuthProvider } from './contexts/AuthContext';
+import { ThemeProvider } from '../src/contexts/ThemeContext';
+import { AuthProvider } from '../src/contexts/AuthContext';
+import { FeatureFlagProvider, useFeatureFlag } from '../src/contexts/FeatureFlagContext';
+import { FeatureFlag } from '../src/config/featureFlags';
 import { store, persistor } from '../src/store';
 import '../src/i18n/config'; // Initialize i18n
-import { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
+import { ErrorBoundary } from '../src/components/ui/ErrorBoundary';
 import { initializeStorage } from '../src/services/storage/storageInitializer';
 import { View, Text, ActivityIndicator, StyleSheet } from 'react-native';
 import { XPNotification } from '../src/features/meals/components/XPNotification';
 import { AchievementUnlockModal } from '../src/features/meals/components/AchievementUnlockModal';
+import { AchievementRarity } from '../src/features/meals/constants/gamification';
 import { useAppSelector } from '../src/store/hooks';
 import sounds from '../src/utils/sounds';
 import notifications from '../src/services/gamification/contextualNotifications';
+import { theme } from '../src/config/theme';
+import { initializeSentry, setContext } from '../src/services/sentry';
+import { env } from '../src/config/env';
 
-// Suppress SSRProvider warning from NativeBase in React 18
-const originalWarn = console.warn;
-console.warn = (...args: any[]) => {
-  if (typeof args[0] === 'string' && args[0].includes('SSRProvider')) {
-    return; // Suppress SSRProvider warning
-  }
-  originalWarn(...args);
-};
+// Only import debug panel in development
+const FeatureFlagDebugPanel = __DEV__
+  ? require('../src/components/debug/FeatureFlagDebugPanel').FeatureFlagDebugPanel
+  : () => null;
+
+// Suppress SSRProvider warning from NativeBase in React 18 (dev only)
+if (__DEV__) {
+  const originalWarn = console.warn;
+  console.warn = (...args: unknown[]) => {
+    if (typeof args[0] === 'string' && args[0].includes('SSRProvider')) {
+      return; // Suppress SSRProvider warning
+    }
+    originalWarn(...args);
+  };
+}
 
 export default function RootLayout() {
   const [storageReady, setStorageReady] = useState(false);
   const [initError, setInitError] = useState<string | null>(null);
 
   useEffect(() => {
-    console.log('🔷 [_layout.tsx] useEffect triggered - starting initialization');
+    if (__DEV__) {
+      console.log('[_layout.tsx] useEffect triggered - starting initialization');
+    }
     // Initialize storage systems on app startup
     const initializeApp = async () => {
       try {
-        console.log('🚀 [_layout.tsx] Initializing storage systems...');
+        // Initialize Sentry first for error tracking
+        if (env.SENTRY_ENABLED && env.SENTRY_DSN) {
+          try {
+            await initializeSentry({
+              dsn: env.SENTRY_DSN,
+              enableInDev: false, // Set to true to test in development
+            });
+            // Set app context for Sentry
+            setContext('app', {
+              name: env.APP_NAME,
+              version: env.APP_VERSION,
+            });
+            if (__DEV__) {
+              console.log('[_layout.tsx] Sentry initialized successfully');
+            }
+          } catch (sentryError) {
+            if (__DEV__) {
+              console.warn('[_layout.tsx] Sentry initialization failed:', sentryError);
+            }
+            // Continue app startup even if Sentry fails
+          }
+        }
+
+        if (__DEV__) {
+          console.log('[_layout.tsx] Initializing storage systems...');
+        }
         const result = await initializeStorage();
-        console.log('🚀 [_layout.tsx] Storage result:', result.success);
 
         if (result.success) {
-          console.log('✅ [_layout.tsx] Storage initialization successful');
+          if (__DEV__) {
+            console.log('[_layout.tsx] Storage initialization successful');
+          }
 
           // After storage is initialized, process any pending offline actions
           try {
             const { offlineQueue } = await import('../src/services/storage/offlineQueue');
             await offlineQueue.processQueue();
-            console.log('✅ [_layout.tsx] Offline queue processed');
           } catch (queueError) {
-            console.warn('⚠️ [_layout.tsx] Could not process offline queue:', queueError);
+            if (__DEV__) {
+              console.warn('[_layout.tsx] Could not process offline queue:', queueError);
+            }
           }
 
           // Initialize gamification systems
           try {
-            console.log('🎮 [_layout.tsx] Initializing gamification systems...');
             await sounds.initialize();
             await notifications.initialize();
             await sounds.preload(['xp', 'achievement', 'success']);
-            console.log('✅ [_layout.tsx] Gamification systems initialized');
           } catch (gamificationError) {
-            console.warn('⚠️ [_layout.tsx] Could not initialize gamification:', gamificationError);
+            if (__DEV__) {
+              console.warn('[_layout.tsx] Could not initialize gamification:', gamificationError);
+            }
           }
 
-          console.log('✅ [_layout.tsx] Setting storageReady to true');
           setStorageReady(true);
-          console.log('✅ [_layout.tsx] storageReady is now true, app should navigate');
         } else {
-          console.warn('⚠️ [_layout.tsx] Storage initialization failed:', result.error);
+          if (__DEV__) {
+            console.warn('[_layout.tsx] Storage initialization failed:', result.error);
+          }
           setInitError(result.error || 'Unknown initialization error');
-          console.log('⚠️ [_layout.tsx] Setting storageReady despite failure');
           setStorageReady(true);
         }
       } catch (error) {
-        console.error('❌ [_layout.tsx] Critical error during storage initialization:', error);
+        if (__DEV__) {
+          console.error('[_layout.tsx] Critical error during storage initialization:', error);
+        }
         setInitError(error instanceof Error ? error.message : 'Critical initialization error');
-        console.log('❌ [_layout.tsx] Setting storageReady despite error');
         setStorageReady(true);
       }
     };
@@ -84,10 +131,9 @@ export default function RootLayout() {
 
   // Show loading screen while storage is initializing
   if (!storageReady) {
-    console.log('🔶 [_layout.tsx] Render: showing loading screen (storageReady=false)');
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#ffffff" />
+        <ActivityIndicator size="large" color={theme.colors.text.inverse} />
         <Text style={styles.loadingText}>Initializing NestQuest...</Text>
         {initError && (
           <Text style={styles.errorText}>Note: {initError}</Text>
@@ -95,77 +141,135 @@ export default function RootLayout() {
       </View>
     );
   }
+  // Loading component for PersistGate
+  const persistLoading = (
+    <View style={styles.loadingContainer}>
+      <ActivityIndicator size="large" color={theme.colors.text.inverse} />
+      <Text style={styles.loadingText}>Loading...</Text>
+    </View>
+  );
 
-  console.log('🟢 [_layout.tsx] Render: storage ready, showing app structure with <Slot />');
   return (
-    <Provider store={store}>
-      <PersistGate loading={null} persistor={persistor}>
-        <NativeBaseProvider>
-          <SafeAreaProvider>
-            <ThemeProvider>
-              <AuthProvider>
-                <GamificationOverlay>
-                  <Slot />
-                </GamificationOverlay>
-                <StatusBar style="auto" />
-              </AuthProvider>
-            </ThemeProvider>
-          </SafeAreaProvider>
-        </NativeBaseProvider>
-      </PersistGate>
-    </Provider>
+    <ErrorBoundary
+      onError={(error, errorInfo) => {
+        // Log to crash reporting service (Sentry, etc.)
+        if (__DEV__) {
+          console.error('[RootLayout] Caught error:', error, errorInfo);
+        }
+      }}
+    >
+      <Provider store={store}>
+        <PersistGate loading={persistLoading} persistor={persistor}>
+          <NativeBaseProvider>
+            <SafeAreaProvider>
+              <FeatureFlagProvider>
+                <ThemeProvider>
+                  <AuthProvider>
+                    <GamificationOverlay>
+                      <Slot />
+                      <FeatureFlagDebugPanel />
+                    </GamificationOverlay>
+                    <StatusBar style="auto" />
+                  </AuthProvider>
+                </ThemeProvider>
+              </FeatureFlagProvider>
+            </SafeAreaProvider>
+          </NativeBaseProvider>
+        </PersistGate>
+      </Provider>
+    </ErrorBoundary>
   );
 }
 
+// Type for XP gain data (if it exists in state)
+interface XPGainData {
+  amount: number;
+  description?: string;
+  multiplier?: number;
+}
+
+// Type for achievement data
+interface AchievementData {
+  name: string;
+  description: string;
+  icon: string;
+  xpReward: number;
+  rarity: AchievementRarity;
+}
+
+// Extended state type that includes optional gamification properties
+interface ExtendedMealStatsState {
+  lastXPGain?: XPGainData;
+  lastAchievementUnlocked?: AchievementData;
+}
+
 // Gamification overlay component for global XP and Achievement notifications
-function GamificationOverlay({ children }: { children: React.ReactNode }) {
-  // Get gamification state from Redux
-  const mealStats = useAppSelector((state) => state.mealStats);
+const GamificationOverlay = React.memo(function GamificationOverlay({ children }: { children: React.ReactNode }) {
+  // Check feature flags - using imports from top of file
+  const showPointsXP = useFeatureFlag(FeatureFlag.POINTS_XP);
+  const showAchievements = useFeatureFlag(FeatureFlag.ACHIEVEMENTS);
+
+  // Get gamification state from Redux - cast to extended type for optional properties
+  const mealStats = useAppSelector((state) => state.mealStats as ExtendedMealStatsState | undefined);
+
   const [xpNotification, setXpNotification] = useState<{
     visible: boolean;
     amount: number;
-    description?: string;
+    description: string;
     multiplier?: number;
-  }>({ visible: false, amount: 0 });
+  }>({ visible: false, amount: 0, description: '' });
 
   const [achievementModal, setAchievementModal] = useState<{
     visible: boolean;
-    achievement: any | null;
+    achievement: AchievementData | null;
   }>({ visible: false, achievement: null });
+
+  // Memoized callback for closing achievement modal
+  const handleCloseAchievement = useCallback(() => {
+    setAchievementModal({ visible: false, achievement: null });
+  }, []);
 
   // Listen for XP changes and show notifications
   useEffect(() => {
-    if (mealStats?.lastXPGain) {
+    const lastXPGain = mealStats?.lastXPGain;
+    if (lastXPGain) {
       setXpNotification({
         visible: true,
-        amount: mealStats.lastXPGain.amount || 0,
-        description: mealStats.lastXPGain.description,
-        multiplier: mealStats.lastXPGain.multiplier,
+        amount: lastXPGain.amount || 0,
+        description: lastXPGain.description || 'XP Earned',
+        multiplier: lastXPGain.multiplier,
       });
 
       // Play sound
-      sounds.playXP(mealStats.lastXPGain.amount).catch((err) => {
-        console.warn('Failed to play XP sound:', err);
+      sounds.playXP(lastXPGain.amount).catch((err) => {
+        if (__DEV__) {
+          console.warn('Failed to play XP sound:', err);
+        }
       });
 
       // Auto-hide after 3 seconds
-      setTimeout(() => {
-        setXpNotification({ visible: false, amount: 0 });
+      const timer = setTimeout(() => {
+        setXpNotification({ visible: false, amount: 0, description: '' });
       }, 3000);
+
+      return () => clearTimeout(timer);
     }
   }, [mealStats?.lastXPGain]);
 
   // Listen for achievement unlocks
   useEffect(() => {
-    if (mealStats?.lastAchievementUnlocked) {
+    const lastAchievement = mealStats?.lastAchievementUnlocked;
+    if (lastAchievement) {
       setAchievementModal({
         visible: true,
-        achievement: mealStats.lastAchievementUnlocked,
+        achievement: lastAchievement,
       });
 
       // Play achievement sound
       sounds.playAchievement().catch((err) => {
-        console.warn('Failed to play achievement sound:', err);
+        if (__DEV__) {
+          console.warn('Failed to play achievement sound:', err);
+        }
       });
     }
   }, [mealStats?.lastAchievementUnlocked]);
@@ -174,39 +278,46 @@ function GamificationOverlay({ children }: { children: React.ReactNode }) {
     <>
       {children}
 
-      {/* Global XP Notification */}
-      <XPNotification {...xpNotification} />
+      {/* Global XP Notification - only show if feature is enabled */}
+      {showPointsXP && xpNotification.visible && (
+        <XPNotification
+          visible={xpNotification.visible}
+          amount={xpNotification.amount}
+          description={xpNotification.description}
+          multiplier={xpNotification.multiplier}
+        />
+      )}
 
-      {/* Global Achievement Modal */}
-      {achievementModal.achievement && (
+      {/* Global Achievement Modal - only show if feature is enabled */}
+      {showAchievements && achievementModal.achievement && (
         <AchievementUnlockModal
           isOpen={achievementModal.visible}
-          onClose={() => setAchievementModal({ visible: false, achievement: null })}
+          onClose={handleCloseAchievement}
           achievement={achievementModal.achievement}
         />
       )}
     </>
   );
-}
+});
 
 const styles = StyleSheet.create({
   loadingContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#3b82f6',
-    padding: 20,
+    backgroundColor: theme.colors.primary,
+    padding: theme.spacing.lg,
   },
   loadingText: {
-    color: '#ffffff',
-    marginTop: 16,
-    fontSize: 16,
-    fontWeight: '600',
+    color: theme.colors.text.inverse,
+    marginTop: theme.spacing.md,
+    fontSize: theme.typography.sizes.md,
+    fontWeight: theme.typography.weights.semibold,
   },
   errorText: {
-    color: '#fef3c7',
-    marginTop: 8,
-    fontSize: 12,
+    color: theme.colors.warning,
+    marginTop: theme.spacing.sm,
+    fontSize: theme.typography.sizes.xs,
     textAlign: 'center',
   },
 });

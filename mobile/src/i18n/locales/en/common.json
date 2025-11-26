@@ -1,4 +1,12 @@
 {
+  "cancel": "Cancel",
+  "close": "Close",
+  "continue": "Continue",
+  "skip": "Skip",
+  "select": "Select",
+  "selectTime": "Select Time",
+  "selectDay": "Select Day",
+  "selectDate": "Select Date",
   "buttons": {
     "save": "Save",
     "cancel": "Cancel",
@@ -7,7 +15,9 @@
     "create": "Create",
     "back": "Back",
     "next": "Next",
-    "close": "Close"
+    "close": "Close",
+    "continue": "Continue",
+    "skip": "Skip"
   },
   "labels": {
     "name": "Name",
@@ -24,5 +34,31 @@
     "error": "Error",
     "active": "Active",
     "inactive": "Inactive"
-  }
+  },
+  "time": {
+    "minutes": "minutes",
+    "hours": "hours",
+    "days": "days",
+    "perWeek": "per week",
+    "daily": "Daily",
+    "weekly": "Weekly",
+    "monthly": "Monthly"
+  },
+  "days": {
+    "sunday": "Sunday",
+    "monday": "Monday",
+    "tuesday": "Tuesday",
+    "wednesday": "Wednesday",
+    "thursday": "Thursday",
+    "friday": "Friday",
+    "saturday": "Saturday"
+  },
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "showMore": "Show {{count}} more",
+  "showLess": "Show less",
+  "hideDetails": "Hide details",
+  "excellent": "Excellent",
+  "good": "Good",
+  "needsImprovement": "Needs Improvement"
 }

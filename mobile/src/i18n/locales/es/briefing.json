@@ -1,0 +1,144 @@
+{
+  "title": {
+    "morning": "Informe Matutino",
+    "evening": "Informe Vespertino"
+  },
+  "description": "Obtén un resumen personalizado de tu día",
+  "generated": "Informe generado exitosamente",
+  "generating": "Generando tu informe...",
+  "generatedAt": "Generado a las {{time}}",
+  "readTime": "{{minutes}} min de lectura",
+  "noBriefing": "No hay informe disponible",
+  "generate": "Generar Informe",
+  "scheduled": "Notificaciones programadas exitosamente",
+  "schedule": "Programar Notificaciones",
+  "nextScheduled": "Próximo informe: {{time}}",
+  "allClear": {
+    "title": "¡Todo Despejado!",
+    "message": "No hay elementos urgentes para hoy. ¡Disfruta tu día!"
+  },
+  "disabled": {
+    "title": "Informes Desactivados",
+    "message": "Activa los informes diarios para recibir resúmenes personalizados de tu día"
+  },
+  "permissions": {
+    "title": "Permiso de Notificación Requerido",
+    "message": "Por favor, habilita las notificaciones para recibir informes diarios"
+  },
+  "error": {
+    "generation": "Error al generar el informe",
+    "scheduling": "Error al programar las notificaciones"
+  },
+  "settings": {
+    "title": "Configuración de Informes",
+    "subtitle": "Personaliza tus informes diarios",
+    "enable": "Activar Informes Diarios",
+    "enableDescription": "Recibe resúmenes diarios personalizados",
+    "variants": "Tipos de Informe",
+    "morningBriefing": "Informe Matutino",
+    "eveningBriefing": "Informe Vespertino",
+    "deliveryTime": "Hora de Entrega",
+    "deliveryMethod": "Método de Entrega",
+    "notification": "Notificación Push",
+    "email": "Correo Electrónico",
+    "both": "Ambos",
+    "length": "Longitud del Informe",
+    "short": "Corto (3-5 secciones)",
+    "medium": "Medio (5-8 secciones)",
+    "detailed": "Detallado (Todas las secciones)",
+    "shortDescription": "Vista rápida con solo elementos esenciales",
+    "mediumDescription": "Informe equilibrado con detalles importantes",
+    "detailedDescription": "Informe completo con toda la información",
+    "contentSections": "Secciones de Contenido",
+    "templates": "Plantillas Rápidas",
+    "selectTemplate": "Selecciona una plantilla",
+    "applyTemplate": "Aplicar Plantilla",
+    "weekendSchedule": "Informes de Fin de Semana",
+    "weekendDescription": "Continuar recibiendo informes los fines de semana",
+    "save": "Guardar Configuración",
+    "cancel": "Cancelar",
+    "reset": "Restablecer Valores Predeterminados"
+  },
+  "sections": {
+    "tasks": "Tareas de Hoy",
+    "events": "Próximos Eventos",
+    "mentalLoad": "Carga Mental",
+    "delegations": "Tareas Delegadas",
+    "meals": "Plan de Comidas",
+    "budget": "Actualización de Presupuesto",
+    "family": "Actualizaciones Familiares",
+    "health": "Recordatorios de Salud",
+    "weather": "Información del Clima"
+  },
+  "history": {
+    "title": "Historial de Informes",
+    "search": "Buscar informes...",
+    "variant": "Tipo",
+    "priority": "Prioridad",
+    "status": "Estado",
+    "all": "Todos",
+    "morning": "Mañana",
+    "evening": "Tarde",
+    "critical": "Crítico",
+    "high": "Alto",
+    "medium": "Medio",
+    "low": "Bajo",
+    "read": "Leído",
+    "unread": "No leído",
+    "clearFilters": "Limpiar Filtros",
+    "noResults": "No Hay Informes Coincidentes",
+    "tryDifferentSearch": "Intenta ajustar tu búsqueda o filtros",
+    "empty": "Sin Historial de Informes",
+    "startGenerating": "Genera tu primer informe para comenzar",
+    "clearAll": "Borrar Todo el Historial"
+  },
+  "templates": {
+    "minimal": "Mínimo",
+    "minimalDesc": "Vista rápida con solo información esencial",
+    "comprehensive": "Completo",
+    "comprehensiveDesc": "Informe detallado con toda la información disponible",
+    "weekend": "Modo Fin de Semana",
+    "weekendDesc": "Formato relajado para fines de semana y días festivos",
+    "family": "Enfoque Familiar",
+    "familyDesc": "Enfatiza actividades y eventos familiares",
+    "custom": "Personalizado",
+    "customDesc": "Crea tu propio formato de informe"
+  },
+  "timeOfDay": {
+    "morning": "Mañana",
+    "evening": "Tarde",
+    "both": "Mañana y Tarde",
+    "custom": "Hora Personalizada"
+  },
+  "delivery": {
+    "push": "Notificación Push",
+    "email": "Correo Electrónico",
+    "inApp": "Solo en la App",
+    "sms": "SMS (Premium)"
+  },
+  "preview": {
+    "title": "Vista Previa del Informe",
+    "sample": "Informe de Muestra",
+    "loading": "Cargando vista previa...",
+    "error": "No se puede cargar la vista previa"
+  },
+  "messages": {
+    "settingsSaved": "Configuración de informes guardada exitosamente",
+    "settingsError": "Error al guardar la configuración de informes",
+    "briefingGenerated": "Tu informe diario está listo",
+    "briefingError": "Error al generar el informe",
+    "subscriptionRequired": "Se requiere suscripción premium para esta función"
+  },
+  "empty": {
+    "title": "Sin Informe Disponible",
+    "description": "Tu informe diario aparecerá aquí una vez configurado",
+    "action": "Configurar Informe"
+  },
+  "errors": {
+    "loadFailed": "Error al cargar el informe",
+    "generateFailed": "Error al generar el informe",
+    "settingsFailed": "Error al actualizar la configuración",
+    "networkError": "Error de red. Por favor, intenta más tarde",
+    "unauthorized": "No tienes permiso para acceder a esta función"
+  }
+}

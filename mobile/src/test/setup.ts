@@ -58,27 +58,40 @@ jest.mock('expo-linear-gradient', () => ({
   LinearGradient: 'LinearGradient',
 }));
 
-// Suppress console warnings in tests
+// Suppress console warnings in tests and mock console methods
 global.console = {
   ...console,
+  log: jest.fn(),
   warn: jest.fn(),
   error: jest.fn(),
 };
 
 // Mock Dimensions
-jest.mock('react-native/Libraries/Utilities/Dimensions', () => ({
+const mockDimensions = {
   get: jest.fn(() => ({ width: 375, height: 667 })),
   addEventListener: jest.fn(),
   removeEventListener: jest.fn(),
+};
+
+jest.mock('react-native/Libraries/Utilities/Dimensions', () => ({
+  __esModule: true,
+  default: mockDimensions,
+  ...mockDimensions,
 }));
 
 // Mock PixelRatio
-jest.mock('react-native/Libraries/Utilities/PixelRatio', () => ({
+const mockPixelRatio = {
   get: jest.fn(() => 2),
   getFontScale: jest.fn(() => 1),
-  getPixelSizeForLayoutSize: jest.fn((size) => size * 2),
-  roundToNearestPixel: jest.fn((size) => Math.round(size)),
-}));
+  getPixelSizeForLayoutSize: jest.fn((size: number) => size * 2),
+  roundToNearestPixel: jest.fn((size: number) => Math.round(size)),
+};
+
+jest.mock('react-native/Libraries/Utilities/PixelRatio', () => mockPixelRatio);
+
+// Also mock PixelRatio for StyleSheet (NativeBase uses this path)
+jest.mock('react-native/Libraries/StyleSheet/PixelRatio', () => mockPixelRatio, { virtual: true });
+
 
 // Mock Platform
 jest.mock('react-native/Libraries/Utilities/Platform', () => ({

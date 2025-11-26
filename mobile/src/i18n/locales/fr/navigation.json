@@ -1,25 +1,47 @@
 {
   "tabs": {
     "dashboard": "Tableau de bord",
+    "mentalLoad": "Charge Mentale",
+    "delegate": "Déléguer",
+    "dailyBrief": "Résumé Quotidien",
+    "meals": "Repas",
     "tasks": "Tâches",
-    "quests": "Quêtes",
-    "achievements": "Succès",
-    "store": "Boutique",
+    "quests": "Tâches Déléguées",
+    "achievements": "Jalons",
+    "store": "Récompenses",
     "profile": "Profil",
-    "settings": "Paramètres"
+    "settings": "Paramètres",
+    "home": "Accueil",
+    "calendar": "Calendrier",
+    "chat": "Chat",
+    "analytics": "Analyses",
+    "leaderboard": "Progrès Familial",
+    "notifications": "Notifications",
+    "help": "Aide"
+  },
+  "headers": {
+    "dashboard": "Tableau de bord",
+    "mentalLoadDashboard": "Tableau de Charge Mentale",
+    "delegationCenter": "Centre de Délégation",
+    "dailyBriefing": "Résumé Quotidien",
+    "mealPlanner": "Planificateur de Repas",
+    "myTasks": "Mes Tâches",
+    "questBoard": "Tâches Déléguées",
+    "achievements": "Jalons",
+    "rewardStore": "Boutique de Récompenses"
   },
   "screens": {
     "home": "Accueil",
-    "missions": "Missions",
+    "missions": "Responsabilités",
     "family": "Famille",
     "calendar": "Calendrier",
     "chat": "Chat",
     "analytics": "Analyses",
-    "leaderboard": "Classement",
+    "leaderboard": "Progrès Familial",
     "budgetHub": "Centre Budget",
     "mealPlanner": "Planificateur de Repas",
     "healthRecords": "Dossiers de Santé",
-    "arcadeRoom": "Salle d'Arcade"
+    "arcadeRoom": "Activités Familiales"
   },
   "drawer": {
     "budgetManagement": "Gestion du Budget",

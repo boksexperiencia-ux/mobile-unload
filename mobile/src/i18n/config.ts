@@ -12,14 +12,20 @@ import {
 import enCommon from './locales/en/common.json';
 import enNavigation from './locales/en/navigation.json';
 import enMissions from './locales/en/missions.json';
+import enOnboarding from './locales/en/onboarding.json';
+import enMentalLoad from './locales/en/mentalLoad.json';
 
 import esCommon from './locales/es/common.json';
 import esNavigation from './locales/es/navigation.json';
 import esMissions from './locales/es/missions.json';
+import esOnboarding from './locales/es/onboarding.json';
+import esMentalLoad from './locales/es/mentalLoad.json';
 
 import frCommon from './locales/fr/common.json';
 import frNavigation from './locales/fr/navigation.json';
 import frMissions from './locales/fr/missions.json';
+import frOnboarding from './locales/fr/onboarding.json';
+import frMentalLoad from './locales/fr/mentalLoad.json';
 
 // Translation resources
 const resources = {
@@ -27,16 +33,22 @@ const resources = {
     common: enCommon,
     navigation: enNavigation,
     missions: enMissions,
+    onboarding: enOnboarding,
+    mentalLoad: enMentalLoad,
   },
   es: {
     common: esCommon,
     navigation: esNavigation,
     missions: esMissions,
+    onboarding: esOnboarding,
+    mentalLoad: esMentalLoad,
   },
   fr: {
     common: frCommon,
     navigation: frNavigation,
     missions: frMissions,
+    onboarding: frOnboarding,
+    mentalLoad: frMentalLoad,
   },
 };
 
@@ -89,7 +101,7 @@ i18n
 
     // Namespace configuration
     defaultNS: 'common',
-    ns: ['common', 'navigation', 'missions'],
+    ns: ['common', 'navigation', 'missions', 'onboarding', 'mentalLoad'],
 
     // Interpolation configuration
     interpolation: {

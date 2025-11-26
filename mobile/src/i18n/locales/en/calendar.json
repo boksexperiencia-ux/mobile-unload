@@ -1,0 +1,100 @@
+{
+  "calendar": {
+    "title": "Calendar",
+    "events": "event",
+    "events_one": "event",
+    "events_other": "events",
+    "viewModes": {
+      "month": "Month",
+      "week": "Week",
+      "day": "Day"
+    },
+    "mentalLoad": {
+      "title": "Mental Load View",
+      "legend": "Load Intensity Legend",
+      "currentLoad": "Current Mental Load",
+      "avgScore": "Avg Load",
+      "highDays": "High Load Days",
+      "totalEvents": "Total Events",
+      "heatMap": "Heat Map",
+      "heatMapView": "Heat Map View",
+      "threshold": {
+        "below": "Below {{value}}",
+        "above": "Above {{value}}",
+        "range": "{{min}} - {{max}}"
+      },
+      "intensity": {
+        "low": "Low",
+        "moderate": "Moderate",
+        "high": "High",
+        "overwhelming": "Overwhelming",
+        "low.short": "L",
+        "moderate.short": "M",
+        "high.short": "H",
+        "overwhelming.short": "O",
+        "low.description": "Manageable load with plenty of capacity for additional tasks",
+        "moderate.description": "Balanced load requiring attention but within normal limits",
+        "high.description": "Elevated load requiring careful management and possible delegation",
+        "overwhelming.description": "Critical load level requiring immediate action to reduce burden"
+      },
+      "tips": {
+        "title": "Load Management Tips",
+        "moderate": {
+          "1": "Consider batching similar tasks together",
+          "2": "Take short breaks between high-focus activities"
+        },
+        "high": {
+          "1": "Delegate non-essential tasks to family members",
+          "2": "Postpone low-priority items to less busy days",
+          "3": "Use automation tools where possible"
+        },
+        "overwhelming": {
+          "1": "Immediately delegate or cancel non-critical tasks",
+          "2": "Ask for help from family members",
+          "3": "Focus only on must-do items today"
+        }
+      },
+      "filter": {
+        "title": "Filter by Load",
+        "intensity": "Load Intensity Levels",
+        "highLoadOnly": "Show High Load Only",
+        "highLoadDescription": "Only show events with load score above {{threshold}}",
+        "threshold": "Load Threshold",
+        "viewOptions": "View Options",
+        "quickActions": "Quick Actions"
+      }
+    }
+  },
+  "analytics": {
+    "title": "Load Analytics",
+    "avgLoad": "Avg Load",
+    "totalEvents": "Events",
+    "highDays": "High Days",
+    "weeklyTrend": "Weekly Load Trend",
+    "categoryBreakdown": "Load by Category",
+    "peakTimes": "Peak Load Times",
+    "peakTimesHint": "Consider scheduling breaks during these times",
+    "familyDistribution": "Family Load Distribution",
+    "tasks": "tasks",
+    "balanced": "Balanced",
+    "moderate": "Moderate",
+    "overloaded": "Overloaded",
+    "trend": {
+      "increasing": "Load increasing by {{percent}}%",
+      "decreasing": "Load decreasing by {{percent}}%",
+      "stable": "Load remains stable"
+    },
+    "recommendations": {
+      "title": "Recommendations",
+      "highLoad": "Consider delegating tasks or postponing non-essential items",
+      "categories": "High load detected in: {{categories}}",
+      "peakTimes": "Schedule breaks during peak load times for better balance"
+    }
+  },
+  "common": {
+    "current": "Current",
+    "apply": "Apply",
+    "reset": "Reset",
+    "cancel": "Cancel"
+  }
+}

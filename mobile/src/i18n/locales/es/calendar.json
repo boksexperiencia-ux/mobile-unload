@@ -1,0 +1,100 @@
+{
+  "calendar": {
+    "title": "Calendario",
+    "events": "evento",
+    "events_one": "evento",
+    "events_other": "eventos",
+    "viewModes": {
+      "month": "Mes",
+      "week": "Semana",
+      "day": "Día"
+    },
+    "mentalLoad": {
+      "title": "Vista de Carga Mental",
+      "legend": "Leyenda de Intensidad de Carga",
+      "currentLoad": "Carga Mental Actual",
+      "avgScore": "Carga Prom.",
+      "highDays": "Días Alta Carga",
+      "totalEvents": "Total Eventos",
+      "heatMap": "Mapa de Calor",
+      "heatMapView": "Vista de Mapa de Calor",
+      "threshold": {
+        "below": "Debajo de {{value}}",
+        "above": "Arriba de {{value}}",
+        "range": "{{min}} - {{max}}"
+      },
+      "intensity": {
+        "low": "Baja",
+        "moderate": "Moderada",
+        "high": "Alta",
+        "overwhelming": "Abrumadora",
+        "low.short": "B",
+        "moderate.short": "M",
+        "high.short": "A",
+        "overwhelming.short": "Ab",
+        "low.description": "Carga manejable con mucha capacidad para tareas adicionales",
+        "moderate.description": "Carga equilibrada que requiere atención pero dentro de límites normales",
+        "high.description": "Carga elevada que requiere gestión cuidadosa y posible delegación",
+        "overwhelming.description": "Nivel crítico de carga que requiere acción inmediata para reducir la carga"
+      },
+      "tips": {
+        "title": "Consejos de Gestión de Carga",
+        "moderate": {
+          "1": "Considera agrupar tareas similares",
+          "2": "Toma descansos cortos entre actividades de alto enfoque"
+        },
+        "high": {
+          "1": "Delega tareas no esenciales a miembros de la familia",
+          "2": "Pospón elementos de baja prioridad para días menos ocupados",
+          "3": "Usa herramientas de automatización donde sea posible"
+        },
+        "overwhelming": {
+          "1": "Delega o cancela inmediatamente tareas no críticas",
+          "2": "Pide ayuda a los miembros de la familia",
+          "3": "Enfócate solo en los elementos imprescindibles hoy"
+        }
+      },
+      "filter": {
+        "title": "Filtrar por Carga",
+        "intensity": "Niveles de Intensidad de Carga",
+        "highLoadOnly": "Mostrar Solo Carga Alta",
+        "highLoadDescription": "Solo mostrar eventos con puntuación de carga superior a {{threshold}}",
+        "threshold": "Umbral de Carga",
+        "viewOptions": "Opciones de Vista",
+        "quickActions": "Acciones Rápidas"
+      }
+    }
+  },
+  "analytics": {
+    "title": "Análisis de Carga",
+    "avgLoad": "Carga Prom.",
+    "totalEvents": "Eventos",
+    "highDays": "Días Altos",
+    "weeklyTrend": "Tendencia de Carga Semanal",
+    "categoryBreakdown": "Carga por Categoría",
+    "peakTimes": "Horas Pico de Carga",
+    "peakTimesHint": "Considera programar descansos durante estas horas",
+    "familyDistribution": "Distribución de Carga Familiar",
+    "tasks": "tareas",
+    "balanced": "Equilibrado",
+    "moderate": "Moderado",
+    "overloaded": "Sobrecargado",
+    "trend": {
+      "increasing": "Carga aumentando en {{percent}}%",
+      "decreasing": "Carga disminuyendo en {{percent}}%",
+      "stable": "La carga se mantiene estable"
+    },
+    "recommendations": {
+      "title": "Recomendaciones",
+      "highLoad": "Considera delegar tareas o posponer elementos no esenciales",
+      "categories": "Carga alta detectada en: {{categories}}",
+      "peakTimes": "Programa descansos durante las horas pico para mejor equilibrio"
+    }
+  },
+  "common": {
+    "current": "Actual",
+    "apply": "Aplicar",
+    "reset": "Restablecer",
+    "cancel": "Cancelar"
+  }
+}

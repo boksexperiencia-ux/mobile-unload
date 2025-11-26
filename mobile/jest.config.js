@@ -1,5 +1,8 @@
 module.exports = {
   preset: 'jest-expo',
+  setupFiles: [
+    '<rootDir>/src/test/jestSetup.js',
+  ],
   setupFilesAfterEnv: [
     '@testing-library/jest-native/extend-expect',
     '<rootDir>/src/test/setup.ts',

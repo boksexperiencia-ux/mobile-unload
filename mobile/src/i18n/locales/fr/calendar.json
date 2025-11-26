@@ -1,0 +1,100 @@
+{
+  "calendar": {
+    "title": "Calendrier",
+    "events": "événement",
+    "events_one": "événement",
+    "events_other": "événements",
+    "viewModes": {
+      "month": "Mois",
+      "week": "Semaine",
+      "day": "Jour"
+    },
+    "mentalLoad": {
+      "title": "Vue de Charge Mentale",
+      "legend": "Légende d'Intensité de Charge",
+      "currentLoad": "Charge Mentale Actuelle",
+      "avgScore": "Charge Moy.",
+      "highDays": "Jours Haute Charge",
+      "totalEvents": "Total Événements",
+      "heatMap": "Carte de Chaleur",
+      "heatMapView": "Vue Carte de Chaleur",
+      "threshold": {
+        "below": "En dessous de {{value}}",
+        "above": "Au-dessus de {{value}}",
+        "range": "{{min}} - {{max}}"
+      },
+      "intensity": {
+        "low": "Faible",
+        "moderate": "Modérée",
+        "high": "Élevée",
+        "overwhelming": "Écrasante",
+        "low.short": "F",
+        "moderate.short": "M",
+        "high.short": "É",
+        "overwhelming.short": "Éc",
+        "low.description": "Charge gérable avec beaucoup de capacité pour des tâches supplémentaires",
+        "moderate.description": "Charge équilibrée nécessitant de l'attention mais dans les limites normales",
+        "high.description": "Charge élevée nécessitant une gestion prudente et une délégation possible",
+        "overwhelming.description": "Niveau critique de charge nécessitant une action immédiate pour réduire le fardeau"
+      },
+      "tips": {
+        "title": "Conseils de Gestion de Charge",
+        "moderate": {
+          "1": "Envisagez de regrouper des tâches similaires",
+          "2": "Prenez de courtes pauses entre les activités à forte concentration"
+        },
+        "high": {
+          "1": "Déléguez les tâches non essentielles aux membres de la famille",
+          "2": "Reportez les éléments de faible priorité aux jours moins chargés",
+          "3": "Utilisez des outils d'automatisation si possible"
+        },
+        "overwhelming": {
+          "1": "Déléguez ou annulez immédiatement les tâches non critiques",
+          "2": "Demandez de l'aide aux membres de la famille",
+          "3": "Concentrez-vous uniquement sur les éléments indispensables aujourd'hui"
+        }
+      },
+      "filter": {
+        "title": "Filtrer par Charge",
+        "intensity": "Niveaux d'Intensité de Charge",
+        "highLoadOnly": "Afficher Uniquement Charge Élevée",
+        "highLoadDescription": "Afficher uniquement les événements avec un score de charge supérieur à {{threshold}}",
+        "threshold": "Seuil de Charge",
+        "viewOptions": "Options d'Affichage",
+        "quickActions": "Actions Rapides"
+      }
+    }
+  },
+  "analytics": {
+    "title": "Analyse de Charge",
+    "avgLoad": "Charge Moy.",
+    "totalEvents": "Événements",
+    "highDays": "Jours Élevés",
+    "weeklyTrend": "Tendance de Charge Hebdomadaire",
+    "categoryBreakdown": "Charge par Catégorie",
+    "peakTimes": "Heures de Pointe de Charge",
+    "peakTimesHint": "Envisagez de programmer des pauses pendant ces heures",
+    "familyDistribution": "Distribution de Charge Familiale",
+    "tasks": "tâches",
+    "balanced": "Équilibré",
+    "moderate": "Modéré",
+    "overloaded": "Surchargé",
+    "trend": {
+      "increasing": "Charge augmentant de {{percent}}%",
+      "decreasing": "Charge diminuant de {{percent}}%",
+      "stable": "La charge reste stable"
+    },
+    "recommendations": {
+      "title": "Recommandations",
+      "highLoad": "Envisagez de déléguer des tâches ou de reporter des éléments non essentiels",
+      "categories": "Charge élevée détectée dans : {{categories}}",
+      "peakTimes": "Programmez des pauses pendant les heures de pointe pour un meilleur équilibre"
+    }
+  },
+  "common": {
+    "current": "Actuel",
+    "apply": "Appliquer",
+    "reset": "Réinitialiser",
+    "cancel": "Annuler"
+  }
+}

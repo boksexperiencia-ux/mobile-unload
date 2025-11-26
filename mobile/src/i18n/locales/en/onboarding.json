@@ -1,0 +1,311 @@
+{
+  "title": "Welcome to NestQuest",
+  "skip": "Skip",
+  "back": "Back",
+  "continue": "Continue",
+  "completed": "Onboarding completed successfully!",
+  "completionError": "Failed to complete onboarding",
+  "stepSkipped": "Step skipped - you can set this up later in settings",
+
+  "steps": {
+    "welcome": "Welcome",
+    "assessment": "Mental Load Assessment",
+    "partner": "Invite Partner",
+    "delegation": "Delegation Preferences",
+    "automation": "Automation Setup"
+  },
+
+  "progress": {
+    "step": "Step {{current}} of {{total}}"
+  },
+
+  "skipModal": {
+    "title": "Skip This Step?",
+    "message": "You can always set this up later from the settings menu.",
+    "canSetupLater": "This feature can be configured anytime from Settings",
+    "confirm": "Skip Step"
+  },
+
+  "welcome": {
+    "title": "Welcome to NestQuest",
+    "subtitle": "Let's set up your family management system",
+    "whatToExpect": "What to expect:",
+    "expectations": {
+      "assessMentalLoad": "Assess your current mental load",
+      "invitePartner": "Invite your partner or family members",
+      "setupDelegation": "Configure task delegation preferences",
+      "configureAutomation": "Set up automation for routine tasks"
+    },
+    "timeEstimate": "This will take about 10-15 minutes",
+    "getStarted": "Get Started"
+  },
+
+  "quiz": {
+    "question": "Question {{current}} of {{total}}",
+    "previous": "Previous",
+    "next": "Next",
+    "finish": "Complete Assessment",
+    "skip": "Skip Assessment",
+    "highImpact": "High Impact",
+    "noMoreQuestions": "Assessment Complete!",
+    "viewResults": "View Results",
+    "error": "Failed to save answer"
+  },
+
+  "partner": {
+    "title": "Invite Your Partner",
+    "subtitle": "Share the mental load with your partner or family members",
+    "highLoadDetected": "Your mental load assessment shows you could benefit from support",
+    "partnerCanHelp": "Inviting a partner can help distribute responsibilities",
+    "viewDiscussionPoints": "View Discussion Points",
+
+    "sentInvitations": "Sent Invitations",
+    "inviteCode": "Code",
+    "codeCopied": "Invitation code copied!",
+    "invitePartner": "Send New Invitation",
+    "skipForNow": "Skip for Now",
+    "continue": "Continue",
+
+    "inviteModalTitle": "Send Partner Invitation",
+    "inviteMethod": "How would you like to invite?",
+    "method": {
+      "email": "Email",
+      "sms": "Text Message",
+      "link": "Share Link"
+    },
+    "emailLabel": "Email Address",
+    "emailPlaceholder": "partner@example.com",
+    "phoneLabel": "Phone Number",
+    "phonePlaceholder": "(555) 123-4567",
+    "nameLabel": "Partner's Name (Optional)",
+    "namePlaceholder": "John/Jane",
+    "roleLabel": "Their Role",
+    "role": {
+      "partner": "Partner/Spouse",
+      "co-parent": "Co-parent",
+      "caregiver": "Caregiver",
+      "helper": "Family Helper"
+    },
+    "sendInvitation": "Send Invitation",
+    "invitationSent": "Invitation sent successfully!",
+    "canContinue": "You can continue to the next step",
+    "invalidEmail": "Please enter a valid email address",
+    "invalidPhone": "Please enter a valid phone number",
+    "sendError": "Failed to send invitation",
+
+    "status": {
+      "pending": "Pending",
+      "accepted": "Accepted",
+      "declined": "Declined",
+      "expired": "Expired"
+    },
+
+    "benefitsTitle": "Benefits of Partner Collaboration",
+    "benefits": {
+      "sharedResponsibility": "Share family responsibilities equally",
+      "betterCommunication": "Improve communication about household tasks",
+      "reducedStress": "Reduce stress and prevent burnout",
+      "balancedWorkload": "Create a balanced workload for everyone"
+    },
+
+    "discussionPointsTitle": "Points to Discuss",
+    "discussionPointsSubtitle": "Based on your assessment, consider discussing these topics:",
+    "inviteMessage": "I'm using NestQuest to better manage our family responsibilities. Join me: {{link}}",
+    "inviteTitle": "Join me on NestQuest"
+  },
+
+  "delegation": {
+    "title": "Delegation Preferences",
+    "subtitle": "Choose which tasks you're willing to delegate",
+    "willingnessScore": "Delegation Willingness",
+    "scoreDescription": "Percentage of categories you're willing to delegate",
+    "currentLoad": "Current Load",
+
+    "suggestionsTitle": "Based on your assessment",
+    "highLoadRecommendation": "High load detected - strongly recommend delegating",
+    "moderateLoadRecommendation": "Consider delegating to reduce stress",
+
+    "frequencyLabel": "How often would you delegate?",
+    "frequency": {
+      "always": "Always",
+      "sometimes": "Sometimes",
+      "rarely": "Rarely",
+      "never": "Never"
+    },
+
+    "addNotes": "Add Notes",
+    "notesPlaceholder": "Any specific preferences or instructions...",
+    "save": "Save Preferences",
+    "saved": "Delegation preferences saved!",
+    "saveError": "Failed to save preferences",
+    "skipForNow": "Skip for Now",
+
+    "tipsTitle": "Tips for Successful Delegation",
+    "tips": {
+      "startSmall": "Start with small, low-stakes tasks",
+      "clearInstructions": "Provide clear instructions and expectations",
+      "regularCheckIns": "Schedule regular check-ins to review progress",
+      "showAppreciation": "Show appreciation for help received"
+    }
+  },
+
+  "automation": {
+    "title": "Automation Configuration",
+    "subtitle": "Set up automated features to reduce your mental load",
+    "potentialSavings": "Potential Time Saved",
+    "minutesPerWeek": "{{minutes}} minutes/week",
+    "hoursPerWeek": "{{hours}} hours/week",
+    "hoursAndMinutesPerWeek": "{{hours}}h {{minutes}}m/week",
+    "minWeek": "min/week",
+
+    "recommendedTitle": "Recommended for You",
+    "recommendedDescription": "Based on your mental load assessment",
+    "recommended": "Recommended",
+
+    "allCategories": "All",
+    "viewDetails": "View Details",
+    "save": "Save Configuration",
+    "saveAndContinue": "Save & Continue",
+    "savedWithCount": "{{count}} automations selected - saving {{time}}!",
+    "savedNoSelection": "Configuration saved - you can add automations later",
+    "saveError": "Failed to save configuration",
+    "skipForNow": "Set Up Later",
+    "skip": "Skip This Step",
+    "useDefaults": "Use Default Settings",
+
+    "tools": "Tools",
+    "suggestedTools": "Suggested Tools",
+    "estimatedSavings": "Estimated Time Saved",
+    "difficultyLevel": "Setup Difficulty",
+    "costLevel": "Cost",
+    "select": "Select",
+    "deselect": "Remove",
+
+    "success": "Configuration Saved",
+    "successMessage": "{{count}} automations enabled successfully",
+    "error": "Configuration Error",
+    "saveFailed": "Failed to save automation settings",
+
+    "skipTitle": "Skip Automation Setup?",
+    "skipMessage": "You can always configure automation later from Settings > Automation",
+
+    "frequency": "Frequency",
+    "deliveryTime": "Delivery Time",
+    "dayOfWeek": "Day of Week",
+    "contentPreferences": "Content Preferences",
+
+    "difficulty": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Advanced"
+    },
+
+    "cost": {
+      "free": "Free",
+      "low": "$",
+      "medium": "$$",
+      "high": "$$$"
+    },
+
+    "categories": {
+      "meal_planning": {
+        "title": "Meal Planning",
+        "description": "Automate meal planning and grocery lists"
+      },
+      "bill_management": {
+        "title": "Bill Management",
+        "description": "Never miss a payment with automated reminders"
+      },
+      "calendar": {
+        "title": "Calendar",
+        "description": "Smart calendar management"
+      },
+      "delegation": {
+        "title": "Task Delegation",
+        "description": "Smart task assignment and follow-up"
+      },
+      "daily_briefing": {
+        "title": "Daily Briefing",
+        "description": "Personalized daily summaries"
+      }
+    },
+
+    "auto_meal_plan": {
+      "name": "Auto-generate weekly meal plans",
+      "description": "Create meal plans based on family preferences and dietary restrictions"
+    },
+    "auto_grocery_list": {
+      "name": "Auto-create grocery lists",
+      "description": "Generate shopping lists from meal plans automatically"
+    },
+    "recipe_suggestions": {
+      "name": "Smart recipe suggestions",
+      "description": "Get AI-powered recipe recommendations based on preferences"
+    },
+    "auto_pay_suggestions": {
+      "name": "Auto-pay setup suggestions",
+      "description": "Get recommendations for bills to set up on autopay"
+    },
+    "bill_reminders": {
+      "name": "Bill payment reminders",
+      "description": "Receive notifications before bills are due"
+    },
+    "expense_tracking": {
+      "name": "Automatic expense categorization",
+      "description": "Auto-categorize transactions for budget tracking"
+    },
+    "auto_accept_family": {
+      "name": "Auto-accept family events",
+      "description": "Automatically accept calendar invitations from family members"
+    },
+    "birthday_reminders": {
+      "name": "Birthday & anniversary reminders",
+      "description": "Never forget important dates with automatic reminders"
+    },
+    "schedule_conflicts": {
+      "name": "Conflict detection",
+      "description": "Alert when scheduling conflicts arise"
+    },
+    "auto_suggest_delegation": {
+      "name": "Auto-suggest task delegation",
+      "description": "Get AI suggestions for who should handle each task"
+    },
+    "follow_up_reminders": {
+      "name": "Follow-up reminders",
+      "description": "Automatic reminders for delegated task follow-ups"
+    },
+    "rotation_schedule": {
+      "name": "Task rotation scheduling",
+      "description": "Automatically rotate recurring tasks among family members"
+    },
+    "morning_briefing": {
+      "name": "Morning briefing delivery",
+      "description": "Start your day with today's priorities and schedule"
+    },
+    "evening_briefing": {
+      "name": "Evening briefing delivery",
+      "description": "Review today's accomplishments and tomorrow's tasks"
+    },
+    "briefing_content": {
+      "name": "Briefing content preferences",
+      "description": "Customize what appears in your daily briefings"
+    },
+
+    "briefingOptions": {
+      "includeWeather": "Weather Forecast",
+      "includeTasks": "Today's Tasks",
+      "includeCalendar": "Calendar Events",
+      "includeMeals": "Meal Plan"
+    },
+
+    "benefitsTitle": "Why Automate?",
+    "benefits": {
+      "moreTime": "Free up time for what matters most",
+      "reducedStress": "Reduce mental burden of routine tasks",
+      "consistency": "Ensure tasks are done consistently",
+      "efficiency": "Improve overall family efficiency"
+    },
+
+    "infoText": "You can change these settings anytime from the Settings menu"
+  }
+}

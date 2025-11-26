@@ -19,10 +19,13 @@
     "e2e:test:ios": "detox test --configuration ios.sim.debug",
     "e2e:build:android": "detox build --configuration android.emu.debug",
     "e2e:test:android": "detox test --configuration android.emu.debug",
-    "lint": "eslint src app --max-warnings 0",
+    "lint": "eslint src app",
+    "lint:strict": "eslint src app --max-warnings 0",
     "lint:fix": "eslint src app --fix",
     "type-check": "tsc --noEmit",
-    "clear:cache": "expo start -c"
+    "clear:cache": "expo start -c",
+    "storybook": "STORYBOOK_ENABLED=true expo start",
+    "storybook:generate": "sb-rn-get-stories"
   },
   "dependencies": {
     "@babel/runtime": "^7.28.4",
@@ -35,6 +38,7 @@
     "@react-navigation/material-top-tabs": "^7.4.2",
     "@react-navigation/native": "^7.1.8",
     "@reduxjs/toolkit": "^2.9.2",
+    "@sentry/react-native": "~7.2.0",
     "babel-plugin-module-resolver": "^5.0.2",
     "base-64": "^1.0.0",
     "date-fns": "^2.30.0",
@@ -63,6 +67,7 @@
     "expo-notifications": "~0.32.12",
     "expo-router": "^6.0.14",
     "expo-secure-store": "~15.0.7",
+    "expo-sharing": "~14.0.7",
     "expo-splash-screen": "~31.0.10",
     "expo-sqlite": "~16.0.9",
     "expo-status-bar": "~3.0.8",
@@ -77,6 +82,7 @@
     "react-i18next": "^13.5.0",
     "react-native": "0.81.5",
     "react-native-chart-kit": "^6.12.0",
+    "react-native-circular-progress": "^1.4.1",
     "react-native-gesture-handler": "~2.28.0",
     "react-native-get-random-values": "~1.11.0",
     "react-native-pager-view": "6.9.1",
@@ -93,6 +99,10 @@
     "uuid": "^13.0.0",
     "zod": "^3.22.0"
   },
+  "overrides": {
+    "lodash": "^4.17.21",
+    "lodash.pick": "npm:lodash@^4.17.21"
+  },
   "devDependencies": {
     "@babel/core": "^7.20.0",
     "@react-native/eslint-config": "^0.82.1",
@@ -102,6 +112,7 @@
     "@types/uuid": "^10.0.0",
     "@typescript-eslint/eslint-plugin": "^6.0.0",
     "@typescript-eslint/parser": "^6.0.0",
+    "babel-plugin-transform-remove-console": "^6.9.4",
     "detox": "^20.44.0",
     "detox-cli": "^20.0.0",
     "eslint": "^8.45.0",

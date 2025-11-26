@@ -1,0 +1,144 @@
+{
+  "title": {
+    "morning": "Morning Briefing",
+    "evening": "Evening Briefing"
+  },
+  "description": "Get a personalized summary of your day",
+  "generated": "Briefing generated successfully",
+  "generating": "Generating your briefing...",
+  "generatedAt": "Generated at {{time}}",
+  "readTime": "{{minutes}} min read",
+  "noBriefing": "No briefing available",
+  "generate": "Generate Briefing",
+  "scheduled": "Notifications scheduled successfully",
+  "schedule": "Schedule Notifications",
+  "nextScheduled": "Next briefing: {{time}}",
+  "allClear": {
+    "title": "All Clear!",
+    "message": "No urgent items for today. Enjoy your day!"
+  },
+  "disabled": {
+    "title": "Briefings Disabled",
+    "message": "Enable daily briefings to get personalized summaries of your day"
+  },
+  "permissions": {
+    "title": "Notification Permission Required",
+    "message": "Please enable notifications to receive daily briefings"
+  },
+  "error": {
+    "generation": "Failed to generate briefing",
+    "scheduling": "Failed to schedule notifications"
+  },
+  "settings": {
+    "title": "Briefing Settings",
+    "subtitle": "Customize your daily briefings",
+    "enable": "Enable Daily Briefings",
+    "enableDescription": "Receive personalized daily summaries",
+    "variants": "Briefing Types",
+    "morningBriefing": "Morning Briefing",
+    "eveningBriefing": "Evening Briefing",
+    "deliveryTime": "Delivery Time",
+    "deliveryMethod": "Delivery Method",
+    "notification": "Push Notification",
+    "email": "Email",
+    "both": "Both",
+    "length": "Briefing Length",
+    "short": "Short (3-5 sections)",
+    "medium": "Medium (5-8 sections)",
+    "detailed": "Detailed (All sections)",
+    "shortDescription": "Quick overview with essential items only",
+    "mediumDescription": "Balanced briefing with important details",
+    "detailedDescription": "Comprehensive briefing with all information",
+    "contentSections": "Content Sections",
+    "templates": "Quick Templates",
+    "selectTemplate": "Select a template",
+    "applyTemplate": "Apply Template",
+    "weekendSchedule": "Weekend Briefings",
+    "weekendDescription": "Continue receiving briefings on weekends",
+    "save": "Save Settings",
+    "cancel": "Cancel",
+    "reset": "Reset to Defaults"
+  },
+  "sections": {
+    "tasks": "Today's Tasks",
+    "events": "Upcoming Events",
+    "mentalLoad": "Mental Load",
+    "delegations": "Delegated Tasks",
+    "meals": "Meal Plan",
+    "budget": "Budget Update",
+    "family": "Family Updates",
+    "health": "Health Reminders",
+    "weather": "Weather Info"
+  },
+  "history": {
+    "title": "Briefing History",
+    "search": "Search briefings...",
+    "variant": "Type",
+    "priority": "Priority",
+    "status": "Status",
+    "all": "All",
+    "morning": "Morning",
+    "evening": "Evening",
+    "critical": "Critical",
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low",
+    "read": "Read",
+    "unread": "Unread",
+    "clearFilters": "Clear Filters",
+    "noResults": "No Matching Briefings",
+    "tryDifferentSearch": "Try adjusting your search or filters",
+    "empty": "No Briefing History",
+    "startGenerating": "Generate your first briefing to get started",
+    "clearAll": "Clear All History"
+  },
+  "templates": {
+    "minimal": "Minimal",
+    "minimalDesc": "Quick overview with essential information only",
+    "comprehensive": "Comprehensive",
+    "comprehensiveDesc": "Detailed briefing with all available information",
+    "weekend": "Weekend Mode",
+    "weekendDesc": "Relaxed format for weekends and holidays",
+    "family": "Family Focus",
+    "familyDesc": "Emphasizes family activities and events",
+    "custom": "Custom",
+    "customDesc": "Create your own briefing format"
+  },
+  "timeOfDay": {
+    "morning": "Morning",
+    "evening": "Evening",
+    "both": "Morning & Evening",
+    "custom": "Custom Time"
+  },
+  "delivery": {
+    "push": "Push Notification",
+    "email": "Email",
+    "inApp": "In-App Only",
+    "sms": "SMS (Premium)"
+  },
+  "preview": {
+    "title": "Briefing Preview",
+    "sample": "Sample Briefing",
+    "loading": "Loading preview...",
+    "error": "Unable to load preview"
+  },
+  "messages": {
+    "settingsSaved": "Briefing settings saved successfully",
+    "settingsError": "Failed to save briefing settings",
+    "briefingGenerated": "Your daily briefing is ready",
+    "briefingError": "Failed to generate briefing",
+    "subscriptionRequired": "Premium subscription required for this feature"
+  },
+  "empty": {
+    "title": "No Briefing Available",
+    "description": "Your daily briefing will appear here once configured",
+    "action": "Configure Briefing"
+  },
+  "errors": {
+    "loadFailed": "Failed to load briefing",
+    "generateFailed": "Failed to generate briefing",
+    "settingsFailed": "Failed to update settings",
+    "networkError": "Network error. Please try again later",
+    "unauthorized": "You don't have permission to access this feature"
+  }
+}

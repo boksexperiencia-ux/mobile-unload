@@ -1,6 +1,8 @@
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { Drawer } from 'expo-router/drawer';
 import { Ionicons } from '@expo/vector-icons';
+import { useFeatureFlag } from '@/contexts/FeatureFlagContext';
+import { FeatureFlag } from '@/config/featureFlags';
 
 interface DrawerIconProps {
   color: string;
@@ -9,6 +11,11 @@ interface DrawerIconProps {
 
 export default function DrawerLayout() {
   console.log('🔷 [drawer/_layout.tsx] Drawer layout rendering');
+
+  // Feature flags for controlling drawer item visibility
+  const showLeaderboard = useFeatureFlag(FeatureFlag.LEADERBOARD);
+  const showArcade = useFeatureFlag(FeatureFlag.ARCADE);
+
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <Drawer
@@ -173,30 +180,35 @@ export default function DrawerLayout() {
             ),
           }}
         />
-        <Drawer.Screen
-          name="leaderboard"
-          options={{
-            drawerLabel: 'Leaderboard',
-            title: 'Leaderboard',
-            drawerIcon: ({ color, size }: DrawerIconProps) => (
-              <Ionicons name="trophy-outline" size={size} color={color} />
-            ),
-          }}
-        />
-        <Drawer.Screen
-          name="arcade-room"
-          options={{
-            drawerLabel: 'Arcade Room',
-            title: 'Arcade Room',
-            drawerIcon: ({ color, size }: DrawerIconProps) => (
-              <Ionicons
-                name="game-controller-outline"
-                size={size}
-                color={color}
-              />
-            ),
-          }}
-        />
+        {/* Conditionally render gamification screens based on feature flags */}
+        {showLeaderboard && (
+          <Drawer.Screen
+            name="leaderboard"
+            options={{
+              drawerLabel: 'Leaderboard',
+              title: 'Leaderboard',
+              drawerIcon: ({ color, size }: DrawerIconProps) => (
+                <Ionicons name="trophy-outline" size={size} color={color} />
+              ),
+            }}
+          />
+        )}
+        {showArcade && (
+          <Drawer.Screen
+            name="arcade-room"
+            options={{
+              drawerLabel: 'Arcade Room',
+              title: 'Arcade Room',
+              drawerIcon: ({ color, size }: DrawerIconProps) => (
+                <Ionicons
+                  name="game-controller-outline"
+                  size={size}
+                  color={color}
+                />
+              ),
+            }}
+          />
+        )}
       </Drawer>
     </GestureHandlerRootView>
   );

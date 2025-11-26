@@ -1,21 +1,21 @@
 {
-  "title": "Misiones",
+  "title": "Responsabilidades",
   "create": {
-    "title": "Crear Misión",
+    "title": "Crear Responsabilidad",
     "form": {
-      "title": "Título de la Misión",
+      "title": "Título de la Responsabilidad",
       "description": "Descripción",
-      "difficulty": "Nivel de Dificultad",
-      "reward": "Recompensa",
+      "difficulty": "Nivel de Complejidad",
+      "reward": "Tiempo Ahorrado",
       "dueDate": "Fecha límite",
       "assignedMembers": "Miembros Asignados",
       "recurring": "Recurrente"
     },
     "difficulty": {
-      "easy": "Fácil",
-      "medium": "Medio",
-      "hard": "Difícil",
-      "expert": "Experto"
+      "easy": "Simple",
+      "medium": "Moderado",
+      "hard": "Complejo",
+      "expert": "Avanzado"
     }
   },
   "status": {
@@ -27,14 +27,14 @@
   },
   "actions": {
     "complete": "Completar",
-    "assign": "Asignar",
+    "assign": "Delegar",
     "edit": "Editar",
     "delete": "Eliminar",
     "duplicate": "Duplicar"
   },
   "rewards": {
-    "xp": "XP",
-    "tickets": "Boletos",
+    "xp": "Tiempo Ahorrado",
+    "tickets": "Progreso",
     "bonus": "Bonificación"
   }
 }

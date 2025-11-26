@@ -55,8 +55,7 @@ export default function GamificationSettingsRoute() {
     setNotificationSettings(updated);
 
     toast.show({
-      title: 'Settings Updated',
-      status: 'success',
+      description: 'Settings Updated',
       duration: 2000,
     });
   };
@@ -70,8 +69,7 @@ export default function GamificationSettingsRoute() {
     setNotificationSettings(updated);
 
     toast.show({
-      title: 'Morning Notification Time Updated',
-      status: 'success',
+      description: 'Morning Notification Time Updated',
       duration: 2000,
     });
   };
