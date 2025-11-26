@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, TextInput, Modal, Alert } from 'react-native';
-import { useTheme } from '../../../../app/contexts/ThemeContext';
+import { useTheme } from '@/contexts/ThemeContext';
 import { useChat } from '../hooks/useChat';
 import { ChannelList } from '../components/Channels/ChannelList';
 import { CreateChannelForm } from '../components/Channels/CreateChannelForm';

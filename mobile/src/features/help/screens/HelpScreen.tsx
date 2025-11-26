@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
-import { useTheme } from '../../../../app/contexts/ThemeContext';
+import { useTheme } from '@/contexts/ThemeContext';
 
 export default function HelpScreen() {
   const { colors } = useTheme();

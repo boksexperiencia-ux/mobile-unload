@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { View, StyleSheet, Alert } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState, AppDispatch } from '../../../store';
-import { useAuth } from '../../../../app/contexts/AuthContext';
+import { useAuth } from '@/contexts/AuthContext';
 import { FamilyMember } from '../../family/store/familySlice';
 import {
   SharedWalletDashboard,

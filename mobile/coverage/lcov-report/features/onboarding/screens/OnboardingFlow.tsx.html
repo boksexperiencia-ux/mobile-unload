@@ -870,7 +870,7 @@ export const OnboardingFlow: React.FC&lt;OnboardingFlowProps&gt; = <span class="
   startFromStep = <span class="branch-0 cbranch-no" title="branch not covered" >0,</span>
   onComplete,
 }) =&gt; {
-  const { t } = <span class="cstat-no" title="statement not covered" >useTranslation();</span>
+  const { t } = <span class="cstat-no" title="statement not covered" >useTranslation('onboarding');</span>
   const dispatch = <span class="cstat-no" title="statement not covered" >useAppDispatch();</span>
   const navigation = <span class="cstat-no" title="statement not covered" >useNavigation();</span>
   const toast = <span class="cstat-no" title="statement not covered" >useToast();</span>
@@ -886,35 +886,35 @@ export const OnboardingFlow: React.FC&lt;OnboardingFlowProps&gt; = <span class="
   const steps = <span class="cstat-no" title="statement not covered" >[</span>
     {
       id: 'welcome',
-      title: t('onboarding.steps.welcome'),
+      title: t('steps.welcome'),
       icon: 'waving-hand' as keyof typeof MaterialIcons.glyphMap,
       component: 'welcome',
       canSkip: false,
     },
     {
       id: 'assessment',
-      title: t('onboarding.steps.assessment'),
+      title: t('steps.assessment'),
       icon: 'psychology' as keyof typeof MaterialIcons.glyphMap,
       component: 'quiz',
       canSkip: true,
     },
     {
       id: 'partner',
-      title: t('onboarding.steps.partner'),
+      title: t('steps.partner'),
       icon: 'people' as keyof typeof MaterialIcons.glyphMap,
       component: 'partner',
       canSkip: true,
     },
     {
       id: 'delegation',
-      title: t('onboarding.steps.delegation'),
+      title: t('steps.delegation'),
       icon: 'share' as keyof typeof MaterialIcons.glyphMap,
       component: 'delegation',
       canSkip: true,
     },
     {
       id: 'automation',
-      title: t('onboarding.steps.automation'),
+      title: t('steps.automation'),
       icon: 'settings-suggest' as keyof typeof MaterialIcons.glyphMap,
       component: 'automation',
       canSkip: true,
@@ -976,7 +976,7 @@ export const OnboardingFlow: React.FC&lt;OnboardingFlowProps&gt; = <span class="
 <span class="cstat-no" title="statement not covered" >      setShowSkipModal(false);</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >      toast.show({</span>
-        description: t('onboarding.stepSkipped'),
+        description: t('stepSkipped'),
       });
     }
   };
@@ -993,11 +993,11 @@ export const OnboardingFlow: React.FC&lt;OnboardingFlowProps&gt; = <span class="
 <span class="cstat-no" title="statement not covered" >      dispatch(completeOnboarding());</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >      toast.show({</span>
-        description: t('onboarding.completed'),
+        description: t('completed'),
       });
     } catch (error) {
 <span class="cstat-no" title="statement not covered" >      toast.show({</span>
-        description: t('onboarding.completionError'),
+        description: t('completionError'),
       });
     }
   };
@@ -1063,14 +1063,14 @@ export const OnboardingFlow: React.FC&lt;OnboardingFlowProps&gt; = <span class="
         &lt;Box bg="white" px={4} pt={4} pb={2} shadow={1}&gt;
           &lt;VStack space={3}&gt;
             &lt;HStack justifyContent="space-between" alignItems="center"&gt;
-              &lt;Heading size="sm"&gt;{t('onboarding.title')}&lt;/Heading&gt;
+              &lt;Heading size="sm"&gt;{t('title')}&lt;/Heading&gt;
               {steps[currentStepIndex].canSkip &amp;&amp; (
                 &lt;Button
                   variant="ghost"
                   size="sm"
                   onPress={<span class="fstat-no" title="function not covered" >()</span> =&gt; <span class="cstat-no" title="statement not covered" >setShowSkipModal(true)}</span>
                 &gt;
-                  {t('onboarding.skip')}
+                  {t('skip')}
                 &lt;/Button&gt;
               )}
             &lt;/HStack&gt;
@@ -1098,7 +1098,7 @@ export const OnboardingFlow: React.FC&lt;OnboardingFlowProps&gt; = <span class="
                 onPress={handlePreviousStep}
                 isDisabled={currentStepIndex === 0}
               &gt;
-                {t('onboarding.back')}
+                {t('back')}
               &lt;/Button&gt;
               &lt;StepDotIndicator
                 steps={steps.length}
@@ -1120,14 +1120,14 @@ export const OnboardingFlow: React.FC&lt;OnboardingFlowProps&gt; = <span class="
       &lt;Modal isOpen={showSkipModal} onClose={<span class="fstat-no" title="function not covered" >()</span> =&gt; <span class="cstat-no" title="statement not covered" >setShowSkipModal(false)}</span> size="md"&gt;
         &lt;Modal.Content&gt;
           &lt;Modal.CloseButton /&gt;
-          &lt;Modal.Header&gt;{t('onboarding.skipModal.title')}&lt;/Modal.Header&gt;
+          &lt;Modal.Header&gt;{t('skipModal.title')}&lt;/Modal.Header&gt;
           &lt;Modal.Body&gt;
             &lt;VStack space={3}&gt;
-              &lt;Text&gt;{t('onboarding.skipModal.message')}&lt;/Text&gt;
+              &lt;Text&gt;{t('skipModal.message')}&lt;/Text&gt;
               &lt;Alert status="info" colorScheme="info"&gt;
                 &lt;HStack space={2} alignItems="center"&gt;
                   &lt;Alert.Icon /&gt;
-                  &lt;Text fontSize="sm"&gt;{t('onboarding.skipModal.canSetupLater')}&lt;/Text&gt;
+                  &lt;Text fontSize="sm"&gt;{t('skipModal.canSetupLater')}&lt;/Text&gt;
                 &lt;/HStack&gt;
               &lt;/Alert&gt;
             &lt;/VStack&gt;
@@ -1135,10 +1135,10 @@ export const OnboardingFlow: React.FC&lt;OnboardingFlowProps&gt; = <span class="
           &lt;Modal.Footer&gt;
             &lt;Button.Group space={2}&gt;
               &lt;Button variant="ghost" onPress={<span class="fstat-no" title="function not covered" >()</span> =&gt; <span class="cstat-no" title="statement not covered" >setShowSkipModal(false)}</span>&gt;
-                {t('common.cancel')}
+                {t('common:cancel')}
               &lt;/Button&gt;
               &lt;Button colorScheme="warning" onPress={handleSkipStep}&gt;
-                {t('onboarding.skipModal.confirm')}
+                {t('skipModal.confirm')}
               &lt;/Button&gt;
             &lt;/Button.Group&gt;
           &lt;/Modal.Footer&gt;
@@ -1159,10 +1159,10 @@ const WelcomeScreen: React.FC&lt;{ onContinue: () =&gt; void }&gt; = <span class
           &lt;MaterialIcons name="waving-hand" size={64} color="#6366F1" /&gt;
           &lt;VStack alignItems="center" space={2}&gt;
             &lt;Heading size="xl" textAlign="center"&gt;
-              {t('onboarding.welcome.title')}
+              {t('welcome.title')}
             &lt;/Heading&gt;
             &lt;Text fontSize="md" textAlign="center" color="gray.600"&gt;
-              {t('onboarding.welcome.subtitle')}
+              {t('welcome.subtitle')}
             &lt;/Text&gt;
           &lt;/VStack&gt;
         &lt;/VStack&gt;
@@ -1170,7 +1170,7 @@ const WelcomeScreen: React.FC&lt;{ onContinue: () =&gt; void }&gt; = <span class
         &lt;Card bg="primary.50" p={4}&gt;
           &lt;VStack space={3}&gt;
             &lt;Text fontSize="md" fontWeight="medium" color="primary.700"&gt;
-              {t('onboarding.welcome.whatToExpect')}
+              {t('welcome.whatToExpect')}
             &lt;/Text&gt;
             &lt;VStack space={2}&gt;
               {[
@@ -1192,10 +1192,10 @@ const WelcomeScreen: React.FC&lt;{ onContinue: () =&gt; void }&gt; = <span class
 &nbsp;
         &lt;VStack space={3}&gt;
           &lt;Text fontSize="sm" textAlign="center" color="gray.600"&gt;
-            {t('onboarding.welcome.timeEstimate')}
+            {t('welcome.timeEstimate')}
           &lt;/Text&gt;
           &lt;Button size="lg" onPress={onContinue}&gt;
-            {t('onboarding.welcome.getStarted')}
+            {t('welcome.getStarted')}
           &lt;/Button&gt;
         &lt;/VStack&gt;
       &lt;/VStack&gt;
@@ -1210,7 +1210,7 @@ export default OnboardingFlow;</pre></td></tr></table></pre>
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-11-25T23:14:17.841Z
+                at 2025-11-26T08:17:06.319Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, Switch, Alert } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
-import { useTheme } from '../../../../../app/contexts/ThemeContext';
+import { useTheme } from '@/contexts/ThemeContext';
 import { useAppSelector, useAppDispatch } from '../../../../store/hooks';
 import { CalendarEvent, RecurrenceRule, Reminder } from '../../types/calendar';
 import { addEvent, updateEvent } from '../../store/calendarSlice';

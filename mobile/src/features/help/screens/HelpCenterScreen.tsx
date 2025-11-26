@@ -9,7 +9,7 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useTheme } from '../../../../app/contexts/ThemeContext';
+import { useTheme } from '@/contexts/ThemeContext';
 import { HelpSearch } from '../components/HelpSearch';
 import { HelpArticleView } from '../components/HelpArticleView';
 import { FAQList } from '../components/FAQList';

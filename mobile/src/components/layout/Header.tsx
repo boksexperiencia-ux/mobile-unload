@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, TouchableOpacity, ViewStyle, TextStyle } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@/utils/navigation';
-import { useTheme } from '../../../app/contexts/ThemeContext';
+import { useTheme } from '@/contexts/ThemeContext';
 
 export interface HeaderProps {
   title: string;

@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Card, CardContent } from '../../../../components/ui/Card';
-import { useTheme } from '../../../../../app/contexts/ThemeContext';
+import { useTheme } from '@/contexts/ThemeContext';
 import { Mission } from '../../store/missionSlice';
 
 interface MissionCardProps {

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Text, TextStyle, StyleSheet, StyleProp } from 'react-native';
-import { useTheme } from '../../../app/contexts/ThemeContext';
+import { useTheme } from '@/contexts/ThemeContext';
 
 interface TypographyProps {
   children: React.ReactNode;

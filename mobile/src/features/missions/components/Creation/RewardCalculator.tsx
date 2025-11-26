@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Card, CardContent } from '../../../../components/ui/Card';
-import { useTheme } from '../../../../../app/contexts/ThemeContext';
+import { useTheme } from '@/contexts/ThemeContext';
 
 interface RewardCalculatorProps {
   difficulty: 'easy' | 'medium' | 'hard';

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { View, Text, StyleSheet, Animated } from 'react-native';
-import { useTheme } from '../../../../../app/contexts/ThemeContext';
+import { useTheme } from '@/contexts/ThemeContext';
 
 interface TypingIndicatorProps {
   users: string[];

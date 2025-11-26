@@ -7,7 +7,7 @@ import {
 } from 'react-native';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../../store';
-import { useTheme } from '../../../../../app/contexts/ThemeContext';
+import { useTheme } from '@/contexts/ThemeContext';
 
 interface BudgetHealthIndicatorProps {
     onPress?: () => void;

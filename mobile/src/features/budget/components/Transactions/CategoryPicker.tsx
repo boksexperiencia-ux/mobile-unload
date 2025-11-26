@@ -9,7 +9,7 @@ import {
   Modal,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useTheme } from '../../../../../app/contexts/ThemeContext';
+import { useTheme } from '@/contexts/ThemeContext';
 import { TransactionCategory } from '../../types/transaction';
 import { Card } from '../../../../components/ui/Card';
 import { Button } from '../../../../components/ui/Button';

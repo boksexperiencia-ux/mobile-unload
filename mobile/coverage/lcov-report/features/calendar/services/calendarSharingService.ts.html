@@ -422,7 +422,18 @@
 <a name='L357'></a><a href='#L357'>357</a>
 <a name='L358'></a><a href='#L358'>358</a>
 <a name='L359'></a><a href='#L359'>359</a>
-<a name='L360'></a><a href='#L360'>360</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L360'></a><a href='#L360'>360</a>
+<a name='L361'></a><a href='#L361'>361</a>
+<a name='L362'></a><a href='#L362'>362</a>
+<a name='L363'></a><a href='#L363'>363</a>
+<a name='L364'></a><a href='#L364'>364</a>
+<a name='L365'></a><a href='#L365'>365</a>
+<a name='L366'></a><a href='#L366'>366</a>
+<a name='L367'></a><a href='#L367'>367</a>
+<a name='L368'></a><a href='#L368'>368</a>
+<a name='L369'></a><a href='#L369'>369</a>
+<a name='L370'></a><a href='#L370'>370</a>
+<a name='L371'></a><a href='#L371'>371</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -472,6 +483,17 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -781,7 +803,18 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { CalendarEvent } from '../types/calendar';
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">/**
+ * Calendar Sharing Service - Stub Implementation
+ *
+ * MVP placeholder for calendar sharing features. Operations return stub data
+ * or perform basic validation. Full implementation requires calendar sync
+ * infrastructure.
+ *
+ * @remarks
+ * Implement with local storage or backend API when calendar sharing is prioritized.
+ */
+&nbsp;
+import { CalendarEvent } from '../types/calendar';
 &nbsp;
 export interface ShareInvitation {
   id: string;
@@ -838,7 +871,7 @@ export class CalendarSharingService {
     };
 &nbsp;
 <span class="cstat-no" title="statement not covered" >    try {</span>
-      // TODO: Replace with local calendar service
+&nbsp;
       const event = <span class="cstat-no" title="statement not covered" >null;</span> // Placeholder - would get from local storage
 <span class="cstat-no" title="statement not covered" >      if (!event) {</span>
 <span class="cstat-no" title="statement not covered" >        result.errors.push('Event sharing not available in offline mode');</span>
@@ -886,7 +919,7 @@ export class CalendarSharingService {
     }
   ): Promise&lt;{ success: boolean; link?: SharedCalendarLink; error?: string }&gt; {
 <span class="cstat-no" title="statement not covered" >    try {</span>
-      // TODO: Implement local sharing mechanism
+&nbsp;
       // For now, create a mock link
       const link: SharedCalendarLink = <span class="cstat-no" title="statement not covered" >{</span>
         id: `link_${Date.now()}`,
@@ -927,7 +960,7 @@ export class CalendarSharingService {
     userId: string,
     status?: 'pending' | 'accepted' | 'declined'
   ): Promise&lt;ShareInvitation[]&gt; {
-    // TODO: Implement local invitation storage
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    return [];</span>
   }
 &nbsp;
@@ -938,7 +971,7 @@ export class CalendarSharingService {
   ): Promise&lt;{ success: boolean; error?: string }&gt; {
 <span class="cstat-no" title="statement not covered" >    try {</span>
       const status = <span class="cstat-no" title="statement not covered" >response === 'accept' ? 'accepted' : 'declined';</span>
-      // TODO: Update invitation in local storage
+&nbsp;
       
       // If accepted, add event to user's calendar
 <span class="cstat-no" title="statement not covered" >      if (response === 'accept') {</span>
@@ -955,7 +988,7 @@ export class CalendarSharingService {
   }
 &nbsp;
 <span class="fstat-no" title="function not covered" >  st</span>atic async cancelInvitation(invitationId: string): Promise&lt;{ success: boolean; error?: string }&gt; {
-    // TODO: Delete invitation from local storage
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    return { success: true };</span>
   }
 &nbsp;
@@ -976,7 +1009,7 @@ export class CalendarSharingService {
 <span class="cstat-no" title="statement not covered" >        await this.incrementAccessCount(token);</span>
       }
 &nbsp;
-      // TODO: Get event from local storage
+&nbsp;
       const event = <span class="cstat-no" title="statement not covered" >null;</span>
 <span class="cstat-no" title="statement not covered" >      if (!event) {</span>
 <span class="cstat-no" title="statement not covered" >        return { success: false, error: 'Event not found or not shared' };</span>
@@ -1026,7 +1059,7 @@ export class CalendarSharingService {
     permissions: SharePermission[]
   ): Promise&lt;{ success: boolean; subscriptionUrl?: string; error?: string }&gt; {
 <span class="cstat-no" title="statement not covered" >    try {</span>
-      // TODO: Implement local calendar subscription
+&nbsp;
       // For now, create a mock subscription URL
       const subscriptionUrl = <span class="cstat-no" title="statement not covered" >`https://app.nestquest.com/calendar/subscribe/${familyId}`;</span>
 &nbsp;
@@ -1070,7 +1103,7 @@ export class CalendarSharingService {
       createdAt: new Date(),
     };
 &nbsp;
-    // TODO: Store invitation in local storage
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    return invitation;</span>
   }
 &nbsp;
@@ -1147,7 +1180,7 @@ export class CalendarSharingService {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-11-25T23:14:17.841Z
+                at 2025-11-26T08:17:06.319Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

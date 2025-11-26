@@ -8,7 +8,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { Paths, File } from 'expo-file-system';
 import * as MediaLibrary from 'expo-media-library';
-import { useTheme } from '../../../../../app/contexts/ThemeContext';
+import { useTheme } from '@/contexts/ThemeContext';
 import { MessageAttachment } from '../../types/chat';
 
 interface MediaViewerProps {

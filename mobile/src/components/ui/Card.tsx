@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, ViewStyle } from 'react-native';
-import { useTheme } from '../../../app/contexts/ThemeContext';
+import { useTheme } from '@/contexts/ThemeContext';
 
 export interface CardProps {
   children: React.ReactNode;

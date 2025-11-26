@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { View, StyleSheet, Alert, Modal } from 'react-native';
-import { useTheme } from '../../../../app/contexts/ThemeContext';
+import { useTheme } from '@/contexts/ThemeContext';
 import { useChat } from '../hooks/useChat';
 import { MessageList } from '../components/ChatRoom/MessageList';
 import { MessageInput } from '../components/ChatRoom/MessageInput';

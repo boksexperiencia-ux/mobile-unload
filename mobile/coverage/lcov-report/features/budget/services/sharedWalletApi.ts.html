@@ -550,7 +550,21 @@
 <a name='L485'></a><a href='#L485'>485</a>
 <a name='L486'></a><a href='#L486'>486</a>
 <a name='L487'></a><a href='#L487'>487</a>
-<a name='L488'></a><a href='#L488'>488</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L488'></a><a href='#L488'>488</a>
+<a name='L489'></a><a href='#L489'>489</a>
+<a name='L490'></a><a href='#L490'>490</a>
+<a name='L491'></a><a href='#L491'>491</a>
+<a name='L492'></a><a href='#L492'>492</a>
+<a name='L493'></a><a href='#L493'>493</a>
+<a name='L494'></a><a href='#L494'>494</a>
+<a name='L495'></a><a href='#L495'>495</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -1057,25 +1071,32 @@
 } from '../types/sharedWallet';
 &nbsp;
 /**
- * Shared Wallet API - Local storage implementation
- * This provides a complete API interface for shared wallet operations
+ * Shared Wallet API - Stub Implementation
+ *
+ * MVP placeholder for shared wallet operations. Functions return empty data
+ * or throw errors for unimplemented operations. Console warnings indicate
+ * which operations are not yet implemented.
+ *
+ * @remarks
+ * This API defines the contract for shared wallet features. Implement with
+ * actual local storage or backend API calls when feature is prioritized.
  */
 export const SharedWalletApi = {
   // Shared Wallet Management
 <span class="fstat-no" title="function not covered" >  as</span>ync getSharedWallets(familyId: string): Promise&lt;SharedWallet[]&gt; {
-    // TODO: Implement local storage retrieval
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.getSharedWallets not fully implemented');</span>
 <span class="cstat-no" title="statement not covered" >    return [];</span>
   },
 &nbsp;
 <span class="fstat-no" title="function not covered" >  as</span>ync getSharedWallet(familyId: string, walletId: string): Promise&lt;SharedWallet&gt; {
-    // TODO: Implement local storage retrieval
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.getSharedWallet not fully implemented');</span>
 <span class="cstat-no" title="statement not covered" >    throw new Error('Shared wallet not found');</span>
   },
 &nbsp;
 <span class="fstat-no" title="function not covered" >  as</span>ync createSharedWallet(familyId: string, wallet: CreateSharedWalletRequest): Promise&lt;SharedWallet&gt; {
-    // TODO: Implement local storage creation
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.createSharedWallet not fully implemented');</span>
     const now = <span class="cstat-no" title="statement not covered" >new Date().toISOString();</span>
     const newWallet: SharedWallet = <span class="cstat-no" title="statement not covered" >{</span>
@@ -1108,13 +1129,13 @@ export const SharedWalletApi = {
     walletId: string,
     updates: UpdateSharedWalletRequest
   ): Promise&lt;SharedWallet&gt; {
-    // TODO: Implement local storage update
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.updateSharedWallet not fully implemented');</span>
 <span class="cstat-no" title="statement not covered" >    throw new Error('Shared wallet update not implemented');</span>
   },
 &nbsp;
 <span class="fstat-no" title="function not covered" >  as</span>ync deleteSharedWallet(familyId: string, walletId: string): Promise&lt;void&gt; {
-    // TODO: Implement local storage deletion
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.deleteSharedWallet not fully implemented');</span>
   },
 &nbsp;
@@ -1124,7 +1145,7 @@ export const SharedWalletApi = {
     walletId: string,
     participant: AddParticipantRequest
   ): Promise&lt;SharedWallet&gt; {
-    // TODO: Implement participant addition
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.addParticipant not fully implemented');</span>
 <span class="cstat-no" title="statement not covered" >    throw new Error('Add participant not implemented');</span>
   },
@@ -1135,20 +1156,20 @@ export const SharedWalletApi = {
     userId: string,
     updates: UpdateParticipantRequest
   ): Promise&lt;SharedWallet&gt; {
-    // TODO: Implement participant update
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.updateParticipant not fully implemented');</span>
 <span class="cstat-no" title="statement not covered" >    throw new Error('Update participant not implemented');</span>
   },
 &nbsp;
 <span class="fstat-no" title="function not covered" >  as</span>ync removeParticipant(familyId: string, walletId: string, userId: string): Promise&lt;SharedWallet&gt; {
-    // TODO: Implement participant removal
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.removeParticipant not fully implemented');</span>
 <span class="cstat-no" title="statement not covered" >    throw new Error('Remove participant not implemented');</span>
   },
 &nbsp;
   // Wallet Rules Management
 <span class="fstat-no" title="function not covered" >  as</span>ync getWalletRules(familyId: string, walletId: string): Promise&lt;WalletRule[]&gt; {
-    // TODO: Implement rules retrieval
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.getWalletRules not fully implemented');</span>
 <span class="cstat-no" title="statement not covered" >    return [];</span>
   },
@@ -1158,7 +1179,7 @@ export const SharedWalletApi = {
     walletId: string,
     rule: CreateWalletRuleRequest
   ): Promise&lt;WalletRule&gt; {
-    // TODO: Implement rule creation
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.createWalletRule not fully implemented');</span>
     const now = <span class="cstat-no" title="statement not covered" >new Date().toISOString();</span>
     const newRule: WalletRule = <span class="cstat-no" title="statement not covered" >{</span>
@@ -1181,13 +1202,13 @@ export const SharedWalletApi = {
     ruleId: string,
     updates: Partial&lt;CreateWalletRuleRequest&gt;
   ): Promise&lt;WalletRule&gt; {
-    // TODO: Implement rule update
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.updateWalletRule not fully implemented');</span>
 <span class="cstat-no" title="statement not covered" >    throw new Error('Update wallet rule not implemented');</span>
   },
 &nbsp;
 <span class="fstat-no" title="function not covered" >  as</span>ync deleteWalletRule(familyId: string, walletId: string, ruleId: string): Promise&lt;void&gt; {
-    // TODO: Implement rule deletion
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.deleteWalletRule not fully implemented');</span>
   },
 &nbsp;
@@ -1197,7 +1218,7 @@ export const SharedWalletApi = {
     ruleId: string,
     active: boolean
   ): Promise&lt;WalletRule&gt; {
-    // TODO: Implement rule toggle
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.toggleWalletRule not fully implemented');</span>
 <span class="cstat-no" title="statement not covered" >    throw new Error('Toggle wallet rule not implemented');</span>
   },
@@ -1215,7 +1236,7 @@ export const SharedWalletApi = {
       createdBy?: string;
     }
   ): Promise&lt;SharedTransaction[]&gt; {
-    // TODO: Implement transactions retrieval
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.getSharedTransactions not fully implemented');</span>
 <span class="cstat-no" title="statement not covered" >    return [];</span>
   },
@@ -1225,7 +1246,7 @@ export const SharedWalletApi = {
     walletId: string,
     transaction: CreateSharedTransactionRequest
   ): Promise&lt;SharedTransaction&gt; {
-    // TODO: Implement transaction creation
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.createSharedTransaction not fully implemented');</span>
     const now = <span class="cstat-no" title="statement not covered" >new Date().toISOString();</span>
     const newTransaction: SharedTransaction = <span class="cstat-no" title="statement not covered" >{</span>
@@ -1255,7 +1276,7 @@ export const SharedWalletApi = {
     transactionId: string,
     updates: Partial&lt;CreateSharedTransactionRequest&gt;
   ): Promise&lt;SharedTransaction&gt; {
-    // TODO: Implement transaction update
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.updateSharedTransaction not fully implemented');</span>
 <span class="cstat-no" title="statement not covered" >    throw new Error('Update shared transaction not implemented');</span>
   },
@@ -1265,7 +1286,7 @@ export const SharedWalletApi = {
     walletId: string,
     transactionId: string
   ): Promise&lt;void&gt; {
-    // TODO: Implement transaction deletion
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.deleteSharedTransaction not fully implemented');</span>
   },
 &nbsp;
@@ -1275,7 +1296,7 @@ export const SharedWalletApi = {
     transactionId: string,
     comment?: string
   ): Promise&lt;SharedTransaction&gt; {
-    // TODO: Implement transaction approval
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.approveTransaction not fully implemented');</span>
 <span class="cstat-no" title="statement not covered" >    throw new Error('Approve transaction not implemented');</span>
   },
@@ -1286,7 +1307,7 @@ export const SharedWalletApi = {
     transactionId: string,
     comment?: string
   ): Promise&lt;SharedTransaction&gt; {
-    // TODO: Implement transaction rejection
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.rejectTransaction not fully implemented');</span>
 <span class="cstat-no" title="statement not covered" >    throw new Error('Reject transaction not implemented');</span>
   },
@@ -1297,7 +1318,7 @@ export const SharedWalletApi = {
     walletId: string,
     transactionId: string
   ): Promise&lt;SharedTransaction&gt; {
-    // TODO: Implement expense split acceptance
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.acceptExpenseSplit not fully implemented');</span>
 <span class="cstat-no" title="statement not covered" >    throw new Error('Accept expense split not implemented');</span>
   },
@@ -1308,7 +1329,7 @@ export const SharedWalletApi = {
     transactionId: string,
     reason: string
   ): Promise&lt;SharedTransaction&gt; {
-    // TODO: Implement expense split dispute
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.disputeExpenseSplit not fully implemented');</span>
 <span class="cstat-no" title="statement not covered" >    throw new Error('Dispute expense split not implemented');</span>
   },
@@ -1319,7 +1340,7 @@ export const SharedWalletApi = {
     walletId: string,
     userId?: string
   ): Promise&lt;WalletContribution[]&gt; {
-    // TODO: Implement contributions retrieval
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.getContributions not fully implemented');</span>
 <span class="cstat-no" title="statement not covered" >    return [];</span>
   },
@@ -1329,7 +1350,7 @@ export const SharedWalletApi = {
     walletId: string,
     contribution: CreateContributionRequest
   ): Promise&lt;WalletContribution&gt; {
-    // TODO: Implement contribution creation
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.createContribution not fully implemented');</span>
     const now = <span class="cstat-no" title="statement not covered" >new Date().toISOString();</span>
     const newContribution: WalletContribution = <span class="cstat-no" title="statement not covered" >{</span>
@@ -1352,7 +1373,7 @@ export const SharedWalletApi = {
     walletId: string,
     status?: 'pending' | 'approved' | 'rejected'
   ): Promise&lt;BudgetApprovalRequest[]&gt; {
-    // TODO: Implement approval requests retrieval
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.getApprovalRequests not fully implemented');</span>
 <span class="cstat-no" title="statement not covered" >    return [];</span>
   },
@@ -1362,7 +1383,7 @@ export const SharedWalletApi = {
     walletId: string,
     request: CreateApprovalRequest
   ): Promise&lt;BudgetApprovalRequest&gt; {
-    // TODO: Implement approval request creation
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.createApprovalRequest not fully implemented');</span>
     const now = <span class="cstat-no" title="statement not covered" >new Date().toISOString();</span>
     const newRequest: BudgetApprovalRequest = <span class="cstat-no" title="statement not covered" >{</span>
@@ -1391,7 +1412,7 @@ export const SharedWalletApi = {
     response: 'approved' | 'rejected',
     comment?: string
   ): Promise&lt;BudgetApprovalRequest&gt; {
-    // TODO: Implement approval request response
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.respondToApprovalRequest not fully implemented');</span>
 <span class="cstat-no" title="statement not covered" >    throw new Error('Respond to approval request not implemented');</span>
   },
@@ -1402,7 +1423,7 @@ export const SharedWalletApi = {
     walletId: string,
     period: 'week' | 'month' | 'quarter' | 'year'
   ): Promise&lt;WalletAnalytics&gt; {
-    // TODO: Implement analytics calculation
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.getWalletAnalytics not fully implemented');</span>
     const analytics: WalletAnalytics = <span class="cstat-no" title="statement not covered" >{</span>
       walletId,
@@ -1427,7 +1448,7 @@ export const SharedWalletApi = {
     startDate?: string,
     endDate?: string
   ): Promise&lt;Blob&gt; {
-    // TODO: Implement report export
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.exportWalletReport not fully implemented');</span>
 <span class="cstat-no" title="statement not covered" >    return new Blob([''], { </span>
       type: format === 'csv' ? 'text/csv' : 
@@ -1438,7 +1459,7 @@ export const SharedWalletApi = {
 &nbsp;
   // Spending Limits
 <span class="fstat-no" title="function not covered" >  as</span>ync getSpendingLimits(familyId: string, walletId: string): Promise&lt;SpendingLimit[]&gt; {
-    // TODO: Implement spending limits retrieval
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.getSpendingLimits not fully implemented');</span>
 <span class="cstat-no" title="statement not covered" >    return [];</span>
   },
@@ -1448,7 +1469,7 @@ export const SharedWalletApi = {
     walletId: string,
     limit: Omit&lt;SpendingLimit, 'id' | 'currentSpent' | 'resetDate'&gt;
   ): Promise&lt;SpendingLimit&gt; {
-    // TODO: Implement spending limit creation
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.createSpendingLimit not fully implemented');</span>
     const now = <span class="cstat-no" title="statement not covered" >new Date().toISOString();</span>
     const newLimit: SpendingLimit = <span class="cstat-no" title="statement not covered" >{</span>
@@ -1471,19 +1492,19 @@ export const SharedWalletApi = {
     limitId: string,
     updates: Partial&lt;SpendingLimit&gt;
   ): Promise&lt;SpendingLimit&gt; {
-    // TODO: Implement spending limit update
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.updateSpendingLimit not fully implemented');</span>
 <span class="cstat-no" title="statement not covered" >    throw new Error('Update spending limit not implemented');</span>
   },
 &nbsp;
 <span class="fstat-no" title="function not covered" >  as</span>ync deleteSpendingLimit(familyId: string, walletId: string, limitId: string): Promise&lt;void&gt; {
-    // TODO: Implement spending limit deletion
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.deleteSpendingLimit not fully implemented');</span>
   },
 &nbsp;
   // Parental Controls
 <span class="fstat-no" title="function not covered" >  as</span>ync getParentalControls(familyId: string, walletId: string): Promise&lt;ParentalControl[]&gt; {
-    // TODO: Implement parental controls retrieval
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.getParentalControls not fully implemented');</span>
 <span class="cstat-no" title="statement not covered" >    return [];</span>
   },
@@ -1493,7 +1514,7 @@ export const SharedWalletApi = {
     walletId: string,
     control: Omit&lt;ParentalControl, 'id' | 'createdAt' | 'updatedAt'&gt;
   ): Promise&lt;ParentalControl&gt; {
-    // TODO: Implement parental control creation
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.createParentalControl not fully implemented');</span>
     const now = <span class="cstat-no" title="statement not covered" >new Date().toISOString();</span>
     const newControl: ParentalControl = <span class="cstat-no" title="statement not covered" >{</span>
@@ -1515,13 +1536,13 @@ export const SharedWalletApi = {
     controlId: string,
     updates: Partial&lt;ParentalControl&gt;
   ): Promise&lt;ParentalControl&gt; {
-    // TODO: Implement parental control update
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.updateParentalControl not fully implemented');</span>
 <span class="cstat-no" title="statement not covered" >    throw new Error('Update parental control not implemented');</span>
   },
 &nbsp;
 <span class="fstat-no" title="function not covered" >  as</span>ync deleteParentalControl(familyId: string, walletId: string, controlId: string): Promise&lt;void&gt; {
-    // TODO: Implement parental control deletion
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    console.warn('SharedWalletApi.deleteParentalControl not fully implemented');</span>
   },
 };</pre></td></tr></table></pre>
@@ -1531,7 +1552,7 @@ export const SharedWalletApi = {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-11-25T23:14:17.841Z
+                at 2025-11-26T08:17:06.319Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

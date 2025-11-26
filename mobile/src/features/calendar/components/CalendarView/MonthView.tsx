@@ -7,7 +7,7 @@ import Animated, {
   withSpring,
   runOnJS,
 } from 'react-native-reanimated';
-import { useTheme } from '../../../../../app/contexts/ThemeContext';
+import { useTheme } from '@/contexts/ThemeContext';
 import { CalendarGrid } from './CalendarGrid';
 import { CalendarViewProps } from '../../types/calendar';
 // import * as Haptics from 'expo-haptics';

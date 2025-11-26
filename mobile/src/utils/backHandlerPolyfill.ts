@@ -16,16 +16,18 @@ const subscriptionMap = new WeakMap<() => boolean, NativeEventSubscription>();
 const originalAddEventListener = BackHandler.addEventListener.bind(BackHandler);
 
 // Patch addEventListener to track subscriptions
-BackHandler.addEventListener = (eventName: string, handler: () => boolean): NativeEventSubscription => {
+BackHandler.addEventListener = (eventName: 'hardwareBackPress', handler: () => boolean): NativeEventSubscription => {
   const subscription = originalAddEventListener(eventName, handler);
   subscriptionMap.set(handler, subscription);
   return subscription;
 };
 
 // Add removeEventListener polyfill if it doesn't exist
-if (typeof (BackHandler as { removeEventListener?: unknown }).removeEventListener !== 'function') {
-  (BackHandler as { removeEventListener: (eventName: string, handler: () => boolean) => void }).removeEventListener = (
-    eventName: string,
+// Using any type to bypass strict typing since we're monkey-patching
+const backHandlerAny = BackHandler as any;
+if (typeof backHandlerAny.removeEventListener !== 'function') {
+  backHandlerAny.removeEventListener = (
+    _eventName: string,
     handler: () => boolean
   ): void => {
     const subscription = subscriptionMap.get(handler);

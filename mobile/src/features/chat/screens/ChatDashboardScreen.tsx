@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, StyleSheet } from 'react-native';
-import { useTheme } from '../../../../app/contexts/ThemeContext';
+import { useTheme } from '@/contexts/ThemeContext';
 import { ChannelListScreen } from './ChannelListScreen';
 import { ChatScreen } from './ChatScreen';
 import { ChatChannel } from '../types/chat';

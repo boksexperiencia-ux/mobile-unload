@@ -2,6 +2,7 @@
   "expo": {
     "name": "NestQuest Mobile",
     "slug": "nestquest-mobile",
+    "owner": "nestquest",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
@@ -18,13 +19,39 @@
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.nestquest.mobile"
+      "bundleIdentifier": "com.nestquest.mobile",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSCameraUsageDescription": "NestQuest needs camera access to capture photos for profile pictures, recipes, and task documentation.",
+        "NSPhotoLibraryUsageDescription": "NestQuest needs photo library access to select images for profiles, recipes, and family memories.",
+        "NSCalendarsUsageDescription": "NestQuest syncs with your calendar to manage family events, appointments, and task reminders.",
+        "NSLocationWhenInUseUsageDescription": "NestQuest uses your location for family safety features and location-based reminders.",
+        "NSFaceIDUsageDescription": "NestQuest uses Face ID to securely access your family data.",
+        "NSMicrophoneUsageDescription": "NestQuest uses the microphone for voice notes and family chat features.",
+        "NSContactsUsageDescription": "NestQuest accesses contacts to help you invite family members to your household.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#8B5CF6"
       },
-      "package": "com.nestquest.mobile"
+      "package": "com.nestquest.mobile",
+      "versionCode": 1,
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "READ_CALENDAR",
+        "WRITE_CALENDAR",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "RECEIVE_BOOT_COMPLETED",
+        "VIBRATE",
+        "USE_BIOMETRIC",
+        "USE_FINGERPRINT",
+        "READ_CONTACTS"
+      ]
     },
     "scheme": "nestquest",
     "extra": {

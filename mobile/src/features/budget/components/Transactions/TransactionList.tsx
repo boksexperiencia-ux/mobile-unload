@@ -7,7 +7,7 @@ import {
   RefreshControl,
   ActivityIndicator,
 } from 'react-native';
-import { useTheme } from '../../../../../app/contexts/ThemeContext';
+import { useTheme } from '@/contexts/ThemeContext';
 import { Transaction } from '../../types/budget';
 import { TransactionItem } from './TransactionItem';
 import { EmptyState } from '../../../../components/common/EmptyState';

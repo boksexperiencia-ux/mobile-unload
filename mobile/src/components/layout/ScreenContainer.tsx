@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, ScrollView, ViewStyle, ScrollViewProps } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useTheme } from '../../../app/contexts/ThemeContext';
+import { useTheme } from '@/contexts/ThemeContext';
 
 export interface ScreenContainerProps {
   children: React.ReactNode;

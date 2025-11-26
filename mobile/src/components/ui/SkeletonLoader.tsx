@@ -5,7 +5,7 @@ import {
   Animated,
   ViewStyle,
 } from 'react-native';
-import { useTheme } from '../../../app/contexts/ThemeContext';
+import { useTheme } from '@/contexts/ThemeContext';
 
 interface SkeletonLoaderProps {
   width?: number | string;

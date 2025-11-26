@@ -18,7 +18,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
-import { useTheme } from '../../../../../app/contexts/ThemeContext';
+import { useTheme } from '@/contexts/ThemeContext';
 import { SendMessageRequest, MentionSuggestion } from '../../types/chat';
 import { MentionSuggestions } from '../Mentions/MentionSuggestions';
 import { useMentions } from '../Mentions/useMentions';

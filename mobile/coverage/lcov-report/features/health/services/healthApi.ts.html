@@ -431,7 +431,17 @@
 <a name='L366'></a><a href='#L366'>366</a>
 <a name='L367'></a><a href='#L367'>367</a>
 <a name='L368'></a><a href='#L368'>368</a>
-<a name='L369'></a><a href='#L369'>369</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L369'></a><a href='#L369'>369</a>
+<a name='L370'></a><a href='#L370'>370</a>
+<a name='L371'></a><a href='#L371'>371</a>
+<a name='L372'></a><a href='#L372'>372</a>
+<a name='L373'></a><a href='#L373'>373</a>
+<a name='L374'></a><a href='#L374'>374</a>
+<a name='L375'></a><a href='#L375'>375</a>
+<a name='L376'></a><a href='#L376'>376</a>
+<a name='L377'></a><a href='#L377'>377</a>
+<a name='L378'></a><a href='#L378'>378</a>
+<a name='L379'></a><a href='#L379'>379</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -446,6 +456,16 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -799,7 +819,17 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import {
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">/**
+ * Health API - Stub Implementation
+ *
+ * MVP placeholder for health tracking operations. Functions return empty data
+ * or stub objects for unimplemented operations.
+ *
+ * @remarks
+ * Implement with actual backend API calls when health feature is prioritized.
+ */
+&nbsp;
+import {
   HealthRecord,
   Medication,
   EmergencyContact,
@@ -818,13 +848,13 @@ export class HealthApi {
 &nbsp;
   // Health Records
 <span class="fstat-no" title="function not covered" >  st</span>atic async getHealthRecords(familyMemberId: string): Promise&lt;HealthRecord[]&gt; {
-    // TODO: Implement actual API call
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    return [];</span>
   }
 &nbsp;
 <span class="fstat-no" title="function not covered" >  st</span>atic async createHealthRecord(record: CreateHealthRecordRequest): Promise&lt;HealthRecord&gt; {
 <span class="cstat-no" title="statement not covered" >    try {</span>
-      // TODO: Implement actual API call
+  
       const healthRecord: HealthRecord = <span class="cstat-no" title="statement not covered" >{</span>
         ...record,
         id: Date.now().toString(),
@@ -841,7 +871,7 @@ export class HealthApi {
 &nbsp;
 <span class="fstat-no" title="function not covered" >  st</span>atic async updateHealthRecord(recordId: string, updates: Partial&lt;HealthRecord&gt;): Promise&lt;HealthRecord&gt; {
 <span class="cstat-no" title="statement not covered" >    try {</span>
-      // TODO: Implement actual API call
+  
       const healthRecord: HealthRecord = <span class="cstat-no" title="statement not covered" >{</span>
         id: recordId,
         familyMemberId: updates.familyMemberId || 'current-member',
@@ -864,7 +894,7 @@ export class HealthApi {
 &nbsp;
 <span class="fstat-no" title="function not covered" >  st</span>atic async deleteHealthRecord(recordId: string): Promise&lt;void&gt; {
 <span class="cstat-no" title="statement not covered" >    try {</span>
-      // TODO: Implement actual API call
+  
 <span class="cstat-no" title="statement not covered" >      console.log('Deleting health record:', recordId);</span>
     } catch (error) {
 <span class="cstat-no" title="statement not covered" >      console.error('Error deleting health record:', error);</span>
@@ -874,13 +904,13 @@ export class HealthApi {
 &nbsp;
   // Medications
 <span class="fstat-no" title="function not covered" >  st</span>atic async getMedications(memberId: string): Promise&lt;Medication[]&gt; {
-    // TODO: Implement actual API call
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    return [];</span>
   }
 &nbsp;
 <span class="fstat-no" title="function not covered" >  st</span>atic async createMedication(medication: CreateMedicationRequest): Promise&lt;Medication&gt; {
 <span class="cstat-no" title="statement not covered" >    try {</span>
-      // TODO: Implement actual API call
+  
       const medicationId = <span class="cstat-no" title="statement not covered" >Date.now().toString();</span>
       const newMedication: Medication = <span class="cstat-no" title="statement not covered" >{</span>
         ...medication,
@@ -907,7 +937,7 @@ export class HealthApi {
 &nbsp;
 <span class="fstat-no" title="function not covered" >  st</span>atic async updateMedication(medicationId: string, updates: Partial&lt;Medication&gt;): Promise&lt;Medication&gt; {
 <span class="cstat-no" title="statement not covered" >    try {</span>
-      // TODO: Implement actual API call
+  
       const medication: Medication = <span class="cstat-no" title="statement not covered" >{</span>
         id: medicationId,
         familyMemberId: updates.familyMemberId || 'current-member',
@@ -931,7 +961,7 @@ export class HealthApi {
 &nbsp;
 <span class="fstat-no" title="function not covered" >  st</span>atic async deleteMedication(medicationId: string): Promise&lt;void&gt; {
 <span class="cstat-no" title="statement not covered" >    try {</span>
-      // TODO: Implement actual API call
+  
 <span class="cstat-no" title="statement not covered" >      console.log('Deleting medication:', medicationId);</span>
     } catch (error) {
 <span class="cstat-no" title="statement not covered" >      console.error('Error deleting medication:', error);</span>
@@ -941,7 +971,7 @@ export class HealthApi {
 &nbsp;
 <span class="fstat-no" title="function not covered" >  st</span>atic async markMedicationTaken(medicationId: string, reminderId: string): Promise&lt;void&gt; {
 <span class="cstat-no" title="statement not covered" >    try {</span>
-      // TODO: Implement actual API call
+  
 <span class="cstat-no" title="statement not covered" >      console.log('Marking medication as taken:', medicationId, reminderId);</span>
     } catch (error) {
 <span class="cstat-no" title="statement not covered" >      console.error('Error marking medication as taken:', error);</span>
@@ -951,7 +981,7 @@ export class HealthApi {
 &nbsp;
 <span class="fstat-no" title="function not covered" >  st</span>atic async skipMedicationReminder(medicationId: string, reminderId: string): Promise&lt;void&gt; {
 <span class="cstat-no" title="statement not covered" >    try {</span>
-      // TODO: Implement actual API call
+  
 <span class="cstat-no" title="statement not covered" >      console.log('Skipping medication reminder:', medicationId, reminderId);</span>
     } catch (error) {
 <span class="cstat-no" title="statement not covered" >      console.error('Error skipping medication reminder:', error);</span>
@@ -961,13 +991,13 @@ export class HealthApi {
 &nbsp;
   // Emergency Contacts
 <span class="fstat-no" title="function not covered" >  st</span>atic async getEmergencyContacts(familyId: string): Promise&lt;EmergencyContact[]&gt; {
-    // TODO: Implement actual API call
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    return [];</span>
   }
 &nbsp;
 <span class="fstat-no" title="function not covered" >  st</span>atic async createEmergencyContact(contact: CreateEmergencyContactRequest): Promise&lt;EmergencyContact&gt; {
 <span class="cstat-no" title="statement not covered" >    try {</span>
-      // TODO: Implement actual API call
+  
       const newContact: EmergencyContact = <span class="cstat-no" title="statement not covered" >{</span>
         ...contact,
         id: Date.now().toString(),
@@ -983,7 +1013,7 @@ export class HealthApi {
 &nbsp;
 <span class="fstat-no" title="function not covered" >  st</span>atic async updateEmergencyContact(contactId: string, updates: Partial&lt;EmergencyContact&gt;): Promise&lt;EmergencyContact&gt; {
 <span class="cstat-no" title="statement not covered" >    try {</span>
-      // TODO: Implement actual API call
+  
       const contact: EmergencyContact = <span class="cstat-no" title="statement not covered" >{</span>
         id: contactId,
         familyId: updates.familyId || 'current-family',
@@ -1003,7 +1033,7 @@ export class HealthApi {
 &nbsp;
 <span class="fstat-no" title="function not covered" >  st</span>atic async deleteEmergencyContact(contactId: string): Promise&lt;void&gt; {
 <span class="cstat-no" title="statement not covered" >    try {</span>
-      // TODO: Implement actual API call
+  
 <span class="cstat-no" title="statement not covered" >      console.log('Deleting emergency contact:', contactId);</span>
     } catch (error) {
 <span class="cstat-no" title="statement not covered" >      console.error('Error deleting emergency contact:', error);</span>
@@ -1013,13 +1043,13 @@ export class HealthApi {
 &nbsp;
   // Health Goals
 <span class="fstat-no" title="function not covered" >  st</span>atic async getHealthGoals(familyMemberId: string): Promise&lt;HealthGoal[]&gt; {
-    // TODO: Implement actual API call
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    return [];</span>
   }
 &nbsp;
 <span class="fstat-no" title="function not covered" >  st</span>atic async createHealthGoal(goal: CreateHealthGoalRequest): Promise&lt;HealthGoal&gt; {
 <span class="cstat-no" title="statement not covered" >    try {</span>
-      // TODO: Implement actual API call
+  
       const newGoal: HealthGoal = <span class="cstat-no" title="statement not covered" >{</span>
         ...goal,
         id: Date.now().toString(),
@@ -1038,7 +1068,7 @@ export class HealthApi {
 &nbsp;
 <span class="fstat-no" title="function not covered" >  st</span>atic async updateHealthGoal(goalId: string, updates: Partial&lt;HealthGoal&gt;): Promise&lt;HealthGoal&gt; {
 <span class="cstat-no" title="statement not covered" >    try {</span>
-      // TODO: Implement actual API call
+  
       const goal: HealthGoal = <span class="cstat-no" title="statement not covered" >{</span>
         id: goalId,
         familyMemberId: updates.familyMemberId || 'current-member',
@@ -1064,7 +1094,7 @@ export class HealthApi {
 &nbsp;
 <span class="fstat-no" title="function not covered" >  st</span>atic async deleteHealthGoal(goalId: string): Promise&lt;void&gt; {
 <span class="cstat-no" title="statement not covered" >    try {</span>
-      // TODO: Implement actual API call
+  
 <span class="cstat-no" title="statement not covered" >      console.log('Deleting health goal:', goalId);</span>
     } catch (error) {
 <span class="cstat-no" title="statement not covered" >      console.error('Error deleting health goal:', error);</span>
@@ -1074,7 +1104,7 @@ export class HealthApi {
 &nbsp;
 <span class="fstat-no" title="function not covered" >  st</span>atic async updateHealthGoalProgress(progress: UpdateHealthGoalProgressRequest): Promise&lt;void&gt; {
 <span class="cstat-no" title="statement not covered" >    try {</span>
-      // TODO: Implement actual API call
+  
 <span class="cstat-no" title="statement not covered" >      console.log('Updating health goal progress:', progress);</span>
     } catch (error) {
 <span class="cstat-no" title="statement not covered" >      console.error('Error updating health goal progress:', error);</span>
@@ -1085,7 +1115,7 @@ export class HealthApi {
   // Wellness Activities
 <span class="fstat-no" title="function not covered" >  st</span>atic async getWellnessActivities(familyMemberId: string, startDate?: Date, endDate?: Date): Promise&lt;WellnessActivity[]&gt; {
 <span class="cstat-no" title="statement not covered" >    try {</span>
-      // TODO: Implement actual API call
+  
 <span class="cstat-no" title="statement not covered" >      console.log('Fetching wellness activities:', familyMemberId, startDate, endDate);</span>
 <span class="cstat-no" title="statement not covered" >      return [];</span>
     } catch (error) {
@@ -1096,7 +1126,7 @@ export class HealthApi {
 &nbsp;
 <span class="fstat-no" title="function not covered" >  st</span>atic async createWellnessActivity(activity: Omit&lt;WellnessActivity, 'id'&gt;): Promise&lt;WellnessActivity&gt; {
 <span class="cstat-no" title="statement not covered" >    try {</span>
-      // TODO: Implement actual API call
+  
       const newActivity: WellnessActivity = <span class="cstat-no" title="statement not covered" >{</span>
         ...activity,
         id: Date.now().toString(),
@@ -1110,7 +1140,7 @@ export class HealthApi {
 &nbsp;
 <span class="fstat-no" title="function not covered" >  st</span>atic async updateWellnessActivity(activityId: string, updates: Partial&lt;WellnessActivity&gt;): Promise&lt;WellnessActivity&gt; {
 <span class="cstat-no" title="statement not covered" >    try {</span>
-      // TODO: Implement actual API call
+  
       const activity: WellnessActivity = <span class="cstat-no" title="statement not covered" >{</span>
         id: activityId,
         familyMemberId: updates.familyMemberId || 'current-member',
@@ -1128,7 +1158,7 @@ export class HealthApi {
 &nbsp;
 <span class="fstat-no" title="function not covered" >  st</span>atic async deleteWellnessActivity(activityId: string): Promise&lt;void&gt; {
 <span class="cstat-no" title="statement not covered" >    try {</span>
-      // TODO: Implement actual API call
+  
 <span class="cstat-no" title="statement not covered" >      console.log('Deleting wellness activity:', activityId);</span>
     } catch (error) {
 <span class="cstat-no" title="statement not covered" >      console.error('Error deleting wellness activity:', error);</span>
@@ -1139,7 +1169,7 @@ export class HealthApi {
   // Analytics
 <span class="fstat-no" title="function not covered" >  st</span>atic async getHealthAnalytics(memberId: string, period: 'week' | 'month' | 'year'): Promise&lt;HealthAnalytics&gt; {
 <span class="cstat-no" title="statement not covered" >    try {</span>
-      // TODO: Implement actual API call
+  
       const analytics: HealthAnalytics = <span class="cstat-no" title="statement not covered" >{</span>
         memberId,
         period,
@@ -1159,12 +1189,12 @@ export class HealthApi {
 &nbsp;
   // Reminders
 <span class="fstat-no" title="function not covered" >  st</span>atic async getUpcomingReminders(familyId: string): Promise&lt;any[]&gt; {
-    // TODO: Implement actual API call
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    return [];</span>
   }
 &nbsp;
 <span class="fstat-no" title="function not covered" >  st</span>atic async getOverdueReminders(familyId: string): Promise&lt;any[]&gt; {
-    // TODO: Implement actual API call
+&nbsp;
 <span class="cstat-no" title="statement not covered" >    return [];</span>
   }
 }</pre></td></tr></table></pre>
@@ -1174,7 +1204,7 @@ export class HealthApi {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-11-25T23:14:17.841Z
+                at 2025-11-26T08:17:06.319Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>
